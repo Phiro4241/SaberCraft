@@ -232,6 +232,7 @@ final class FilmRun {
 		}
 
 		this.skipping = true;
+		this.session.atOnce();
 
 		if (!this.placed) {
 			this.place();

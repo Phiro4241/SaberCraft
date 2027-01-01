@@ -48,7 +48,7 @@ public final class FogSea {
 			return Double.NEGATIVE_INFINITY;
 		}
 
-		return tide + Swell.height(x - origin.getX(), z - origin.getZ(), Swell.seconds(level.getGameTime(), partial));
+		return tide + Swell.height(x - origin.getX(), z - origin.getZ(), Swell.seconds(level.getGameTime(), partial)) + Surges.height(x - origin.getX(), z - origin.getZ(), partial);
 	}
 
 	/** How deep a place in the world lies under the fog, negative: over it. */
@@ -187,6 +187,8 @@ public final class FogSea {
 
 		frame.beasts.addAll(VISITORS);
 		ambient(frame);
+		frame.surges.clear();
+		frame.surges.addAll(Surges.sea(partial));
 		NOW.clear();
 		FLAMES.clear();
 		VISITORS.clear();

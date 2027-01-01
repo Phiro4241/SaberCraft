@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.planet.Surge;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Track;
@@ -67,6 +68,8 @@ public final class Crossing {
 		int beat;
 		int since;
 		int asked;
+		/** What the sea does about whoever comes up in it. */
+		final Surge surge = new Surge(Surge.Kind.SEA, Surge.Body.SINGER);
 	}
 
 	private Crossing() {
@@ -211,9 +214,29 @@ public final class Crossing {
 		hull.y = fog() + Math.sin((s.time() + hull.id * 17) * 0.055) * 0.07;
 		hull.roll = (float) (Math.sin((s.time() + hull.id * 29) * 0.041) * 2.4 + pushed[3]);
 		hull.pitch = (float) pushed[2];
+		heave(sail, hull);
 		hull.driven = (float) boat.speed;
 		hull.headYaw = hull.yaw;
 		carry(s, boat);
+	}
+
+	/** The waves of what has come up go through under the boats, too: up their fronts, over, and down. */
+	private static void heave(Sail sail, Actor hull) {
+		if (sail.surge.calm()) {
+			return;
+		}
+
+		List<Surge.Wave> waves = sail.surge.waves(1.0);
+		double rad = Math.toRadians(hull.yaw);
+		double fx = -Math.sin(rad);
+		double fz = Math.cos(rad);
+		double bow = Surge.height(waves, hull.x + fx * 1.8, hull.z + fz * 1.8);
+		double stern = Surge.height(waves, hull.x - fx * 1.8, hull.z - fz * 1.8);
+		double left = Surge.height(waves, hull.x + fz * 0.9, hull.z - fx * 0.9);
+		double right = Surge.height(waves, hull.x - fz * 0.9, hull.z + fx * 0.9);
+		hull.y += Mth.clamp((bow + stern + left + right) / 4.0, -1.2, 1.8);
+		hull.pitch -= (float) Mth.clamp(Math.toDegrees(Math.atan2(bow - stern, 3.6)), -16.0, 16.0);
+		hull.roll += (float) Mth.clamp(Math.toDegrees(Math.atan2(left - right, 1.8)), -14.0, 14.0);
 	}
 
 	/** The way there, round whatever stands out of the fog (NaN: there is none just now). */
@@ -403,22 +426,27 @@ public final class Crossing {
 
 	/** From behind, under everybody, up beside the player, on ahead of them and down again. */
 	private static void surfaces(VoyageSession s, Sail sail, Vec3 me) {
-		Vec3 way = new Vec3(1.0, 0.0, 0.0);
 		double y = fog();
 		// On the side the player looks to; ahead of them if they look ahead.
 		double side = s.player().getLookAngle().z < 0.0 ? -1.0 : 1.0;
-		double z = me.z + side * 15.0;
 		Actor singer = s.cast("m10.singer", "singer", new Where(Where.PLANET, new Vec3(me.x - 96.0, y - 22.0, me.z + side * 4.0), -90.0F));
 		singer.attentive = false;
 		singer.safe = true;
-		singer.ride(Track.from(me.x - 96.0, y - 22.0, me.z + side * 3.0)
+		singer.ride(past(me, side), () -> s.dismiss("m10.singer"));
+		s.sound("voyage.fog_rise", me, 1.0F, 0.7F);
+	}
+
+	/** Its way: from behind, up beside whoever lies there, on ahead of them and down. */
+	public static Track past(Vec3 me, double side) {
+		double y = fog();
+		double z = me.z + side * 15.0;
+		return Track.from(me.x - 96.0, y - 22.0, me.z + side * 3.0)
 				.to(80, me.x - 48.0, y - 11.0, me.z + side * 9.0)
 				.to(70, me.x - 12.0, y - 4.4, z)
 				.to(110, me.x + 26.0, y - 2.6, z + side * 1.0)
 				.to(110, me.x + 66.0, y - 3.6, z - side * 4.0)
 				.to(90, me.x + 110.0, y - 6.5, z - side * 10.0)
-				.to(140, me.x + 190.0, y - 26.0, z - side * 12.0), () -> s.dismiss("m10.singer"));
-		s.sound("voyage.fog_rise", me, 1.0F, 0.7F);
+				.to(140, me.x + 190.0, y - 26.0, z - side * 12.0);
 	}
 
 	private static void passes(VoyageSession s, Sail sail, Vec3 me) {
@@ -436,19 +464,14 @@ public final class Crossing {
 			s.sound("voyage.heartbeat", null, 1.0F, 0.8F);
 		}
 
-		// The fog runs off its back, and lifts the boat.
-		if (singer.y > fog() - 9.0 && t % 3 == 0) {
-			double along = (s.random.nextDouble() - 0.5) * 44.0;
-			double across = (s.random.nextBoolean() ? 1.0 : -1.0) * (4.5 + s.random.nextDouble() * 2.5);
-			s.effect("fogpuff", new Vec3(at.x + along, fog(), at.z + across), 2.6);
+		// (What the sea does about it, and how that sounds, everybody's game shows by itself: Surges. Here only the boats feel it.)
+		if (sail.surge.tick(at.x, at.y, at.z, singer.yaw, singer.pitch, fog() - 0.3) == Surge.Beat.BREAKS) {
+			// (Once, short. All the rest of its weight is in how slowly it goes by.)
+			s.shake(0.45, 12);
+			Vehicles.push(s, new Vec3(0.0, 0.03, -Math.signum(at.z - me.z) * 0.07), 0.0);
 		}
 
-		if (t == 150) {
-			// (Once, short: the boat is lifted. All the rest of its weight is in how slowly it goes by.)
-			s.shake(0.5, 14);
-			s.sound("voyage.sea_memory", at, 1.6F, 0.6F);
-			Vehicles.push(s, new Vec3(0.0, 0.05, -Math.signum(at.z - me.z) * 0.07), 0.0);
-		} else if (t == 210) {
+		if (t == 210) {
 			singer.act("look");
 			s.radio("kestrel", "m10.sea.7");
 		} else if (t == 280) {

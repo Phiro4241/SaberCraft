@@ -94,6 +94,7 @@ public final class OsmaraClient {
 
 		if (!now && active) {
 			FogSea.clear();
+			Surges.clear();
 			Puffs.clear();
 		}
 
@@ -128,6 +129,7 @@ public final class OsmaraClient {
 		Weather.tick(client);
 		FogSea.tick(client);
 		Motes.tick(client);
+		Surges.tick(client);
 		Puffs.tick(client);
 	}
 

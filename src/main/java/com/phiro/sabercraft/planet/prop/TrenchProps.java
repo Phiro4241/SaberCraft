@@ -43,6 +43,15 @@ public final class TrenchProps {
 		return 2.7 + number * 1.15;
 	}
 
+	/** Where the four pieces of the ring round a plate hang, from its middle; number: the quarter, from the east on southwards. */
+	public static double socketX(int quarter) {
+		return quarter == 0 || quarter == 3 ? 3.4 : -3.4;
+	}
+
+	public static double socketZ(int quarter) {
+		return quarter < 2 ? 3.4 : -3.4;
+	}
+
 	static void declare() {
 		PropType.declare("singer");
 		PropType.declare("singer_lit");
@@ -50,6 +59,7 @@ public final class TrenchProps {
 		PropType.declare("singer_fallen", -4.6, 0, -0.5, -2.1, 0.85, 0.5, 2.45, 0, -0.75, 4.5, 0.7, 0.25, -1.9, 0, -0.05, 2.15, 0.25, 0.9, -1.2, 0.3, -0.2, 1.6, 0.8, 0.9);
 		PropType.declare("choir_inlay");
 		PropType.declare("choir_inlay_lit");
+		PropType.declare("choir_socket");
 		PropType.declare("mist");
 		PropType.declare("light_shaft");
 		PropType.declare("light_shaft_gold");

@@ -196,8 +196,8 @@ final class LampLight {
 			ByteBuffer out = map.data();
 			back.get(0, out);
 			out.position(64);
-			put(out, from.x, from.y, from.z, 1.25F * much);
-			put(out, (TONE >> 16 & 255) / 255.0F, (TONE >> 8 & 255) / 255.0F, (TONE & 255) / 255.0F, 14.5F);
+			put(out, from.x, from.y, from.z, (SheetHud.lampFar() ? 1.45F : 1.25F) * much);
+			put(out, (TONE >> 16 & 255) / 255.0F, (TONE >> 8 & 255) / 255.0F, (TONE & 255) / 255.0F, SheetHud.lampFar() ? 23.0F : 14.5F);
 			put(out, zero ? 1.0F : 2.0F, zero ? 0.0F : -1.0F, 1.0F / target.width, 1.0F / target.height);
 		}
 

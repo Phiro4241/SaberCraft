@@ -176,6 +176,11 @@ public abstract class Sheet {
 		return this.before.isEmpty() ? "" : this.before.getFirst().id;
 	}
 
+	/** How wide the picture has to be for it at least (units of the interface): it is drawn smaller where there is less. 0: it finds its way anywhere. */
+	public float least() {
+		return 0.0F;
+	}
+
 	/** Whether being hurt closes it. */
 	public boolean careful() {
 		return true;

@@ -230,11 +230,14 @@ oswin: Ich läute jeden Morgen, wenn es hell wird. Heute wird es einfach nicht h
 * Läute trotzdem. | Ring it anyway. -> ring
 oswin: Was? | What?
 * WARTE NOCH EIN BISSCHEN! | WAIT A LITTLE LONGER!
-* (Nicken.) | (Nod.)
+* (Nicken.) | (Nod.) -> nod
 oswin: Du musst nicht schreien. Ich warte. | No need to shout. I'll wait.
 -> END
 @ring
 oswin: Trotzdem? Das gefällt mir. | Anyway? I like that.
+-> END
+@nod
+oswin: Ach so, ich soll warten. Gut, dann warte ich. | Oh, you want me to wait. All right, I'll wait.
 
 == m10.oda
 oda: Ich habe heute Nacht keinen einzigen Namen geschnitzt. | I haven't carved a single name tonight.

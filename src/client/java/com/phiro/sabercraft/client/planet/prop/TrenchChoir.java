@@ -32,6 +32,7 @@ final class TrenchChoir {
 		PropModels.add("singer_fallen", Kit.of(TrenchChoir::fallen));
 		PropModels.add("choir_inlay", Kit.of(k -> inlay(k, false)));
 		PropModels.add("choir_inlay_lit", Kit.of(k -> inlay(k, true)));
+		PropModels.add("choir_socket", Kit.of(TrenchChoir::socket));
 		PropModels.add("mist", Kit.of(TrenchChoir::mist));
 		PropModels.add("light_shaft", Kit.of(k -> shaft(k, 0xFFC4DCE6, 32)));
 		PropModels.add("light_shaft_gold", Kit.of(k -> shaft(k, 0xFFFFE2A6, 58)));
@@ -496,6 +497,21 @@ final class TrenchChoir {
 				this.out.get(i + j * 7).add(strip);
 			}
 		}
+	}
+
+	/** A quarter of the ring in the floor out of which one of the five plates rises. */
+	private static void socket(Kit k) {
+		double from = k.v * 90.0;
+		k.at(-TrenchProps.socketX(k.v), 0.0, -TrenchProps.socketZ(k.v));
+		k.mat(DeepTiles.GOLD, 0xFFC8B894).latheArc(16, from, from + 90.0, 4.20, 0.0, 4.10, 0.06, 3.62, 0.06, 3.52, 0.0);
+		k.mat(DeepTiles.GOLD, 0xFF6E6452);
+
+		for (int i = 0; i < 5; i++) {
+			k.at(0, 0, 0, -(from + 9 + i * 18)).box(3.60, 0.03, -0.05, 4.12, 0.085, 0.05).end();
+		}
+
+		k.lit().mat(DeepTiles.GOLD_LIGHT, 0xFFB8E8DC).bright().latheArc(16, from, from + 90.0, 3.90, 0.064, 3.82, 0.064);
+		k.end().lit();
 	}
 
 	private static void inlay(Kit k, boolean lit) {

@@ -534,6 +534,25 @@ public abstract class Ink {
 		return text.substring(0, end).stripTrailing() + "…";
 	}
 
+	/** Words in so many lines at most: what does not fit ends with dots. */
+	public List<String> split(String text, float wide, float size, int most) {
+		List<String> rows = this.split(text, wide, size);
+
+		if (rows.size() <= most) {
+			return rows;
+		}
+
+		List<String> out = new ArrayList<>(rows.subList(0, Math.max(1, most)));
+		String last = out.removeLast();
+
+		while (last.contains(" ") && this.width(last + " …", size) > wide) {
+			last = last.substring(0, last.lastIndexOf(' '));
+		}
+
+		out.add(last + " …");
+		return out;
+	}
+
 	/** The height of a line of words. */
 	public float row(float size) {
 		return 10.0F * this.size(size);

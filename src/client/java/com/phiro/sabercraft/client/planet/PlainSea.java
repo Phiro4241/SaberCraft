@@ -54,7 +54,7 @@ final class PlainSea {
 				double a = Math.PI * 2.0 * i / PARTS;
 				double x = eye.x + Math.cos(a) * RINGS[r];
 				double z = eye.z + Math.sin(a) * RINGS[r];
-				at[r][i] = new Vector3f((float) x, (float) (tide + Swell.height(x, z, seconds)), (float) z);
+				at[r][i] = new Vector3f((float) x, (float) (tide + Swell.height(x, z, seconds) + Surges.height(x, z, partial)), (float) z);
 			}
 		}
 

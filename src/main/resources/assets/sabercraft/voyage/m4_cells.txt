@@ -26,8 +26,9 @@ wim: Ist es schon Morgen? Morgens holen sie immer einen ab. | Is it morning alre
 * Nein. Aber du kannst gehen. | No. But you can go.
 wim: Ich hab auf dem Kai eine Lampe angezündet und die Lampensteuer nicht bezahlt. Vierzig Credits, oder Zelle. | I lit a lamp on the quay and didn't pay the lamp tax. Forty credits, or a cell.
 * Und du hattest keine vierzig. | And you didn't have forty.
-* Für eine Lampe? | For a lamp?
+* Für eine Lampe? | For a lamp? -> lamp
 wim: Doch, vierzig hatte ich. Aber für Licht zahle ich nicht. | Oh, I had forty. But I won't pay for light.
+@cap
 ~: Er sucht seine Mütze. Er hat sie auf. | He looks for his cap. He's wearing it. <<does wim search>>
 wim: Brennt sie denn noch, meine Lampe? | Is it still burning, my lamp?
 * Ja, ich hab sie gesehen. | Yes, I saw it. <<set m4.wim.yes>>
@@ -35,6 +36,10 @@ wim: Brennt sie denn noch, meine Lampe? | Is it still burning, my lamp?
 [m4.wim.yes] wim: Das ist nett gelogen. Das Öl reicht nur für zwei Nächte. | That's a kind lie. There's only oil for two nights in it.
 [!m4.wim.yes] wim: Dann gehe ich besser nachsehen. | Then I'd better go and look.
 ~: Er steht mühsam auf und lächelt zum ersten Mal. <<do m4.free.wim>> | He gets up with an effort and smiles for the first time.
+-> END
+@lamp
+wim: Für eine einzige! Das Geld hätte ich sogar gehabt. Aber für Licht zahle ich nicht. | For a single one! I even had the money. But I won't pay for light.
+-> cap
 
 == m4.jesk
 ~: Ein junger Mann in Uniformhose. Die Jacke hat man ihm abgenommen. | A young man in uniform trousers. They've taken his jacket. <<does jesk look@you>>

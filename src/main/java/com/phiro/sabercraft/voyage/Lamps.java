@@ -60,7 +60,7 @@ public final class Lamps implements Feature {
 
 	/** Whether a lamp keeps creatures away from that point (the space of the player's place). */
 	public static boolean safe(VoyageSession session, Vec3 at) {
-		if (session.has("tmp.lamp") && session.near(at, HAND)) {
+		if (session.has("tmp.lamp") && session.near(at, session.has("up.lamp2") ? HAND + 3.0 : HAND)) {
 			return true;
 		}
 
@@ -432,6 +432,7 @@ public final class Lamps implements Feature {
 		CompoundTag tag = new CompoundTag();
 		tag.putBoolean("on", s.has("tmp.lamp"));
 		tag.putFloat("ember", ember(s));
+		tag.putBoolean("far", s.has("up.lamp2"));
 		s.cue("lamp", tag);
 	}
 

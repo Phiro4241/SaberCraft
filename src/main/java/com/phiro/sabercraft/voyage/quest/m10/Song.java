@@ -1,10 +1,9 @@
 package com.phiro.sabercraft.voyage.quest.m10;
 
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Relative;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
+import com.phiro.sabercraft.planet.Slides;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Force;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -138,20 +137,17 @@ final class Song extends RingDuelist {
 				} else {
 					s.sound("voyage.crystal_wakes", floor, 0.5F, 0.8F);
 				}
-			} else if (up && age == SINKS) {
+			} else if (up && age == SINKS - Slides.TREMBLES) {
+				// (First it trembles: {@link Slides}.)
 				s.showNow(rise, false);
-				s.sound("voyage.pillar_sink", floor, 1.0F, 1.0F);
-				s.effect("dust", floor.add(0.0, 0.4, 0.0), 2.6);
+				s.after(Slides.TREMBLES, () -> {
+					s.sound("voyage.pillar_sink", floor, 1.0F, 1.0F);
+					s.effect("dust", floor.add(0.0, 0.4, 0.0), 2.6);
+				});
 			} else if (!up && age == COMES) {
-				s.showNow("choir.half." + i, true);
-				s.sound("voyage.pillar_rise", floor, 1.0F, 1.0F);
-				s.effect("dust", floor.add(0.0, 0.8, 0.0), 2.6);
-				lifts(s, floor, 1.0);
-			} else if (!up && age >= COMES + 8) {
 				s.showNow(rise, true);
-				s.showNow("choir.half." + i, false);
-				s.effect("dust", floor.add(0.0, 1.6, 0.0), 2.2);
-				lifts(s, floor, 2.0);
+				s.sound("voyage.pillar_rise", floor, 1.0F, 1.0F);
+				s.effect("dust", floor.add(0.0, 0.4, 0.0), 2.6);
 				tune.moves[i] = 0;
 				tune.stood = false;
 			}
@@ -159,8 +155,8 @@ final class Song extends RingDuelist {
 			return;
 		}
 
-		if (up && age % 40 == 0) {
-			// Its edge shines for as long as it holds.
+		if (up && age % 40 == 30) {
+			// Its edge shines for as long as it holds (from when it has come to rest).
 			Fx.draw(s, "plate.holds", floor.add(0.0, 2.0, 0.0), stone, PLATE, 41, 0xFFE8B0);
 		}
 
@@ -180,32 +176,6 @@ final class Song extends RingDuelist {
 
 	private static Vec3 middle(int stone) {
 		return Ring.at(Ring.angle(stone), com.phiro.sabercraft.planet.area.trench.Choir.RISE, 0.0);
-	}
-
-	/** Whoever stands there goes up with it. */
-	private static void lifts(VoyageSession s, Vec3 middle, double most) {
-		ServerPlayer player = s.player();
-		double high = Math.min(most, lift(s.pos(), middle));
-
-		if (high > 0.0 && s.pos().y < Ring.Y + high) {
-			Vec3 to = s.world(new Vec3(s.pos().x, Ring.Y + high, s.pos().z));
-			player.teleportTo(s.level(), to.x, to.y, to.z, java.util.Set.of(Relative.X_ROT, Relative.Y_ROT), 0.0F, 0.0F, false);
-		}
-
-		for (Actor actor : s.actors()) {
-			double much = Math.min(most, lift(actor.pos(), middle));
-
-			if (much > 0.0 && !actor.key.startsWith("kid.") && actor.y < Ring.Y + much) {
-				actor.y = Ring.Y + much;
-			}
-		}
-	}
-
-	/** How high the floor is there once it has risen (0: it does not reach there, or they are above it). */
-	private static double lift(Vec3 at, Vec3 middle) {
-		double off = Math.hypot(at.x - middle.x, at.z - middle.z);
-		double high = off < PLATE + 0.5 ? 2.0 : off < PLATE + 1.5 ? 1.0 : 0.0;
-		return at.y < Ring.Y + high - 0.01 && at.y > Ring.Y - 1.0 ? high : 0.0;
 	}
 
 	/** A stone was struck. */
@@ -305,8 +275,10 @@ final class Song extends RingDuelist {
 		Vec3 where = Ring.at(Ring.angle(stone) + 7.0, 12.8, s.has("tmp.w.choir.rise." + stone) ? 2.0 : 0.0);
 		int again = s.count("help.m10.tide") > 1 ? 40 : 90;
 
-		if (tune.since == 34) {
-			Actor kid = Ring.echo(s, "m10.kid", "echo:child:5", new Where(Where.PLANET, where, Where.look(where, new Vec3(Ring.X, Ring.Y, Ring.Z))), 1.0F);
+		if (tune.since == COMES + 4) {
+			// (It comes up with the plate, if that is only on its way.)
+			Vec3 on = Ring.at(Ring.angle(stone) + 7.0, 12.8, s.stands("choir.rise." + stone) ? 2.0 : 0.0);
+			Actor kid = Ring.echo(s, "m10.kid", "echo:child:5", new Where(Where.PLANET, on, Where.look(on, new Vec3(Ring.X, Ring.Y, Ring.Z))), 1.0F);
 			kid.act("beckon");
 			// (A small light in a dark hall is seen from everywhere.)
 			kid.hold("lantern");

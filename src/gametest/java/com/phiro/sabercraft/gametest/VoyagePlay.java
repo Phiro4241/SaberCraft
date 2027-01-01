@@ -80,6 +80,7 @@ import com.phiro.sabercraft.voyage.Where;
  * film id / watch / skip               a film from the beginning; waits for its end; the skip key
  * reel name [40]                       a picture of the running film every so many ticks, until it ends;  lang de|en
  * aims look.town.well                  fails unless the player points at that thing now (or the end of its name: aims .well)
+ * tells r.nilo.menu nilo              that conversation with these people begins;  pick 2 [3]: the real mouse clicks the second answer (so often in a row)
  * goal nine.board 164 39 638.6        fails unless the goal shown has these words (the end of its key) and its marker is there (point of the map)
  * sees fort.gate fort.crane/0/12/0      whether they can be seen from here (dx dy dz)
  * run set x; give 20                   commands of the script
@@ -108,6 +109,7 @@ import com.phiro.sabercraft.voyage.Where;
  * cards read|hasty / dark key in stay out   the cards of the missions stay until a key puts them away (else they go by themselves at once);  into black with words
  * voice m2.echo.3 [20]                 waits until that recorded line is heard (its end; -: until nobody speaks);  every one is in the log with its length
  * sounds / sounds log on|off           what has a channel in the sound engine now;  every sound as it begins;  sounds fair | held: nothing there twice, nothing begun in the pause (held: and it is the pause; anew: counted from here on)
+ * slide dusk.door.4 on|off             this change to the world, as if the story made it;  rides 60 [name every]  how the player fares with what moves (stuck: a mistake)
  * trace dax|off                        where somebody is and what they do, every half second, in the log
  * soft                                 from here on a mistake is only noted and the next enter goes on (all are told at the end)
  * lamps on|off                         the light of the lamps on what is round them (Shine), or without;  lamps: how many are painted
@@ -817,6 +819,36 @@ public final class VoyagePlay {
 				this.context.getInput().setCursorPos(at[0], at[1]);
 				this.context.waitTicks(1);
 			}
+			// tells r.nilo.menu nilo: that conversation with these people begins.
+			case "tells" -> {
+				String[] people = java.util.Arrays.copyOfRange(words, 2, words.length);
+				this.server(s -> s.talk(first, people));
+				this.context.waitTicks(4);
+			}
+			// pick 2: as a player does it: waits until the words stand there, the mouse goes to the second answer and clicks it.
+			case "pick" -> {
+				for (int i = 0; i < 400 && !this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen talk && talk.answersForTest() > 0 && talk.stands() % 2 == 1); i++) {
+					this.context.waitTick();
+				}
+
+				this.context.waitTicks(16);
+				int answer = (int) number(words, 1, 1) - 1;
+				double[] at = this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen talk ? talk.answerOnScreen(answer) : null);
+
+				if (at == null) {
+					throw new AssertionError("no such answer: " + first);
+				}
+
+				SaberCraft.LOGGER.info("PLAY picks {} of {}", first, this.context.<String, RuntimeException>computeOnClient(client -> ((TalkScreen) client.gui.screen()).keyForTest()));
+				this.context.getInput().setCursorPos(at[0], at[1]);
+				this.context.waitTicks(2);
+
+				for (int i = 0; i < (int) number(words, 2, 1); i++) {
+					this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
+				}
+
+				this.context.waitTicks(8);
+			}
 			// twice right 2: a double click, so many ticks from the first press to the second.
 			case "twice" -> {
 				int button = first.equals("left") ? GLFW.GLFW_MOUSE_BUTTON_LEFT : GLFW.GLFW_MOUSE_BUTTON_RIGHT;
@@ -895,6 +927,19 @@ public final class VoyagePlay {
 				this.loaded();
 				VoyageJumps.fresh();
 			}
+			case "slide" -> this.server(s -> s.show(first, !words[2].equals("off")));
+			// full? x y z yes|no: whether a place of the map is filled, in the world and in what the player sees of it.
+			case "full?" -> {
+				boolean wanted = !words[4].equals("no");
+				net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(number(words, 1, 0) + 8192.0, number(words, 2, 0), number(words, 3, 0) + 8192.0);
+				boolean there = this.<Boolean>compute(s -> !s.player().level().getBlockState(at).isAir());
+				boolean seen = this.context.computeOnClient(client -> !client.level.getBlockState(at).isAir());
+
+				if (there != wanted || seen != wanted) {
+					throw new AssertionError("the place " + at + " of the world should be " + (wanted ? "filled" : "free") + ": server " + (there ? "filled" : "free") + ", client " + (seen ? "filled" : "free"));
+				}
+			}
+			case "rides" -> this.rides((int) number(words, 1, 40), words.length > 2 ? words[2] : "", (int) number(words, 3, 0));
 			case "pain" -> this.pain((int) (number(words, 1, 60.0) * 20.0), words.length > 2 ? words[2] : "");
 			case "leaps" -> this.leaps((int) (number(words, 1, 20.0) * 20.0), (long) number(words, 2, 1.0), words.length > 3 ? words[3] : "");
 			case "dark?" -> {
@@ -3275,6 +3320,54 @@ public final class VoyagePlay {
 	}
 
 	/** Stands there, lets itself be hit for so long and writes down what each blow really takes; well again after every one. {@code guard}: with the blade held up. */
+	/**
+	 * Watches so many ticks how the player goes along with a floor or past a door that moves: nobody is set somewhere else with a jerk, is
+	 * inside of something or falls through. name, every: with pictures.
+	 */
+	private void rides(int ticks, String name, int every) {
+		Vec3[] was = {this.onClient(client -> client.player.position())};
+		double low = was[0].y;
+		double high = was[0].y;
+		double most = 0.0;
+		int inside = 0;
+		StringBuilder way = new StringBuilder();
+
+		if (every > 0) {
+			Sparse.full(true);
+		}
+
+		for (int i = 0; i < ticks; i++) {
+			if (every > 0 && i % every == 0) {
+				this.picture(String.format(Locale.ROOT, "%s_%03d", name, i));
+			}
+
+			this.context.waitTick();
+			Vec3 now = this.onClient(client -> client.player.position());
+			boolean in = this.onClient(client -> client.level.getBlockCollisions(client.player, client.player.getBoundingBox().deflate(0.06)).iterator().hasNext());
+			inside += in ? 1 : 0;
+			most = Math.max(most, now.distanceTo(was[0]));
+			low = Math.min(low, now.y);
+			high = Math.max(high, now.y);
+			was[0] = now;
+
+			if (i % 4 == 0) {
+				way.append(String.format(Locale.ROOT, " %.2f", now.y));
+			}
+		}
+
+		if (every > 0) {
+			Sparse.full(false);
+		}
+
+		boolean solid = this.onClient(client -> client.level.getBlockCollisions(client.player, client.player.getBoundingBox().deflate(0.06)).iterator().hasNext());
+		SaberCraft.LOGGER.info("PLAY rides {}: {} to {}, at most {} a tick, {} ticks inside of something{}, at {}; heights{}", name, String.format(Locale.ROOT, "%.2f", low), String.format(Locale.ROOT, "%.2f", high),
+				String.format(Locale.ROOT, "%.2f", most), inside, solid ? " (STUCK)" : "", was[0].subtract(8192.0, 0.0, 8192.0), way);
+
+		if (solid || inside > 3) {
+			throw new AssertionError("somebody is stuck in what moves: " + name);
+		}
+	}
+
 	private void pain(int ticks, String guard) {
 		java.util.Map<String, List<Float>> taken = new java.util.TreeMap<>();
 		java.util.Map<String, Integer> counted = new java.util.HashMap<>(this.<java.util.Map<String, Integer>>compute(s -> new java.util.HashMap<>(com.phiro.sabercraft.voyage.fight.FightData.of(s).tally)));

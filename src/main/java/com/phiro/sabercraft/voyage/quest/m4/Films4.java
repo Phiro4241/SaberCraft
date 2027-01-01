@@ -92,6 +92,7 @@ public final class Films4 {
 					Yard.empty(s);
 					s.showNow("fort.alarm", false);
 					s.showNow("fort.gate.half", false);
+					s.showNow("fort.gate.open", true);
 				})
 				.shot(64, Point.at(410.4, 107.7, 105.4), Point.at(415.4, 107.0, 108.0), Point.at(411.0, 107.5, 105.7), Point.at(415.4, 107.1, 108.0))
 				.fadeIn(10)
@@ -108,10 +109,12 @@ public final class Films4 {
 				})
 				.shot(70, Point.at(396.6, 107.0, 113.8), Point.at(386.0, 108.4, 112.2), Point.at(395.6, 107.1, 113.6), Point.at(386.0, 108.0, 112.2))
 				.shake(0.4)
-				.at(4, s -> {
+				// (It comes down, and stops half way.)
+				.at(8, s -> {
 					s.showNow("fort.gate.half", true);
-					s.sound("voyage.door_heavy", Where.of("fort.gate").at(), 2.0F, 0.6F);
+					s.showNow("fort.gate.open", false);
 				})
+				.show(20, s -> s.sound("voyage.door_heavy", Where.of("fort.gate").at(), 2.0F, 0.6F))
 				.shot(126, Point.at(411.6, 106.5, 107.0), Point.near("stroud", 0.0, 1.5, 0.0), Point.at(411.0, 106.6, 107.8), Point.near("stroud", 0.0, 1.7, 0.0))
 				.at(0, s -> {
 					Actor captain = s.cast("stroud", Where.map(393.6, 106.0, 112.5, -90.0F));
@@ -160,8 +163,8 @@ public final class Films4 {
 				.say(24, "hale", "m4.left.6")
 				.show(78, s -> s.sound("voyage.door_heavy", Where.of("fort.control").at(), 2.0F, 1.0F))
 				.shot(130, Point.at(372.6, 107.2, 109.4), Point.at(382.0, 108.6, 112.6), Point.at(371.4, 107.4, 109.2), Point.at(382.0, 109.6, 112.6))
-				.at(10, s -> {
-					s.showNow("fort.gate.half", false);
+				.at(10, s -> s.showNow("fort.gate.half", false))
+				.show(22, s -> {
 					s.sound("voyage.door_heavy", Where.of("fort.gate").at(), 2.6F, 0.5F);
 					s.effect("dust", Where.of("fort.gate").at().add(4.0, 0.3, 0.0), 2.4);
 					s.shake(0.8, 12);
@@ -197,8 +200,8 @@ public final class Films4 {
 					}
 				})
 				.shot(64, Point.at(373.0, 107.6, 110.2), Point.at(383.0, 108.4, 112.6), Point.at(372.6, 107.7, 110.0), Point.at(383.0, 108.4, 112.6))
-				.at(6, s -> {
-					s.showNow("fort.gate.half", false);
+				.at(6, s -> s.showNow("fort.gate.half", false))
+				.show(18, s -> {
 					s.sound("voyage.door_heavy", Where.of("fort.gate").at(), 2.6F, 0.5F);
 					s.effect("dust", Where.of("fort.gate").at().add(4.0, 0.3, 0.0), 2.4);
 					s.shake(1.0, 14);

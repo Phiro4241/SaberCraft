@@ -584,6 +584,17 @@ public final class TalkScreen extends Screen {
 		return new int[] {(box[0] + box[2]) / 2 * scale, (box[1] + box[3]) / 2 * scale};
 	}
 
+	/** The same in the window's own measure, whatever the size of the interface. */
+	public double @Nullable [] answerOnScreen(int answer) {
+		if (answer < 0 || answer >= this.boxes.size()) {
+			return null;
+		}
+
+		int[] box = this.boxes.get(answer);
+		double scale = (double) this.minecraft.getWindow().getScreenWidth() / this.minecraft.getWindow().getGuiScaledWidth();
+		return new double[] {(box[0] + box[2]) / 2.0 * scale, (box[1] + box[3]) / 2.0 * scale};
+	}
+
 	/** Shows the line whole and goes on (or answers). */
 	public void goForTest(int answer) {
 		if (this.sent < 0) {

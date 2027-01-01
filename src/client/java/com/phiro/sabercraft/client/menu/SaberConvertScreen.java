@@ -31,7 +31,7 @@ public class SaberConvertScreen extends SaberMenuScreen {
 
 	@Override
 	protected void initPanel() {
-		this.button(0, 5, Component.translatable("sabercraft.menu.convert.button"), () -> {
+		this.look.warm(this.button(0, 5, Component.translatable("sabercraft.menu.convert.button"), () -> {
 			SaberSelection.Result result = SaberSelection.convert(this.minecraft, this.hand, true);
 
 			if (result == SaberSelection.Result.UNSUPPORTED) {
@@ -39,8 +39,8 @@ public class SaberConvertScreen extends SaberMenuScreen {
 			}
 
 			return true;
-		});
-		this.button(1, 5, Component.translatable("gui.cancel"), () -> {
+		}));
+		this.button(1, 5, Component.translatable("sabercraft.menu.cancel"), () -> {
 			this.onClose();
 			return true;
 		});
@@ -74,10 +74,10 @@ public class SaberConvertScreen extends SaberMenuScreen {
 		graphics.pose().scale(2.0F, 2.0F);
 		graphics.fakeItem(stack, 0, 0);
 		graphics.pose().popMatrix();
-		graphics.text(this.font, stack.getHoverName(), this.left + 54, this.row(0) + 4, 0xFFFFFFFF);
-		graphics.text(this.font, Component.translatable("sabercraft.menu.convert.plain"), this.left + 54, this.row(0) + 18, 0xFFA8A8B0);
+		graphics.text(this.font, stack.getHoverName(), this.left + 54, this.row(0) + 4, TITLE);
+		graphics.text(this.font, Component.translatable("sabercraft.menu.convert.plain"), this.left + 54, this.row(0) + 18, QUIET);
 		boolean problem = !this.status.getString().isEmpty();
 		graphics.textWithWordWrap(this.font, problem ? this.status : Component.translatable("sabercraft.menu.convert.note"), this.left + 10,
-				this.row(2), PANEL_WIDTH - 20, problem ? 0xFFFF6060 : 0xFFA8A8B0);
+				this.row(2), this.wide - 20, problem ? BAD : QUIET);
 	}
 }

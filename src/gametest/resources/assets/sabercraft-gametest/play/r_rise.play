@@ -1,7 +1,26 @@
-# The way up, as its films show it: nobody flies through anybody, no clouds of the world below up there.
-enter m7.off c2.hale.saved
+# The plates of the last hall: up with somebody on them, a jump on top, down again, and from the edge; nobody falls through or is set down with a jerk.
 lang de
-wait 4; shots r_off 1
-shots r_boats 3
-shots r_rise 4
-film m7.tall; shots r_tall 1
+enter m10.tide c2.taken.elin,m10.awake,skills
+wait 20; tough; truce 4000; hud off
+at 694.39 16.0 348.52 20 20; wait 10
+slide choir.rise.1 on; rides 44 up
+expect near:694.39/18.0/348.52/0.6
+key space; rides 16 hop
+expect near:694.39/18.0/348.52/0.8
+slide choir.rise.1 off; rides 70 down
+expect near:694.39/16.0/348.52/0.8
+# On its step, one foot on the floor.
+at 697.9 16.0 348.52 90 10; wait 6
+slide choir.rise.1 on; rides 44 edge
+# Up the steps with the keys while it still comes.
+slide choir.rise.1 off; wait 80
+at 700.5 16.0 348.52 90 10; wait 4
+slide choir.rise.1 on; hold w; rides 24 into; release w; rides 30 stands
+# Running over it while it sinks.
+at 694.39 18.0 348.52 90 10; wait 10
+slide choir.rise.1 off; wait 26; hold w; rides 30 away; release w
+# What it looks like.
+slide choir.rise.1 on; wait 50; slide choir.rise.1 off; wait 80
+cam 701.0 18.6 355.5 139 14
+slide choir.rise.1 on; rides 40 pic 5
+slide choir.rise.1 off; rides 64 sink 6

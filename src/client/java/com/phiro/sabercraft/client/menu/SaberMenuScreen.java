@@ -1,10 +1,13 @@
 package com.phiro.sabercraft.client.menu;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.DoubleFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
+
+import org.jspecify.annotations.Nullable;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -13,6 +16,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
@@ -24,42 +28,69 @@ import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.ImmersionConfig;
 import com.phiro.sabercraft.client.select.SaberCustomizeScreen;
 import com.phiro.sabercraft.client.select.SaberSelection;
+import com.phiro.sabercraft.client.voyage.ui.Chapters;
+import com.phiro.sabercraft.client.voyage.ui.Rail;
+import com.phiro.sabercraft.client.voyage.ui.SheetScreen;
+import com.phiro.sabercraft.voyage.Script;
 
 /**
- * The SaberCraft menu (key V): one panel with a column of areas on the left. Saber (hilt, blade
- * color, fighting style; needs a saber in the hand, or since Phase 12 a plain sword that can be
- * chosen as a saber, see {@link SaberConvertScreen}), combat (abilities, keys, combat
- * animations), character (outfits), space (the sky), music, and graphics and effects. Every
- * change is saved right away; the saber is changed with "Apply" as before.
+ * SaberCraft's menu in a world (key I). Since Phase 34 all of its pages lie on the same glass as the
+ * choice of the chapter ({@link Chapters}, the menu's first page): all areas at the left
+ * ({@link MenuPages}), the language at their foot, the page at the right. This is what the pages
+ * made of Minecraft's widgets have in common; how it looks is {@link MenuLook}'s business. Every
+ * change is saved right away; the saber is changed with "Apply".
  */
 public abstract class SaberMenuScreen extends Screen {
-	public static final int PANEL_WIDTH = 330;
-	public static final int PANEL_HEIGHT = 236;
-	private static final int TAB_WIDTH = 74;
-	private static final int GAP = 4;
-	protected static final int ROW = 24;
-	protected static final int COLUMN_WIDTH = 152;
+	/** So wide the picture has to be at least; all is drawn smaller in a window that is smaller still. */
+	private static final int LEAST = 418;
+	// The colours of words on the pages (the same as on all glass: see Sheet).
+	public static final int TITLE = 0xFFFFF0D6;
+	public static final int TEXT = 0xFFD9E6E2;
+	public static final int QUIET = 0xFF9DB5B3;
+	public static final int WARM = 0xFFF0B45A;
+	public static final int BAD = 0xFFEC8C74;
+	public static final int FINE = 0xFF8FD6A0;
 
-	/** The areas of the menu. */
+	/** The areas of the menu made of widgets, and the story (the choice of the chapter). */
 	public enum Tab {
 		// Phase 19: the story first.
-		STORY, SABER, BLASTER, DROIDS, SHIPS, COMBAT, CHARACTER, SPACE, MUSIC, SOUND, GRAPHICS;
+		STORY, SABER, COMBAT, CHARACTER, BLASTER, DROIDS, SHIPS, DISPLAY, SPACE, MUSIC, SOUND, GRAPHICS;
+
+		public String id() {
+			return this.name().toLowerCase(java.util.Locale.ROOT);
+		}
 
 		public Component label() {
-			return Component.translatable("sabercraft.menu.tab." + this.name().toLowerCase(java.util.Locale.ROOT));
+			return Component.translatable(Script.PREFIX + "menu." + this.id());
 		}
 	}
 
 	/** How long a page takes to fade in, in milliseconds (Phase 11 G). */
 	private static final float TRANSITION_MILLIS = 220.0F;
 
+	/** How long the mouse rests on something until its meaning is shown. */
+	private static final java.time.Duration HINT = java.time.Duration.ofMillis(550L);
+
+	private record Area(Rail.Place place, Button button) {
+	}
+
+	/** Where the page begins (its widgets stand 10 further in), how wide and how high it is. */
 	protected int left;
 	protected int top;
+	protected int wide;
+	protected int high;
+	/** The grid of the settings: how wide a column is, how high a row. */
+	protected int columnWide;
+	protected int rowHigh;
+	protected final MenuLook look = new MenuLook();
+	private Rail.@Nullable Frame frame;
+	private final List<Area> areas = new ArrayList<>();
+	private final Button[] tongues = new Button[2];
+	/** How much smaller than usual it is drawn. */
+	private float share = 1.0F;
 	/** When this page was opened; a resize builds it again but does not fade it in again. */
 	private final long opened = Util.getMillis();
 	private boolean swept;
-	private int keyLineX;
-	private int keyLineY;
 
 	protected SaberMenuScreen(Component title) {
 		super(title);
@@ -67,43 +98,65 @@ public abstract class SaberMenuScreen extends Screen {
 
 	protected abstract Tab tab();
 
-	/** Adds the widgets of the area; {@link #left} and {@link #top} are set. */
+	/** Adds the widgets of the area; {@link #left}, {@link #top}, {@link #wide} and {@link #high} are set. */
 	protected abstract void initPanel();
 
 	@Override
 	protected final void init() {
-		int total = TAB_WIDTH + GAP + PANEL_WIDTH;
-		int tabsLeft = Math.max(2, (this.width - total) / 2);
-		this.left = tabsLeft + TAB_WIDTH + GAP;
-		this.top = Math.max(4, (this.height - PANEL_HEIGHT) / 2);
-		int y = this.top;
+		SheetScreen.hideHud(true);
+		this.look.clear();
+		this.areas.clear();
+		int across = this.minecraft.getWindow().getGuiScaledWidth();
+		this.share = across >= LEAST ? 1.0F : across / (float) LEAST;
+		this.width = Math.round(across / this.share);
+		this.height = Math.round(this.minecraft.getWindow().getGuiScaledHeight() / this.share);
+		Rail.Frame f = Rail.Frame.of(this.width, this.height);
+		this.frame = f;
+		int air = f.tight() ? 0 : 6;
+		this.left = Math.round(f.rail()) - 4;
+		this.top = Math.round(f.y0()) + (f.tight() ? 0 : 9);
+		this.wide = Math.round(f.x1()) - air - this.left;
+		this.high = Math.round(f.y1()) - air - this.top;
+		this.columnWide = (this.wide - 26) / 2;
+		this.rowHigh = Mth.clamp((this.high - 68) / 7, 24, 27);
 
-		for (Tab tab : Tab.values()) {
-			Button button = Button.builder(tab.label(), b -> open(this.minecraft, tab)).bounds(tabsLeft, y, TAB_WIDTH, 20).build();
-			boolean sword = saberHand(this.minecraft) != null || plainSwordHand(this.minecraft) != null;
-			button.active = tab != this.tab() && (tab != Tab.SABER || sword) && !(tab == Tab.SABER && this instanceof SaberConvertScreen) && !lockedInStory(tab);
-
-			if (lockedInStory(tab)) {
-				button.setTooltip(Tooltip.create(Component.translatable("sabercraft.menu.story.locked_tab")));
-			} else if (tab == Tab.SABER && !sword) {
-				button.setTooltip(Tooltip.create(Component.translatable("sabercraft.customize.no_saber")));
-			}
-
-			this.addRenderableWidget(button);
-			// Phase 19: eleven areas, a little closer together.
-			y += 21;
+		for (Rail.Place place : Rail.places(MenuPages.entries(), f)) {
+			String id = place.entry().id();
+			Button button = new AreaButton(Math.round(place.x0()), Math.round(place.y0()), Math.round(place.x1() - place.x0()), Math.round(place.y1() - place.y0()) - 1,
+					Component.translatable(Script.PREFIX + "menu." + id), b -> MenuPages.open(id));
+			button.active = !id.equals(this.tab().id());
+			this.areas.add(new Area(place, this.addRenderableWidget(button)));
 		}
 
-		// Phase 27: under the areas, the key that opens this menu (as bound now).
-		this.keyLineX = tabsLeft;
-		this.keyLineY = y + 4;
+		float[][] slips = Rail.tongues(f);
+
+		for (int i = 0; i < 2; i++) {
+			boolean german = i == 0;
+			Button button = new AreaButton(Math.round(slips[i][0]), Math.round(slips[i][1]), Math.round(slips[i][2] - slips[i][0]), Math.round(slips[i][3] - slips[i][1]),
+					Component.literal(german ? "Deutsch" : "English"), b -> MenuPages.speak(german, this::rebuildWidgets));
+			button.setTooltip(Tooltip.create(Component.translatable("sabercraft.option.language.description")));
+			this.tongues[i] = this.addRenderableWidget(button);
+		}
 
 		this.initPanel();
+
+		// (What something means comes up when the mouse stays on it, not in passing.)
+		for (var child : this.children()) {
+			if (child instanceof net.minecraft.client.gui.components.AbstractWidget widget) {
+				widget.setTooltipDelay(HINT);
+			}
+		}
 
 		if (!this.swept && ImmersionConfig.get().menuTransitions && this.minecraft != null) {
 			this.swept = true;
 			this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvent.createVariableRangeEvent(SaberCraft.id("ui.menu_sweep")), 1.0F, 0.35F));
 		}
+	}
+
+	@Override
+	public void removed() {
+		SheetScreen.hideHud(false);
+		super.removed();
 	}
 
 	/** How far the page has faded in, 0 just opened, 1 done (always 1 with transitions off). */
@@ -127,37 +180,23 @@ public abstract class SaberMenuScreen extends Screen {
 	 * not (the server refuses them too).
 	 */
 	public static boolean lockedInStory(Tab tab) {
-		return (com.phiro.sabercraft.client.story.StoryClient.active() || com.phiro.sabercraft.client.voyage.VoyageClient.active()) && tab != Tab.STORY && tab != Tab.MUSIC && tab != Tab.SOUND && tab != Tab.GRAPHICS;
+		return (com.phiro.sabercraft.client.story.StoryClient.active() || com.phiro.sabercraft.client.voyage.VoyageClient.active()) && tab != Tab.STORY && tab != Tab.DISPLAY && tab != Tab.MUSIC && tab != Tab.SOUND && tab != Tab.GRAPHICS;
 	}
 
-	/** The area to start with: the saber when one is held, the character otherwise. */
+	/** A page of the menu; an area that is not to be had just now leads to the chapters. */
 	public static Screen create(Minecraft client, Tab tab) {
-		// Phase 34: in the second chapter its own menu.
-		if (com.phiro.sabercraft.client.voyage.VoyageClient.active() && (lockedInStory(tab) || tab == Tab.STORY)) {
-			return com.phiro.sabercraft.client.voyage.ui.Chapters.screen(null);
-		}
-
 		// Phase 22: in a story the menu opens on the story.
-		if (lockedInStory(tab)) {
-			return new StoryMenuScreen();
-		}
-
-		InteractionHand hand = saberHand(client);
-
-		// Phase 12: a plain sword in the hand can be chosen as a saber first.
-		if (tab == Tab.SABER && hand == null) {
-			InteractionHand sword = plainSwordHand(client);
-
-			if (sword != null) {
-				return new SaberConvertScreen(sword);
-			}
-
-			tab = Tab.CHARACTER;
+		if (tab == Tab.STORY || lockedInStory(tab)) {
+			return Chapters.screen(null);
 		}
 
 		return switch (tab) {
-			case STORY -> new StoryMenuScreen();
-			case SABER -> new SaberCustomizeScreen(hand, client.player.getItemInHand(hand));
+			case SABER -> {
+				InteractionHand hand = saberHand(client);
+				InteractionHand sword = plainSwordHand(client);
+				// Phase 12: a plain sword in the hand can be chosen as a saber first.
+				yield hand != null ? new SaberCustomizeScreen(hand, client.player.getItemInHand(hand)) : sword != null ? new SaberConvertScreen(sword) : new SaberPickScreen();
+			}
 			case BLASTER -> new BlasterMenuScreen();
 			case DROIDS -> new DroidMenuScreen();
 			case SHIPS -> new ShipMenuScreen();
@@ -167,55 +206,72 @@ public abstract class SaberMenuScreen extends Screen {
 			case MUSIC -> new MusicMenuScreen();
 			case SOUND -> new SoundMenuScreen();
 			case GRAPHICS -> new GraphicsMenuScreen();
+			case DISPLAY, STORY -> new DisplayMenuScreen();
 		};
 	}
 
-	private static InteractionHand saberHand(Minecraft client) {
+	/** What the menu's key opens: the saber or the blaster in the hand, without one the chapters. */
+	public static Tab first(Minecraft client) {
+		boolean bow = client.player.getMainHandItem().is(net.minecraft.world.item.Items.BOW) || client.player.getOffhandItem().is(net.minecraft.world.item.Items.BOW);
+		return bow ? Tab.BLASTER : saberHand(client) != null || plainSwordHand(client) != null ? Tab.SABER : Tab.STORY;
+	}
+
+	private static @Nullable InteractionHand saberHand(Minecraft client) {
 		return client == null || client.player == null ? null : SaberSelection.saberHand(client.player);
 	}
 
-	private static InteractionHand plainSwordHand(Minecraft client) {
+	private static @Nullable InteractionHand plainSwordHand(Minecraft client) {
 		return client == null || client.player == null ? null : SaberSelection.plainSwordHand(client.player);
+	}
+
+	// --- The picture -------------------------------------------------------------------------------------------------
+
+	@Override
+	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+		this.extractBlurredBackground(graphics);
 	}
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		graphics.fill(this.left, this.top, this.left + PANEL_WIDTH, this.top + PANEL_HEIGHT, 0xD0101014);
-		graphics.outline(this.left, this.top, PANEL_WIDTH, PANEL_HEIGHT, 0xFF4A4A55);
-		graphics.centeredText(this.font, this.title, this.left + PANEL_WIDTH / 2, this.top + 8, 0xFFFFFFFF);
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+		int mx = (int) (mouseX / this.share);
+		int my = (int) (mouseY / this.share);
+		this.look.begin(graphics, this.share, this.frame, this.title.getString(), mx, my);
+		graphics.pose().pushMatrix();
+		graphics.pose().scale(this.share, this.share);
+		this.look.paints();
 
-		if (this.keyLineY + 9 < this.height) {
-			graphics.text(this.font, Component.translatable("sabercraft.menu.key_line", com.phiro.sabercraft.client.Hints.keyName(com.phiro.sabercraft.client.SaberCraftClient.CUSTOMIZE_KEY)),
-					this.keyLineX + 2, this.keyLineY, 0xFF9A9AA8);
+		try {
+			super.extractRenderState(graphics, mx, my, a);
+			this.extractPanel(graphics, mx, my, a);
+			this.look.between(this.areas.stream().map(Area::place).toList());
+
+			for (Area area : this.areas) {
+				this.look.place(area.place, area.button, area.place.entry().id().equals(this.tab().id()));
+			}
+
+			for (int i = 0; i < 2; i++) {
+				this.look.tongue(i == 0, this.tongues[i], MenuPages.german() == (i == 0));
+			}
+
+			float done = this.transition();
+
+			if (done < 1.0F) {
+				float top = this.top + (this.frame.tight() ? 19.0F : 20.0F);
+				this.look.veil(this.left + 3.0F, top, this.left + this.wide - 3.0F, this.top + this.high - 4.0F, (1.0F - done) * (1.0F - done));
+			}
+		} finally {
+			this.look.done();
+			graphics.pose().popMatrix();
 		}
-
-		this.extractPanel(graphics, mouseX, mouseY, a);
-		this.extractTransition(graphics);
-	}
-
-	/**
-	 * Phase 11 G: a new page comes up like a hologram, a scan line runs down the panel and the dark
-	 * cover over the page clears behind it. Only the panel; the tabs stay as they are.
-	 */
-	private void extractTransition(GuiGraphicsExtractor graphics) {
-		float done = this.transition();
-
-		if (done >= 1.0F) {
-			return;
-		}
-
-		float eased = done * done * (3.0F - 2.0F * done);
-		int line = this.top + Math.round(eased * PANEL_HEIGHT);
-		int fade = Math.round((1.0F - eased) * 0xE0);
-		graphics.fill(this.left, line, this.left + PANEL_WIDTH, this.top + PANEL_HEIGHT, fade << 24 | 0x101014);
-		int glow = Math.round((1.0F - done) * 0xC0);
-		graphics.fill(this.left, Math.max(this.top, line - 1), this.left + PANEL_WIDTH, Math.min(this.top + PANEL_HEIGHT, line + 1),
-				glow << 24 | 0x7FB2FF);
 	}
 
 	/** Draws over the widgets of the area. */
 	protected void extractPanel(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	}
+
+	/** A length of the page as the picture has it (for what does not know of a smaller page: turning models). */
+	protected int real(double units) {
+		return (int) Math.round(units * this.share);
 	}
 
 	@Override
@@ -223,35 +279,78 @@ public abstract class SaberMenuScreen extends Screen {
 		return false;
 	}
 
+	@Override
+	public boolean isInGameUi() {
+		return true;
+	}
+
+	// --- The mouse, in the page's own units ------------------------------------------------------------------------------
+
+	private MouseButtonEvent in(MouseButtonEvent event) {
+		return this.share == 1.0F ? event : new MouseButtonEvent(event.x() / this.share, event.y() / this.share, event.buttonInfo());
+	}
+
+	@Override
+	public final boolean mouseClicked(MouseButtonEvent event, boolean twice) {
+		return this.pressed(this.in(event), twice);
+	}
+
+	@Override
+	public final boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+		return this.dragged(this.in(event), dx / this.share, dy / this.share);
+	}
+
+	@Override
+	public final boolean mouseReleased(MouseButtonEvent event) {
+		return this.released(this.in(event));
+	}
+
+	@Override
+	public final boolean mouseScrolled(double x, double y, double sideways, double turns) {
+		return super.mouseScrolled(x / this.share, y / this.share, sideways, turns);
+	}
+
+	protected boolean pressed(MouseButtonEvent event, boolean twice) {
+		return super.mouseClicked(event, twice);
+	}
+
+	protected boolean dragged(MouseButtonEvent event, double dx, double dy) {
+		return super.mouseDragged(event, dx, dy);
+	}
+
+	protected boolean released(MouseButtonEvent event) {
+		return super.mouseReleased(event);
+	}
+
 	// Helpers for the settings areas: a grid of two columns below the title.
 
 	protected int column(int column) {
-		return this.left + 10 + column * (COLUMN_WIDTH + 6);
+		return this.left + 10 + column * (this.columnWide + 6);
 	}
 
 	protected int row(int row) {
-		return this.top + 26 + row * ROW;
+		return this.top + 26 + row * this.rowHigh;
 	}
 
 	protected CycleButton<Boolean> toggle(int column, int row, String key, boolean value, Consumer<Boolean> change) {
 		// On and off in SaberCraft's own language, like the rest of the menu.
 		return this.addRenderableWidget(CycleButton.booleanBuilder(Component.translatable("sabercraft.menu.on"), Component.translatable("sabercraft.menu.off"), value)
 				.withTooltip(v -> Tooltip.create(Component.translatable(key + ".description")))
-				.create(this.column(column), this.row(row), COLUMN_WIDTH, 20, Component.translatable(key), (button, v) -> change.accept(v)));
+				.create(this.column(column), this.row(row), this.columnWide, 20, Component.translatable(key), (button, v) -> change.accept(v)));
 	}
 
 	protected <T> CycleButton<T> cycle(int column, int row, String key, List<T> values, T value, Function<T, Component> names, Consumer<T> change) {
 		return this.addRenderableWidget(CycleButton.builder(names, value)
 				.withValues(values)
 				.withTooltip(v -> Tooltip.create(Component.translatable(key + ".description")))
-				.create(this.column(column), this.row(row), COLUMN_WIDTH, 20, Component.translatable(key), (button, v) -> change.accept(v)));
+				.create(this.column(column), this.row(row), this.columnWide, 20, Component.translatable(key), (button, v) -> change.accept(v)));
 	}
 
 	/** A slider from {@code min} to {@code max}, shown with {@code format}. */
 	protected AbstractSliderButton slider(int column, int row, String key, float min, float max, float value, DoubleFunction<String> format,
 			Consumer<Float> change) {
 		Component name = Component.translatable(key);
-		AbstractSliderButton slider = new AbstractSliderButton(this.column(column), this.row(row), COLUMN_WIDTH, 20, Component.empty(),
+		AbstractSliderButton slider = new AbstractSliderButton(this.column(column), this.row(row), this.columnWide, 20, Component.empty(),
 				(Mth.clamp(value, min, max) - min) / (max - min)) {
 			{
 				this.updateMessage();
@@ -276,17 +375,28 @@ public abstract class SaberMenuScreen extends Screen {
 	}
 
 	protected Button button(int column, int row, Component label, Supplier<Boolean> action) {
-		return this.addRenderableWidget(Button.builder(label, b -> action.get()).bounds(this.column(column), this.row(row), COLUMN_WIDTH, 20).build());
+		return this.addRenderableWidget(Button.builder(label, b -> action.get()).bounds(this.column(column), this.row(row), this.columnWide, 20).build());
 	}
 
-	/** A short text block (wrapped) at a row, in grey. */
+	/** A short text block (wrapped) at a row, in quiet words. */
 	protected void note(GuiGraphicsExtractor graphics, Component text, int row) {
-		graphics.textWithWordWrap(this.font, text, this.left + 10, this.row(row) + 4, PANEL_WIDTH - 20, 0xFFA8A8B0);
+		graphics.textWithWordWrap(this.font, text, this.left + 10, this.row(row) + 4, this.wide - 20, QUIET);
 	}
 
 	protected void closeButton() {
-		this.addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> this.onClose())
-				.bounds(this.left + PANEL_WIDTH / 2 - 50, this.top + PANEL_HEIGHT - 28, 100, 20)
+		this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.menu.done"), b -> this.onClose())
+				.bounds(this.left + this.wide - 110, this.top + this.high - 28, 100, 20)
 				.build());
+	}
+
+	/** One of the areas at the left, or a language: what it looks like is drawn for all of them together. */
+	private static final class AreaButton extends Button {
+		private AreaButton(int x, int y, int width, int height, Component message, OnPress onPress) {
+			super(x, y, width, height, message, onPress, DEFAULT_NARRATION);
+		}
+
+		@Override
+		protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+		}
 	}
 }

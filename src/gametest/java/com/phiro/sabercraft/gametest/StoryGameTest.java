@@ -31,10 +31,10 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.droid.DroidControl;
 import com.phiro.sabercraft.client.lang.SaberLanguage;
-import com.phiro.sabercraft.client.menu.StoryMenuScreen;
 import com.phiro.sabercraft.client.music.StoryMusic;
 import com.phiro.sabercraft.client.story.DialogScreen;
 import com.phiro.sabercraft.client.story.StoryClient;
+import com.phiro.sabercraft.client.voyage.ui.SheetPlay;
 import com.phiro.sabercraft.client.story.StoryCinema;
 import com.phiro.sabercraft.client.interior.ArrivalFilm;
 import com.phiro.sabercraft.client.story.StoryInput;
@@ -147,23 +147,14 @@ public class StoryGameTest implements FabricClientGameTest {
 		context.runOnClient(client -> SaberLanguage.set(SaberLanguage.GERMAN));
 
 		// The menu: no story yet; "Start" puts one into it.
-		context.setScreen(StoryMenuScreen::new);
+		SheetPlay.menu(context, "chapters");
 		context.waitTicks(20);
 		context.takeScreenshot("story_menu_start");
-
-		if (!context.tryClickScreenButton("sabercraft.menu.story.start")) {
-			this.problem("the story menu has no start button to click");
-			context.runOnClient(client -> StoryClient.send(StoryActionPayload.CONTINUE, "", 0));
-		} else {
-			// Phase 27: a new story asks for the difficulty first; choosing it starts the story.
-			context.waitTicks(5);
-			context.takeScreenshot("story_menu_difficulty");
-
-			if (!context.tryClickScreenButton("sabercraft.story.difficulty.normal")) {
-				this.problem("a new story does not ask for the difficulty");
-				context.runOnClient(client -> StoryClient.send(StoryActionPayload.CONTINUE, "", 0));
-			}
-		}
+		SheetPlay.menu(context, "click", "go.1");
+		// Phase 27: a new story asks for the difficulty first; choosing it starts the story.
+		context.waitTicks(5);
+		context.takeScreenshot("story_menu_difficulty");
+		SheetPlay.menu(context, "click", "level.normal");
 
 		context.waitTicks(40);
 		this.waitStep("m1.briefing", 100);
@@ -491,9 +482,10 @@ public class StoryGameTest implements FabricClientGameTest {
 		context.waitTicks(10);
 		StoryStatePayload state = context.computeOnClient(client -> StoryClient.state());
 		check(state != null && state.finished() && state.completed().size() == 6, "the client does not know the chapter is done: " + state);
-		context.setScreen(StoryMenuScreen::new);
+		SheetPlay.menu(context, "chapters");
 		context.waitTicks(20);
 		context.takeScreenshot("story_menu_finished");
+		SheetPlay.menu(context, "close");
 
 		// --- Out again: one's own things back, and the saber -------------------------------------------
 		context.runOnClient(client -> StoryClient.send(StoryActionPayload.LEAVE, "", 0));
@@ -1180,14 +1172,10 @@ public class StoryGameTest implements FabricClientGameTest {
 			check(player.getInventory().countItem(Items.DIAMOND) == 5, "one's own things are not back after leaving midway");
 			check(player.position().distanceTo(home) < 2.0, "not back home after leaving midway");
 		});
-		this.context.setScreen(StoryMenuScreen::new);
+		SheetPlay.menu(this.context, "chapters");
 		this.context.waitTicks(20);
 		this.context.takeScreenshot("story_menu_saved");
-
-		if (!this.context.tryClickScreenButton("sabercraft.menu.story.continue")) {
-			this.problem("the story menu has no continue button to click");
-			this.context.runOnClient(client -> StoryClient.send(StoryActionPayload.CONTINUE, "", 0));
-		}
+		SheetPlay.menu(this.context, "click", "go.1");
 
 		this.context.waitTicks(40);
 		this.waitStep("m2.return", 60);

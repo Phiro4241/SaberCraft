@@ -22,14 +22,15 @@ layout(std140) uniform Air {
 	vec4 Cloud;       // cover
 	vec4 Sea;         // height (0: none), density, softness, height of the billows
 	vec4 SeaLit;      // colour in the light of the day; how much it glows by itself
-	vec4 SeaDark;     // colour of its troughs
+	vec4 SeaDark;     // colour of its troughs; how high the surges go
 	vec4 SeaGlow;     // its own light; sparks
 	vec4 Storm;       // amount, how far the wind has come (x, z), 1: the eye is in a room
 	vec4 StormColour; // curtains of light
-	vec4 Counts;      // rooms, lamps, beasts
+	vec4 Counts;      // rooms, lamps, beasts, surges
 	vec4 Rooms[24];   // boxes: low corner, high corner
 	vec4 Lamps[60];   // place, strength; colour, opening (0: shines all round, else cosine); direction, softness
 	vec4 Beasts[8];   // place, size; heading (cos, sin), swing, strength
+	vec4 Surges[21];  // middle and way of a line; half its length, hump over it, its breadth, its froth; ring round it: how far, how broad, how high, its froth
 };
 
 in vec2 texCoord;
@@ -79,9 +80,30 @@ float billows(vec2 p, float lod) {
 	return wide * 0.68 + fine * 0.32;
 }
 
+// What something great makes of the surface it comes through (the same as in Surge.java): height and froth.
+vec2 surges(vec2 p) {
+	vec2 sum = vec2(0.0);
+	int count = int(Counts.w);
+
+	for (int i = 0; i < count; i++) {
+		vec4 line = Surges[i * 3];
+		vec4 hump = Surges[i * 3 + 1];
+		vec4 ring = Surges[i * 3 + 2];
+		vec2 off = p - line.xy;
+		float d = length(off - line.zw * clamp(dot(off, line.zw), -hump.x, hump.x));
+		float a = d / hump.z;
+		float b = (d - ring.x) / ring.y;
+		a = exp(-min(a * a, 30.0));
+		b = min(b * b, 30.0);
+		sum += vec2(hump.y * a + ring.z * (1.0 - 1.1 * b) * exp(-b), hump.w * a + ring.w * exp(-b * 1.6));
+	}
+
+	return sum;
+}
+
 // Height of the surface over the mean level.
 float surface(vec2 p, float lod, float calm) {
-	return (swell(p) * 0.9 + (billows(p, lod) - 0.48) * 2.0 * Sea.w) * calm;
+	return (swell(p) * 0.9 + (billows(p, lod) - 0.48) * 2.0 * Sea.w + (Counts.w > 0.0 ? surges(p).x : 0.0)) * calm;
 }
 
 // How much fog lies over a point `deep` below the surface (its density grows softly).
@@ -434,8 +456,8 @@ void main() {
 	float calm = 1.0;
 
 	if (Sea.x > 0.0 && air > 0.0) {
-		float high = 0.9 + Sea.w * 1.04;
-		float low = -0.9 - Sea.w * 0.96;
+		float high = 0.9 + Sea.w * 1.04 + SeaDark.w;
+		float low = -0.9 - Sea.w * 0.96 - SeaDark.w * 0.3;
 		vec3 start = Eye.xyz + way * begin;
 		float lift = start.y - Sea.x;
 		float over0 = lift < high ? surface(start.xz, 0.0, 1.0) - lift : 0.0;
@@ -465,13 +487,36 @@ void main() {
 				float over = 1.0;
 				bool hit = false;
 
-				for (int i = 1; i <= 9; i++) {
-					float f = (float(i) - 0.6 + 0.6 * rough) / 9.0;
+				int steps = Counts.w > 0.0 ? 16 : 9;
+
+				for (int i = 1; i <= steps; i++) {
+					float f = (float(i) - 0.6 + 0.6 * rough) / float(steps);
 					float t = mix(t0, t1, close ? f * f : f);
 					vec3 p = start + way * t;
 					float gap = p.y - Sea.x - surface(p.xz, log2(1.0 + t * 0.012), calm);
 
 					if (gap < 0.0) {
+						if (Counts.w > 0.0) {
+							// (Steep waves: the place itself is looked for, or their edges are ragged.)
+							float far = t;
+
+							for (int k = 0; k < 5; k++) {
+								float mid = (before + far) * 0.5;
+								vec3 m = start + way * mid;
+								float g = m.y - Sea.x - surface(m.xz, log2(1.0 + mid * 0.012), calm);
+
+								if (g < 0.0) {
+									far = mid;
+									gap = g;
+								} else {
+									before = mid;
+									over = g;
+								}
+							}
+
+							t = far;
+						}
+
 						in0 = begin + mix(before, t, over / max(over - gap, 1.0e-4));
 						hit = true;
 						break;
@@ -549,6 +594,7 @@ void main() {
 		float run = min(lastIn, in0 + 400.0) - in0;
 		float deep = abs(d1 - d0) < 0.02 ? 1.0 - exp(-max(d0, d1) / Sea.z) : (above(d1) - above(d0)) / (d1 - d0);
 		float thick = Sea.y;
+		float white = 0.0;
 		vec3 tone;
 
 		if (under) {
@@ -594,11 +640,25 @@ void main() {
 				tone += vec3(0.55, 1.0, 0.86) * smoothstep(0.09 + in0 * 0.0022, 0.0, d) * blink * SeaGlow.w * smoothstep(56.0, 14.0, in0);
 			}
 
+			// Torn by whatever has come through it: white, in rags that run along with the waves.
+			if (Counts.w > 0.0) {
+				float froth = min(surges(p.xz).y, 1.0);
+
+				if (froth > 0.01) {
+					float rags = noise(p.xz * 0.062 + vec2(Eye.w / 1024.0 * 31.0, 0.0), lod).g * 0.6 + noise(p.xz * 0.17 - vec2(0.0, Eye.w / 1024.0 * 47.0), lod).r * 0.55;
+					white = smoothstep(0.60, 1.05, froth * 0.95 + rags * 0.62);
+					vec3 foam = SeaLit.rgb * 1.36 + vec3(0.16, 0.20, 0.205) + SeaGlow.rgb * glowing * 0.42;
+					tone = mix(tone, foam * (0.80 + 0.35 * wrap + 0.12 * moonlit), white * 0.88);
+				}
+			}
+
 			// Far away the sea becomes one with the haze.
 			tone = mix(tone, mist, 1.0 - exp(-in0 * (Horizon.w * 1.0 + 0.0002)));
 		}
 
 		float a = 1.0 - exp(-thick * run * deep);
+		// (Froth lies on top and hides what is under it, however thin the fog is there.)
+		a = mix(a, 1.0, white * 0.78 * smoothstep(0.0, 0.7, run));
 
 		if (Counts.z > 0.0) {
 			tone *= mix(1.0, beasts(way, in0, lastIn), 0.80);

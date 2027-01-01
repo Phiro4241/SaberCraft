@@ -28,12 +28,12 @@ import com.phiro.sabercraft.ship.ShipType;
  * {@code /sabercraft ship}.
  */
 public class ShipMenuScreen extends SaberMenuScreen {
-	private static final int CARD_WIDTH = 150;
 	private static final int CARD_HEIGHT = 30;
-	private static final int PREVIEW_LEFT = 170;
-	private static final int PREVIEW_WIDTH = 150;
-	private static final int PREVIEW_HEIGHT = 92;
-	private static final int BUTTON_WIDTH = 49;
+	/** How large the cards and the turning ship are: as the page has room. */
+	private int cardWide;
+	private int previewLeft;
+	private int previewWide;
+	private int previewHigh;
 
 	private static ShipType lastChosen = ShipType.XWING;
 
@@ -62,25 +62,30 @@ public class ShipMenuScreen extends SaberMenuScreen {
 	@Override
 	protected void initPanel() {
 		this.cards.clear();
+		this.cardWide = Math.clamp(Math.round(this.wide * 0.44F), 150, 220);
+		this.previewLeft = 10 + this.cardWide + 10;
+		this.previewWide = this.wide - 10 - this.previewLeft;
+		this.previewHigh = 92 + Math.max(0, this.high - 236) * 3 / 4;
+		int buttonWide = (this.previewWide - 2) / 3;
 		int y = this.top + 22;
 
 		for (ShipType type : ShipType.ALL) {
-			Button card = new CardButton(this.left + 10, y, Component.translatable(type.translationKey()), b -> this.choose(type));
+			Button card = new CardButton(this.left + 10, y, this.cardWide, Component.translatable(type.translationKey()), b -> this.choose(type));
 			card.setTooltip(Tooltip.create(description(type)));
 			this.cards.add(new Card(type, this.addRenderableWidget(card)));
 			y += CARD_HEIGHT + 3;
 		}
 
-		int x = this.left + PREVIEW_LEFT;
-		int buttons = this.top + PANEL_HEIGHT - 28;
+		int x = this.left + this.previewLeft;
+		int buttons = this.top + this.high - 28;
 		this.call = this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.ship.menu.call"), b -> this.send("call"))
-				.bounds(x, buttons, BUTTON_WIDTH, 20).build());
-		this.fly = this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.ship.menu.fly"), b -> this.send("board"))
-				.bounds(x + BUTTON_WIDTH + 1, buttons, BUTTON_WIDTH, 20).build());
+				.bounds(x, buttons, buttonWide, 20).build());
+		this.fly = this.look.warm(this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.ship.menu.fly"), b -> this.send("board"))
+				.bounds(x + buttonWide + 1, buttons, buttonWide, 20).build()));
 		this.dismiss = this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.ship.menu.dismiss"), b -> this.send("dismiss"))
-				.bounds(x + 2 * (BUTTON_WIDTH + 1), buttons, BUTTON_WIDTH, 20).build());
+				.bounds(x + 2 * (buttonWide + 1), buttons, buttonWide, 20).build());
 		this.aboard = this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.ship.menu.aboard"), b -> this.send("interior"))
-				.bounds(this.left + 10, this.top + PANEL_HEIGHT - 24, CARD_WIDTH, 20).build());
+				.bounds(this.left + 10, this.top + this.high - 24, this.cardWide, 20).build());
 		this.updateButtons();
 	}
 
@@ -134,36 +139,36 @@ public class ShipMenuScreen extends SaberMenuScreen {
 	}
 
 	@Override
-	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+	protected boolean pressed(MouseButtonEvent event, boolean twice) {
 		if (this.inPreview(event.x(), event.y())) {
 			this.dragging = true;
 			return true;
 		}
 
-		return super.mouseClicked(event, doubleClick);
+		return super.pressed(event, twice);
 	}
 
 	@Override
-	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+	protected boolean dragged(MouseButtonEvent event, double dx, double dy) {
 		if (this.dragging) {
 			this.yaw += (float) dx * 2.0F;
 			this.pitch = Math.clamp(this.pitch + (float) dy, -40.0F, 60.0F);
 			return true;
 		}
 
-		return super.mouseDragged(event, dx, dy);
+		return super.dragged(event, dx, dy);
 	}
 
 	@Override
-	public boolean mouseReleased(MouseButtonEvent event) {
+	protected boolean released(MouseButtonEvent event) {
 		this.dragging = false;
-		return super.mouseReleased(event);
+		return super.released(event);
 	}
 
 	private boolean inPreview(double x, double y) {
-		int x0 = this.left + PREVIEW_LEFT;
+		int x0 = this.left + this.previewLeft;
 		int y0 = this.top + 22;
-		return x >= x0 && x < x0 + PREVIEW_WIDTH && y >= y0 && y < y0 + PREVIEW_HEIGHT;
+		return x >= x0 && x < x0 + this.previewWide && y >= y0 && y < y0 + this.previewHigh;
 	}
 
 	@Override
@@ -186,38 +191,38 @@ public class ShipMenuScreen extends SaberMenuScreen {
 				graphics.fakeItem(icon, button.getX() + 6, button.getY() + 7);
 			}
 
-			int color = card.type().available() ? 0xFFE8E8F0 : 0xFF8A8A96;
+			int color = card.type().available() ? TEXT : QUIET;
 			graphics.text(this.font, Component.translatable(card.type().translationKey()), button.getX() + 28, button.getY() + 6, color);
 			Component note = !card.type().available() ? Component.translatable("sabercraft.ship.menu.planned")
 					: status != null && status.ship().equals(card.type().id()) ? Component.translatable("sabercraft.ship.menu.out")
 					: Component.translatable("sabercraft.ship.menu.ready");
-			graphics.text(this.font, note, button.getX() + 28, button.getY() + 17, card.type().available() ? 0xFF70C890 : 0xFFB09060);
+			graphics.text(this.font, note, button.getX() + 28, button.getY() + 17, card.type().available() ? FINE : WARM);
 
 			if (card.type() == this.chosen) {
-				graphics.outline(button.getX() - 1, button.getY() - 1, CARD_WIDTH + 2, CARD_HEIGHT + 2, 0xFF7FB2FF);
+				this.look.round(button);
 			}
 		}
 
 		// The big ship, its S-foils opening and closing.
-		int x0 = this.left + PREVIEW_LEFT;
+		int x0 = this.left + this.previewLeft;
 		int y0 = this.top + 22;
-		graphics.fill(x0, y0, x0 + PREVIEW_WIDTH, y0 + PREVIEW_HEIGHT, 0xFF0B0D16);
-		graphics.outline(x0, y0, PREVIEW_WIDTH, PREVIEW_HEIGHT, 0xFF3A3B46);
+		this.look.well(x0, y0, x0 + this.previewWide, y0 + this.previewHigh);
 
 		if (this.chosen.available()) {
 			float cycle = ((now - this.opened) / 1000.0F) % 8.0F;
 			float foils = Mth.clamp(cycle < 4.0F ? cycle - 1.0F : 7.0F - cycle, 0.0F, 1.0F);
-			ShipPreview.draw(graphics, this.chosen, foils, this.yaw, this.pitch, x0 + 2, y0 + 2, x0 + PREVIEW_WIDTH - 2, y0 + PREVIEW_HEIGHT - 2);
+			ShipPreview.draw(graphics, this.chosen, foils, this.yaw, this.pitch, this.real(x0 + 2), this.real(y0 + 2), this.real(x0 + this.previewWide - 2),
+					this.real(y0 + this.previewHigh - 2));
 		} else {
-			graphics.centeredText(this.font, Component.translatable("sabercraft.ship.menu.planned"), x0 + PREVIEW_WIDTH / 2, y0 + PREVIEW_HEIGHT / 2 - 4,
-					0xFFB09060);
+			graphics.centeredText(this.font, Component.translatable("sabercraft.ship.menu.planned"), x0 + this.previewWide / 2, y0 + this.previewHigh / 2 - 4,
+					WARM);
 		}
 
-		int y = y0 + PREVIEW_HEIGHT + 4;
-		graphics.text(this.font, Component.translatable(this.chosen.translationKey()), x0, y, 0xFFFFFFFF);
-		graphics.textWithWordWrap(this.font, description(this.chosen), x0, y + 11, PREVIEW_WIDTH, 0xFFB8C8E0);
+		int y = y0 + this.previewHigh + 4;
+		graphics.text(this.font, Component.translatable(this.chosen.translationKey()), x0, y, TITLE);
+		graphics.textWithWordWrap(this.font, description(this.chosen), x0, y + 11, this.previewWide, TEXT);
 		graphics.textWithWordWrap(this.font, this.state(status), this.left + 10, this.top + 22 + ShipType.ALL.size() * (CARD_HEIGHT + 3) + 4,
-				PREVIEW_LEFT - 16, 0xFFD8C890);
+				this.previewLeft - 16, WARM);
 	}
 
 	private Component state(@Nullable ShipStatusPayload status) {
@@ -248,8 +253,8 @@ public class ShipMenuScreen extends SaberMenuScreen {
 
 	/** A card of the hangar: only its frame is drawn by the button, icon and text come on top. */
 	private static final class CardButton extends Button {
-		private CardButton(int x, int y, Component message, OnPress onPress) {
-			super(x, y, CARD_WIDTH, CARD_HEIGHT, message, onPress, DEFAULT_NARRATION);
+		private CardButton(int x, int y, int wide, Component message, OnPress onPress) {
+			super(x, y, wide, CARD_HEIGHT, message, onPress, DEFAULT_NARRATION);
 		}
 
 		@Override

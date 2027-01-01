@@ -86,6 +86,8 @@ public final class VoyageSession {
 	/** Which quest made a change of the world that does not last. */
 	private final Map<String, String> shownBy = new HashMap<>();
 	private boolean worldDirty = true;
+	/** What of it is on its way just now. */
+	private final Gates gates = new Gates(this);
 
 	@Nullable VoyageTalk talk;
 	@Nullable FilmRun film;
@@ -325,11 +327,31 @@ public final class VoyageSession {
 
 	/** Shows or takes back a change to the world (an overlay of the map); {@code tmp}: only while the stage lasts. */
 	public void show(String overlay, boolean on) {
+		this.atOnce(overlay);
 		this.set("w." + overlay, on);
+	}
+
+	/** Whether this change to the world is there by now, with nothing of it still on its way. */
+	public boolean stands(String overlay) {
+		return this.gates.stands(overlay, this.overlays());
+	}
+
+	/** Every door and floor that is on its way has arrived. */
+	void atOnce() {
+		this.gates.allSudden();
+		this.worldDirty = true;
+	}
+
+	/** (Nobody sees how it comes about while a film is skipped or a stage begins again.) */
+	private void atOnce(String overlay) {
+		if (this.restored || this.skipping()) {
+			this.gates.sudden(overlay);
+		}
 	}
 
 	/** A change to the world that a stage makes and that is gone when it begins again, and once its quest is over. */
 	public void showNow(String overlay, boolean on) {
+		this.atOnce(overlay);
 		this.set("tmp.w." + overlay, on);
 		this.shownBy.put(overlay, this.current);
 		this.worldDirty = true;
@@ -1909,6 +1931,7 @@ public final class VoyageSession {
 			}
 		}
 
+		this.gates.allSudden();
 		this.showWorld();
 
 		if (!left || !this.putLeft()) {
@@ -2023,6 +2046,7 @@ public final class VoyageSession {
 		}
 
 		this.tellMusic();
+		this.gates.tick();
 		this.showWorld();
 		this.room.tick();
 		this.tell(player);
@@ -2088,11 +2112,15 @@ public final class VoyageSession {
 	}
 
 	private void showWorld() {
-		if (this.worldDirty) {
+		if (this.worldDirty || this.gates.busy()) {
 			this.worldDirty = false;
-			this.planet(false);
-			OsmaraWorld.show(this.level(Where.PLANET), this.index, this.overlays());
-			this.ways.clear();
+			Set<String> shown = this.gates.shows(this.overlays());
+
+			if (shown != null) {
+				this.planet(false);
+				OsmaraWorld.show(this.level(Where.PLANET), this.index, shown);
+				this.ways.clear();
+			}
 		}
 	}
 
@@ -2103,7 +2131,7 @@ public final class VoyageSession {
 
 		if (this.listener == null && ServerPlayNetworking.canSend(player, PlanetStatePayload.TYPE)) {
 			ServerPlayNetworking.send(player, new PlanetStatePayload(this.progress.hour, pace, (float) this.fogHeight(), by != null ? by.weather : this.weather, jump,
-					this.overlays()));
+					this.gates.shown(this.overlays())));
 		}
 	}
 

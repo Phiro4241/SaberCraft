@@ -23,7 +23,6 @@ import com.phiro.sabercraft.client.droid.DroidControl;
 import com.phiro.sabercraft.client.lang.SaberLanguage;
 import com.phiro.sabercraft.client.menu.SaberMenuScreen;
 import com.phiro.sabercraft.client.story.StoryClient;
-import com.phiro.sabercraft.client.menu.StoryMenuScreen;
 import com.phiro.sabercraft.client.story.StoryVitals;
 import com.phiro.sabercraft.droid.DroidEntity;
 import com.phiro.sabercraft.droid.DroidMarker;
@@ -245,7 +244,7 @@ public class Phase22GameTest implements FabricClientGameTest {
 				&& SaberMenuScreen.lockedInStory(SaberMenuScreen.Tab.DROIDS) && SaberMenuScreen.lockedInStory(SaberMenuScreen.Tab.SHIPS)
 				&& !SaberMenuScreen.lockedInStory(SaberMenuScreen.Tab.STORY) && !SaberMenuScreen.lockedInStory(SaberMenuScreen.Tab.SOUND)),
 				"the menu's normal areas are not locked in the story (or the story's is)");
-		check(this.context.computeOnClient(client -> SaberMenuScreen.create(client, SaberMenuScreen.Tab.SABER) instanceof StoryMenuScreen),
+		check(this.context.computeOnClient(client -> !(SaberMenuScreen.create(client, SaberMenuScreen.Tab.SABER) instanceof SaberMenuScreen)),
 				"the SaberCraft menu opens on its saber area in the story");
 		check(this.on(s -> Story.refuse(this.me(s))), "the server does not refuse the normal functions in the story");
 		int droids = this.on(s -> Droids.crew(this.me(s)).size());

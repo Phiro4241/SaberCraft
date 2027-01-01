@@ -66,6 +66,7 @@ public final class VoyageClient {
 		com.phiro.sabercraft.client.voyage.ui.Sheets.init();
 		com.phiro.sabercraft.client.voyage.quest.HeightNames.init();
 		com.phiro.sabercraft.client.planet.TowerPieces.init();
+		com.phiro.sabercraft.client.planet.SlideScene.init();
 		com.phiro.sabercraft.client.voyage.quest.Sitting.init();
 		com.phiro.sabercraft.client.voyage.quest.NewNotch.init();
 	}

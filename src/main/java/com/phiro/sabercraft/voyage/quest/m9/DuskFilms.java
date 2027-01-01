@@ -195,11 +195,9 @@ public final class DuskFilms {
 					warden.hold("rail:151.50");
 					warden.attentive = false;
 				})
-				.at(30, s -> {
-					s.show("dusk.door.4", false);
-					s.sound("voyage.door_heavy", new Vec3(668.0, 141.0, 50.0), 1.6F, 0.7F);
-					s.shake(0.5, 10);
-				})
+				// (Both leaves come out of the wall behind one's back, and meet.)
+				.at(14, s -> s.show("dusk.door.4", false))
+				.show(44, s -> s.sound("voyage.door_heavy", new Vec3(668.0, 141.0, 50.0), 1.2F, 0.7F))
 				.shot(86, Point.at(664.6, 140.6, 58.4), Point.at(668.0, 147.2, 70.0), Point.at(665.2, 140.6, 59.4), Point.at(666.4, 149.0, 74.0))
 				.fov(1.05, 0.9)
 				.show(6, s -> s.sound("voyage.warden_rail", new Vec3(668.0, 149.0, 74.0), 1.6F, 0.8F))
@@ -383,7 +381,6 @@ public final class DuskFilms {
 					s.showNow("dusk.deck.north", true);
 					s.walk(s.actor("thorne"), Where.map(663.8, 158.0, 55.0, 159.0F), 2.9, null);
 				})
-				.show(18, s -> s.sound("voyage.door_imp", new Vec3(663.6, 159.0, 54.4), 1.2F, 1.0F))
 				.show(30, s -> s.effect("furnace", SHAFT, 1.6))
 				.show(56, s -> s.effect("furnace", SHAFT, 1.5))
 				// Out on the deck: up the ramp into the light of its hold.
@@ -391,7 +388,6 @@ public final class DuskFilms {
 				.ease(Film.Ease.SMOOTH).without().free().fov(0.9, 0.84)
 				.at(0, s -> {
 					s.showNow("dusk.deck.north", false);
-					s.sound("voyage.door_heavy", new Vec3(663.6, 159.0, 54.4), 1.2F, 1.1F);
 					Tea.shuttle(s).progress = 0.22F;
 					s.actor("thorne").ride(Track.from(663.4, 158.0, 53.9).to(8, 662.95, 157.0, 52.6).to(8, 662.5, 156.1, 51.4).to(7, 662.75, 156.0, 50.5).to(7, 662.1, 156.35, 50.6).to(10, 660.9, 157.15, 51.05).to(15, 659.1, 158.4, 51.75).to(8, 658.1, 158.4, 52.13).walks(),
 							() -> s.dismiss("thorne"));
@@ -424,9 +420,9 @@ public final class DuskFilms {
 				.show(60, s -> blown(s, 0.6))
 				.show(66, s -> blown(s, 0.3))
 				.show(60, s -> s.sound("ship.flyby_heavy", SHUTTLE.at(), 1.5F, 0.8F))
-				// From the room one sees it go, past the windows.
-				.shot(122, Point.at(671.6, 159.7, 74.0), Point.near("m9.shuttle", 0.0, 0.4, 0.0), Point.at(671.4, 159.7, 73.4), Point.at(686.0, 164.0, 40.0))
-				.free().fov(0.86, 0.8)
+				// From beside the round room one sees it go: past its windows, out over the ice and away.
+				.shot(122, Point.at(649.8, 160.6, 60.2), Point.at(666.0, 160.6, 50.4), Point.at(649.6, 160.9, 60.6), Point.at(704.0, 167.0, 31.0))
+				.ease(Film.Ease.SMOOTH).without().free().fov(0.86, 0.8)
 				.show(0, s -> s.effect("furnace", SHAFT, 1.6))
 				.show(26, s -> s.effect("furnace", SHAFT, 1.7))
 				.show(52, s -> s.effect("furnace", SHAFT, 1.8))

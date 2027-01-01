@@ -1097,6 +1097,44 @@ def grate(rng, i):
     return hall(x, "hall", .3, .5)
 
 
+@sound("slide_runs", .5, 2, range_=32)
+def slide_runs(rng, i):
+    """A leaf on its rail: the lock lets go, a motor pulls, and is let down again."""
+    s = (1.5, 1.7)[i]
+    t = axis(s)
+    x = np.zeros(len(t))
+    put(x, 0, take("clank", 50 - i, .6, None, 3 + i), .45)
+    pull = np.where(t < .16, 0, rise(t - .16, .22)) * np.where(t > s - .42, rise(s - t - .1, .32), 1)
+    f = curve(t, [(0, 92), (.45, 138 - 8 * i), (s - .4, 142 - 8 * i), (s, 84)])
+    x += shape(sine(f) + .6 * sine(f * 2.01) + .35 * sine(f * 3.02) + .2 * sine(f * 5.98), low(1500, 1)) * pull * .22
+    x += hiss(s, 120, 1100, rng, -3) * np.clip(.75 + .35 * slow_noise(len(t), 18, rng), 0, 2) * pull * .16
+    x += hiss(s, 2200, 7000, rng, -2) * np.clip(slow_noise(len(t), 26, rng), 0, 2) * pull * .02
+    return hall(x, "hall", .22, .5)
+
+
+@sound("slide_ends", .6, 2, range_=32)
+def slide_ends(rng, i):
+    """It runs into its frame, and locks."""
+    x = np.zeros(int(1.1 * RATE))
+    put(x, 0, thump(.7, (66, 60)[i], rng, .3, .1, .6))
+    put(x, .004, take("clank", 43 + i, .8, None, 5 + i), .45)
+    put(x, .17, take("clank", 56, .5, None, 7 + i), .3)
+    put(x, .05, hiss(.5, 900, 6000, rng, -2) * np.exp(-axis(.5) / .12) * .06)
+    return hall(x, "hall", .26, .6)
+
+
+@sound("stone_ends", .6, 2, range_=40)
+def stone_ends(rng, i):
+    """Stone comes to rest in stone; some of it trickles after."""
+    s = 1.8
+    t = axis(s)
+    x = np.zeros(len(t))
+    put(x, 0, thump(.9, (50, 46)[i], rng, .5, .14, .7, (60, 1400)))
+    x += hiss(s, 200, 2600, rng, -3) * np.exp(-t / .16) * .3
+    x += grains(s, 46, rng, 900, 4200, .008, lambda r: r.random() ** 2) * np.where(t > .08, np.exp(-(t - .08) / .5), 0) * .25
+    return hall(x, "hall", .3, .9)
+
+
 # --- The town ---------------------------------------------------------------------------------------------------------------------
 
 def babble(rng, base, syllables, loud=1.0, quick=1.0):
@@ -1289,6 +1327,68 @@ def geyser(rng, i):
     jet = moving(hiss(s, 200, 9500, rng, -2), lambda a, f: 1 / (1 + (f / (300 + 6500 * np.clip((a - .8) / .25, 0, 1) * np.exp(-np.clip(a - 1.1, 0, 9) / 1.6))) ** 3))
     x = rumble + jet * np.where(t < .8, 0, 1) * rise(t - .8, .15) * np.exp(-np.maximum(0, t - 1.3) / 1.0)
     return hall(x + grains(s, 260, rng, 2500, 8000, .003, lambda r: .3 + .7 * r.beta(1.5, 2.2)) * .3, "wide", .25, .8)
+
+
+@sound("deep_swell", .6, range_=72)
+def deep_swell(rng, i):
+    """Something very great comes up: the water over it rises, a groan of pressure, and begins to boil."""
+    s = 3.6
+    t = axis(s)
+    up = np.clip(t / 2.9, 0, 1) ** 1.8 * edges(len(t), .2, .5)
+    x = hiss(s, 28, 170, rng, -3) * up * .9
+    x += sine(curve(t, [(0, 31), (2.9, 47), (s, 44)])) * up * .35
+    x += moving(hiss(s, 120, 3200, rng, -3), lambda a, f: 1 / (1 + (f / (160 + 1500 * np.clip(a / 3.0, 0, 1) ** 2.2)) ** 3)) * up * .55
+    boil = grains(s, 190, rng, 180, 950, .022, lambda r: r.beta(3.2, 1.3)) * np.clip((t - .9) / 1.6, 0, 1)
+    return hall(x + boil * .32, "deep", .35, 1.0)
+
+
+@sound("deep_breaks", .85, 2, range_=96, subtitle=True)
+def deep_breaks(rng, i):
+    """It comes through: a blow that is more felt than heard, the surface tears, and tons of water fall back."""
+    s = (4.6, 5.0)[i]
+    t = axis(s)
+    x = np.zeros(len(t))
+    put(x, 0, thump(1.3, (38, 34)[i], rng, .5, .30, .5, (40, 700)), 1.0)
+    # The tear: bright at once, then darker and darker.
+    tear = moving(hiss(s, 90, 10000, rng, -3), lambda a, f: 1 / (1 + (f / (420 + 6800 * np.exp(-np.clip(a - .10, 0, 9) / .55))) ** 2.4))
+    x += tear * rise(t, .11) * (np.exp(-t / .75) + .28 * np.exp(-t / 2.0)) * 1.1
+    # What was thrown up comes down again, in three or four falls.
+    for at, size, dark in ((.62, .8, 2600), (1.05, 1.0, 1900), (1.62, .7, 2300), (2.35, .45, 1700)):
+        n = int(1.5 * RATE)
+        u = np.arange(n) / RATE
+        put(x, at + rng.uniform(-.06, .06), shape(hiss(1.5, 110, 6500, rng, -3)[:n], low(dark, 1)) * rise(u, .09) * np.exp(-u / .36) * edges(n, .002, .2), size * .75)
+    drops = grains(s, 700, rng, 900, 5200, .006, lambda r: r.beta(1.7, 2.6)) * np.clip((t - .5) / .3, 0, 1)
+    return hall(x + drops * .22, "wide", .22, 1.0)
+
+
+@sound("deep_runs", .5, range_=64)
+def deep_runs(rng, i):
+    """Water runs off a broad back: many small falls, thinner and thinner, in the end only dripping."""
+    s = 7.5
+    t = axis(s)
+    ebb = np.exp(-np.clip(t - .8, 0, 99) / 2.0) * rise(t, .6)
+    x = hiss(s, 380, 5200, rng, -3) * ebb * (.75 + .35 * slow_noise(len(t), 9, rng)) * .8
+    x += hiss(s, 130, 620, rng, -3) * ebb * np.clip(.6 + .5 * slow_noise(len(t), 5, rng), 0, 2) * .45
+    x += grains(s, 620, rng, 700, 3600, .010, lambda r: r.beta(1.5, 2.4)) * .35 * np.exp(-t / 3.4)
+    # Slow waves lap at whatever lies near.
+    for at, size in ((1.9, .8), (3.5, .6), (5.2, .4)):
+        n = int(1.5 * RATE)
+        u = np.arange(n) / RATE
+        put(x, at, shape(hiss(1.5, 120, 1500, rng, -3)[:n], low(900, 1)) * np.exp(-((u - .5) / .24) ** 2), size * .9)
+    return x * edges(len(t), .02, .9)
+
+
+@sound("deep_closes", .7, range_=72)
+def deep_closes(rng, i):
+    """It goes under: the water shuts over it, sucks, and comes together with a dull clap."""
+    s = 4.0
+    t = axis(s)
+    suck = moving(hiss(s, 90, 3000, rng, -3), lambda a, f: 1 / (1 + (f / (1600 * np.exp(-np.clip(a, 0, 9) / .9) + 150)) ** 3)) * arch(t, 1.5, .6)
+    x = suck * .7
+    put(x, .95, thump(1.0, 44, rng, .5, .22, .6, (50, 900)), .8)
+    clap = shape(hiss(s, 110, 4200, rng, -3), low(1700, 1)) * np.where(t > .95, np.exp(-(t - .95) / .6), 0) * rise(t - .95, .05)
+    x += clap * .8 + grains(s, 150, rng, 200, 900, .020, lambda r: .28 + .6 * r.beta(1.4, 2.2)) * .3
+    return hall(x, "wide", .25, .8)
 
 
 @sound("salt_crunch", .35, 5, range_=12)

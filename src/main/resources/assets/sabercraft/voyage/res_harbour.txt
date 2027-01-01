@@ -379,7 +379,7 @@ juna: Nur, bis alle hier ein Boot haben! Danach fliege ich. Vielleicht. | Only t
 == r.juna.menu
 ~: Juna schraubt weiter, während sie redet. | Juna goes on working while she talks. <<does juna work>>
 juna: Hallo! Was brauchst du? | Hello! What do you need?
-* Zeig mir die Teile. | Show me the parts. <<do shop.juna>>
+* Zeig mir die Teile. | Show me the parts. <<do shop.juna>> -> END
 + [res.juna.father] Vermisst du deinen Vater? | Do you miss your father? -> miss
 * Nur mal schauen. | Just looking.
 juna: Klar, schau dich um. | Sure, have a look round.
@@ -514,7 +514,7 @@ marl: Das ist der Fisch! Bo hat ihn heute gefangen, den ersten seit zweiundzwanz
 
 == r.marl.menu
 marl: Was darf's sein? | What'll it be?
-* Was hast du da? | What have you got? <<do shop.marl>>
+* Was hast du da? | What have you got? <<do shop.marl>> -> END
 + [res.marl.ship, !res.marl.even] Wo ist die Zimtschnecke jetzt? | Where's the Cinnamon Bun now? -> bun
 + [c2.feared>=4] Die Leute hier haben Angst vor mir. | People here are afraid of me. -> fear
 * Nur einen Platz zum Sitzen. | Just somewhere to sit.

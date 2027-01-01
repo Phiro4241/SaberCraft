@@ -48,19 +48,19 @@ public final class Shops implements Feature {
 	static {
 		trader("nilo",
 				again("oil", 8, "oil", null),
-				once("up.call", 120, "up.call", "comlink", "done:m2"),
 				hilt("rey", 95, null),
 				hilt("crossguard", 150, "done:m4"),
 				hilt("dark_lord", 160, "done:m7"),
+				once("up.call", 120, "up.call", "comlink", "done:m2"),
 				again("bacta", 18, "bacta", null));
 		trader("bexa",
-				once("up.lamp", 85, "up.lamp", "lamp", null),
-				once("up.lamp2", 130, "up.lamp2", "lamp", "done:m3"),
 				outfit("wanderer", 55, null),
 				outfit("scout", 70, null),
 				outfit("sentinel", 85, "done:m2"),
 				outfit("twilight", 110, "done:m4"),
 				outfit("shadow", 120, "done:m6"),
+				once("up.lamp", 85, "up.lamp", "lamp", null),
+				once("up.lamp2", 130, "up.lamp2", "lamp", "done:m3"),
 				again("bacta", 18, "bacta", null));
 		trader("juna",
 				once("up.speeder.engine", 150, "up.speeder.engine", "engine", "has.speeder"),
@@ -113,6 +113,28 @@ public final class Shops implements Feature {
 	/** Who trades (for the checks). */
 	public static java.util.Set<String> traders() {
 		return TRADERS.keySet();
+	}
+
+	/** What something is for: the heading it lies under ({@code shop.group.<group>}). */
+	public static String group(String id) {
+		String use = use(id);
+		return switch (use) {
+			case "oil", "glass" -> "lamp";
+			case "vial", "bag" -> "heal";
+			default -> use;
+		};
+	}
+
+	/** How it is used ({@code shop.how.<use>}). */
+	public static String use(String id) {
+		return switch (id) {
+			case "oil" -> "oil";
+			case "up.lamp", "up.lamp2" -> "glass";
+			case "up.call" -> "help";
+			case "bacta" -> "vial";
+			case "rumour" -> "news";
+			default -> id.startsWith("bacta.") ? "bag" : id.startsWith("up.speeder.") ? "speeder" : id.substring(0, id.indexOf('.'));
+		};
 	}
 
 	public static List<Ware> wares(String trader) {

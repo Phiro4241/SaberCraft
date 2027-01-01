@@ -1,5 +1,7 @@
 package com.phiro.sabercraft.voyage.quest.m5;
 
+import java.util.List;
+
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.world.phys.Vec3;
@@ -61,7 +63,7 @@ public final class Mother {
 		}
 
 		actor.act("");
-		s.showNow("ruin.arena.shut", true);
+		heaps(s, true);
 		CrabMother fight = new CrabMother(s, actor);
 
 		for (int i = 1; i <= 6; i++) {
@@ -80,6 +82,19 @@ public final class Mother {
 		fight.begin(s, "who.crabmother");
 	}
 
+	/** The ways out of her cave: stones come down before them when she rears up, and give way again when she falls. Seen and heard, unless it has been so for long. */
+	private static void heaps(VoyageSession s, boolean shut) {
+		boolean was = s.has("tmp.w.ruin.arena.shut");
+		s.showNow("ruin.arena.shut", shut);
+
+		if (was != shut && !s.restored()) {
+			for (Vec3 at : List.of(new Vec3(752.5, 21.0, 364.0), new Vec3(741.0, 21.0, 372.0), new Vec3(752.0, 21.0, 396.5))) {
+				s.effect("rubble", at, 3.4);
+				s.sound("voyage.rubble_fall", at, 0.9F, shut ? 0.9F : 1.1F);
+			}
+		}
+	}
+
 	private static void beaten(VoyageSession s) {
 		s.overMusic("none");
 		s.after(56, () -> s.next("m5", "mother"));
@@ -92,7 +107,7 @@ public final class Mother {
 		// (Whoever left in the middle of what follows is asked again.)
 		s.unset("c2.mother.spared");
 		s.unset("c2.mother.killed");
-		s.showNow("ruin.arena.shut", false);
+		heaps(s, false);
 		s.overMusic("none");
 		Actor actor = s.actor("mother");
 

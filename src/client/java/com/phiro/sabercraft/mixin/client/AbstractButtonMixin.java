@@ -16,6 +16,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
 
+import com.phiro.sabercraft.client.menu.MenuLook;
 import com.phiro.sabercraft.client.menu.TitleStyle;
 
 /**
@@ -37,6 +38,15 @@ public abstract class AbstractButtonMixin extends AbstractWidget.WithInactiveMes
 
 	@Inject(method = "extractDefaultSprite", at = @At("HEAD"), cancellable = true)
 	private void sabercraft$titleButton(GuiGraphicsExtractor graphics, CallbackInfo info) {
+		// Phase 34: the pages of SaberCraft's own menu.
+		MenuLook look = MenuLook.now();
+
+		if (look != null) {
+			look.slip(this);
+			info.cancel();
+			return;
+		}
+
 		if (!TitleStyle.styledButtons()) {
 			return;
 		}

@@ -18,7 +18,11 @@ public abstract class Glass extends Sheet {
 
 	/** Whether there is little room (a small picture or large letters). */
 	protected boolean tight() {
-		return this.ink.width < 470.0F || this.ink.height < 260.0F;
+		return tight(this.ink.width, this.ink.height);
+	}
+
+	public static boolean tight(float width, float height) {
+		return width < 470.0F || height < 260.0F;
 	}
 
 	/** The world behind it, darkened towards the edges. */
@@ -41,6 +45,74 @@ public abstract class Glass extends Sheet {
 		this.px1 = ink.snap(this.px0 + w);
 		this.py1 = ink.snap(this.py0 + h);
 		this.plate(this.px0, this.py0, this.px1, this.py1, 9.0F, true);
+	}
+
+	/** The glass all pages of the menu lie on, and what parts its left side from the page. */
+	protected void panel(Rail.Frame f) {
+		this.px0 = f.x0();
+		this.py0 = f.y0();
+		this.px1 = f.x1();
+		this.py1 = f.y1();
+		this.plate(f.x0(), f.y0(), f.x1(), f.y1(), 9.0F, true);
+		Ink ink = this.ink;
+		float x0 = f.railX0() + 2.0F;
+		float y = f.y0() + (f.tight() ? 8.0F : 15.0F);
+		ink.engraved("SABERCRAFT", x0, y, Ink.tone(0xFFF0D6, 1.0F), SMALL, f.tight() ? 0.4F : 1.2F);
+		float line = ink.snap(y + (f.tight() ? 9.0F : 11.0F));
+		ink.sweep(x0, line, f.railX1(), line + ink.dot, Ink.tone(LAMP, 0.55F), Ink.tone(LAMP, 0.05F));
+		float s = ink.snap(f.railX1() + 1.0F);
+		ink.fall(s, f.y0() + 8.0F, s + ink.dot, (f.y0() + f.y1()) / 2.0F, Ink.tone(SALT, 0.04F), Ink.tone(SALT, 0.26F));
+		ink.fall(s, (f.y0() + f.y1()) / 2.0F, s + ink.dot, f.y1() - 8.0F, Ink.tone(SALT, 0.26F), Ink.tone(SALT, 0.04F));
+	}
+
+	/** One of the menu's areas at the left. {@code on}: the one that is open. */
+	protected void area(Rail.Place place, boolean on, boolean at) {
+		Ink ink = this.ink;
+		Rail.Entry one = place.entry();
+		float y0 = place.y0();
+		float y1 = place.y1() - 1.0F;
+		float lit = this.lit("area.on." + one.id(), on);
+		float near = this.lit("area.at." + one.id(), at && !on);
+		ink.sweep(place.x0(), y0, place.x1(), y1, Ink.tone(LAMP, 0.20F * lit + 0.09F * near), Ink.tone(LAMP, 0.03F * lit));
+		ink.fill(place.x0(), y0, place.x0() + 1.2F, y1, Ink.tone(LAMP, lit));
+		int tone = Ink.mix(Ink.mix(DIM, SALT, near), LAMP, lit);
+		float much = one.open() ? 1.0F : 0.45F;
+		float sign = Math.min(10.0F, y1 - y0 - 2.0F);
+		float mid = (y0 + y1) / 2.0F;
+		Icons.draw(ink, one.icon(), place.x0() + 4.0F, mid - sign / 2.0F, sign, Ink.tone(tone, much), this.time);
+		String words = Words.of("menu." + one.id());
+		float x = place.x0() + 7.0F + sign;
+		float size = ink.width(words, BODY) > place.x1() - x - 1.0F ? SMALL : BODY;
+		ink.text(ink.fit(words, place.x1() - x, size), x, mid - 4.0F * ink.size(size), Ink.tone(Ink.mix(Ink.mix(WORDS, 0xFFF3DC, near), 0xFFE7BF, lit), much), size);
+
+		if (!one.open()) {
+			Icons.draw(ink, "lock", place.x1() - 9.0F, mid - 3.5F, 7.0F, Ink.tone(DIM, 0.6F), this.time);
+		}
+	}
+
+	/** A line between the game's areas and the settings. */
+	protected void parted(java.util.List<Rail.Place> places) {
+		for (int i = 1; i < places.size(); i++) {
+			if (places.get(i).entry().settings() && !places.get(i - 1).entry().settings()) {
+				float y = (places.get(i - 1).y1() + places.get(i).y0()) / 2.0F - 0.5F;
+				this.ink.sweep(places.get(i).x0() + 2.0F, this.ink.snap(y), places.get(i).x1(), this.ink.snap(y) + this.ink.dot, Ink.tone(SALT, 0.34F), Ink.tone(SALT, 0.03F));
+			}
+		}
+	}
+
+	/** One of the two languages at the foot of the menu. */
+	protected void tongue(boolean german, float[] box, boolean on, boolean at) {
+		String id = german ? "tongue.de" : "tongue.en";
+		this.slip(id, box[0], box[1], box[2], box[3], on, true, at, 0.0F);
+		String words = german ? "Deutsch" : "English";
+		// (Both in the same letters.)
+		float size = Math.max(this.ink.width("Deutsch", BODY), this.ink.width("English", BODY)) > box[2] - box[0] - 6.0F ? SMALL : BODY;
+
+		if (this.ink.width(words, size) > box[2] - box[0] - 3.0F) {
+			words = german ? "DE" : "EN";
+		}
+
+		this.ink.middle(words, (box[0] + box[2]) / 2.0F, (box[1] + box[3]) / 2.0F - 4.0F * this.ink.size(size), Ink.tone(on ? 0xFFE3B4 : at ? 0xFFF3DC : DIM, 1.0F), size);
 	}
 
 	/** The glass itself with its worn edge. */

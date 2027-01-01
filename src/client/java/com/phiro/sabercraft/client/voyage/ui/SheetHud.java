@@ -23,6 +23,7 @@ public final class SheetHud implements HudElement {
 	private static int thoughtAge;
 	private static int thoughtLong;
 	private static boolean lamp;
+	private static boolean far;
 	private static float ember = 1.0F;
 	private static float emberShown = 1.0F;
 	private static float shown;
@@ -55,11 +56,17 @@ public final class SheetHud implements HudElement {
 	private static void lamp(CompoundTag tag) {
 		lamp = tag.getBooleanOr("on", false);
 		ember = tag.getFloatOr("ember", 1.0F);
+		far = tag.getBooleanOr("far", false);
 	}
 
 	/** Whether the hand lamp burns, and how much ember is left. */
 	static boolean lampOn() {
 		return lamp && VoyageClient.active();
+	}
+
+	/** Whether it has the glass of a lighthouse, whose light goes further. */
+	static boolean lampFar() {
+		return far;
 	}
 
 	static float ember() {

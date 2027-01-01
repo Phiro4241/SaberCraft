@@ -75,7 +75,6 @@ public final class Dusk {
 	public static void open(VoyageSession s, int door) {
 		if (!s.has("w.dusk.door." + door)) {
 			s.show("dusk.door." + door, true);
-			s.sound("voyage.door_imp", at(door), 1.0F, door == 5 || door == 1 ? 0.7F : 1.0F);
 		}
 	}
 
@@ -83,7 +82,6 @@ public final class Dusk {
 	public static void shut(VoyageSession s, int door) {
 		if (s.has("w.dusk.door." + door)) {
 			s.show("dusk.door." + door, false);
-			s.sound("voyage.door_heavy", at(door), 1.0F, 0.9F);
 		}
 	}
 

@@ -232,8 +232,11 @@ oswin: Heute Abend läute ich wieder einmal mehr als nötig. Für Tam. | Tonight
 ~: Ohne Uniform sieht Denn viel jünger aus. | Without his uniform Denn looks a lot younger. <<does denn smile>>
 denn: Ich bin raus aus der Armee. Meine Mutter will meinen Helm als Blumentopf benutzen. | I'm out of the army. My mother wants to use my helmet as a flowerpot.
 * Und was kommt hinein? | And what's going in it?
-* Kluge Frau. | Wise woman.
+* Kluge Frau. | Wise woman. -> wise
 denn: Petersilie. | Parsley.
+-> END
+@wise
+denn: Das sagt sie auch immer. Petersilie will sie hineinpflanzen. | That's what she always says, too. She wants to plant parsley in it.
 -> END
 @rope
 ~: Denn hält ein Stück Glockenseil in der Hand und sieht zum Turm hinauf. | Denn is holding a piece of bell rope and looking up at the tower. <<does denn look@up>>

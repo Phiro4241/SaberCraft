@@ -100,8 +100,8 @@ nilo: Frag sie doch selbst. ... Nein, warte. Diesmal frage ich sie. | Ask her yo
 nilo: Aus Speederteilen? Das ist verrückt! ... Gib mir bis morgen. | Out of speeder parts? That's crazy! ... Give me until tomorrow.
 
 == r.nilo.menu
-nilo: Was brauchst du? Ich habe Ersatzteile, Schrauben und Kristalle. | What do you need? I've got spare parts, bolts and crystals.
-* Lass sehen. | Let me see. <<do shop.nilo>>
+nilo: Was brauchst du? Ich habe Lampenöl, Medizin und Griffe für Lichtschwerter. | What do you need? I've got lamp oil, medicine and lightsaber hilts.
+* Lass sehen. | Let me see. <<do shop.nilo>> -> END
 + [!done:m8] Soll ich Bexa etwas ausrichten? | Shall I give Bexa a message? -> tell
 * Heute nicht. | Not today.
 nilo: Schade. „Heute nicht“ höre ich am häufigsten. | Pity. "Not today" is what I hear most often.
@@ -228,7 +228,7 @@ bexa: Für Kinder, die noch nicht schwimmen können? | For children who can't sw
 
 == r.bexa.menu
 bexa: Was darf's sein, Schatz? | What will it be, love?
-* Zeig mir, was du hast. | Show me what you've got. <<do shop.bexa>>
+* Zeig mir, was du hast. | Show me what you've got. <<do shop.bexa>> -> END
 + [res.pasks.scarf] Der grüne Schal. | The green scarf. -> scarf
 * Ich schaue nur. | Just looking.
 bexa: Dann schau wenigstens so, dass Nilo es sieht. | Then at least look in a way that Nilo can see it.
@@ -339,7 +339,7 @@ hesk: Ich höre mich um. Und ich habe vier Augen, da sieht man viel. | I'm askin
 
 == r.hesk.menu
 hesk: Sprich leise. Was willst du wissen? | Keep your voice down. What do you want to know?
-* Was hast du anzubieten? | What have you got to offer? <<do shop.hesk>>
+* Was hast du anzubieten? | What have you got to offer? <<do shop.hesk>> -> END
 + [res.hesk.gauge, !done:s5] Die Stimme, die zählt. | The voice that counts. -> voice
 * Nichts. | Nothing.
 hesk: Dann geh ein Stück zur Seite, du verscheuchst die Kundschaft. | Then move over a bit, you're scaring off the customers.

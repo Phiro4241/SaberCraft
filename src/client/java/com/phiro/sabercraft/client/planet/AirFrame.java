@@ -8,6 +8,7 @@ import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.joml.Vector4f;
 
+import com.phiro.sabercraft.planet.Surge;
 import com.phiro.sabercraft.planet.Swell;
 
 /**
@@ -21,7 +22,7 @@ public final class AirFrame {
 	private static final int LAMPS = 20;
 	private static final int BEASTS = 4;
 	/** Bytes of the block "Air". */
-	public static final int BYTES = 64 + 16 * (17 + ROOMS * 2 + LAMPS * 3 + BEASTS * 2);
+	public static final int BYTES = 64 + 16 * (17 + ROOMS * 2 + LAMPS * 3 + BEASTS * 2 + Surge.MOST * 3);
 
 	/** A box without fog and dust (the planet's map). */
 	public record Room(double x0, double y0, double z0, double x1, double y1, double z1) {
@@ -62,6 +63,8 @@ public final class AirFrame {
 	public final List<Room> rooms = new ArrayList<>();
 	public final List<Lamp> lamps = new ArrayList<>();
 	public final List<Beast> beasts = new ArrayList<>();
+	/** What has come up through the fog sea, and the waves that run away from it. */
+	public final List<Surge.Wave> surges = new ArrayList<>();
 	private final Matrix4f back = new Matrix4f();
 	private final Matrix4f there = new Matrix4f();
 	private float aspect = 1.0F;
@@ -139,14 +142,22 @@ public final class AirFrame {
 		int lit = OsmaraSky.lerp(0.16F, OsmaraSky.scale(OsmaraSky.lerp(0.30F, light, 0xE8F2EC), 0.10F + 0.90F * day * strength), horizon);
 		int dark = OsmaraSky.lerp(0.24F, OsmaraSky.scale(OsmaraSky.lerp(0.45F, light, 0x74A8A8), 0.045F + 0.66F * day * strength), zenith);
 		colour(out, OsmaraSky.lerp(storm * 0.6F, lit, dust), glow);
-		colour(out, OsmaraSky.lerp(storm * 0.4F, dark, dust), 0.0F);
+		int surges = this.tide > 0.0F ? Math.min(Surge.MOST, this.surges.size()) : 0;
+		double highest = 0.0;
+
+		for (int i = 0; i < surges; i++) {
+			Surge.Wave w = this.surges.get(i);
+			highest += Math.max(0.0, w.hump()) + w.crest() * (i == 0 ? 1.0 : 0.6);
+		}
+
+		colour(out, OsmaraSky.lerp(storm * 0.4F, dark, dust), (float) Math.min(highest, 4.5));
 		colour(out, 0x2A8C8A, Math.clamp(glow * 1.6F - 0.6F, 0.0F, 1.0F) * (1.0F - storm * 0.7F));
 		put(out, storm, (float) (this.wind % 4000.0), 0.0F, 0.0F);
 		colour(out, dust, this.curtains * Math.clamp((OsmaraSky.number(this.hour, 1) - 0.4F) / 0.45F, 0.0F, 1.0F) * (1.0F - storm));
 		int rooms = Math.min(ROOMS, this.rooms.size());
 		int lamps = Math.min(LAMPS, this.lamps.size());
 		int beasts = Math.min(BEASTS, this.beasts.size());
-		put(out, rooms, lamps, beasts, 0.0F);
+		put(out, rooms, lamps, beasts, surges);
 
 		for (int i = 0; i < ROOMS; i++) {
 			if (i < rooms) {
@@ -181,6 +192,19 @@ public final class AirFrame {
 			} else {
 				put(out, 0.0F, 0.0F, 0.0F, 0.0F);
 				put(out, 1.0F, 0.0F, 0.0F, 0.0F);
+			}
+		}
+
+		for (int i = 0; i < Surge.MOST; i++) {
+			if (i < surges) {
+				Surge.Wave w = this.surges.get(i);
+				put(out, (float) w.x(), (float) w.z(), (float) w.wayX(), (float) w.wayZ());
+				put(out, (float) w.half(), (float) w.hump(), (float) w.wide(), (float) w.humpFroth());
+				put(out, (float) w.ring(), (float) w.broad(), (float) w.crest(), (float) w.froth());
+			} else {
+				put(out, 0.0F, 0.0F, 1.0F, 0.0F);
+				put(out, 0.0F, 0.0F, 1.0F, 0.0F);
+				put(out, 0.0F, 1.0F, 0.0F, 0.0F);
 			}
 		}
 	}

@@ -48,7 +48,6 @@ public final class Mission4 {
 		Hooks.on("m4.gate.open", s -> {
 			Ways.lets(s);
 			s.showNow("fort.gate.open", true);
-			s.sound("voyage.door_heavy", Where.of("fort.gate").at(), 2.0F, 0.7F);
 		});
 		Hooks.on("m4.blanket", s -> s.asQuest("m4", () -> {
 			Actor kestrel = s.actor("kestrel");

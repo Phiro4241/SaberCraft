@@ -18,7 +18,6 @@ import net.minecraft.world.level.storage.LevelResource;
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.lang.SaberLanguage;
 import com.phiro.sabercraft.client.menu.SaberMenuScreen;
-import com.phiro.sabercraft.client.menu.StoryMenuScreen;
 import com.phiro.sabercraft.client.story.StoryClient;
 import com.phiro.sabercraft.client.voyage.FilmPlayer;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
@@ -178,8 +177,8 @@ public class ChapterMenuGameTest implements FabricClientGameTest {
 		this.ui("press", "play");
 		this.until("the first chapter does not begin from the choice of the chapter", client -> StoryClient.active(), 400);
 		this.context.waitTicks(40);
-		this.check(this.context.computeOnClient(client -> SaberMenuScreen.create(client, SaberMenuScreen.Tab.SABER) instanceof StoryMenuScreen), "the menu in the first chapter is not its own any more");
-		this.context.setScreen(StoryMenuScreen::new);
+		this.check(!this.context.computeOnClient(client -> SaberMenuScreen.create(client, SaberMenuScreen.Tab.SABER) instanceof SaberMenuScreen), "the menu in the first chapter offers what is locked there");
+		this.ui("chapters");
 		this.context.waitTicks(5);
 		this.context.takeScreenshot("chapters_first_menu");
 		this.context.setScreen(() -> null);

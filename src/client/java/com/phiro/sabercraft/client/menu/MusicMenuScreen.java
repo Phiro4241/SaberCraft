@@ -118,12 +118,14 @@ public class MusicMenuScreen extends SaberMenuScreen {
 			config.musicFlight = v;
 			ImmersionConfig.save();
 		});
-		int half = (COLUMN_WIDTH - 4) / 2;
-		this.button(1, 3, Component.translatable("sabercraft.menu.music.starwars.folder"), () -> {
+		int half = (this.columnWide - 4) / 2;
+		var folder = this.button(1, 3, Component.translatable("sabercraft.menu.music.starwars.folder"), () -> {
 			StarWarsMusic.scan();
 			Util.getPlatform().openPath(StarWarsMusic.folder());
 			return true;
-		}).setWidth(half);
+		});
+		folder.setWidth(half);
+		folder.setTooltip(Tooltip.create(Component.translatable("sabercraft.menu.music.starwars.note")));
 		this.addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.translatable("sabercraft.menu.music.starwars.reload"), b -> {
 					StarWarsMusic.scan();
 					this.rebuildWidgets();
@@ -147,7 +149,7 @@ public class MusicMenuScreen extends SaberMenuScreen {
 				: Component.translatable("sabercraft.menu.music.now", Component.translatable("sabercraft.music.mood." + mood.folder()),
 						piece.getPath().startsWith("user_music/") ? Component.translatable("sabercraft.music.own")
 								: Component.translatable("sabercraft.music.piece." + piece.getPath().substring("music.".length())));
-		graphics.text(this.font, now, this.left + 10, this.row(4) + 6, 0xFFFFD060);
+		this.look.words(now, this.column(1) + 4, this.row(4) + 6, this.columnWide - 4, WARM);
 		this.note(graphics, Component.translatable("sabercraft.menu.music.note"), 5);
 	}
 
@@ -156,7 +158,7 @@ public class MusicMenuScreen extends SaberMenuScreen {
 	 * are missing), which planets and characters have their own files, and problems.
 	 */
 	private void extractStarWars(GuiGraphicsExtractor graphics) {
-		int y = this.row(4);
+		int y = this.row(5);
 		Optional<StarWarsMusic.Track> track = StarWarsMusic.currentTrack();
 		StarWarsMusic.Situation situation = StarWarsMusic.situation();
 		Component now = track.isEmpty() || situation == null
@@ -168,8 +170,8 @@ public class MusicMenuScreen extends SaberMenuScreen {
 			now = Component.empty().append(now).append(" ").append(source(StarWarsMusic.currentSource()));
 		}
 
-		graphics.text(this.font, this.font.substrByWidth(now, PANEL_WIDTH - 20).getString(), this.left + 10, y,
-				StarWarsMusic.total() == 0 ? 0xFFFF7060 : 0xFFFFD060);
+		graphics.text(this.font, this.font.substrByWidth(now, this.wide - 20).getString(), this.left + 10, y,
+				StarWarsMusic.total() == 0 ? BAD : WARM);
 		y += 11;
 		int index = 0;
 
@@ -180,9 +182,9 @@ public class MusicMenuScreen extends SaberMenuScreen {
 			Component line = tracks.isEmpty()
 					? Component.translatable("sabercraft.menu.music.starwars.missing", name, each.folder() + "/")
 					: Component.translatable("sabercraft.menu.music.starwars.count", name, tracks.size());
-			int x = this.left + 10 + index % 3 * ((PANEL_WIDTH - 20) / 3);
-			graphics.text(this.font, this.font.substrByWidth(line, (PANEL_WIDTH - 20) / 3 - 4).getString(), x, y + index / 3 * 9,
-					tracks.isEmpty() ? 0xFFB07070 : 0xFF90D090);
+			int x = this.left + 10 + index % 3 * ((this.wide - 20) / 3);
+			graphics.text(this.font, this.font.substrByWidth(line, (this.wide - 20) / 3 - 4).getString(), x, y + index / 3 * 9,
+					tracks.isEmpty() ? 0xFFB98A7C : FINE);
 			index++;
 		}
 
@@ -209,19 +211,16 @@ public class MusicMenuScreen extends SaberMenuScreen {
 
 		Component assigned = own.isEmpty() ? Component.translatable("sabercraft.menu.music.starwars.context.none")
 				: Component.translatable("sabercraft.menu.music.starwars.context", String.join(", ", own));
-		graphics.text(this.font, this.font.substrByWidth(assigned, PANEL_WIDTH - 20).getString(), this.left + 10, y,
-				own.isEmpty() ? 0xFFA8A8B0 : 0xFF90D0F0);
+		graphics.text(this.font, this.font.substrByWidth(assigned, this.wide - 20).getString(), this.left + 10, y,
+				own.isEmpty() ? QUIET : TEXT);
 		y += 11;
 		List<String> problems = StarWarsMusic.problems();
 
 		if (!problems.isEmpty()) {
 			String text = String.join(", ", problems);
-			graphics.text(this.font, this.font.substrByWidth(Component.translatable("sabercraft.menu.music.starwars.problems", text), PANEL_WIDTH - 20)
-					.getString(), this.left + 10, y, 0xFFFF9060);
+			graphics.text(this.font, this.font.substrByWidth(Component.translatable("sabercraft.menu.music.starwars.problems", text), this.wide - 20)
+					.getString(), this.left + 10, y, BAD);
 		}
-
-		graphics.textWithWordWrap(this.font, Component.translatable("sabercraft.menu.music.starwars.note"), this.left + 10, this.top + 187,
-				PANEL_WIDTH - 20, 0xFFA8A8B0);
 	}
 
 	/** "(Hoth)", "(Vader)", "(theme of Vader)", or "(general)". */

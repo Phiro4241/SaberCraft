@@ -720,7 +720,6 @@ public final class RingFilms {
 
 					for (int i = 1; i <= 5; i++) {
 						s.showNow("choir.rise." + i, false);
-						s.showNow("choir.half." + i, false);
 						s.showNow("choir.tone." + i, true);
 					}
 
@@ -743,12 +742,9 @@ public final class RingFilms {
 					singer.ride(Track.from(690.0, -36.0, 412.0).to(44, 690.0, -27.0, 411.5).to(66, 690.0, -17.0, 411.0).to(40, 690.0, -7.0, 411.0).tilt(-74.0, -70.0), null);
 				})
 				.show(30, s -> s.sound("voyage.singer_deep", new Vec3(690.0, 2.0, 398.0), 2.4F, 0.5F))
-				.at(72, s -> s.effect("splash", new Vec3(690.0, 5.4, 400.0), 7.0))
-				.at(84, s -> s.effect("spray", new Vec3(690.0, 7.0, 399.0), 8.0))
-				.at(110, s -> s.effect("spray", new Vec3(690.0, 10.0, 399.0), 9.0))
-				.show(70, s -> s.sound("voyage.geyser", new Vec3(690.0, 5.0, 397.0), 2.0F, 0.6F))
+				// (The water swells, tears and runs off it by itself, with its sounds: Surges.)
 				// (One short blow as it breaks the water; the rest of its weight is in how slowly it comes.)
-				.show(72, s -> s.shake(0.9, 16))
+				.show(81, s -> s.shake(0.8, 14))
 				// Two small ones on a stone floor, and between them it does not stop coming up.
 				.shot(196, Point.at(690.5, 16.8, 361.0), Point.at(690.3, 19.0, 392.0), Point.at(690.5, 16.7, 363.2), Point.at(690.1, 27.0, 393.0))
 				.free().fov(0.68, 0.76)
@@ -756,8 +752,6 @@ public final class RingFilms {
 					Actor singer = s.actor("singer");
 					singer.ride(Track.from(690.0, -7.0, 411.0).to(70, 690.0, 11.0, 412.0).to(60, 690.0, 21.0, 414.6).to(50, UP.x, UP.y, UP.z).tilt(-70.0, -14.0), null);
 				})
-				.at(6, s -> s.effect("spray", new Vec3(690.0, 14.0, 393.0), 9.0))
-				.at(34, s -> s.effect("spray", new Vec3(690.0, 18.0, 393.0), 9.0))
 				.at(96, s -> s.actor("singer").lookAt(new Vec3(690.5, 12.0, 372.0), 60.0F, false))
 				.show(40, s -> s.sound("voyage.sea_memory", null, 1.2F, 0.8F))
 				.show(120, s -> s.sound("voyage.breath", new Vec3(690.0, 24.0, 392.0), 2.0F, 0.4F))

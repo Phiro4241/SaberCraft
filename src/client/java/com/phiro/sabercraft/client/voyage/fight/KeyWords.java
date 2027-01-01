@@ -88,6 +88,7 @@ public final class KeyWords {
 			KEYS.put("chart", com.phiro.sabercraft.client.voyage.ui.Sheets.CHART);
 			KEYS.put("speeder", com.phiro.sabercraft.client.voyage.ui.Sheets.SPEEDER);
 			KEYS.put("handlamp", com.phiro.sabercraft.client.voyage.ui.Sheets.LAMP);
+			KEYS.put("menu", com.phiro.sabercraft.client.SaberCraftClient.CUSTOMIZE_KEY);
 		}
 	}
 }

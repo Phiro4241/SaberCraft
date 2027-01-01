@@ -3019,6 +3019,42 @@
       }
     ]
   },
+  "voyage.slide_runs": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/slide_runs1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/slide_runs2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.slide_ends": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/slide_ends1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/slide_ends2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.stone_ends": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/stone_ends1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "sabercraft:voyage/stone_ends2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
   "voyage.market_murmur": {
     "sounds": [
       {
@@ -3167,6 +3203,43 @@
       {
         "name": "sabercraft:voyage/geyser2",
         "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.deep_swell": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/deep_swell",
+        "attenuation_distance": 72
+      }
+    ]
+  },
+  "voyage.deep_breaks": {
+    "subtitle": "subtitles.sabercraft.voyage.deep_breaks",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/deep_breaks1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "sabercraft:voyage/deep_breaks2",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "voyage.deep_runs": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/deep_runs",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.deep_closes": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/deep_closes",
+        "attenuation_distance": 72
       }
     ]
   },

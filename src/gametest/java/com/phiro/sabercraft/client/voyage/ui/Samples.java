@@ -63,14 +63,16 @@ final class Samples {
 		boolean fresh = how.equals("new");
 		first.putBoolean("known", true);
 		first.putBoolean("saved", !fresh);
-		first.putInt("mission", how.equals("first") ? 2 : 5);
+		first.putInt("mission", how.endsWith("first") ? 2 : 5);
 		first.putInt("missions", 6);
-		first.putIntArray("completed", fresh ? new int[0] : how.equals("first") ? new int[] {0, 1} : new int[] {0, 1, 2, 3, 4, 5});
-		first.putBoolean("finished", !fresh && !how.equals("first"));
+		first.putIntArray("completed", fresh ? new int[0] : how.endsWith("first") ? new int[] {0, 1} : new int[] {0, 1, 2, 3, 4, 5});
+		first.putBoolean("finished", !fresh && !how.equals("first") && !how.equals("infirst"));
+		first.putBoolean("active", how.equals("infirst"));
+		first.putString("objective", how.equals("infirst") ? "Ziel: Finde einen Weg in den Zellentrakt, ohne dass dich jemand bemerkt." : "");
 		CompoundTag second = new CompoundTag();
-		boolean begun = !fresh && !how.equals("first") && !how.equals("done1");
+		boolean begun = !fresh && !how.endsWith("first") && !how.equals("done1");
 		second.putBoolean("started", begun);
-		second.putBoolean("in", how.startsWith("in"));
+		second.putBoolean("in", how.startsWith("in") && !how.equals("infirst"));
 		second.putInt("day", 3);
 		second.putLong("ticks", 131_000L);
 		second.putString("replay", how.equals("inagain") ? "m1" : "");
@@ -124,6 +126,21 @@ final class Samples {
 			@Override
 			public boolean known() {
 				return !how.equals("empty");
+			}
+
+			@Override
+			public List<Rail.Entry> rail() {
+				return this.world() != null ? List.of() : com.phiro.sabercraft.client.menu.MenuPages.entries(how.equals("infirst"), how.startsWith("in") && !how.equals("infirst"));
+			}
+
+			@Override
+			public void area(String id) {
+				System.out.println("area " + id);
+			}
+
+			@Override
+			public List<String> journal() {
+				return List.of("Kestrel glaubt, dass der Spion noch lebt. Seine letzte Nachricht kam aus dem Datentrakt der Tenebris.", "Dax hat uns an Bord gebracht.", "Auf dem Falken: Mira hat mir von Nachtschatten erzählt. Mehr als das Wort weiß sie auch nicht.");
 			}
 		};
 	}

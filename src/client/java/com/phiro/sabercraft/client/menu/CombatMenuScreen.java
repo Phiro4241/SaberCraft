@@ -73,7 +73,7 @@ public class CombatMenuScreen extends SaberMenuScreen {
 			this.minecraft.gui.setScreen(new KeyBindsScreen(this, this.minecraft.options));
 			return true;
 		}).setTooltip(Tooltip.create(Component.translatable("sabercraft.menu.combat.note")));
-		this.button(1, 7, Component.translatable("gui.done"), () -> {
+		this.button(1, 7, Component.translatable("sabercraft.menu.done"), () -> {
 			this.onClose();
 			return true;
 		});
@@ -86,9 +86,8 @@ public class CombatMenuScreen extends SaberMenuScreen {
 			KeyMapping key = KEYS.get(i);
 			int x = this.column(i % 2);
 			int y = this.row(0) + i / 2 * 12;
-			graphics.text(this.font, Component.translatable(key.getName()), x, y, 0xFFD0D0D8);
-			Component bound = key.getTranslatedKeyMessage();
-			graphics.text(this.font, bound, x + COLUMN_WIDTH - this.font.width(bound) - 4, y, 0xFFFFD060);
+			float wide = this.look.key(key.getTranslatedKeyMessage().getString(), x + this.columnWide - 4, y);
+			this.look.words(Component.translatable(key.getName()), x, y, this.columnWide - 10 - wide, TEXT);
 		}
 
 	}

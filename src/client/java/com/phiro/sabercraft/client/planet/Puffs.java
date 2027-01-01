@@ -317,6 +317,9 @@ public final class Puffs {
 		boolean space = OsmaraClient.space();
 		float tide = space ? 0.0F : OsmaraClient.tide(partial);
 		float weather = space ? 0.0F : OsmaraClient.weather(partial);
+		// (Within a room there is no fog between the eye and what flies in it, however deep it lies.)
+		BlockPos origin = space ? null : OsmaraClient.origin();
+		boolean room = origin != null && OsmaraAir.indoors(world.x - origin.getX(), world.y, world.z - origin.getZ());
 		Vector3f du = new Vector3f();
 		Vector3f dv = new Vector3f();
 		Vector3f o = new Vector3f();
@@ -337,7 +340,7 @@ public final class Puffs {
 				continue;
 			}
 
-			float a = p.alpha * Math.min(1.0F, (p.age + partial) / p.in) * (1.0F - t * t) * clear(world.y, wy, far, tide, weather);
+			float a = p.alpha * Math.min(1.0F, (p.age + partial) / p.in) * (1.0F - t * t) * (room && OsmaraAir.indoors(wx - origin.getX(), wy, wz - origin.getZ()) ? 1.0F : clear(world.y, wy, far, tide, weather));
 
 			// (Big soft ones do not cut through the eye.)
 			if (!p.light && size > 0.3F) {

@@ -32,8 +32,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.storage.LevelSummary;
 
 import com.phiro.sabercraft.SaberCraft;
-import com.phiro.sabercraft.client.menu.SaberMenuScreen;
-import com.phiro.sabercraft.client.menu.StoryMenuScreen;
+import com.phiro.sabercraft.client.menu.MenuLook;
+import com.phiro.sabercraft.client.menu.MenuPages;
 import com.phiro.sabercraft.client.menu.TitleStyle;
 import com.phiro.sabercraft.client.story.StoryClient;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
@@ -102,7 +102,17 @@ public final class Chapters {
 			VoyageClient.send("state", "");
 		}
 
-		return SheetScreen.of(new ChaptersSheet(new World(), VoyageClient.active() ? "inside" : "choose"), before);
+		return page(VoyageClient.active() || StoryClient.active() ? "inside" : "choose", before);
+	}
+
+	/** The menu of the chapter one is in, at one of its pages. */
+	public static Screen page(String page) {
+		return page(page, null);
+	}
+
+	private static Screen page(String page, @Nullable Screen before) {
+		ChaptersSheet sheet = new ChaptersSheet(new World(), page);
+		return SheetScreen.of(MenuLook.stayed() ? sheet.stays() : sheet, before);
 	}
 
 	static void tick(Minecraft client) {
@@ -181,6 +191,7 @@ public final class Chapters {
 				tag.putIntArray("completed", state.completed().stream().mapToInt(Integer::intValue).toArray());
 				tag.putBoolean("finished", state.finished());
 				tag.putString("difficulty", LEVELS.get(StoryClient.difficulty()));
+				tag.putString("objective", state.objective().isEmpty() ? "" : Component.translatable("sabercraft.menu.story.objective", Component.translatable(state.objective())).getString());
 			}
 
 			return tag;
@@ -218,13 +229,36 @@ public final class Chapters {
 
 		@Override
 		public void page(String which) {
-			Minecraft client = Minecraft.getInstance();
+			Sheets.book("");
+		}
 
-			switch (which) {
-				case "journal" -> client.gui.setScreen(new StoryMenuScreen());
-				case "book" -> Sheets.book("");
-				default -> SaberMenuScreen.open(client, SaberMenuScreen.Tab.GRAPHICS);
-			}
+		@Override
+		public List<String> journal() {
+			StoryStatePayload state = StoryClient.state();
+			return state == null ? List.of() : state.journal().reversed().stream().map(one -> Component.translatable("sabercraft.story.journal." + one).getString()).toList();
+		}
+
+		@Override
+		public List<Rail.Entry> rail() {
+			// (Whoever goes to another page of the menu from here sees the glass stay.)
+			MenuLook.stays();
+			return MenuPages.entries();
+		}
+
+		@Override
+		public void area(String id) {
+			MenuPages.open(id);
+		}
+
+		@Override
+		public boolean german() {
+			return MenuPages.german();
+		}
+
+		@Override
+		public void speak(boolean german) {
+			MenuPages.speak(german, () -> {
+			});
 		}
 	}
 
@@ -381,6 +415,22 @@ public final class Chapters {
 			client.createWorldOpenFlows().openWorld(this.id, () -> {
 				LATER.clear();
 				client.gui.setScreen(new TitleScreen());
+			});
+		}
+
+		@Override
+		public String key() {
+			return com.phiro.sabercraft.client.Hints.keyName(com.phiro.sabercraft.client.SaberCraftClient.CUSTOMIZE_KEY).getString();
+		}
+
+		@Override
+		public boolean german() {
+			return MenuPages.german();
+		}
+
+		@Override
+		public void speak(boolean german) {
+			MenuPages.speak(german, () -> {
 			});
 		}
 

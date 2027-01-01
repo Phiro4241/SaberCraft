@@ -200,7 +200,6 @@ public final class Ring {
 		for (int i = 1; i <= 5; i++) {
 			s.showNow("choir.tone." + i, !awake && (lit >> i & 1) != 0);
 			s.showNow("choir.rise." + i, false);
-			s.showNow("choir.half." + i, false);
 		}
 	}
 

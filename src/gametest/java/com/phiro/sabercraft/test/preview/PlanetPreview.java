@@ -242,6 +242,7 @@ public final class PlanetPreview {
 						STANDS.add(args[i]);
 					}
 				}
+				case "--surge" -> STANDS.add(SurgePreview.run(args[++i].split(","), tide));
 				case "--who" -> {
 					String key = args[++i].equals("-") ? "" : args[i];
 					String[] parts = args[++i].split(",");
@@ -769,6 +770,10 @@ public final class PlanetPreview {
 
 		for (String stand : STANDS) {
 			ActorSheet.stand(stand, raster, atlas, eye, at -> cells.at(raster, at));
+		}
+
+		if (SurgePreview.pool()) {
+			com.phiro.sabercraft.client.planet.SurgePeek.paint(ActorSheet.flat(raster, atlas), SurgePreview.surge, SurgePreview.surface, SurgePreview::wet);
 		}
 
 		int[] pixels = raster.finish();

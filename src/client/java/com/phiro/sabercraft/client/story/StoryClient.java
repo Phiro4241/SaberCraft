@@ -410,7 +410,6 @@ static final int CHECKPOINT_TICKS = 60;
 			}
 		}
 
-		StoryMenus.refresh();
 	}
 
 	/** Phase 30: the objective of the reactor's escape (Mission 5's first step), and the start of the ones it shows on the way. */

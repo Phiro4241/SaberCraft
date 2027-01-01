@@ -23,9 +23,10 @@ import com.phiro.sabercraft.voyage.VoyageSession;
  * ui press id                 presses something on the screen;  ui point id: only points at it;  ui ids: what is there (log)
  * ui click id [2]             the same with the real mouse: the cursor goes there and the button is pressed (a number: so often, a tick apart)
  * ui tap key [2]              clicks a button of an ordinary screen with the real mouse: the one whose words hold this text
+ * ui keep id [ticks]          holds the real mouse button down on that box for so long (default 24)
  * ui solve [seconds]          plays the open game to its end
  * ui is book|shop|game|read|chapters|none [seconds]        waits until such a screen (or none) is open, fails otherwise
- * ui chapters                 the choice of the chapter (in the chapter: its menu)
+ * ui chapters                 the choice of the chapter (in the chapter: its menu);  ui menu saber: a page of SaberCraft's menu by its name
  * ui found place ...          these places are on the chart
  * ui finish m1                a quest is over;  ui replay m1|-: fails unless that mission is played once more (or none)
  * ui lang de|en / ui scale 3 / ui size 1280 720 / ui close
@@ -56,6 +57,21 @@ public final class SheetPlay {
 		context.waitTicks(3);
 	}
 
+	/** One of these commands outside a played script: {@code menu(context, "click", "go.1")}. */
+	public static void menu(ClientGameTestContext context, String... words) {
+		String[] all = new String[words.length + 1];
+		all[0] = "ui";
+		System.arraycopy(words, 0, all, 1, words.length);
+		run(context, act -> {
+			throw new AssertionError("there is no session of the second chapter here");
+		}, all);
+	}
+
+	/** Whether such a screen is open (on the game's own thread). */
+	public static boolean shows(String kind) {
+		return KINDS.get(kind).isInstance(SheetScreen.shown());
+	}
+
 	public static void run(ClientGameTestContext context, Server server, String[] words) {
 		String what = words[1];
 		String first = words.length > 2 ? words[2] : "";
@@ -76,6 +92,10 @@ public final class SheetPlay {
 			case "chapters" -> {
 				context.runOnClient(client -> client.gui.setScreen(Chapters.screen(null)));
 				context.waitTicks(10);
+			}
+			case "menu" -> {
+				context.runOnClient(client -> com.phiro.sabercraft.client.menu.MenuPages.open(first));
+				context.waitTicks(3);
 			}
 			case "finish" -> server.run(s -> {
 				// (Nobody goes on talking about it: the next mission waits until all has been said.)
@@ -124,6 +144,21 @@ public final class SheetPlay {
 				}
 
 				mouse(context, (box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0, words.length > 3 ? Integer.parseInt(words[3]) : 1);
+			}
+			case "keep" -> {
+				float[] box = context.computeOnClient(client -> SheetScreen.shown() == null ? null : SheetScreen.shown().boxForTest(first));
+
+				if (box == null) {
+					throw new AssertionError("nothing to hold: " + first + " in " + context.<String, RuntimeException>computeOnClient(client -> SheetScreen.shown() == null ? String.valueOf(client.gui.screen()) : String.valueOf(SheetScreen.shown().boxesForTest())));
+				}
+
+				double scale = context.computeOnClient(client -> (double) client.getWindow().getScreenWidth() / client.getWindow().getGuiScaledWidth());
+				context.getInput().setCursorPos((box[0] + box[2]) / 2.0 * scale, (box[1] + box[3]) / 2.0 * scale);
+				context.waitTicks(2);
+				context.getInput().holdMouse(org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_LEFT);
+				context.waitTicks(words.length > 3 ? Integer.parseInt(words[3]) : 24);
+				context.getInput().releaseMouse(org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_LEFT);
+				context.waitTicks(3);
 			}
 			case "tap" -> {
 				String text = first.replace('_', ' ');

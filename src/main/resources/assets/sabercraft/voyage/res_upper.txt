@@ -130,7 +130,7 @@ ansa: Und dein Puls ist auch endlich normal. Achtundfünfzig. | And your pulse i
 
 == r.ansa.menu
 ansa: Hallo. Wo tut es weh? | Hello. Where does it hurt?
-* Ich brauche Medizin für unterwegs. | I need some medicine for the road. <<do shop.ansa>>
+* Ich brauche Medizin für unterwegs. | I need some medicine for the road. <<do shop.ansa>> -> END
 + [res.ansa.tea] Ich mache Tee. | I'll make tea. -> tea
 * Mir geht es gut. | I'm fine.
 ansa: Das höre ich gern. Pass auf dich auf! | I'm glad to hear it. Take care!

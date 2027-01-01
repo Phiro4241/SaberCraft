@@ -66,12 +66,12 @@ final class ChartSheet extends Book {
 		return (this.my0 + this.my1) / 2.0F + ((float) z - this.camZ) * this.zoom;
 	}
 
-	private float least() {
+	private float farthest() {
 		return (this.my1 - this.my0) / 800.0F;
 	}
 
 	private float most() {
-		return Math.max(2.4F, this.least() * 6.0F);
+		return Math.max(2.4F, this.farthest() * 6.0F);
 	}
 
 	private void collect() {
@@ -158,11 +158,11 @@ final class ChartSheet extends Book {
 
 	private void moveOn() {
 		if (this.zoom == 0.0F) {
-			this.wantZoom = Math.clamp(zoomKept > 0.0F ? zoomKept : this.least() * 1.9F, this.least(), this.most());
+			this.wantZoom = Math.clamp(zoomKept > 0.0F ? zoomKept : this.farthest() * 1.9F, this.farthest(), this.most());
 			this.zoom = this.wantZoom * 0.86F;
 		}
 
-		this.wantZoom = Math.clamp(this.wantZoom, this.least(), this.most());
+		this.wantZoom = Math.clamp(this.wantZoom, this.farthest(), this.most());
 		zoomKept = this.wantZoom;
 		float share = 1.0F - (float) Math.exp(-this.passed * 9.0F);
 		this.zoom += (this.wantZoom - this.zoom) * share;
@@ -317,7 +317,7 @@ final class ChartSheet extends Book {
 					continue;
 				}
 
-				if (kind.equals("person") && this.zoom < this.least() * 2.4F && !chosen) {
+				if (kind.equals("person") && this.zoom < this.farthest() * 2.4F && !chosen) {
 					continue;
 				}
 
@@ -823,7 +823,7 @@ final class ChartSheet extends Book {
 
 	private void zoom(float turns, float x, float y) {
 		float was = this.wantZoom;
-		this.wantZoom = Math.clamp(this.wantZoom * (float) Math.pow(1.28, turns), this.least(), this.most());
+		this.wantZoom = Math.clamp(this.wantZoom * (float) Math.pow(1.28, turns), this.farthest(), this.most());
 		// (What is under the mouse stays there.)
 		float ox = x - (this.mx0 + this.mx1) / 2.0F;
 		float oz = y - (this.my0 + this.my1) / 2.0F;

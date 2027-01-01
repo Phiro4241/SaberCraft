@@ -148,6 +148,11 @@ public final class ActorView {
 		return this.def.key();
 	}
 
+	/** What the server has said of it last: middle (x, y, z), yaw, pitch. For what goes on by ticks and not by pictures. */
+	public double[] told() {
+		return new double[] {this.now.x(), this.now.y(), this.now.z(), this.now.yaw(), this.now.pitch()};
+	}
+
 	public String act() {
 		String act = this.now.act();
 

@@ -232,7 +232,7 @@ bexa: Sag ihm, das hätte er auch gleich sagen können. | Tell him he could have
 bexa: Mit dem rede ich heute nicht. | I'm not talking to him today.
 nilo: Gestern auch nicht. | Not yesterday, either.
 @end
-nilo: Wir machen gerade zu, gleich läutet die Glocke. Komm morgen wieder. Ich verkaufe Ersatzteile und Kristalle, meine Frau Gewürze und Kleidung. <<set m1.pasks; set met.nilo; set met.bexa>> | We're just closing, the bell's about to ring. Come back tomorrow. I sell spare parts and crystals, my wife sells spices and clothes.
+nilo: Wir machen gerade zu, gleich läutet die Glocke. Komm morgen wieder. Ich verkaufe Lampenöl und Teile für Lichtschwerter, meine Frau Kleidung und Lampengläser. <<set m1.pasks; set met.nilo; set met.bexa>> | We're just closing, the bell's about to ring. Come back tomorrow. I sell lamp oil and parts for lightsabers, my wife sells clothes and lamp glass.
 -> END
 @again
 bexa: Morgen, Schatz. Geh lieber rein, bevor der Nebel kommt. | Tomorrow, love. You'd better get inside before the fog comes.

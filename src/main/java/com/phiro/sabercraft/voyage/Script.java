@@ -441,7 +441,7 @@ public final class Script {
 		return List.copyOf(list);
 	}
 
-	/** Labels that do not exist. */
+	/** Labels that do not exist, answers that get the reply to another one. */
 	private static void check() {
 		for (Talk talk : TALKS.values()) {
 			for (Step step : talk.steps) {
@@ -451,6 +451,9 @@ public final class Script {
 					for (Answer answer : say.answers) {
 						if (answer.target != null) {
 							target(talk, answer.target);
+						} else if (answer.commands.stream().anyMatch(command -> command.word().equals("do") && command.rest().startsWith("shop."))) {
+							// (What follows is meant for those who did not want to see them.)
+							PROBLEMS.add("conversation " + talk.id + ": the answer that opens the wares goes on with the reply to the others");
 						}
 					}
 				}

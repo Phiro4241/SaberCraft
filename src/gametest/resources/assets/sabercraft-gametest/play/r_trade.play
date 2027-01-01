@@ -1,0 +1,23 @@
+# Every trader, with the real mouse: the answer that wants to see the wares opens them (and nobody takes it for a no), the other ends
+# the conversation; in both orders, in two sizes, in both languages, and with a hand that clicks three times.
+lang de
+enter - done:m1,done:m2,done:m3,done:m4,has.lamp,has.speeder,falcon.landed,credits=300,skills
+wait 20
+tp town.market.nilo.front; wait 40
+tells r.nilo.menu nilo; pick 1; wait 6; line -; ui is shop 2; shot trade_nilo; wait 20; ui is shop 1; expect credits=300; ui close; wait 6; line -
+tells r.nilo.menu nilo; pick 3; line nilo.menu.1; next; wait 6; line -; ui is none 1
+tells r.nilo.menu nilo; pick 3; next; wait 6; line -; tells r.nilo.menu nilo; pick 1; wait 6; line -; ui is shop 2; ui close; wait 6
+lang en; ui scale 1
+tells r.nilo.menu nilo; pick 1 3; wait 10; line -; ui is shop 2; shot trade_nilo_en; expect credits=300; ui close; wait 6; line -
+tells r.nilo.menu nilo; pick 3; line nilo.menu.1; next; wait 6; line -; ui is none 1
+ui scale 3
+tells r.nilo.menu nilo; pick 1; wait 6; line -; ui is shop 2; ui close; wait 6
+tells r.nilo.menu nilo; pick 3; line nilo.menu.1; next; wait 6; line -; ui is none 1
+ui scale 2; lang de
+tp town.market.bexa.front; wait 20
+tells r.bexa.menu bexa; pick 1; wait 6; line -; ui is shop 2; ui close; wait 6
+tp town.market.hesk.front; wait 20
+tells r.hesk.menu hesk; pick 1; wait 6; line -; ui is shop 2; ui close; wait 6
+tells r.juna.menu juna; next; wait 4; pick 1; wait 6; line -; ui is shop 2; ui close; wait 6
+tells r.marl.menu marl; pick 1; wait 6; line -; ui is shop 2; ui close; wait 6
+tells r.ansa.menu ansa; pick 1; wait 6; line -; ui is shop 2; ui close; wait 6

@@ -320,6 +320,28 @@ final class ActorSheet {
 		}), 2, eye);
 	}
 
+	/** A pen that draws straight into a picture of the planet, each face in the mean of its corners' colours. */
+	static MeshBuilder flat(Raster raster, BlockQuads.Texture atlas) {
+		return new MeshBuilder((layer, p, nx, ny, nz, colours, mode, fixed, anim, samples) -> {
+			float[] xyz = new float[12];
+			float[] uv = new float[8];
+			int[] sum = new int[4];
+
+			for (int i = 0; i < 4; i++) {
+				System.arraycopy(p, i * 5, xyz, i * 3, 3);
+				uv[i * 2] = p[i * 5 + 3];
+				uv[i * 2 + 1] = p[i * 5 + 4];
+
+				for (int k = 0; k < 4; k++) {
+					sum[k] += colours[i] >>> k * 8 & 255;
+				}
+			}
+
+			int colour = sum[2] / 4 << 16 | sum[1] / 4 << 8 | sum[0] / 4;
+			raster.see(xyz, uv, atlas, colour, new float[] {1.0F, 1.0F, 1.0F, 1.0F}, sum[3] / 4 / 255.0F, layer == MeshBuilder.Layer.LIGHT);
+		});
+	}
+
 	/** How somebody sits: how far before them their shins come down (what a seat must not reach), and how far their back is behind them. */
 	static void sits(String look) {
 		OfflineActor actor = new OfflineActor(look, 7, 100.0F);

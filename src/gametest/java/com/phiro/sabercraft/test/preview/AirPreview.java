@@ -40,6 +40,11 @@ final class AirPreview {
 		frame.wind = frame.seconds * 9.0;
 		frame.pixel = (float) (2.0 * Math.tan(Math.toRadians(fov) / 2.0) / h);
 		test(frame, air);
+
+		if (!SurgePreview.pool()) {
+			frame.surges.addAll(SurgePreview.waves());
+		}
+
 		fill(frame);
 		Matrix4f view = view(yaw, pitch);
 		Matrix4f projection = projection(fov, w, h);

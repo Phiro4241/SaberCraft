@@ -143,8 +143,11 @@ juna: Super! Dann mal los, der Motor ist vorne. <<set met.juna>> | Great! Off yo
 == m2.juna.wires
 juna: Verbinde den Motor mit den anderen Teilen. Vorne am Speeder ist die Klappe offen. | Connect the engine to the other parts. The hatch at the front of the speeder is open.
 * Was macht der rote Knopf? | What does the red button do?
-* Mache ich. | Will do.
+* Mache ich. | Will do. -> do
 juna: Finger weg von dem roten Knopf! Hat Pip dir davon erzählt? <<set m2.button>> | Hands off that red button! Did Pip tell you about it?
+-> END
+@do
+juna: Danke! Und lass bloß die Finger von dem roten Knopf. <<set m2.button>> | Thanks! And whatever you do, hands off the red button.
 
 $game.m2.power.title = Junas Speeder | Juna's speeder
 $game.m2.power.goal = Dreh die Kabel, bis der Strom vom Motor alle Teile erreicht. | Turn the cables until the power from the engine reaches every part.

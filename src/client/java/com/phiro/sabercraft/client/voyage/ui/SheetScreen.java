@@ -65,18 +65,27 @@ public final class SheetScreen extends Screen implements Sheet.Host {
 
 	@Override
 	protected void init() {
-		Minecraft client = Minecraft.getInstance();
-
-		if (client.level != null && !client.gui.hud.isHidden()) {
-			client.gui.hud.toggle();
-			hid = true;
-		}
+		hideHud(true);
 	}
 
 	@Override
 	public void removed() {
-		Minecraft client = Minecraft.getInstance();
 		this.sheet.ended();
+		hideHud(false);
+	}
+
+	/** The crosshair and all around it are away while a screen of ours is open (also the menu's pages). */
+	public static void hideHud(boolean away) {
+		Minecraft client = Minecraft.getInstance();
+
+		if (away) {
+			if (client.level != null && !client.gui.hud.isHidden()) {
+				client.gui.hud.toggle();
+				hid = true;
+			}
+
+			return;
+		}
 
 		if (hid && client.gui.hud.isHidden()) {
 			client.gui.hud.toggle();
@@ -137,25 +146,25 @@ public final class SheetScreen extends Screen implements Sheet.Host {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
-		this.sheet.mouseDown((float) event.x(), (float) event.y(), event.button());
+		this.sheet.mouseDown(this.in(event.x()), this.in(event.y()), event.button());
 		return true;
 	}
 
 	@Override
 	public boolean mouseReleased(MouseButtonEvent event) {
-		this.sheet.mouseUp((float) event.x(), (float) event.y());
+		this.sheet.mouseUp(this.in(event.x()), this.in(event.y()));
 		return true;
 	}
 
 	@Override
 	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
-		this.sheet.mouseDrag((float) event.x(), (float) event.y(), (float) dx, (float) dy);
+		this.sheet.mouseDrag(this.in(event.x()), this.in(event.y()), this.in(dx), this.in(dy));
 		return true;
 	}
 
 	@Override
 	public boolean mouseScrolled(double x, double y, double sideways, double turns) {
-		return this.sheet.mouseWheel((float) x, (float) y, (float) turns);
+		return this.sheet.mouseWheel(this.in(x), this.in(y), (float) turns);
 	}
 
 	// --- The picture ------------------------------------------------------------------------------------------------
@@ -179,7 +188,16 @@ public final class SheetScreen extends Screen implements Sheet.Host {
 		Minecraft client = Minecraft.getInstance();
 		float mx = (float) client.mouseHandler.getScaledXPos(client.getWindow());
 		float my = (float) client.mouseHandler.getScaledYPos(client.getWindow());
-		this.sheet.render(new GameInk(graphics), mx, my, passed);
+		this.sheet.render(new GameInk(graphics, this.share()), this.in(mx), this.in(my), passed);
+	}
+
+	/** How much smaller than usual it is drawn, because the window is too small for it. */
+	private float share() {
+		return this.sheet.least() <= this.width ? 1.0F : this.width / this.sheet.least();
+	}
+
+	private float in(double units) {
+		return (float) units / this.share();
 	}
 
 	// --- For the sheet ----------------------------------------------------------------------------------------------------
@@ -247,13 +265,13 @@ public final class SheetScreen extends Screen implements Sheet.Host {
 	@Override
 	public boolean saber(Ink ink, String hilt, String colour, float yaw, float x0, float y0, float x1, float y1) {
 		ink.layer();
-		return ink instanceof GameInk game && SheetFigures.saber(game.graphics(), hilt, colour, yaw, x0, y0, x1, y1);
+		return ink instanceof GameInk game && SheetFigures.saber(game.graphics(), hilt, colour, yaw, ink.outX(x0, y0), ink.outY(x0, y0), ink.outX(x1, y1), ink.outY(x1, y1));
 	}
 
 	@Override
 	public boolean figure(Ink ink, String outfit, float x0, float y0, float x1, float y1, float mouseX, float mouseY) {
 		ink.layer();
-		return ink instanceof GameInk game && SheetFigures.player(game.graphics(), outfit, x0, y0, x1, y1, mouseX, mouseY);
+		return ink instanceof GameInk game && SheetFigures.player(game.graphics(), outfit, ink.outX(x0, y0), ink.outY(x0, y0), ink.outX(x1, y1), ink.outY(x1, y1), ink.outX(mouseX, mouseY), ink.outY(mouseX, mouseY));
 	}
 
 	@Override

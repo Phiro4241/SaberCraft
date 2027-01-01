@@ -5,6 +5,8 @@
   "client": [
     "AbstractButtonMixin",
     "AbstractClientPlayerMixin",
+    "AbstractSliderButtonMixin",
+    "AbstractWidgetMixin",
     "ArmedEntityRenderStateMixin",
     "AvatarMixin",
     "AvatarRendererMixin",
@@ -14,6 +16,7 @@
     "ClientPacketListenerMixin",
     "BiomeColorsMixin",
     "CubeMapMixin",
+    "CycleButtonAccessor",
     "EntityCollideMixin",
     "EntityRenderDispatcherMixin",
     "EnvironmentAttributeProbeMixin",
@@ -43,7 +46,8 @@
     "SoundBufferLibraryMixin",
     "SoundEngineMixin",
     "TitleScreenMixin",
-    "ToastManagerMixin"
+    "ToastManagerMixin",
+    "WidgetTooltipHolderMixin"
   ],
   "injectors": {
     "defaultRequire": 1

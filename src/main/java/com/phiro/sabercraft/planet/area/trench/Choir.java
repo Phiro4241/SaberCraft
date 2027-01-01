@@ -603,21 +603,33 @@ public final class Choir {
 		c.disc(px, y - 1, pz, 2.9, MASONRY);
 	}
 
-	/** Before each great pillar the floor can rise: a round step and a plate on it, two blocks high, out of a wave's way. */
+	/**
+	 * Before each great pillar the floor can rise: a round step and a plate on it, two blocks high, out of a wave's way. One sees where it
+	 * will: the plate lies in a ring of old metal, its top level with the floor.
+	 */
 	private static void rises(Canvas c) {
 		for (int i = 0; i < 5; i++) {
 			double a = 162.0 - i * 72.0;
 			double px = x(a, RISE);
 			double pz = z(a, RISE);
 			int seed = 20 + i;
-			// (On its way up it is half as high for a moment.)
-			c.overlay("choir.half." + (i + 1), () -> c.disc(px, Y, pz, 2.7, (x, y, z) -> STONE));
+			Canvas.Paint top = (x, y, z) -> {
+				double r = Math.hypot(x + 0.5 - px, z + 0.5 - pz);
+				return r < 0.8 ? OsmaraBlocks.CHOIR_PILLAR_LIT.state() : r > 1.9 && Noise.hash(x, seed, z, 96) < 0.4F ? OsmaraBlocks.CHOIR_SCRIPT.state() : FLOOR.at(x, Y + 1, z);
+			};
+			c.disc(px, Y - 1, pz, 3.7, (x, y, z) -> {
+				double r = Math.hypot(x + 0.5 - px, z + 0.5 - pz);
+				return r > 2.7 ? OsmaraBlocks.CHOIR_RELIEF.state() : r < 0.8 ? OsmaraBlocks.CHOIR_PILLAR.state() : top.at(x, y, z);
+			});
+
+			// (In four pieces that hang outside of what the plate takes up.)
+			for (int q = 0; q < 4; q++) {
+				c.prop("choir_socket", px + TrenchProps.socketX(q), Y, pz + TrenchProps.socketZ(q), 0, q);
+			}
+
 			c.overlay("choir.rise." + (i + 1), () -> {
 				c.disc(px, Y, pz, 3.7, (x, y, z) -> Math.hypot(x + 0.5 - px, z + 0.5 - pz) > 2.7 ? OsmaraBlocks.CHOIR_RELIEF.state() : STONE);
-				c.disc(px, Y + 1, pz, 2.7, (x, y, z) -> {
-					double r = Math.hypot(x + 0.5 - px, z + 0.5 - pz);
-					return r < 0.8 ? OsmaraBlocks.CHOIR_PILLAR_LIT.state() : r > 1.9 && Noise.hash(x, seed, z, 96) < 0.4F ? OsmaraBlocks.CHOIR_SCRIPT.state() : FLOOR.at(x, y, z);
-				});
+				c.disc(px, Y + 1, pz, 2.7, top);
 				Rock.glow(c, px, Y + 3, pz, 11);
 			});
 		}

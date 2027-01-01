@@ -47,11 +47,23 @@ public final class GameInk extends Ink {
 	private final Font font;
 	private final List<Word> texts = new ArrayList<>();
 	private boolean bound;
+	/** Whether all is drawn smaller than the interface's own units, and not as what is drawn round it is placed. */
+	private final boolean own;
 
 	public GameInk(GuiGraphicsExtractor graphics) {
-		super(graphics.guiWidth(), graphics.guiHeight(), Minecraft.getInstance().getWindow().getGuiScale());
+		this(graphics, 1.0F);
+	}
+
+	/** {@code share}: everything so much smaller, and so much more room for it (where the window is very small). */
+	public GameInk(GuiGraphicsExtractor graphics, float share) {
+		super(graphics.guiWidth() / share, graphics.guiHeight() / share, Math.round(Minecraft.getInstance().getWindow().getGuiScale() * share));
 		this.graphics = graphics;
 		this.font = Minecraft.getInstance().font;
+		this.own = share != 1.0F;
+
+		if (this.own) {
+			this.scale(share);
+		}
 	}
 
 	/** What draws the rest of the interface (after {@link #layer}). */
@@ -89,6 +101,11 @@ public final class GameInk extends Ink {
 		for (Word word : this.texts) {
 			var pose = this.graphics.pose();
 			pose.pushMatrix();
+
+			if (this.own) {
+				pose.identity();
+			}
+
 			pose.translate(word.x, word.y);
 			pose.scale(word.size, word.size);
 			this.graphics.text(this.font, word.text, 0, 0, word.argb, word.shadow);

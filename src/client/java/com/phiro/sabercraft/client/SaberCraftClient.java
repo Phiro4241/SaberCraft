@@ -142,11 +142,8 @@ public class SaberCraftClient implements ClientModInitializer {
 				continue;
 			}
 
-			// The SaberCraft menu: the saber area with a sword in hand, the blasters with a bow,
-			// the character otherwise.
-			boolean bow = client.player.getMainHandItem().is(net.minecraft.world.item.Items.BOW)
-					|| client.player.getOffhandItem().is(net.minecraft.world.item.Items.BOW);
-			SaberMenuScreen.open(client, bow ? SaberMenuScreen.Tab.BLASTER : SaberMenuScreen.Tab.SABER);
+			// SaberCraft's menu: the saber or the blaster in the hand, without one the chapters.
+			SaberMenuScreen.open(client, SaberMenuScreen.first(client));
 		}
 	}
 }
