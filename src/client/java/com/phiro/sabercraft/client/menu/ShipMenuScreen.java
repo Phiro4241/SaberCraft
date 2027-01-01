@@ -12,10 +12,8 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
-import net.minecraft.world.item.ItemStack;
 
 import com.phiro.sabercraft.client.ship.ShipClient;
-import com.phiro.sabercraft.client.ship.ShipModels;
 import com.phiro.sabercraft.client.ship.ShipPreview;
 import com.phiro.sabercraft.network.ShipStatusPayload;
 import com.phiro.sabercraft.ship.ShipType;
@@ -185,18 +183,14 @@ public class ShipMenuScreen extends SaberMenuScreen {
 
 		for (Card card : this.cards) {
 			Button button = card.button();
-			ItemStack icon = ShipModels.icon(card.type());
-
-			if (icon != null) {
-				graphics.fakeItem(icon, button.getX() + 6, button.getY() + 7);
-			}
+			graphics.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, com.phiro.sabercraft.SaberCraft.id("ship/" + card.type().id()), button.getX() + 3, button.getY() + 3, 24, 24);
 
 			int color = card.type().available() ? TEXT : QUIET;
-			graphics.text(this.font, Component.translatable(card.type().translationKey()), button.getX() + 28, button.getY() + 6, color);
+			graphics.text(this.font, Component.translatable(card.type().translationKey()), button.getX() + 31, button.getY() + 6, color);
 			Component note = !card.type().available() ? Component.translatable("sabercraft.ship.menu.planned")
 					: status != null && status.ship().equals(card.type().id()) ? Component.translatable("sabercraft.ship.menu.out")
 					: Component.translatable("sabercraft.ship.menu.ready");
-			graphics.text(this.font, note, button.getX() + 28, button.getY() + 17, card.type().available() ? FINE : WARM);
+			graphics.text(this.font, note, button.getX() + 31, button.getY() + 17, card.type().available() ? FINE : WARM);
 
 			if (card.type() == this.chosen) {
 				this.look.round(button);

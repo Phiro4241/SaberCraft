@@ -132,8 +132,8 @@ final class DuelFilm {
 
 		// Over his shoulder onto the player.
 		float u = ease((t - 178.0F) / 42.0F);
-		Vec3 cam = shadow.add(axis.scale(1.6 - u * 0.3)).add(side.scale(0.75)).add(up.scale(2.0));
-		return look(cam, player.add(up.scale(1.35)));
+		Vec3 cam = shadow.add(axis.scale(2.5 - u * 0.4)).add(side.scale(1.25 - u * 0.1)).add(up.scale(2.05));
+		return look(cam, player.add(up.scale(1.45)));
 	}
 
 	/**

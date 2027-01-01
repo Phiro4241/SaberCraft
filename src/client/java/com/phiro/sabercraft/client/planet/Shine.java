@@ -132,7 +132,7 @@ public final class Shine {
 	public static void flash(Vec3 at, int colour, double reach, double strength, int life) {
 		ClientLevel level = Minecraft.getInstance().level;
 
-		if (level != null && on() && FLASHES.size() < 24) {
+		if (level != null && OsmaraClient.active() && on() && FLASHES.size() < 24) {
 			// (Many sparks at one place are one light.)
 			for (int i = 0; i < FLASHES.size(); i++) {
 				Flash other = FLASHES.get(i);

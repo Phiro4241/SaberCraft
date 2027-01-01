@@ -238,6 +238,7 @@ static final int CHECKPOINT_TICKS = 60;
 		ClientTickEvents.END_CLIENT_TICK.register(StoryClient::tick);
 		net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.registerKeyMapping(FOCUS_KEY);
 		StoryCinema.init();
+		StoryEffects.init();
 		// Phase 31: the keys of the story's screens do nothing else while held.
 		StoryKeys.init();
 		StoryClicks.init();
@@ -566,6 +567,14 @@ static final int CHECKPOINT_TICKS = 60;
 			case CUE_CINEMA -> StoryCinema.start(client, payload.who(), payload.value(), payload.points());
 			case CUE_INTERRUPT -> interrupt(client);
 			case CUE_EFFECT -> {
+				if ("fx".equals(payload.who())) {
+					for (Vec3 at : payload.points()) {
+						com.phiro.sabercraft.client.voyage.VoyageEffects.show(payload.text(), at, payload.value() / 100.0);
+					}
+
+					return;
+				}
+
 				EFFECTS.put(payload.who(), new Effect(clientTicks, Math.max(1, payload.value()), List.copyOf(payload.points())));
 				effectsSeen++;
 
@@ -577,6 +586,7 @@ static final int CHECKPOINT_TICKS = 60;
 			case CUE_END -> {
 				ended = true;
 				endAge = 0;
+				com.phiro.sabercraft.client.voyage.VoyageClient.send("state", "");
 			}
 			default -> {
 			}
@@ -1377,8 +1387,10 @@ static final int CHECKPOINT_TICKS = 60;
 			checkpointAge = -1;
 		}
 
-		if (ended) {
-			endAge++;
+		if (ended && ++endAge > StoryHud.END_TICKS) {
+			// Phase 34: and on to the second chapter, for whoever wants to.
+			ended = false;
+			com.phiro.sabercraft.client.voyage.ui.Chapters.onward();
 		}
 
 		StoryInput.tick(client);

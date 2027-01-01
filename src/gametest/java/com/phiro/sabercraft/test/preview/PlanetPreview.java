@@ -201,6 +201,15 @@ public final class PlanetPreview {
 					view(eye, mark.yaw(), Math.toDegrees(Math.atan2(up, Math.max(back, 1.0))), 75.0, args[++i]);
 					done(args[i], start);
 				}
+				case "--icons" -> {
+					// The small pictures of the ships in the menu: into that directory.
+					for (com.phiro.sabercraft.ship.ShipType ship : com.phiro.sabercraft.ship.ShipType.ALL) {
+						float small = 5.0F / ship.handling().modelRadius();
+						icon(b -> com.phiro.sabercraft.client.ship.ShipHulls.draw(b.scale(small, small, small), ship, new com.phiro.sabercraft.client.ship.ShipModels.Pose(1.0F, 30.0F, 0.0F), 0.6F, false, 1.0F), 64, args[i + 1] + "/" + ship.id() + ".png");
+					}
+
+					done(args[++i], start);
+				}
 				case "--prop" -> {
 					String[] parts = args[++i].split(",");
 					PropModels.Model model = PropModels.of(parts[0]);
@@ -785,6 +794,91 @@ public final class PlanetPreview {
 	}
 
 	/** A model on a neutral floor, seen from its front right and its back left. */
+	/** One thing from the front and above, cut out, so many pixels wide and high. */
+	private static void icon(java.util.function.Consumer<MeshBuilder> model, int pixels, String out) throws Exception {
+		List<BlockQuads.Quad> list = new ArrayList<>();
+		model.accept(new MeshBuilder(sink(list, 0.0, 0.0, 0.0, 0.0F)).sheets());
+		float[] lo = {1.0E9F, 1.0E9F, 1.0E9F};
+		float[] hi = {-1.0E9F, -1.0E9F, -1.0E9F};
+
+		for (BlockQuads.Quad quad : list) {
+			for (int i = 0; i < 12; i++) {
+				lo[i % 3] = Math.min(lo[i % 3], quad.xyz[i]);
+				hi[i % 3] = Math.max(hi[i % 3], quad.xyz[i]);
+			}
+		}
+
+		Vec3 middle = new Vec3((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2);
+		double size = Math.max(hi[0] - lo[0], Math.max(hi[1] - lo[1], hi[2] - lo[2]));
+		int big = pixels * 8;
+		double angle = Math.toRadians(145.0);
+		double back = size * 4.0;
+		Vec3 eye = middle.add(Math.sin(angle) * back, back * 0.55, -Math.cos(angle) * back);
+		Raster raster = new Raster(big, big, eye, 145.0, Math.toDegrees(Math.atan2(0.55, 1.0)), 15.0, new Sky(13.0, -1.0, false));
+		float[] before = raster.depth().clone();
+
+		for (BlockQuads.Quad quad : list) {
+			if (!quad.bright) {
+				float shade = Math.min(1.0F, shade(quad) * 1.15F);
+				raster.quad(quad.xyz, quad.uv, quad.texture, quad.tint, new float[] {shade, shade, shade, shade}, false, !quad.shade);
+			}
+		}
+
+		float[] depth = raster.depth();
+		int[] drawn = raster.finish();
+		int x0 = big;
+		int y0 = big;
+		int x1 = 0;
+		int y1 = 0;
+
+		for (int i = 0; i < depth.length; i++) {
+			if (depth[i] != before[i]) {
+				x0 = Math.min(x0, i % big);
+				x1 = Math.max(x1, i % big + 1);
+				y0 = Math.min(y0, i / big);
+				y1 = Math.max(y1, i / big + 1);
+			}
+		}
+
+		// (As large as it fits, in the middle.)
+		double step = Math.max(x1 - x0, y1 - y0) * 1.04 / pixels;
+		double left = (x0 + x1) / 2.0 - step * pixels / 2.0;
+		double top = (y0 + y1) / 2.0 - step * pixels / 2.0;
+		java.awt.image.BufferedImage image = new java.awt.image.BufferedImage(pixels, pixels, java.awt.image.BufferedImage.TYPE_INT_ARGB);
+
+		for (int y = 0; y < pixels; y++) {
+			for (int x = 0; x < pixels; x++) {
+				double r = 0.0;
+				double g = 0.0;
+				double bl = 0.0;
+				int hit = 0;
+				int all = 0;
+
+				for (int sy = (int) Math.round(top + y * step); sy < Math.round(top + (y + 1) * step); sy++) {
+					for (int sx = (int) Math.round(left + x * step); sx < Math.round(left + (x + 1) * step); sx++) {
+						all++;
+
+						if (sx >= 0 && sy >= 0 && sx < big && sy < big && depth[sy * big + sx] != before[sy * big + sx]) {
+							int c = drawn[sy * big + sx];
+							r += c >> 16 & 255;
+							g += c >> 8 & 255;
+							bl += c & 255;
+							hit++;
+						}
+					}
+				}
+
+				if (hit > 0) {
+					image.setRGB(x, y, (int) Math.round(255.0 * hit / all) << 24 | (int) (r / hit) << 16 | (int) (g / hit) << 8 | (int) (bl / hit));
+				}
+			}
+		}
+
+		java.io.File file = new java.io.File(out);
+		file.getParentFile().mkdirs();
+		javax.imageio.ImageIO.write(image, "png", file);
+	}
+
 	private static void sheet(java.util.function.Consumer<MeshBuilder> model, String out) throws Exception {
 		List<BlockQuads.Quad> list = new ArrayList<>();
 		model.accept(new MeshBuilder(sink(list, 0.0, 0.0, 0.0, 0.0F)).sheets());

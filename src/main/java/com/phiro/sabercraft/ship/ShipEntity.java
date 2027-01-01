@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -43,6 +42,7 @@ import com.phiro.sabercraft.advancement.SaberAdvancements;
 import com.phiro.sabercraft.blaster.BlasterBolt;
 import com.phiro.sabercraft.blaster.BlasterType;
 import com.phiro.sabercraft.network.ShipEnergyPayload;
+import com.phiro.sabercraft.story.Effects;
 
 /**
  * A starship on the server (Phase 11): the X-Wing, since Phase 12 also the TIE Fighter and the TIE
@@ -249,8 +249,7 @@ public class ShipEntity extends Pig {
 		this.alarm();
 
 		if (this.getHealth() < this.getMaxHealth() * 0.35F && this.tickCount % 4 == 0) {
-			((ServerLevel) this.level()).sendParticles(ParticleTypes.LARGE_SMOKE, this.getX(), this.getY() + this.ship.height() * 0.6, this.getZ(),
-					1, 0.3, 0.2, 0.3, 0.01);
+			Effects.show((ServerLevel) this.level(), "smoke", this.position().add(0.0, this.ship.height() * 0.6, 0.0), Math.clamp(this.ship.width() * 0.3, 1.0, 3.0));
 		}
 
 		// Every tick, not every third as for pigs: the flight stays smooth for everyone.
@@ -527,8 +526,7 @@ public class ShipEntity extends Pig {
 				this.landCooldown = 20;
 				level.playSound(null, this.getX(), this.getY(), this.getZ(), sound("ship.land"), SoundSource.NEUTRAL,
 						(float) Math.min(0.7, 0.25 + impact), 0.9F + this.random.nextFloat() * 0.15F);
-				level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY() + 0.1, this.getZ(), 6, this.ship.width() * 0.3, 0.05,
-						this.ship.width() * 0.3, 0.02);
+				Effects.show(level, "dust", this.position().add(0.0, 0.1, 0.0), this.ship.width() * 0.35);
 			}
 
 			return;
@@ -555,15 +553,14 @@ public class ShipEntity extends Pig {
 
 		if (hard) {
 			// A hard landing: a jolt, dust and a heavy thud.
-			level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY() + 0.1, this.getZ(), 14, spread, 0.1, spread, 0.05);
-			level.sendParticles(ParticleTypes.SMOKE, this.getX(), y, this.getZ(), 10, spread, 0.3, spread, 0.02);
+			Effects.show(level, "dust", this.position().add(0.0, 0.1, 0.0), spread * 1.6);
+			Effects.show(level, "sparks", this.position().add(0.0, 0.3, 0.0), 1.0);
 			level.playSound(null, this.getX(), this.getY(), this.getZ(), sound("ship.impact"), SoundSource.NEUTRAL, 0.9F,
 					0.9F + this.random.nextFloat() * 0.1F);
 		} else {
 			// A crash: smoke, sparks, flames and the bang of tearing metal.
-			level.sendParticles(ParticleTypes.LARGE_SMOKE, this.getX(), y, this.getZ(), 18, spread, 0.4, spread, 0.03);
-			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), y, this.getZ(), 24, spread, 0.4, spread, 0.25);
-			level.sendParticles(ParticleTypes.FLAME, this.getX(), y, this.getZ(), 8, spread * 0.6, 0.3, spread * 0.6, 0.04);
+			Effects.show(level, "blast", this.getX(), y, this.getZ(), Math.clamp(spread * 0.7, 0.8, 2.4));
+			Effects.show(level, "smoke", this.getX(), y + 0.4, this.getZ(), Math.clamp(spread, 1.0, 3.0));
 			level.playSound(null, this.getX(), this.getY(), this.getZ(), sound("ship.crash"), SoundSource.NEUTRAL, 1.0F,
 					0.85F + this.random.nextFloat() * 0.15F);
 		}
@@ -842,7 +839,7 @@ public class ShipEntity extends Pig {
 		}
 
 		if (hurt && !this.crashing) {
-			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + this.ship.height() * 0.5, this.getZ(), 10, 0.6, 0.4, 0.6, 0.2);
+			Effects.show(level, "sparks", this.position().add(0.0, this.ship.height() * 0.5, 0.0), 1.3);
 			level.playSound(null, this.getX(), this.getY(), this.getZ(), sound("ship.hit"), SoundSource.NEUTRAL, 0.9F,
 					0.9F + this.random.nextFloat() * 0.2F);
 		}
@@ -862,13 +859,14 @@ public class ShipEntity extends Pig {
 		this.wrecked = true;
 		double radius = Math.min(12.0, this.ship.handling().modelRadius());
 		Vec3 centre = this.position().add(0.0, this.ship.height() * 0.5, 0.0);
-		level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, centre.x, centre.y, centre.z, 1, 0.0, 0.0, 0.0, 0.0);
-		level.sendParticles(ParticleTypes.LARGE_SMOKE, centre.x, centre.y, centre.z, 40, radius * 0.25, 0.8, radius * 0.25, 0.05);
-		level.sendParticles(ParticleTypes.FLAME, centre.x, centre.y, centre.z, 40, radius * 0.2, 0.6, radius * 0.2, 0.1);
-		level.sendParticles(ParticleTypes.LAVA, centre.x, centre.y, centre.z, 16, radius * 0.15, 0.4, radius * 0.15, 0.0);
-		level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK,
-				net.minecraft.world.level.block.Blocks.IRON_BLOCK.defaultBlockState()), centre.x, centre.y, centre.z, 60, radius * 0.25, 0.6,
-				radius * 0.25, 0.3);
+		Effects.show(level, "blast", centre, Math.clamp(radius * 0.55, 2.0, 6.0));
+		Effects.show(level, "debris", centre, Math.clamp(radius, 3.0, 9.0));
+		Effects.show(level, "ring", centre, Math.clamp(radius * 1.2, 4.0, 14.0));
+
+		for (int i = 0; i < 4; i++) {
+			// Burning smoke that hangs where the hull was.
+			Effects.show(level, "smoke", centre.add((this.random.nextDouble() - 0.5) * radius * 0.6, this.random.nextDouble() * radius * 0.3, (this.random.nextDouble() - 0.5) * radius * 0.6), Math.clamp(radius * 0.5, 1.5, 5.0));
+		}
 		level.playSound(null, centre.x, centre.y, centre.z, sound("ship.explode_big"), SoundSource.NEUTRAL, this.ship.capital() ? 4.0F : 2.0F,
 				this.ship.capital() ? 0.7F : 1.0F);
 		Starships.wreckage(level, this.ship, centre, radius);

@@ -218,7 +218,8 @@ public final class Puffs {
 	/** How bright a lit thing is at a place, 0..1. */
 	public static float brightness(ClientLevel level, Vec3 at) {
 		BlockPos pos = BlockPos.containing(at);
-		float sky = level.getBrightness(LightLayer.SKY, pos) / 15.0F * (OsmaraClient.space() ? 0.9F : OsmaraSky.number(OsmaraClient.hour(1.0F), 0));
+		float day = OsmaraClient.space() ? 0.9F : OsmaraClient.active() ? OsmaraSky.number(OsmaraClient.hour(1.0F), 0) : 1.0F - level.getSkyDarken() / 15.0F;
+		float sky = level.getBrightness(LightLayer.SKY, pos) / 15.0F * day;
 		float block = level.getBrightness(LightLayer.BLOCK, pos) / 15.0F;
 		return Mth.clamp(Math.max(sky * sky * 0.3F + sky * 0.7F, block * block * 0.85F) + 0.06F, 0.0F, 1.0F);
 	}
@@ -234,6 +235,11 @@ public final class Puffs {
 	/** How many there are now. */
 	public static int size() {
 		return ALL.size();
+	}
+
+	/** Whether there are any. */
+	public static boolean any() {
+		return !ALL.isEmpty();
 	}
 
 	public static void tick(Minecraft client) {
@@ -302,7 +308,7 @@ public final class Puffs {
 	}
 
 	/** Draws them all; the pen's zero is the corner of the place. */
-	static void draw(MeshBuilder b, float partial, Vec3 eye, Frustum frustum) {
+	public static void draw(MeshBuilder b, float partial, Vec3 eye, Frustum frustum) {
 		if (ALL.isEmpty()) {
 			return;
 		}
@@ -314,11 +320,13 @@ public final class Puffs {
 		Vec3 world = camera.position();
 		double ox = eye.x - world.x;
 		double oz = eye.z - world.z;
+		// (Aboard the ships of the first chapter there is no fog either.)
 		boolean space = OsmaraClient.space();
+		boolean aboard = !OsmaraClient.active();
 		float tide = space ? 0.0F : OsmaraClient.tide(partial);
 		float weather = space ? 0.0F : OsmaraClient.weather(partial);
 		// (Within a room there is no fog between the eye and what flies in it, however deep it lies.)
-		BlockPos origin = space ? null : OsmaraClient.origin();
+		BlockPos origin = space || aboard ? null : OsmaraClient.origin();
 		boolean room = origin != null && OsmaraAir.indoors(world.x - origin.getX(), world.y, world.z - origin.getZ());
 		Vector3f du = new Vector3f();
 		Vector3f dv = new Vector3f();
@@ -340,11 +348,14 @@ public final class Puffs {
 				continue;
 			}
 
-			float a = p.alpha * Math.min(1.0F, (p.age + partial) / p.in) * (1.0F - t * t) * (room && OsmaraAir.indoors(wx - origin.getX(), wy, wz - origin.getZ()) ? 1.0F : clear(world.y, wy, far, tide, weather));
+			float a = p.alpha * Math.min(1.0F, (p.age + partial) / p.in) * (1.0F - t * t) * (aboard || room && OsmaraAir.indoors(wx - origin.getX(), wy, wz - origin.getZ()) ? 1.0F : clear(world.y, wy, far, tide, weather));
 
 			// (Big soft ones do not cut through the eye.)
 			if (!p.light && size > 0.3F) {
 				a *= Mth.clamp((far - 0.3F) / (size * 1.6F), 0.0F, 1.0F);
+			} else if (p.light && !p.flat && size > 0.1F) {
+				// (Nor do lights blind it: a bolt that hits oneself.)
+				a *= Mth.clamp((far - 0.1F) / (size * 1.5F), 0.0F, 1.0F);
 			}
 
 			if (a < 0.006F) {

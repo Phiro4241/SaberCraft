@@ -14,8 +14,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
@@ -462,13 +460,7 @@ public final class ShipClient {
 		// The muzzle flash: a burst of light in the bolt's color (red X-Wing, green TIE) and sparks.
 		Vec3 muzzle = cannon(ship, type, payload.cannon(), 1.0F);
 		boolean green = !type.laser().equals("xwing");
-		level.addParticle(new DustParticleOptions(green ? 0x30FF50 : 0xFF3020, 2.5F), muzzle.x, muzzle.y, muzzle.z, 0.0, 0.0, 0.0);
-		level.addParticle(new DustParticleOptions(green ? 0xB0FFC0 : 0xFFB0A0, 1.2F), muzzle.x, muzzle.y, muzzle.z, 0.0, 0.0, 0.0);
-
-		for (int i = 0; i < 4; i++) {
-			level.addParticle(ParticleTypes.ELECTRIC_SPARK, muzzle.x, muzzle.y, muzzle.z, (level.getRandom().nextFloat() - 0.5) * 0.3,
-					(level.getRandom().nextFloat() - 0.5) * 0.3, (level.getRandom().nextFloat() - 0.5) * 0.3);
-		}
+		com.phiro.sabercraft.client.voyage.VoyageEffects.show(green ? "muzzle#30ff50" : "muzzle#ff3020", muzzle, type.capital() ? 2.6 : 1.3);
 	}
 
 	/** Where a cannon of the ship is in the world, as the server computes it. */

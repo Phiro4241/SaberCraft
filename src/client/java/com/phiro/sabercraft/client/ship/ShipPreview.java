@@ -61,13 +61,7 @@ public final class ShipPreview {
 		protected void renderToTexture(State state, PoseStack poseStack, SubmitNodeCollector collector) {
 			Minecraft.getInstance().gameRenderer.lighting().setupFor(Lighting.Entry.ITEMS_3D);
 			poseStack.scale(1.0F, -1.0F, -1.0F);
-			poseStack.mulPose(Axis.XP.rotationDegrees(state.pitch()));
-			poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw()));
-			List<ShipParts.Part> parts = ShipModels.parts(state.ship());
-			poseStack.translate(0.0F, parts.isEmpty() ? -1.0F : -parts.getFirst().y(), 0.0F);
-			float dish = (Util.getMillis() / 40L) % 360L;
-			ShipModels.submit(poseStack, collector, state.ship(), new ShipModels.Pose(state.foils(), dish, 1.0F - state.foils()), state.parts(),
-					0xF000F0, 0);
+			ShipHulls.picture(poseStack, collector, state.ship(), new ShipModels.Pose(state.foils(), 0.0F, 1.0F - state.foils()), state.yaw(), state.pitch());
 		}
 
 		@Override

@@ -1043,24 +1043,67 @@ final class StoryRooms {
 		if (!taken) {
 			// The saber, hanging in its field and turning slowly; the field round it.
 			b.push().translate(sx, R + 1.55F + 0.04F * Mth.sin(seconds * 1.3F), sz).rotateY(seconds * 18.0F).rotateZ(90.0F);
-			b.tile(InteriorAtlas.IMP_METAL_LIGHT, 1.0F);
-			b.box(-0.03F, -0.14F, -0.03F, 0.03F, 0.14F, 0.03F);
-			b.fit(InteriorAtlas.IMP_BLACK);
-			b.box(-0.034F, -0.06F, -0.034F, 0.034F, 0.04F, 0.034F);
-			b.box(-0.036F, 0.12F, -0.036F, 0.036F, 0.15F, 0.036F);
-			b.colour(0xFF3AA860).fit(InteriorAtlas.WHITE);
-			b.box(-0.012F, -0.02F, 0.029F, 0.012F, 0.02F, 0.036F);
-			b.white();
+			hilt(b);
 			b.pop();
-			b.layer(Layer.HOLO).fullBright().anim(InteriorScene.ANIM_SHIMMER).twoSided(true).colourAlpha(0x4870E8B0).tile(InteriorAtlas.IMP_FORCE_FIELD_GLOW, 1.0F);
-			b.cylinder(new Vector3f(sx, R + 0.95F, sz), new Vector3f(0, 1.4F, 0), 0.3F, 0.3F, 16, 2.0F, false, true);
-			b.twoSided(false).layer(Layer.SOLID).worldLight().white().anim(0);
+			field(b, sx, R + 0.95F, sz, 1.4F, seconds);
 		}
 
 		// Ilyra Voss's message: her figure in blue light over the projector, until the saber is taken.
 		if (story && StoryClient.mission() == 5 && StoryClient.has("lab.open") && !taken) {
 			hologram(b, HOLO.getX() + 0.5F, R + 0.16F, HOLO.getZ() + 0.5F, 90.0F, seconds);
 		}
+	}
+
+	/** A piece of a hilt: a turned drum about the pen's y axis. */
+	private static void turned(MeshBuilder b, int tile, int tint, float y0, float y1, float r0, float r1) {
+		b.colour(0xFF000000 | tint).tile(tile, 0.25F);
+		b.cylinder(new Vector3f(0, y0, 0), new Vector3f(0, y1 - y0, 0), r0, r1, 14, 1.0F, true, true);
+	}
+
+	/** Ilyra's saber without its blade, as it hangs in the field: about the pen's y axis, its emitter up. */
+	private static void hilt(MeshBuilder b) {
+		b.layer(Layer.SOLID).worldLight();
+		turned(b, InteriorAtlas.IMP_METAL_LIGHT, 0x6E6A62, -0.200F, -0.178F, 0.024F, 0.030F);
+		turned(b, InteriorAtlas.IMP_METAL_LIGHT, 0xD8DCE0, -0.178F, 0.060F, 0.027F, 0.027F);
+
+		for (int i = 0; i < 6; i++) {
+			// The grip's black ribs.
+			turned(b, InteriorAtlas.IMP_BLACK, 0x5A5A60, -0.166F + i * 0.026F, -0.150F + i * 0.026F, 0.0315F, 0.0315F);
+		}
+
+		turned(b, InteriorAtlas.IMP_METAL_LIGHT, 0xC09A58, 0.004F, 0.014F, 0.0335F, 0.0335F);
+		turned(b, InteriorAtlas.IMP_METAL_LIGHT, 0xE6EAEE, 0.014F, 0.082F, 0.031F, 0.031F);
+		turned(b, InteriorAtlas.IMP_METAL_LIGHT, 0xC09A58, 0.082F, 0.090F, 0.0335F, 0.0335F);
+		turned(b, InteriorAtlas.IMP_METAL_LIGHT, 0x9CA2A8, 0.090F, 0.128F, 0.021F, 0.021F);
+		turned(b, InteriorAtlas.IMP_METAL_LIGHT, 0xE6EAEE, 0.128F, 0.176F, 0.024F, 0.036F);
+		turned(b, InteriorAtlas.IMP_BLACK, 0x404048, 0.1755F, 0.178F, 0.027F, 0.027F);
+		b.colour(0xFF2A2C30).fit(InteriorAtlas.WHITE);
+		b.box(-0.011F, 0.020F, 0.026F, 0.011F, 0.074F, 0.037F);
+		b.layer(Layer.GLOW).fullBright().colour(0xFF58E890).fit(InteriorAtlas.WHITE);
+		b.box(-0.006F, 0.050F, 0.030F, 0.006F, 0.064F, 0.040F);
+		b.layer(Layer.SOLID).worldLight().white();
+	}
+
+	/** A holding field: a column of soft light with rings that climb in it, strongest at its rim. */
+	private static void field(MeshBuilder b, float x, float y, float z, float high, float seconds) {
+		b.layer(Layer.LIGHT).fullBright().anim(InteriorScene.ANIM_SHIMMER).twoSided(true).fit(InteriorAtlas.WHITE);
+		b.colour(0xFF0C2E24);
+		b.cylinder(new Vector3f(x, y, z), new Vector3f(0, high, 0), 0.30F, 0.30F, 20, 1.0F, false, false);
+		b.colour(0xFF0A241C);
+		b.cylinder(new Vector3f(x, y, z), new Vector3f(0, high, 0), 0.16F, 0.16F, 16, 1.0F, false, false);
+
+		for (int i = 0; i < 4; i++) {
+			float rise = (seconds * 0.22F + i / 4.0F) % 1.0F;
+			float bright = Mth.sin(rise * Mth.PI);
+			b.colour(0xFF000000 | (int) (0x2E * bright) << 16 | (int) (0xB4 * bright) << 8 | (int) (0x84 * bright));
+			b.cylinder(new Vector3f(x, y + rise * high, z), new Vector3f(0, 0.014F, 0), 0.302F, 0.302F, 20, 1.0F, false, false);
+		}
+
+		// Where it comes from and where it ends.
+		b.colour(0xFF3CC090);
+		b.ring(x, y + 0.006F, z, 0.26F, 0.31F, 20, true);
+		b.ring(x, y + high - 0.006F, z, 0.26F, 0.31F, 20, true);
+		b.twoSided(false).layer(Layer.SOLID).worldLight().white().anim(0);
 	}
 
 	/**

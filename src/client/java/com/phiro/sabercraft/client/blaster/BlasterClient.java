@@ -17,7 +17,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.item.ItemModels;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
@@ -282,7 +281,7 @@ public final class BlasterClient {
 		float yaw = player.getYRot() * Mth.DEG_TO_RAD;
 		Vec3 right = new Vec3(-Mth.cos(yaw), 0.0, -Mth.sin(yaw));
 		Vec3 at = player.getEyePosition().add(player.getLookAngle().scale(0.7)).add(right.scale(0.3 * side)).add(0.0, -0.3, 0.0);
-		client.level.addParticle(ParticleTypes.WHITE_SMOKE, at.x, at.y, at.z, 0.0, 0.03, 0.0);
+		com.phiro.sabercraft.client.story.StoryEffects.wisp(client.level, at, 0.22);
 	}
 
 	/** True once for the arm swing that vanilla adds to a shot, which is then left out. */

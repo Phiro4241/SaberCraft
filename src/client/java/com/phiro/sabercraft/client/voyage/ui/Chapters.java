@@ -110,6 +110,16 @@ public final class Chapters {
 		return page(page, null);
 	}
 
+	/** The first chapter has just ended for the first time: the chapters, the second one chosen. (Nothing begins by itself.) */
+	public static void onward() {
+		Minecraft client = Minecraft.getInstance();
+
+		if (client.gui.screen() == null && ClientPlayNetworking.canSend(VoyageActionPayload.TYPE) && !VoyageClient.state().getBooleanOr("started", false)) {
+			screen(null);
+			client.gui.setScreen(SheetScreen.of(new ChaptersSheet(new World(), "choose").onward(), null));
+		}
+	}
+
 	private static Screen page(String page, @Nullable Screen before) {
 		ChaptersSheet sheet = new ChaptersSheet(new World(), page);
 		return SheetScreen.of(MenuLook.stayed() ? sheet.stays() : sheet, before);

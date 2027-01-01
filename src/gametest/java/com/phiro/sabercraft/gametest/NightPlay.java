@@ -42,6 +42,7 @@ import com.phiro.sabercraft.story.StoryTesting;
  * film 100 (waits for one) | skip | played 200 (waits for its end) | until flag 200
  * talk m1_briefing | converse [n] (answers until nobody speaks) | answer 1 | line 40 (waits until somebody speaks)
  * figures                           tells who is there
+ * mouse left 2 | press key.sabercraft.push 2 | fx bolt#ff3020 0.6 3 (an effect so large, so far before the eyes)
  * </pre>
  */
 final class NightPlay {
@@ -179,6 +180,9 @@ final class NightPlay {
 				this.context.waitTicks(3);
 			}
 			case "key" -> this.context.getInput().holdKeyFor(org.lwjgl.glfw.GLFW.GLFW_KEY_A + first.charAt(0) - 'a', (int) number(words, 2, 2));
+			case "mouse" -> this.context.getInput().holdMouseFor(first.equals("right") ? 1 : 0, (int) number(words, 2, 2));
+			case "press" -> this.context.getInput().holdKeyFor(options -> java.util.Arrays.stream(options.keyMappings).filter(key -> key.getName().endsWith(first)).findFirst().orElseThrow(), (int) number(words, 2, 2));
+			case "fx" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.voyage.VoyageEffects.show(first, client.player.getEyePosition().add(client.player.getLookAngle().scale(number(words, 3, 3.0))), number(words, 2, 1.0)));
 			case "figures" -> SaberCraft.LOGGER.info("PLAY figures {}", this.<String>on(s -> {
 				StringBuilder names = new StringBuilder();
 

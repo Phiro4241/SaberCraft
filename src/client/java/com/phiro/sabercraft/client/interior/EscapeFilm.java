@@ -63,7 +63,7 @@ public final class EscapeFilm {
 	private static final float[][] ROLL = {{0, 0}, {30, 0}, {50, -18}, {80, 10}, {110, -6}, {170, 14}, {230, -8}, {300, 0}, {360, 0}};
 
 	/** The cameras: where (null: relative to the Falcon), and what they look at. */
-	private static final float[][] CAMERA_FIRST = {{0, -19, -24, 40}, {40, -13, -31, 14}, {100, 9, -42, -74}};
+	private static final float[][] CAMERA_FIRST = {{0, -19, -24, 40}, {38, -10, -28, 15}, {60, 0, -30, -23}, {80, 9, -33, -58}, {100, 20, -35, -106}};
 	private static final float[][] CAMERA_WIDE = {{200, 142, 2, -326}, {262, 116, 5, -246}, {320, 110, 9, -232}};
 
 	/** Her TIE in the look from outside: its way (time, x, y, z) and the camera's. */

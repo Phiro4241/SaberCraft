@@ -12,6 +12,7 @@ import net.minecraft.world.entity.HumanoidArm;
 import com.phiro.sabercraft.ability.SaberAbility;
 import com.phiro.sabercraft.client.combat.CombatConfig;
 import com.phiro.sabercraft.client.story.StoryCinema;
+import com.phiro.sabercraft.client.voyage.ui.HudPlate;
 import com.phiro.sabercraft.saber.SaberVariant;
 
 /**
@@ -55,10 +56,9 @@ final class AbilityHud implements HudElement {
 			float share = Math.clamp(stamina / max, 0.0F, 1.0F);
 			// Red once a dodge is no longer possible.
 			boolean low = stamina < SaberAbilityClient.cost(SaberAbility.DASH, client.player);
-			graphics.text(font, label, x, y - 1, low ? 0xFFFF8080 : 0xFFE0E0A0, true);
+			graphics.text(font, label, x, y - 1, low ? HudPlate.WRONG : HudPlate.WORDS, true);
 			int barX = x + labelWidth + 3;
-			graphics.fill(barX, y + 2, barX + BAR_WIDTH, y + 5, 0x90000000);
-			graphics.fill(barX, y + 2, barX + Math.round(BAR_WIDTH * share), y + 5, low ? 0xFFE04040 : 0xFFE8D040);
+			HudPlate.bar(graphics, barX, y + 2, BAR_WIDTH, 2.5F, share, low ? 0xFF6048 : 0xFFC878, 1.0F);
 			y -= LINE;
 			drawn++;
 		}
@@ -77,12 +77,11 @@ final class AbilityHud implements HudElement {
 			int width = labelWidth + 3 + BAR_WIDTH;
 			int x = right ? graphics.guiWidth() / 2 + 96 : graphics.guiWidth() / 2 - 96 - width;
 			float share = active ? 1.0F : Math.max(0.0F, (cooldown.left() - partial)) / cooldown.total();
-			int color = active ? 0xFF7FD8FF : 0xFFE0E0E0;
+			int color = active ? 0xFFA8E0F0 : HudPlate.QUIET;
 
 			graphics.text(font, key, x, y - 1, color, true);
 			int barX = x + labelWidth + 3;
-			graphics.fill(barX, y + 2, barX + BAR_WIDTH, y + 5, 0x90000000);
-			graphics.fill(barX, y + 2, barX + Math.round(BAR_WIDTH * share), y + 5, active ? 0xFF4FB4FF : 0xFFB0B0B0);
+			HudPlate.bar(graphics, barX, y + 2, BAR_WIDTH, 2.5F, share, active ? 0x6FC4E8 : 0x9DB0B2, 1.0F);
 			y -= LINE;
 			drawn++;
 		}

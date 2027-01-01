@@ -107,6 +107,15 @@ public final class ChaptersSheet extends Glass {
 		this.chapter = this.in() == 0 ? 1 : this.in();
 	}
 
+	/** The first chapter has just ended: the second one is what is chosen. */
+	public ChaptersSheet onward() {
+		this.chapter = 2;
+		this.onward = true;
+		return this;
+	}
+
+	private boolean onward;
+
 	/** It was here a moment ago (as another page of the menu): it does not open anew. */
 	public ChaptersSheet stays() {
 		this.time = 1.0F;
@@ -333,7 +342,7 @@ public final class ChaptersSheet extends Glass {
 	@Override
 	protected String first() {
 		return switch (this.page) {
-			case "choose" -> this.in() != 0 ? "go." + this.in() : this.started(2) ? "go.2" : "go.1";
+			case "choose" -> this.onward ? "go.2" : this.in() != 0 ? "go." + this.in() : this.started(2) ? "go.2" : "go.1";
 			case "inside" -> "on";
 			case "missions" -> "mission." + this.chosen;
 			case "level" -> "level." + (this.then.equals("set") ? this.level(this.chapter) : "normal");

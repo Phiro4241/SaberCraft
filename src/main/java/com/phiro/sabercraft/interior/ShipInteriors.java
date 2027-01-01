@@ -35,7 +35,6 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
@@ -955,7 +954,7 @@ public final class ShipInteriors {
 
 				beamed.add(player.getUUID());
 				int checks = TRACTOR.merge(player.getUUID(), 1, Integer::sum);
-				level.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.0, player.getZ(), 6, 0.6, 1.2, 0.6, 0.02);
+				com.phiro.sabercraft.story.Effects.show(level, "beam", 0x9CD4FF, player.position(), 1.0);
 
 				if (checks >= TRACTOR_CHECKS) {
 					TRACTOR.remove(player.getUUID());

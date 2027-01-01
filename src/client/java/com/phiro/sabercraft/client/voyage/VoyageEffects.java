@@ -19,6 +19,8 @@ public final class VoyageEffects {
 	}
 
 	private static final Map<String, Effect> ALL = new HashMap<>();
+	/** The colour of what is shown now, where its name brings one ("bolt#ff3020"). */
+	public static int colour = 0xFFFFFF;
 	private static float strength;
 	private static int left;
 	private static int length;
@@ -46,6 +48,13 @@ public final class VoyageEffects {
 
 	public static void show(String name, Vec3 at, double size) {
 		ClientLevel level = Minecraft.getInstance().level;
+		int mark = name.indexOf('#');
+
+		if (mark > 0) {
+			colour = Integer.parseInt(name.substring(mark + 1), 16);
+			name = name.substring(0, mark);
+		}
+
 		Effect effect = ALL.get(name);
 
 		if (effect == null) {

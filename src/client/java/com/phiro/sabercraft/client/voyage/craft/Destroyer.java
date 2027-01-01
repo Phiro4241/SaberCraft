@@ -750,7 +750,15 @@ public final class Destroyer {
 
 	/** As it was built. */
 	public static void whole(MeshBuilder b) {
-		b.space(SpaceSky.SUN, FILL);
+		whole(b, FILL);
+	}
+
+	/** {@code fill}: how bright it is on the side away from the sun; less than nothing: lit as the pen is set already. */
+	public static void whole(MeshBuilder b, float fill) {
+		if (fill >= 0.0F) {
+			b.space(SpaceSky.SUN, fill);
+		}
+
 		Look look = Look.NEW;
 		armour(b, look, STERN, x -> BOW, 1L);
 		seam(b, look, 1, STERN, BOW - 6.0F, 1L);

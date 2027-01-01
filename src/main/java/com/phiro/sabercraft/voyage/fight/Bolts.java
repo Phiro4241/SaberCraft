@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -15,6 +14,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.blaster.BlasterBolt;
 import com.phiro.sabercraft.interior.ShipInteriors;
+import com.phiro.sabercraft.story.Effects;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Brain;
 import com.phiro.sabercraft.voyage.Fights;
@@ -235,7 +235,7 @@ public final class Bolts {
 
 	private static void spark(VoyageSession s, Vec3 at) {
 		Vec3 world = s.world(at);
-		s.level().sendParticles(ParticleTypes.ELECTRIC_SPARK, world.x, world.y, world.z, 6, 0.06, 0.06, 0.06, 0.25);
+		Effects.sparks(s.level(), world.x, world.y, world.z, 4);
 	}
 
 	/** Back to who shot it, if the player looks about there; learnt better, to any enemy looked at. */

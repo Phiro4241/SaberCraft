@@ -34,18 +34,19 @@ import net.minecraft.world.phys.Vec3;
  */
 public record ShipFeatures(Vec3 cockpit, String frame, List<String> hideHull, String sound, float smallArms, float heavy, List<AABB> hullBoxes,
 		@Nullable String interior) {
-	public static final ShipFeatures XWING = new ShipFeatures(new Vec3(0.0, 1.5, 0.3), "xwing", List.of(), "xwing", 1.0F, 1.0F,
+	public static final ShipFeatures XWING = new ShipFeatures(new Vec3(0.0, 1.43, -0.1), "xwing", List.of(), "xwing", 1.0F, 1.0F,
 			List.of(new AABB(-0.6, 0.6, -2.0, 0.6, 1.7, 3.1)), null);
-	public static final ShipFeatures TIE_FIGHTER = new ShipFeatures(new Vec3(0.0, 1.375, 0.66), "tie", List.of(), "tie_fighter", 1.0F, 1.0F,
+	public static final ShipFeatures TIE_FIGHTER = new ShipFeatures(new Vec3(0.0, 1.375, 0.6), "tie", List.of(), "tie_fighter", 1.0F, 1.0F,
 			List.of(new AABB(-0.8, 0.5, -0.8, 0.8, 2.2, 0.8)), null);
-	public static final ShipFeatures TIE_INTERCEPTOR = new ShipFeatures(new Vec3(0.0, 1.375, 0.66), "tie", List.of(), "tie_interceptor", 1.0F,
+	public static final ShipFeatures TIE_INTERCEPTOR = new ShipFeatures(new Vec3(0.0, 1.375, 0.55), "tie", List.of(), "tie_interceptor", 1.0F,
 			1.0F, List.of(new AABB(-0.8, 0.5, -0.8, 0.8, 2.2, 0.8)), null);
-	public static final ShipFeatures FALCON = new ShipFeatures(new Vec3(4.125, 1.2, 3.7), "falcon", List.of(), "falcon", 0.6F, 0.85F,
-			List.of(new AABB(-5.2, 0.3, -6.0, 5.2, 2.0, 4.0), new AABB(-2.4, 0.3, 2.0, 2.4, 1.9, 6.0), new AABB(2.4, 0.6, 0.0, 4.7, 1.8, 3.8)),
+	public static final ShipFeatures FALCON = new ShipFeatures(new Vec3(5.22, 1.9, 4.42), "falcon", List.of(), "falcon", 0.6F, 0.85F,
+			List.of(new AABB(-5.3, 1.0, -4.9, 5.3, 2.7, 5.0), new AABB(-2.5, 1.2, 4.0, 2.5, 2.4, 8.3), new AABB(3.2, 1.2, 1.4, 5.9, 2.6, 4.4)),
 			"falcon");
-	public static final ShipFeatures STAR_DESTROYER = new ShipFeatures(new Vec3(0.0, 14.0, -21.8), "bridge", List.of(), "star_destroyer", 0.15F,
-			0.5F, List.of(new AABB(-8.0, 0.0, 6.0, 8.0, 6.0, 40.0), new AABB(-16.0, 0.0, -12.0, 16.0, 6.5, 6.0), new AABB(-21.0, 0.0, -32.0, 21.0, 7.5,
-					-12.0), new AABB(-10.0, 6.0, -30.0, 10.0, 10.0, -12.0), new AABB(-8.5, 10.0, -26.0, 8.5, 15.0, -22.0)),
+	public static final ShipFeatures STAR_DESTROYER = new ShipFeatures(new Vec3(0.0, 20.9, -18.2), "bridge", List.of(), "star_destroyer", 0.15F,
+			0.5F, List.of(new AABB(-2.5, 4.8, 30.0, 2.5, 7.6, 41.0), new AABB(-7.0, 3.5, 6.0, 7.0, 8.6, 30.0), new AABB(-14.0, 2.5, -12.0, 14.0, 8.2, 6.0),
+					new AABB(-20.5, 2.5, -28.6, 20.5, 8.4, -12.0), new AABB(-9.0, 8.0, -28.4, 9.0, 13.5, 4.0), new AABB(-4.0, 13.0, -26.5, 4.0, 20.0, -17.0),
+					new AABB(-7.2, 18.4, -27.0, 7.2, 24.5, -18.4)),
 			"star_destroyer");
 
 	private static final Map<String, ShipFeatures> BY_SHIP = Map.of(ShipType.XWING.id(), XWING, ShipType.TIE_FIGHTER.id(), TIE_FIGHTER,

@@ -16,9 +16,11 @@ import net.minecraft.client.renderer.entity.PigRenderer;
 import net.minecraft.client.renderer.entity.state.PigRenderState;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.animal.pig.Pig;
 
 import com.phiro.sabercraft.client.ship.ShipClient;
+import com.phiro.sabercraft.client.ship.ShipHulls;
 import com.phiro.sabercraft.client.ship.ShipModels;
 import com.phiro.sabercraft.droid.DroidMarker;
 import com.phiro.sabercraft.droid.DroidType;
@@ -43,12 +45,14 @@ public class DroidRenderer extends PigRenderer {
 		DroidPose pose = DroidPose.idle(0.0F);
 		// Phase 11: a starship.
 		@Nullable ShipType ship;
-		@Nullable List<ItemStackRenderState> shipParts;
 		float shipYaw;
 		float shipPitch;
 		float shipRoll;
 		float foils;
 		boolean piloted;
+		/** Phase 34: seen out of its own cockpit; how hard the engines burn (0..1). */
+		boolean inside;
+		float power;
 		// Phase 13: the Falcon's turning dish and landing legs.
 		float dish;
 		float legs;
@@ -78,7 +82,6 @@ public class DroidRenderer extends PigRenderer {
 			return;
 		}
 
-		droid.shipParts = null;
 
 		if (droid.droid == null) {
 			droid.parts = null;
@@ -104,7 +107,6 @@ public class DroidRenderer extends PigRenderer {
 			entity.refreshDimensions();
 		}
 
-		state.shipParts = ShipModels.resolve(ship, state.shipParts, entity.level(), entity, entity.getId() * 31);
 		ShipClient.Visual visual = ShipClient.visual(entity);
 		state.shipYaw = entity.getYRot(partialTicks);
 		state.shipPitch = entity.getXRot(partialTicks);
@@ -113,6 +115,9 @@ public class DroidRenderer extends PigRenderer {
 		state.dish = visual.dish(partialTicks);
 		state.legs = visual.legs(partialTicks);
 		state.piloted = entity.hasPassenger(Minecraft.getInstance().getCameraEntity());
+		state.inside = state.piloted && Minecraft.getInstance().options.getCameraType().isFirstPerson();
+		// The engines: idling on the ground with somebody in it, burning as fast as it flies.
+		state.power = Mth.clamp(visual.speed() / (float) Math.max(0.1, ship.maxSpeed()) * 0.75F + 0.3F * state.foils, entity.isVehicle() ? 0.22F : 0.0F, 1.0F);
 		state.shadowRadius = ship.width() * 0.6F;
 	}
 
@@ -137,19 +142,10 @@ public class DroidRenderer extends PigRenderer {
 	public void submit(PigRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
 		State droid = (State) state;
 
-		if (droid.ship != null && droid.shipParts != null) {
+		if (droid.ship != null && ShipHulls.has(droid.ship)) {
 			if (!state.isInvisible) {
-				// Turned like the ship, then pitched and banked around its middle.
-				float middle = ShipModels.parts(droid.ship).isEmpty() ? 1.0F : ShipModels.parts(droid.ship).getFirst().y();
-				poseStack.pushPose();
-				poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - droid.shipYaw));
-				poseStack.translate(0.0F, middle, 0.0F);
-				poseStack.mulPose(Axis.XP.rotationDegrees(-droid.shipPitch));
-				poseStack.mulPose(Axis.ZP.rotationDegrees(-droid.shipRoll));
-				poseStack.translate(0.0F, -middle, 0.0F);
-				ShipModels.submit(poseStack, collector, droid.ship, new ShipModels.Pose(droid.foils, droid.dish, droid.legs), droid.shipParts,
-						state.lightCoords, state.outlineColor);
-				poseStack.popPose();
+				ShipHulls.submit(poseStack, collector, droid.ship, new ShipModels.Pose(droid.foils, droid.dish, droid.legs), droid.shipYaw, droid.shipPitch, droid.shipRoll, droid.power,
+						droid.inside, state.lightCoords);
 			}
 
 			// The pilot does not need their own ship's name over the cockpit.

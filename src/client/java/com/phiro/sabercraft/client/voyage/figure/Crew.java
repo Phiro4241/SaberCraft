@@ -41,7 +41,7 @@ final class Crew {
 		b.rest = 5;
 		b.life = 1.1F;
 		Wardrobe w = new Wardrobe(b).colours(0xEEC4A8, 0x95502F, 0x4E8A6A);
-		suit(w, InteriorAtlas.STORY_KESTREL_SUIT, InteriorAtlas.STORY_KESTREL_LIMB, InteriorAtlas.STORY_KESTREL_LIMB, WHITE);
+		suit(w, InteriorAtlas.STORY_KESTREL_SUIT, InteriorAtlas.STORY_KESTREL_LIMB, InteriorAtlas.STORY_KESTREL_LIMB, WHITE).behind(PeopleTiles.BACK, 0x585D62, 0.003F);
 		w.hands(0x2A221E).boots(PeopleTiles.BOOT, 0x2E241E, 0.01F, 0.5F);
 		w.collar(PeopleTiles.CANVAS, 0x4A5258, 0.045F, 0.0F).belt(0x33261C, 0.016F, false).pouches(0x4E3626, 0.02F, 1 | 2 | 4 | 8).atBelt("wrench", -0.02F, 0.03F, true);
 		w.pad(-1, PeopleTiles.LEATHER, 0x3C444A, 0.012F, 0.04F).pad(1, PeopleTiles.LEATHER, 0x3C444A, 0.012F, 0.04F);
@@ -59,7 +59,7 @@ final class Crew {
 		b.life = 0.85F;
 		b.mood = -0.05F;
 		Wardrobe w = new Wardrobe(b).colours(0xA17050, 0x28221E, 0x3A281C);
-		suit(w, InteriorAtlas.CREW_REBEL_SUIT, InteriorAtlas.CREW_REBEL_LIMB, InteriorAtlas.CREW_REBEL_LIMB, WHITE);
+		suit(w, InteriorAtlas.CREW_REBEL_SUIT, InteriorAtlas.CREW_REBEL_LIMB, InteriorAtlas.CREW_REBEL_LIMB, WHITE).behind(PeopleTiles.BACK, 0xFF8C32, 0.003F);
 		w.hands(0x24201E).boots(PeopleTiles.BOOT_SMOOTH, 0x2A2624, 0.01F, 0.55F);
 		// The flight vest stands off a little; the hoses of the suit.
 		w.t.mid().white().on(Rig.CHEST).part(InteriorAtlas.CREW_REBEL_SUIT, 0.18F, 0.0F, 0.82F, 0.47F).block(-b.chestW * 0.7F, b.torso * 0.52F, b.chestD, b.chestW * 0.7F, b.torso * 1.01F, b.chestD + 0.026F, 0.012F, 0.0F,
@@ -234,7 +234,7 @@ final class Crew {
 				w.sleeves(PeopleTiles.SLEEVE, 0xDCE4EC, 0.018F, 0.45F).bareArm(-1, 0.45F).bareArm(1, 0.45F).hands(0);
 			}
 		} else {
-			suit(w, InteriorAtlas.CREW_UNIFORM_TUNIC, InteriorAtlas.CREW_UNIFORM_LIMB, InteriorAtlas.CREW_UNIFORM_LIMB, 0x34343A);
+			w.trunk(InteriorAtlas.CREW_UNIFORM_TUNIC, PeopleTiles.BACK, 0x34343A, 0.0F, 1.0F, -0.07F).sleeves(InteriorAtlas.CREW_UNIFORM_LIMB, 0x34343A, 0.0F, 1.0F).legs(InteriorAtlas.CREW_UNIFORM_LIMB, 0x34343A, 0.0F, 1.0F);
 			w.boots(PeopleTiles.BOOT_SMOOTH, 0x1C1C20, 0.012F, 0.9F).hands(0x1E1E22).collar(PeopleTiles.FELT, 0x3A3A40, 0.045F, -0.004F);
 			// The rank on his chest keeps its colours.
 			w.t.near().on(Rig.CHEST).white().part(InteriorAtlas.CREW_UNIFORM_TUNIC, 0.15F, 0.14F, 0.46F, 0.30F).sheet(-b.chestW * 0.7F, b.torso * 0.69F, -b.chestW * 0.08F, b.torso * 0.86F, b.chestD + 0.003F, true, false).all();

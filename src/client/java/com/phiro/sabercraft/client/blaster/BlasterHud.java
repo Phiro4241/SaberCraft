@@ -10,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import com.phiro.sabercraft.blaster.BlasterType;
 import com.phiro.sabercraft.blaster.Blasters;
 import com.phiro.sabercraft.client.combat.CombatConfig;
+import com.phiro.sabercraft.client.voyage.ui.HudPlate;
 
 /**
  * The heat of the blaster in hand: a thin bar under the crosshair, only while the blaster is warm.
@@ -38,7 +39,7 @@ final class BlasterHud implements HudElement {
 		if (bowBlaster && BlasterClient.serverHasBlasters() && BlasterClient.needsAmmo(client.player)) {
 			int arrows = Blasters.countAmmo(client.player.getInventory());
 			Component ammo = Component.translatableWithFallback("sabercraft.hud.ammo", "Arrows: %s", arrows);
-			graphics.text(client.font, ammo, graphics.guiWidth() / 2 + 12, graphics.guiHeight() / 2 - 4, arrows > 0 ? 0xC0E0E0E8 : 0xFFFF5040);
+			graphics.text(client.font, ammo, graphics.guiWidth() / 2 + 12, graphics.guiHeight() / 2 - 4, arrows > 0 ? HudPlate.WORDS & 0xD0FFFFFF : HudPlate.WRONG);
 		}
 
 		if (heat <= 0.5F && !BlasterClient.overheated()) {
@@ -51,12 +52,11 @@ final class BlasterHud implements HudElement {
 		int red = 0xFF;
 		int green = Math.round(210 * (1.0F - share));
 		int color = 0xFF000000 | red << 16 | green << 8 | 0x30;
-		graphics.fill(x - 1, y - 1, x + WIDTH + 1, y + 3, 0x90000000);
-		graphics.fill(x, y, x + Math.round(WIDTH * share), y + 2, blink ? 0xFFFFFFFF : color);
+		HudPlate.bar(graphics, x, y, WIDTH, 2.0F, share, blink ? 0xFFFFFF : color & 0xFFFFFF, 1.0F);
 
 		if (hot) {
 			Component text = Component.translatable("sabercraft.hud.overheated");
-			graphics.centeredText(client.font, text, graphics.guiWidth() / 2, y + 5, 0xFFFF6040);
+			graphics.centeredText(client.font, text, graphics.guiWidth() / 2, y + 5, HudPlate.WRONG);
 		}
 	}
 }

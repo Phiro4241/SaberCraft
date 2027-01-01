@@ -71,6 +71,11 @@ public final class MeshPainter {
 		this.meshes.values().forEach(mesh -> mesh.relight(lookup));
 	}
 
+	/** Lights all of what is lit by the world alike ({@code packed}: as the game packs it). */
+	public void light(int packed) {
+		this.meshes.values().forEach(mesh -> mesh.relight((x, y, z) -> packed));
+	}
+
 	/** Hands everything to the frame; the pose is where the meshes' zero is. {@code solid}: only what is solid (a shadow pass). */
 	public void submit(SubmitNodeCollector collector, PoseStack pose, float seconds, boolean solid) {
 		this.meshes.forEach((layer, mesh) -> {

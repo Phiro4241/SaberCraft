@@ -52,7 +52,7 @@ public final class CockpitView {
 		float yaw = ship.getYRot(partialTicks);
 		float pitch = ship.getXRot(partialTicks);
 		float roll = ImmersionConfig.get().shipCockpitRoll ? ShipClient.visual(ship).roll(partialTicks) : 0.0F;
-		double pivot = ShipModels.parts(type).isEmpty() ? 1.0 : ShipModels.parts(type).getFirst().y();
+		double pivot = ShipHulls.pivot(type);
 		Vec3 position = place(features.cockpit(), ship.getPosition(partialTicks), yaw, pitch, roll, pivot);
 		float viewPitch = Mth.clamp(viewer.getViewXRot(partialTicks) + pitch, -90.0F, 90.0F);
 		return new Pose(position, viewer.getViewYRot(partialTicks), viewPitch, roll);

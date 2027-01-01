@@ -33,7 +33,7 @@ public final class FilmShips {
 	static final float LOCK = 3.95F;
 	static final float SIDE = 11.94F * CRAFT;
 	/** What the stars throw on the side the sun does not reach. */
-	private static final float AMBIENT = 0.34F;
+	private static final float AMBIENT = 0.70F;
 	/** Where she breaks in two (scene space). */
 	static final Vector3f BREAK = new Vector3f(0.0F, LIFT + 4.0F, AFT - 66.0F * SCALE);
 
@@ -144,7 +144,7 @@ public final class FilmShips {
 	/** (Lit as she lies there: the pen stands as the picture does.) */
 	private static void whole(MeshBuilder b) {
 		b.push().multiply(place());
-		Destroyer.whole(b);
+		Destroyer.whole(b, 0.78F);
 		b.pop();
 		b.space(SpaceSky.SUN, AMBIENT);
 		lock(b);

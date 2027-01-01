@@ -20,6 +20,7 @@ import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
 import com.phiro.sabercraft.client.lang.SaberLanguage;
 import com.phiro.sabercraft.client.story.StoryHud;
+import com.phiro.sabercraft.client.voyage.ui.HudPlate;
 import com.phiro.sabercraft.interior.DestroyerInterior;
 import com.phiro.sabercraft.network.LiftPayload;
 
@@ -28,7 +29,7 @@ import com.phiro.sabercraft.network.LiftPayload;
  * tell that it was going: a word in the action bar was all. Now, while it goes:
  *
  * <ul>
- * <li>on the HUD, a panel in the look of the ship's consoles (dark, a thin cyan frame, amber
+ * <li>on the HUD, a panel in the look of the ship's consoles (dark glass, amber
  * lamps): which way it goes and where to, chevrons running that way, a bar filling in segments
  * and the seconds left; at the end "arrived" a moment;</li>
  * <li>on the lift itself, bands of light running down (or up) its four posts and its pad's ring
@@ -214,18 +215,17 @@ public final class LiftHud implements HudElement {
 		// (The story's progress bar keeps clear of it.)
 		StoryHud.liftPanel(y, y + h);
 
-		// The panel: dark, a thin cyan frame, a brighter top edge, small amber lamps in the corners.
-		graphics.fill(x, y, x + w, y + h, alpha(0xD0060A10, fade));
-		frame(graphics, x, y, w, h, alpha(0xFF2E6E8A, fade));
-		graphics.fill(x + 1, y + 1, x + w - 1, y + 2, alpha(0xFF5FC8F0, fade));
+		// The panel: dark glass, small lamps in the corners.
+		HudPlate.middle(graphics, x, y, x + w, y + h, fade);
 		boolean blink = (clientTicks / 6) % 2 == 0;
-		int lamp = arrivedAge >= 0 ? 0xFF50E070 : blink ? 0xFFF0A030 : 0xFF6A4410;
-		graphics.fill(x + 4, y + 5, x + 8, y + 9, alpha(lamp, fade));
-		graphics.fill(x + w - 8, y + 5, x + w - 4, y + 9, alpha(lamp, fade));
+		int lamp = arrivedAge >= 0 ? HudPlate.READY : HudPlate.LAMP;
+		float lit = arrivedAge >= 0 || blink ? 1.0F : 0.35F;
+		HudPlate.lamp(graphics, x + 5, y + 7, lamp & 0xFFFFFF, lit * fade);
+		HudPlate.lamp(graphics, x + w - 5, y + 7, lamp & 0xFFFFFF, lit * fade);
 
 		// The words: which way and where to; under them "stay on it" and the seconds left.
-		graphics.text(font, title, x + 34, y + 4, alpha(0xFFB8E0F0, fade));
-		graphics.text(font, small, x + 34, y + 14, alpha(0xFF7FA8B8, fade));
+		graphics.text(font, title, x + 34, y + 4, alpha(HudPlate.WORDS, fade));
+		graphics.text(font, small, x + 34, y + 14, alpha(HudPlate.QUIET, fade));
 
 		// The chevrons: three, running the way it goes (on arrival they stand still and glow green).
 		float run = arrivedAge >= 0 ? 0.0F : (clientTicks + partial) * 0.12F % 1.0F;
@@ -234,27 +234,12 @@ public final class LiftHud implements HudElement {
 			float k = (i + run) / 3.0F;
 			int cy = down ? y + 5 + Math.round(k * 24.0F) : y + 29 - Math.round(k * 24.0F);
 			float glow = arrivedAge >= 0 ? 1.0F : Mth.sin(k * Mth.PI);
-			int colour = arrivedAge >= 0 ? 0xFF50E070 : lerpColour(0xFF1E4A5A, 0xFF7FE0FF, glow);
+			int colour = arrivedAge >= 0 ? HudPlate.READY : lerpColour(0xFF5A4020, HudPlate.LAMP, glow);
 			chevron(graphics, x + 18, cy, down, alpha(colour, fade * Math.max(0.25F, glow)));
 		}
 
-		// The bar: ten segments filling, the newest one pulsing.
-		int bx = x + 34;
-		int by = y + 26;
-		int segments = 10;
-		int seg = (w - 34 - 10) / segments;
-
-		for (int i = 0; i < segments; i++) {
-			float fill = Mth.clamp(p * segments - i, 0.0F, 1.0F);
-			int sx = bx + i * seg;
-			graphics.fill(sx, by, sx + seg - 2, by + 6, alpha(0xFF14232C, fade));
-
-			if (fill > 0.0F) {
-				int colour = arrivedAge >= 0 ? 0xFF50E070 : fill < 1.0F ? lerpColour(0xFF2A7A9A, 0xFF9FF0FF, 0.5F + 0.5F * Mth.sin((clientTicks + partial) * 0.9F))
-						: 0xFF50C8F0;
-				graphics.fill(sx, by, sx + Math.round((seg - 2) * fill), by + 6, alpha(colour, fade));
-			}
-		}
+		// The bar.
+		HudPlate.bar(graphics, x + 34, y + 27, w - 34 - 12, 3, p, (arrivedAge >= 0 ? HudPlate.READY : HudPlate.LAMP) & 0xFFFFFF, fade);
 	}
 
 	/** A chevron of rectangles (7 rows), pointing down or up, its middle at x. */
@@ -267,13 +252,6 @@ public final class LiftHud implements HudElement {
 		}
 
 		graphics.fill(x - 1, y + (down ? 3 : 0), x + 1, y + (down ? 4 : 1), colour);
-	}
-
-	private static void frame(GuiGraphicsExtractor graphics, int x, int y, int w, int h, int colour) {
-		graphics.fill(x, y, x + w, y + 1, colour);
-		graphics.fill(x, y + h - 1, x + w, y + h, colour);
-		graphics.fill(x, y, x + 1, y + h, colour);
-		graphics.fill(x + w - 1, y, x + w, y + h, colour);
 	}
 
 	private static int alpha(int colour, float k) {

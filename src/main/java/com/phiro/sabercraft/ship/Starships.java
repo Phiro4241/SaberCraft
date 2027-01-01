@@ -19,7 +19,6 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -36,6 +35,7 @@ import com.phiro.sabercraft.network.ShipCommandPayload;
 import com.phiro.sabercraft.network.ShipFirePayload;
 import com.phiro.sabercraft.network.ShipShotPayload;
 import com.phiro.sabercraft.network.ShipStatusPayload;
+import com.phiro.sabercraft.story.Effects;
 
 /**
  * The starships of all players, on the server (Phase 11; since Phase 12 the X-Wing, the TIE
@@ -366,9 +366,7 @@ public final class Starships {
 			it.remove();
 			ServerLevel level = blast.level();
 			Vec3 at = blast.at();
-			level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, blast.size() > 1.0F ? 3 : 1, 0.6, 0.4, 0.6, 0.0);
-			level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 12, 0.6, 0.4, 0.6, 0.03);
-			level.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 10, 0.4, 0.3, 0.4, 0.06);
+			Effects.show(level, "blast", at, 1.5 * blast.size());
 			level.playSound(null, at.x, at.y, at.z, ShipEntity.sound("ship.small_blast"), SoundSource.NEUTRAL, 1.2F * blast.size(),
 					0.8F + level.getRandom().nextFloat() * 0.3F);
 		}
