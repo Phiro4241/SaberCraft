@@ -85,7 +85,7 @@ b: Er hat vor Freude geweint. | He cried for joy.
 == x.snores
 [s6.b.free] <<chat any any - ->>
 a: Im Rippental brummt nachts wieder etwas Riesiges. | There's something huge rumbling out in Rib Valley at night again.
-b: Das ist nur Alter Zahn, der Nebelhund. Er schnarcht. | That's only Old Tooth, the fogjaw. He's snoring.
+b: Das ist nur der Alte Zahn, der Nebelhund. Er schnarcht. | That's only Old Tooth, the fogjaw. He's snoring.
 
 == x.stopped
 [done:s4] <<chat any any quarter.quay,quarter.dock 7-20>>

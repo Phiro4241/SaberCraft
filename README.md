@@ -54,7 +54,7 @@ Pick up a sword, open the SaberCraft menu with **I** and turn it into a lightsab
 
 *For three weeks Kestrel, an agent hidden aboard the Star Destroyer* Tenebris, *sent data to the Rebellion. Then one last message: "Nightshade is not a ship. It is a hunt." You are smuggled aboard to find her, and to learn what Nightshade is.*
 
-Chapter 1 is a complete story of six missions, from a briefing on the Millennium Falcon to an escape from a ship that is tearing itself apart. Start it from the first tab of the menu (**I**); your own items and droids wait for you until you come back.
+Chapter 1 is a complete story of six missions, from a briefing on the Millennium Falcon to an escape from a ship that is tearing itself apart. Start it from the title screen or from the first page of the menu (**I**); your own items and droids wait for you until you come back.
 
 1. **In the Shadow of the Tenebris**: the briefing, the jump, sneaking aboard.
 2. **Kestrel**: find your contact in her hideout and help her with a dangerous errand.
@@ -164,7 +164,7 @@ SaberCraft works in single player and on servers. Challenge another player with 
   <tr>
     <td width="33%"><img src="docs/media/screenshots/gallery-vader.jpg" alt="Darth Vader raising his guard on Mustafar"></td>
     <td width="33%"><img src="docs/media/screenshots/gallery-hangar-menu.jpg" alt="The hangar menu with all five ships and a 3D X-Wing"></td>
-    <td width="33%"><img src="docs/media/screenshots/gallery-story-menu.jpg" alt="The story menu: start, missions, difficulty, language"></td>
+    <td width="33%"><img src="docs/media/screenshots/gallery-story-menu.jpg" alt="The chapters in the menu: begin or go on, missions, difficulty, language"></td>
   </tr>
 </table>
 
@@ -176,7 +176,7 @@ SaberCraft works in single player and on servers. Challenge another player with 
 
 1. Install Fabric Loader for 26.2 with the [Fabric installer](https://fabricmc.net/use/installer/).
 2. Put **Fabric API** and the **SaberCraft** JAR into your `mods` folder (Windows `%APPDATA%\.minecraft\mods`, macOS `~/Library/Application Support/minecraft/mods`, Linux `~/.minecraft/mods`). Use `sabercraft-<version>.jar`, not the `-sources.jar`, and remove older SaberCraft JARs.
-3. Start the **Fabric** profile, take a sword in your hand, press **I** and click **Make lightsaber**. The story is the first tab of the same menu.
+3. Start the **Fabric** profile, take a sword in your hand, press **I** and click **Make lightsaber**. The story is the first page of the same menu, and its language (German or English) changes at the foot of it.
 
 **On a server**, install SaberCraft and Fabric API on the server and on every client. A player without the mod on a SaberCraft server, or with the mod on a plain server, only gets part of it:
 
@@ -193,7 +193,7 @@ All keys can be changed under **Options → Controls → Key Binds → SaberCraf
 
 | Key | Action |
 | --- | --- |
-| **I** | SaberCraft menu: story, saber, blasters, droids, ships, combat, character, sky, music, graphics |
+| **I** | SaberCraft menu: both chapters, lightsaber, abilities, character, blasters, droids, ships, language, sky, music, sound, graphics |
 | Left mouse button | Attack; the move depends on your fighting style |
 | **R** (hold) | Guard; right after raising it, a parry |
 | **Z** | Spin attack |

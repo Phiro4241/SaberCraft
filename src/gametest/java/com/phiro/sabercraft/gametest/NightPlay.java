@@ -1,5 +1,11 @@
 package com.phiro.sabercraft.gametest;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 import java.util.function.Function;
@@ -141,6 +147,8 @@ final class NightPlay {
 				}
 			}
 			case "leave" -> this.leave();
+			// saves folder: every saved game in there is gone on with as a player would
+			case "saves" -> this.saves(Path.of(first));
 			case "flags" -> this.flags(first);
 			case "unseen" -> this.server.runOnServer(s -> StoryTesting.unseen(this.session(s), 100000));
 			case "armour" -> this.server.runOnServer(s -> StoryTesting.putOnArmour(this.session(s)));
@@ -346,6 +354,74 @@ final class NightPlay {
 			StoryClient.send(StoryActionPayload.LEAVE, "", 0);
 		});
 		this.context.waitTicks(40);
+	}
+
+	/** Files of earlier versions, put where the player's own is: each goes on at its step, with all that was known. */
+	private void saves(Path folder) {
+		List<Path> files;
+
+		try (var all = Files.list(folder)) {
+			files = all.filter(file -> file.toString().endsWith(".json")).sorted().toList();
+		} catch (IOException error) {
+			throw new UncheckedIOException(error);
+		}
+
+		List<String> wrong = new ArrayList<>();
+
+		for (Path file : files) {
+			if (this.on(s -> this.session(s) != null)) {
+				this.leave();
+			}
+
+			com.google.gson.JsonObject was;
+
+			try {
+				was = com.google.gson.JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+				Path to = this.on(s -> s.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("sabercraft").resolve("story").resolve(this.self + ".json"));
+				Files.createDirectories(to.getParent());
+				Files.writeString(to, Files.readString(file));
+			} catch (IOException error) {
+				throw new UncheckedIOException(error);
+			}
+
+			String name = file.getFileName().toString();
+			String step = was.get("stepId").getAsString();
+			this.context.runOnClient(client -> StoryClient.send(StoryActionPayload.CONTINUE, "", 0));
+
+			for (int i = 0; i < 100 && this.on(s -> this.session(s) == null); i++) {
+				this.context.waitTicks(2);
+			}
+
+			this.context.waitTicks(30);
+			String now = this.on(s -> {
+				StorySession session = this.session(s);
+
+				if (session == null) {
+					return "not in the story";
+				}
+
+				List<String> lost = new ArrayList<>();
+				was.getAsJsonArray("flags").forEach(flag -> {
+					if (!session.has(flag.getAsString())) {
+						lost.add(flag.getAsString());
+					}
+				});
+				boolean stands = this.me(s).isAlive() && this.me(s).level().dimension().identifier().getPath().equals("ship_interiors");
+				String at = StoryTesting.step(session);
+				return (at.equals(step) ? "" : "at " + at + " ") + (lost.isEmpty() ? "" : "lost " + lost + " ") + (stands ? "" : "not aboard ");
+			});
+			SaberCraft.LOGGER.info("NIGHT saved {} ({}): {}", name, step, now.isEmpty() ? "goes on" : now);
+
+			if (!now.isEmpty()) {
+				wrong.add(name + ": " + now);
+			}
+		}
+
+		SaberCraft.LOGGER.info("NIGHT saves: {} looked at, {} wrong", files.size(), wrong.size());
+
+		if (!wrong.isEmpty()) {
+			throw new AssertionError("saved games that do not go on: " + String.join("; ", wrong));
+		}
 	}
 
 	private void flags(String flags) {

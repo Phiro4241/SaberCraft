@@ -189,7 +189,8 @@ public final class MenuLook extends Glass {
 
 		float room = x1 - x0 - 6.0F;
 		float size = this.ink.width(words, BODY) > room ? SMALL : BODY;
-		this.ink.middle(this.fits(words, room, size), (x0 + x1) / 2.0F, mid - 4.0F * this.ink.size(size), this.tone(widget, message), size);
+		// (A little closer to the edge before anything of it is left out.)
+		this.ink.middle(this.fits(words, room + 3.0F, size), (x0 + x1) / 2.0F, mid - 4.0F * this.ink.size(size), this.tone(widget, message), size);
 		this.ink.layer();
 	}
 

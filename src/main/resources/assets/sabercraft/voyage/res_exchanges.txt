@@ -453,7 +453,7 @@ b: Aber er lächelt dabei. | But he's smiling.
 
 == x.sailor
 <<chat fisher docker,man,woman in.cantina 17-24 once>>
-a: Ich habe Alter Zahn gesehen, den riesigen Nebelhund! Draußen an der Rinne! | I saw Old Tooth, that giant fogjaw! Out by the channel!
+a: Ich habe den Alten Zahn gesehen, den riesigen Nebelhund! Draußen an der Rinne! | I saw Old Tooth, that giant fogjaw! Out by the channel!
 b: Den gibt es doch gar nicht. | There's no such thing.
 a: Doch! Er hat mein Boot angestarrt wie du dein Abendessen. | There is! He was staring at my boat the way you stare at your dinner.
 b: Dann geh zu Hesk. Der hat ein Kopfgeld auf ihn ausgesetzt. | Then go and see Hesk. He's put a bounty on him.

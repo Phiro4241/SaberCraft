@@ -121,8 +121,10 @@ public class SaberCustomizeScreen extends SaberMenuScreen {
 			int slot = SaberVariant.isStaffStyle(id) ? SaberVariant.DOUBLE_STYLES.indexOf(id) : SaberVariant.SINGLE_STYLES.indexOf(id);
 			int x = this.left + 10 + slot % STYLES_PER_ROW * (this.styleWide + 3);
 			int buttonY = styleY + slot / STYLES_PER_ROW * styleRow;
+			// (The last one stands alone in its row and may take what its name needs.)
+			boolean alone = !SaberVariant.isStaffStyle(id) && slot == SaberVariant.SINGLE_STYLES.size() - 1 && slot % STYLES_PER_ROW < STYLES_PER_ROW - 1;
 			Button button = Button.builder(styleName(id), b -> this.style = id)
-					.bounds(x, buttonY, this.styleWide, styleRow - 2)
+					.bounds(x, buttonY, alone ? Math.max(this.styleWide, this.font.width(styleName(id)) + 10) : this.styleWide, styleRow - 2)
 					.tooltip(Tooltip.create(styleName(id).copy().append("\n").append(Component.translatable("sabercraft.style." + id.getPath() + ".description"))))
 					.build();
 			this.styleButtons.add(new StyleButton(id, this.addRenderableWidget(button)));

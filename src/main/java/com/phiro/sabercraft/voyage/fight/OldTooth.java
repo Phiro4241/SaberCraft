@@ -265,7 +265,7 @@ public class OldTooth extends Boss {
 			this.to = new Vec3(goal.x, Double.isNaN(floor) ? me.y : floor, goal.z);
 			a.yaw = Body.yaw(way.x, way.z);
 			a.headYaw = a.yaw;
-			Fx.draw(s, "zone", this.to.add(0.0, 0.03, 0.0), this.to, 2.2, left + 9, 0xC8D8C0);
+			Fx.draw(s, "zone", this.to.add(0.0, 0.03, 0.0), this.to, 2.2, left + flight(a.pos(), this.to) - 2, 0xC8D8C0);
 		}
 	}
 
@@ -283,15 +283,21 @@ public class OldTooth extends Boss {
 		return move.name().equals("pounce") ? this.leaps(s, move, age) : super.active(s, move, age);
 	}
 
+	/** How long a leap is in the air: a far one longer, so that one sees it come. */
+	private static int flight(Vec3 from, Vec3 to) {
+		return Math.max(11, (int) Math.ceil(Math.hypot(to.x - from.x, to.z - from.z) / 1.15));
+	}
+
 	private boolean leaps(VoyageSession s, Move move, int age) {
 		Actor a = this.actor;
-		int flight = 11;
 
 		if (age == 1) {
 			this.from = a.pos();
 			this.body.held = true;
 			s.sound("voyage.jaw_bark", a.eye(), 1.4F, 0.55F);
 		}
+
+		int flight = flight(this.from, this.to);
 
 		if (age <= flight) {
 			double t = age / (double) flight;
