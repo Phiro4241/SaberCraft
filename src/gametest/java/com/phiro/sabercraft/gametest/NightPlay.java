@@ -107,6 +107,14 @@ final class NightPlay {
 				this.context.waitTicks(3);
 			}
 			case "wait" -> this.context.waitTicks((int) number(words, 1, 20));
+			// pace name [ticks]: how long a tick with its picture takes there (run alone, every picture painted)
+			case "pace" -> {
+				this.context.waitTicks(20);
+				int ticks = (int) number(words, 2, 60);
+				long start = System.nanoTime();
+				this.context.waitTicks(ticks);
+				SaberCraft.LOGGER.info("NIGHT pace {} {} ms", first, String.format(java.util.Locale.ROOT, "%.1f", (System.nanoTime() - start) / 1.0E6 / ticks));
+			}
 			case "hud" -> this.context.runOnClient(client -> {
 				if (client.gui.hud.isHidden() != first.equals("off")) {
 					client.gui.hud.toggle();

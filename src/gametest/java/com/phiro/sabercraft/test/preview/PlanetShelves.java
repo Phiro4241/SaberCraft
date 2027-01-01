@@ -27,6 +27,10 @@ import com.phiro.sabercraft.planet.PropType;
 public final class PlanetShelves {
 	/** What hangs on a wall, and how far its back is behind its middle. */
 	private static final Map<String, Double> HANGS = Map.of("pot_shelf", 0.5, "tool_rack", 0.5, "boat_shelf", 0.5, "bottle_shelf", 0.5, "medicine_cabinet", 0.5);
+	/** What need not have its whole foot on the ground: rails on the edge of a deck, what grows on slopes, what lies fallen or half sunk, boats on trestles, hanging cages. */
+	private static final String LOOSE = "(mist_rail|railing|drystone|w_|flats_|bone_|skull|tree_|rock_|rubble_|scrap_|truss_fallen|boat_|buoy_|dusk_cage|anchor|antenna).*";
+	/** And these, each looked at: crates on a step of the salt, a board whose posts stand on two steps of the rock, a shelf that hangs across the corner of its post. */
+	private static final Set<String> SEEN = Set.of("crate_stack 361.69 64.00 310.33", "harbour_board 357.14 64.00 298.10", "bottle_shelf 317.50 85.40 359.00");
 	/** Ladders nobody is meant to come to from the front at the foot (their place, and why). */
 	private static final Set<String> FREE = Set.of();
 
@@ -36,7 +40,7 @@ public final class PlanetShelves {
 		this.map.buildAll();
 	}
 
-	/** x0 z0 x1 z1: only there. */
+	/** x0 z0 x1 z1: only there, and also what is meant to be so. */
 	static int run(String... box) {
 		double[] in = {0, 0, Osmara.SIZE, Osmara.SIZE};
 
@@ -44,24 +48,28 @@ public final class PlanetShelves {
 			in[i] = Double.parseDouble(box[i]);
 		}
 
-		List<String> faults = new PlanetShelves().faults(in);
+		List<String> faults = new PlanetShelves().faults(in, box.length > 0);
 		faults.forEach(System.out::println);
 		System.out.println(faults.size() + " faults");
 		return faults.isEmpty() ? 0 : 1;
 	}
 
-	/** The whole planet. */
+	/** The whole planet, without what is meant to be so. */
 	public static List<String> check() {
-		return new PlanetShelves().faults(new double[] {0, 0, Osmara.SIZE, Osmara.SIZE});
+		return new PlanetShelves().faults(new double[] {0, 0, Osmara.SIZE, Osmara.SIZE}, false);
 	}
 
-	private List<String> faults(double[] in) {
+	private static boolean meant(OsmaraMap.Prop prop) {
+		return prop.type().id.matches(LOOSE) || SEEN.contains(String.format(Locale.ROOT, "%s %.2f %.2f %.2f", prop.type().id, prop.x(), prop.y(), prop.z()));
+	}
+
+	private List<String> faults(double[] in, boolean all) {
 		List<String> faults = new ArrayList<>();
 		Map<String, Integer> seen = new TreeMap<>();
 
 		for (List<OsmaraMap.Prop> cell : this.map.allProps()) {
 			for (OsmaraMap.Prop prop : cell) {
-				if (prop.overlay() != null || prop.x() < in[0] || prop.z() < in[1] || prop.x() > in[2] || prop.z() > in[3]) {
+				if (prop.overlay() != null || prop.x() < in[0] || prop.z() < in[1] || prop.x() > in[2] || prop.z() > in[3] || !all && meant(prop)) {
 					continue;
 				}
 
@@ -83,7 +91,7 @@ public final class PlanetShelves {
 				}
 
 				seen.merge(prop.type().id, 1, Integer::sum);
-				int all = 0;
+				int points = 0;
 				int held = 0;
 
 				for (AABB part : foot) {
@@ -92,7 +100,7 @@ public final class PlanetShelves {
 
 					for (int i = 0; i < nx; i++) {
 						for (int k = 0; k < nz; k++) {
-							all++;
+							points++;
 
 							if (this.under(part.minX + (i + 0.5) / nx * part.getXsize(), prop.y(), part.minZ + (k + 0.5) / nz * part.getZsize())) {
 								held++;
@@ -101,8 +109,8 @@ public final class PlanetShelves {
 					}
 				}
 
-				if (held < all * 0.6) {
-					faults.add(this.better(prop) + String.format(Locale.ROOT, "FLOATS %s %d at %.2f %.2f %.2f: %d of %d of its foot on something", prop.type().id, prop.variant(), prop.x(), prop.y(), prop.z(), held, all));
+				if (held < points * 0.6) {
+					faults.add(this.better(prop) + String.format(Locale.ROOT, "FLOATS %s %d at %.2f %.2f %.2f: %d of %d of its foot on something", prop.type().id, prop.variant(), prop.x(), prop.y(), prop.z(), held, points));
 				}
 			}
 		}

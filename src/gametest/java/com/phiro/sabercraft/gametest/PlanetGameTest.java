@@ -28,6 +28,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.planet.OsmaraWorld;
 import com.phiro.sabercraft.test.preview.PlanetFlicker;
 import com.phiro.sabercraft.test.preview.PlanetFloats;
+import com.phiro.sabercraft.test.preview.PlanetShelves;
 
 /**
  * Phase 34: the planet of chapter 2 in the game: its land comes, looks as painted and carries a
@@ -46,6 +47,7 @@ public class PlanetGameTest implements FabricClientGameTest {
 			context.waitTicks(20);
 			OsmaraMap.get().buildAll();
 			floats();
+			shelves();
 			flickers();
 			clicks(context, world);
 			world.getServer().runCommand("gamemode spectator @a");
@@ -117,6 +119,16 @@ public class PlanetGameTest implements FabricClientGameTest {
 
 		if (!faults.isEmpty()) {
 			throw new AssertionError(faults.size() + " things on the planet hang in the air:\n" + String.join("\n", faults.subList(0, Math.min(40, faults.size()))));
+		}
+	}
+
+	/** Furniture stands with its foot on a floor or hangs on a wall, and nothing stands before a ladder. */
+	private static void shelves() {
+		List<String> faults = PlanetShelves.check();
+		SaberCraft.LOGGER.info("PHASE34 {} things stand badly", faults.size());
+
+		if (!faults.isEmpty()) {
+			throw new AssertionError(faults.size() + " things on the planet stand over nothing, or before a ladder:\n" + String.join("\n", faults.subList(0, Math.min(40, faults.size()))));
 		}
 	}
 

@@ -384,7 +384,7 @@ public final class Choir {
 					: Rock.stone(px, py, pz));
 			c.prop("rubble_big", x - 0.5, HIGH, 310.6, 20);
 		});
-		c.prop("statue", x - 6.5, HIGH, 308.6, 180, 3);
+		c.prop("statue", x - 6.5, c.ground(x - 6.5, 308.6, HIGH), 308.6, 180, 3);
 		c.prop("statue", x + 7.5, HIGH, 308.6, 180, 9);
 		c.mark("choir.gate", x + 0.5, HIGH, 308.5, 0);
 		c.mark("choir.gate.in", x + 0.5, HIGH, 321.5, 0);

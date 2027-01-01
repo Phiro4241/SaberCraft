@@ -95,7 +95,7 @@ final class FortFit {
 
 	private static void store(Canvas c, Lamps l) {
 		Room store = new Room(c, 391, 106, 86, 399, 96);
-		store.in("crate_stack", 391.9, 0, 91.9, 90, 0).in("crate_imperial", 391.7, 0, 89.8, 0, 0).in("crate_imperial", 391.6, 0.9, 89.9, 14, 2).in("crate_stack", 392.4, 0, 87.0, 0, 2).in("crate_metal", 394.6, 0, 86.6, 5, 1);
+		store.in("crate_stack", 391.9, 0, 91.9, 90, 0).in("crate_imperial", 391.7, 0, 89.8, 0, 0).in("crate_imperial", 391.75, 0.9, 89.5, 184, 2).in("crate_stack", 392.4, 0, 87.0, 0, 2).in("crate_metal", 394.6, 0, 86.6, 5, 1);
 		store.in("barrel", 392.0, 0, 96.3, 0, 0).in("barrel", 392.9, 0, 96.2, 0, 1).in("sacks", 399.0, 0, 91.6, 90, 0).in("cargo_pallet", 398.5, 0, 86.7, 0, 1).in("handcart", 394.6, 0, 95.0, 80, 1);
 		store.w("fort_roster", 94.0, 2.0, 1).in("fort_duct", 395.5, 4.6, 86.6, 0, 1).e("tool_rack", 95.4, 1.3, 2).in("scale_floor", 399.2, 0, 89.9, 90, 0);
 		store.in("fort_lever", 392.6, 0, 94.7, -120, 1);
