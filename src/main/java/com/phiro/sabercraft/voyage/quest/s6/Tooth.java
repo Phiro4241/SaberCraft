@@ -38,7 +38,9 @@ public final class Tooth {
 		kept.told = false;
 		kept.over = false;
 		Lamps.clear(s, "ribs.den.lamp.");
-		Actor beast = s.cast("oldtooth", "oldtooth", Where.of("ribs.den.hole"));
+		// (Where the film has left it, if somebody has seen that.)
+		Where from = s.actor("oldtooth") instanceof Actor seen && !s.restored() && seen.pos().distanceTo(FilmsS6.OUT.at()) < 3.0 ? new Where(Where.PLANET, seen.pos(), seen.yaw) : Where.of("ribs.den.hole");
+		Actor beast = s.cast("oldtooth", "oldtooth", from);
 		OldTooth boss = new OldTooth(s, beast);
 		boss.arena(DEN, 16.0).turn(2, x -> tears(x, kept)).beaten(x -> falls(x, kept));
 		kept.boss = boss;
@@ -48,7 +50,7 @@ public final class Tooth {
 	private static void tears(VoyageSession s, Kept kept) {
 		kept.since = s.age();
 		s.set("tmp.s6.torn");
-		net(s, s.actor("oldtooth") instanceof Actor beast ? beast.pos() : DEN);
+		net(s, kept.boss != null && kept.boss.fell() != null ? kept.boss.fell() : s.actor("oldtooth") instanceof Actor beast ? beast.pos() : DEN);
 		s.after(26, () -> Finds.say(s, "s6.b.net"));
 	}
 

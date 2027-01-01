@@ -128,7 +128,15 @@ final class ClothesModel extends PlayerModel {
 			angle = Math.max(swing, 0.0F) + 0.03F + Math.abs(stir) + lean * 0.35F;
 		}
 
-		this.turn.rotationZYX(tabard ? 0.0F : leg.zRot, tabard ? 0.0F : leg.yRot, angle);
+		// (On a ladder the knees go apart: what hangs behind them stays straight.)
+		boolean loose = climb != null && !front && !kind.equals("side");
+
+		if (loose) {
+			angle = Math.max(angle, 0.0F) + 0.16F;
+		}
+
+		float follow = tabard ? 0.0F : loose ? 0.2F : 1.0F;
+		this.turn.rotationZYX(leg.zRot * follow, leg.yRot * follow, angle);
 		this.at.set(tabard ? 0.0F : flap.x() - (left ? HIP_X : -HIP_X), flap.y() - HIP, flap.z()).rotate(this.turn);
 		this.put(one.part, tabard ? (this.leftLeg.x + this.rightLeg.x) / 2.0F : leg.x, leg.y, leg.z, this.turn);
 

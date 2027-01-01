@@ -60,8 +60,21 @@ final class LooksSheet extends Book {
 		float y = this.by0 - off;
 		float x1 = mid - 14.0F;
 
+		List<String[]> outfits = new ArrayList<>();
+		int more = 0;
+
+		for (String id : Wardrobe.OUTFITS) {
+			if (Wardrobe.owns(flags::contains, "outfit", id)) {
+				outfits.add(new String[] {id, Words.of(id.isEmpty() ? "ui.looks.own" : "ware.outfit." + id)});
+			} else {
+				more++;
+			}
+		}
+
+		y = this.choice("outfit", outfits, more, outfit, x1, y);
+
 		// Blades: small lights in a row.
-		y = this.heading(Words.of("ui.looks.blade"), this.bx0, x1, y + 1.0F) + 1.0F;
+		y = this.heading(Words.of("ui.looks.blade"), this.bx0, x1, y + 2.0F) + 1.0F;
 		float x = this.bx0;
 
 		for (int i = 0; i < Wardrobe.BLADES.size(); i++) {
@@ -88,7 +101,7 @@ final class LooksSheet extends Book {
 
 		y += 20.0F;
 		List<String[]> hilts = new ArrayList<>();
-		int more = 0;
+		more = 0;
 
 		for (String id : Wardrobe.HILTS) {
 			if (Wardrobe.owns(flags::contains, "hilt", id)) {
@@ -99,18 +112,6 @@ final class LooksSheet extends Book {
 		}
 
 		y = this.choice("hilt", hilts, more, hilt, x1, y);
-		List<String[]> outfits = new ArrayList<>();
-		more = 0;
-
-		for (String id : Wardrobe.OUTFITS) {
-			if (Wardrobe.owns(flags::contains, "outfit", id)) {
-				outfits.add(new String[] {id, Words.of(id.isEmpty() ? "ui.looks.own" : "ware.outfit." + id)});
-			} else {
-				more++;
-			}
-		}
-
-		y = this.choice("outfit", outfits, more, outfit, x1, y);
 
 		if (flags.contains("has.speeder")) {
 			y = this.heading(Words.of("ui.looks.paint"), this.bx0, x1, y + 2.0F) + 1.0F;

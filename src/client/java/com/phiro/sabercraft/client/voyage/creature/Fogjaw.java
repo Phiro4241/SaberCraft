@@ -1,7 +1,9 @@
 package com.phiro.sabercraft.client.voyage.creature;
 
 import net.minecraft.util.Mth;
+import org.jspecify.annotations.Nullable;
 
+import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.interior.tiles.CreaturesTiles;
 import com.phiro.sabercraft.client.interior.tiles.PeopleTiles;
 import com.phiro.sabercraft.client.voyage.ActorView;
@@ -19,7 +21,7 @@ import com.phiro.sabercraft.voyage.Actor;
 final class Fogjaw extends Beast {
 	/** Bits of the actor's state. */
 	static final int SWIMS = 1;
-	/** (The old one's: a net still hangs on it; the harpoon in its back.) */
+	/** (The old one's: the net it has worn for years is gone.) */
 	static final int FREE = 2;
 
 	private static final int CHEST = 0;
@@ -48,7 +50,6 @@ final class Fogjaw extends Beast {
 	private static final int SHINE = 3;
 	private static final int THROAT = 3;
 
-	private static final int NET = 1;
 	private static final int OPEN = 2;
 	private static final int SHUT = 3;
 
@@ -56,7 +57,9 @@ final class Fogjaw extends Beast {
 	private static Hide old;
 
 	private final boolean elder;
-	private final Feet feet = new Feet(HOME_X, HOME_Z, WALK.clone());
+	private final float[] homeX = HOME_X.clone();
+	private final float[] homeZ = HOME_Z.clone();
+	private final Feet feet = new Feet(this.homeX, this.homeZ, WALK.clone());
 	private final float[] lag = new float[8];
 	private float swims;
 	private float runs;
@@ -81,6 +84,14 @@ final class Fogjaw extends Beast {
 	private float pulse;
 	private float snapped;
 	private float sag;
+	/** The old one's net, as long as it hangs on it (or falls); how much it hinders it (1..0); what it does against it. */
+	@Nullable
+	private Snare net;
+	private float bound;
+	private float tugs;
+	/** Where its weight lies: + on its left feet; how much of it the caught foreleg carries. */
+	private float weight;
+	private float lame;
 
 	Fogjaw(ActorView a) {
 		super(a, COUNT);
@@ -88,6 +99,8 @@ final class Fogjaw extends Beast {
 		this.size = this.elder ? 2.55F : 1.0F;
 
 		if (this.elder) {
+			this.net = new Snare(NECK, CHEST, WAIST, HIP, LEG + 1);
+
 			if (old == null) {
 				old = make(0x9AA2A2, 0xE4E2D4, 0x4A5A62, true);
 			}
@@ -336,15 +349,19 @@ final class Fogjaw extends Beast {
 		s.solid();
 	}
 
-	/** What long years left in the old one: a harpoon, rope, a piece of a net. */
+	/** What long years left in the old one: a harpoon, and where the rope lay its neck is raw. */
 	private static void relics(Sculptor s) {
 		s.tile(CreaturesTiles.WARD_ROD).tint(0x8A6A50).solid();
 		s.tube(5, 0.4F).flip().ring(WAIST, 0.09F, 0.16F, 0.02F, 0.012F, 0.012F, 0.012F).ring(WAIST, 0.2F, 0.44F, -0.2F, 0.012F, 0.012F, 0.012F).ring(WAIST, 0.26F, 0.58F, -0.32F, 0.011F, 0.011F, 0.011F).done();
 		s.tint(0x9A7E5A);
 		s.tube(5, 0.2F).flip().ring(WAIST, 0.26F, 0.58F, -0.32F, 0.02F, 0.02F, 0.02F).ring(WAIST, 0.265F, 0.6F, -0.35F, 0.02F, 0.02F, 0.02F).done().caps(true, true);
-		s.when(NET).tile(CreaturesTiles.WEED).tint(0xC8B890, 0x9A9070).leaf();
-		s.fin(1).ray(WAIST, 0.1F, 0.2F, 0.1F, 0.26F, -0.16F, 0.14F).ray(WAIST, 0.12F, 0.18F, -0.04F, 0.3F, -0.2F, -0.06F).ray(HIP, 0.1F, 0.17F, 0.08F, 0.26F, -0.16F, 0.02F).done();
-		s.when(0).solid();
+		// (Hairless, scabbed, pink at its edges: no clean ribbon.)
+		s.tile(CreaturesTiles.JAW_SCAR).rough(0.5F, 23).tint(0xB98A82, 0xA87068);
+		s.tube(s.fine(14, 9, 5), 0.34F).ring(NECK, 0.0F, 0.0F, 0.075F, 0.166F, 0.191F, 0.191F, 0.96F).ring(NECK, 0.0F, 0.0F, 0.1F, 0.1665F, 0.1905F, 0.19F, 0.8F).ring(NECK, 0.0F, 0.0F, 0.13F, 0.1615F, 0.185F, 0.185F, 0.9F)
+				.ring(NECK, 0.0F, 0.0F, 0.16F, 0.153F, 0.175F, 0.175F, 0.96F).done();
+		s.tint(0x7A3430, 0x6A2C2A);
+		s.tube(s.fine(14, 9, 5), 0.2F).ring(NECK, 0.0F, 0.0F, 0.1F, 0.1685F, 0.1925F, 0.192F, 0.9F).ring(NECK, 0.0F, 0.0F, 0.128F, 0.1635F, 0.187F, 0.187F, 0.9F).done();
+		s.rough(0.0F, 0).solid();
 	}
 
 	// --- Its life -----------------------------------------------------------------------------------------------------
@@ -368,7 +385,13 @@ final class Fogjaw extends Beast {
 		this.sag = this.to(this.sag, lives && (this.does("stagger") || this.does("open") || this.does("stunned")), 7.0F, 3.0F);
 		boolean cross = winds || strikes || this.howls > 0.2F || this.hit > 0.2F || (a.flag(2) || a.flag(1)) && this.stalks < 0.5F;
 		this.angry = this.to(this.angry, lives && cross, 6.0F, 0.8F);
-		this.mane = ease(this.mane, Mth.clamp(0.3F + this.angry * 0.75F - this.sleeps * 0.3F - this.runs * 0.18F - this.down * 0.4F, 0.0F, 1.0F), dt * 7.0F);
+		boolean holds = this.net != null && (a.state() & FREE) == 0;
+		this.bound = this.to(this.bound, holds && lives, 30.0F, 1.6F);
+		// Again and again it snatches at the net on its shoulder and tugs at the caught leg.
+		boolean idle = !cross && this.runs < 0.3F && !swims && this.sleeps < 0.1F && this.sits < 0.1F;
+		this.tugs = this.to(this.tugs, lives && holds && (this.does("tug") || this.does("stagger") || idle && this.now(41, 5.2F, 1.7F) > 0.1F), 5.0F, 3.5F);
+		// (The mane lies flat under the meshes.)
+		this.mane = ease(this.mane, Mth.clamp(0.3F + this.angry * 0.75F - this.sleeps * 0.3F - this.runs * 0.18F - this.down * 0.4F, 0.0F, 1.0F) * (1.0F - this.bound * 0.8F), dt * 7.0F);
 		this.strikes(a, winds, strikes);
 
 		boolean bounds = this.runs > 0.5F;
@@ -383,11 +406,20 @@ final class Fogjaw extends Beast {
 		feet.lift = 0.12F + this.runs * 0.13F;
 		feet.slack = 0.09F;
 		feet.quick = 4.0F;
+
+		if (this.elder) {
+			// The caught leg gets neither as far ahead nor as far to the side as the other.
+			this.homeX[0] = HOME_X[0] - 0.03F * this.bound;
+			this.homeZ[0] = HOME_Z[0] - 0.13F * this.bound;
+			feet.stride *= 1.0F - 0.24F * this.bound;
+		}
+
 		feet.step(this, 1.0F + this.crouch * 0.18F, 1.0F);
 		float gait = feet.phase() * Mth.TWO_PI;
 		float walks = Math.min(1.0F, this.speed * 1.2F) * (1.0F - this.swims);
 		float run = this.runs * (1.0F - this.swims);
 		this.swim += dt * (3.2F + Math.min(6.0F, this.speed) * 1.25F);
+		this.weighs(walks, run);
 
 		// The bones of its back.
 		Bones b = this.bones;
@@ -396,19 +428,21 @@ final class Fogjaw extends Beast {
 		float breath = sin(t * (2.0F + this.angry * 2.0F)) * 0.008F;
 		float rise = this.swims * (0.34F + sin(t * 0.9F + this.own(3) * 6.0F) * 0.09F);
 		float wave = this.swims;
-		b.one(CHEST, this.hitX * this.hit * 0.2F, 0.66F - low + bob + breath + rise + feet.ground() * (1.0F - this.swims) + this.leap * 0.08F, 0.26F + this.hitZ * this.hit * 0.18F - this.crouch * 0.2F + this.leap * 0.12F);
+		float limp = this.bound * walks;
+		b.one(CHEST, this.hitX * this.hit * 0.2F + this.weight * 0.55F, 0.66F + this.lame * 0.04F - limp * feet.air[0] * 0.07F - this.bound * 0.03F - low + bob + breath + rise + feet.ground() * (1.0F - this.swims) + this.leap * 0.08F, 0.26F + this.hitZ * this.hit * 0.18F - this.crouch * 0.2F + this.leap * 0.12F);
 		this.bend = ease(this.bend, Mth.clamp(-this.turn * 0.16F, -30.0F, 30.0F), dt * 6.0F);
 		float shiver = this.shakes * sin(this.age * 34.0F);
 		b.yaw(CHEST, this.bend * 0.3F + wave * sin(this.swim) * 7.0F + this.side * -14.0F + this.hitX * this.hit * -14.0F);
 		b.pitch(CHEST, sin(gait + 2.4F) * 13.0F * run + this.stalks * 4.0F + this.crouch * 9.0F - this.leap * 14.0F - this.rear * 24.0F - this.howls * 9.0F + this.hitZ * this.hit * 9.0F
 				+ this.swims * (-Mth.clamp(this.rise * 9.0F, -32.0F, 32.0F) + sin(t * 1.3F) * 4.0F) - this.sleeps * 2.0F + this.eats * 8.0F - this.sits * 33.0F);
-		b.roll(CHEST, this.bend * -0.35F * (1.0F + this.swims) + shiver * 13.0F - this.hitX * this.hit * 14.0F + this.down * (this.seed % 2 == 0 ? 72.0F : -72.0F) + sin(gait) * 2.0F * walks * (1.0F - run)
+		b.roll(CHEST, this.bend * -0.35F * (1.0F + this.swims) + shiver * 13.0F + this.weight * 26.0F - limp * feet.air[0] * 5.0F + this.tugs * sin(t * 9.0F) * 5.0F - this.hitX * this.hit * 14.0F + this.down * (this.seed % 2 == 0 ? 72.0F : -72.0F) + sin(gait) * 2.0F * walks * (1.0F - run)
 				+ this.sag * sin(t * 5.0F) * 5.0F);
 		b.child(CHEST, WAIST, 0.0F, 0.0F, -0.32F);
 		b.yaw(WAIST, this.bend * -0.5F + wave * sin(this.swim - 0.9F) * -11.0F);
 		b.pitch(WAIST, sin(gait + 0.7F) * -15.0F * run + this.crouch * -13.0F + this.leap * 6.0F + this.stalks * -4.0F + this.rear * 12.0F + this.howls * 6.0F - this.sits * 5.0F);
 		b.roll(WAIST, shiver * -9.0F);
 		b.child(WAIST, HIP, 0.0F, 0.0F, -0.3F);
+		b.roll(HIP, this.weight * -14.0F);
 		b.yaw(HIP, this.bend * -0.6F + wave * sin(this.swim - 1.8F) * -13.0F);
 		b.pitch(HIP, sin(gait + 0.7F) * -17.0F * run + this.crouch * 6.0F + this.leap * 6.0F + this.stalks * 2.0F + this.rear * 14.0F + this.sits * 12.0F);
 		b.roll(HIP, shiver * -12.0F);
@@ -426,11 +460,19 @@ final class Fogjaw extends Beast {
 		this.fins(gait, run, shiver);
 		this.legs(run);
 
+		if (this.net != null) {
+			this.net.move(this, b, holds, feet.ground(), this.swims > 0.5F);
+
+			if (this.net.over()) {
+				this.net = null;
+			}
+		}
+
 		// Its light.
 		Hide.Look look = this.look;
 		float dim = 1.0F - this.down * 0.92F;
 		boolean shut = this.sleeps > 0.5F || this.down > 0.7F || this.now(3, 4.3F, 0.18F) > 0.3F;
-		look.groups = 1 | ((a.state() & FREE) == 0 ? 1 << NET : 0) | 1 << (shut ? SHUT : OPEN);
+		look.groups = 1 | 1 << (shut ? SHUT : OPEN);
 		this.pulse = ease(this.pulse, winds ? 1.0F : 0.0F, dt * (winds ? 5.0F : 9.0F));
 		look.bright[GILLS] = Math.min(1.0F, 0.45F + this.angry * 0.4F + this.pulse * 0.4F + this.swims * 0.25F - this.sleeps * 0.25F) * dim;
 		look.deep[GILLS] = 0.6F;
@@ -443,6 +485,32 @@ final class Fogjaw extends Beast {
 		look.deep[SHINE] = 0.0F;
 	}
 
+	/** Over which feet it stands: a heavy beast sways from the one that is lifted to those that carry it. */
+	private void weighs(float walks, float run) {
+		Feet feet = this.feet;
+		float sum = 0.0F;
+		float all = 0.0F;
+
+		for (int i = 0; i < 4; i++) {
+			float stands = 1.0F - Math.min(1.0F, feet.air[i] * 1.4F);
+			sum += feet.ox[i] * stands;
+			all += stands;
+		}
+
+		float quiet = (1.0F - walks) * (1.0F - this.swims) * sin(this.t * 0.55F + this.own(9) * 6.0F) * 0.035F;
+		float to = (all > 0.5F ? Mth.clamp(sum / all, -0.12F, 0.12F) : 0.0F) * (1.0F - run) * (1.0F - this.swims) + quiet * (1.0F - this.sleeps);
+		this.weight = ease(this.weight, to * (1.0F - this.down), this.dt * 6.0F);
+		// The caught leg is relieved as soon as may be: the head goes up while it has to carry.
+		this.lame = ease(this.lame, this.bound * walks * (feet.air[0] < 0.1F && feet.air[1] > 0.1F ? 1.0F : 0.0F), this.dt * 11.0F);
+	}
+
+	@Override
+	void more(MeshBuilder b, ActorView a, int detail) {
+		if (this.net != null) {
+			this.net.draw(b, this.bones, this.size, this.look.light, detail);
+		}
+	}
+
 	/** Wind-ups and blows: crouched and drawn back, then all of it at once. */
 	private void strikes(ActorView a, boolean winds, boolean strikes) {
 		float dt = this.dt;
@@ -451,7 +519,7 @@ final class Fogjaw extends Beast {
 		float leap = 0.0F;
 		float rear = 0.0F;
 		float side = 0.0F;
-		float gape = this.howls * 0.75F + this.angry * 0.12F + this.eats * (0.3F + 0.3F * sin(this.t * 9.0F)) + this.sag * 0.25F;
+		float gape = this.howls * 0.75F + this.angry * 0.12F + this.eats * (0.3F + 0.3F * sin(this.t * 9.0F)) + this.sag * 0.25F + this.tugs * (0.35F + 0.25F * sin(this.t * 11.0F));
 		float rate = 12.0F;
 
 		switch (this.act) {
@@ -515,15 +583,17 @@ final class Fogjaw extends Beast {
 		float sniff = this.does("sniff") ? 1.0F : 0.0F;
 		float still = 1.0F - this.swims;
 		b.child(CHEST, NECK, 0.0F, 0.03F, 0.3F);
-		b.yaw(NECK, turned * 0.35F + this.side * 24.0F - this.swims * sin(this.swim + 0.8F) * 5.0F);
+		float freed = this.elder ? 1.0F - this.bound : 0.0F;
+		turned *= 1.0F - this.tugs * 0.8F;
+		b.yaw(NECK, turned * 0.35F + this.tugs * (40.0F + 9.0F * sin(t * 9.0F)) + this.bound * 5.0F + this.side * 24.0F - this.swims * sin(this.swim + 0.8F) * 5.0F);
 		b.pitch(NECK, still * (-36.0F + sin(gait + 1.0F) * -9.0F * run + sin(gait * 2.0F) * 2.0F * walks) + this.stalks * 24.0F + this.crouch * 6.0F + this.leap * 14.0F - this.howls * 26.0F + this.sleeps * 34.0F + this.eats * 38.0F
-				+ this.rear * 12.0F + this.sag * 22.0F + sin(t * 1.2F) * 1.5F + this.sits * 20.0F);
+				+ this.rear * 12.0F + this.sag * 22.0F + sin(t * 1.2F) * 1.5F + this.sits * 20.0F + still * (this.bound * 11.0F - freed * 6.0F) - this.lame * 11.0F + this.tugs * 10.0F);
 		b.roll(NECK, shiver * 8.0F);
 		b.child(NECK, NECK + 1, 0.0F, 0.0F, 0.2F);
-		b.yaw(NECK + 1, turned * 0.35F + this.side * 20.0F);
+		b.yaw(NECK + 1, turned * 0.35F + this.tugs * 34.0F + this.side * 20.0F);
 		b.pitch(NECK + 1, still * 8.0F - this.howls * 24.0F + this.eats * 12.0F + this.sag * 10.0F);
 		b.child(NECK + 1, HEAD, 0.0F, 0.01F, 0.16F);
-		b.yaw(HEAD, turned * 0.3F + this.side * 12.0F + this.sag * sin(t * 6.0F) * 12.0F);
+		b.yaw(HEAD, turned * 0.3F + this.tugs * (20.0F + 12.0F * sin(t * 11.0F + 1.0F)) + this.side * 12.0F + this.sag * sin(t * 6.0F) * 12.0F);
 		b.pitch(HEAD, still * 25.0F + this.headUp - this.stalks * 18.0F - this.gape * 15.0F - this.howls * 10.0F - this.sleeps * 22.0F + this.eats * (4.0F + 9.0F * sin(t * 4.5F)) - this.leap * 6.0F + sniff * 5.0F * sin(t * 14.0F) + this.sits * 11.0F);
 		b.roll(HEAD, shiver * 22.0F + this.side * -16.0F + sin(t * 0.7F + this.own(7) * 6.0F) * 4.0F + this.sag * sin(t * 6.0F + 1.0F) * 10.0F);
 		b.scale(HEAD, 1.14F, 1.2F, 0.86F);
@@ -570,6 +640,15 @@ final class Fogjaw extends Beast {
 			float z = f.oz[i];
 			float lift = f.air[i];
 			float flat = 1.0F - lift * 0.75F;
+
+			if (i == 0 && this.tugs > 0.01F) {
+				// It pulls and kicks with the caught leg.
+				float kick = this.tugs * (0.5F + 0.5F * sin(this.t * 8.0F));
+				y += kick * 0.17F;
+				z += this.tugs * (0.05F + 0.11F * sin(this.t * 8.0F - 0.8F));
+				flat *= 1.0F - kick * 0.7F;
+			}
+
 			// Ankle a little over and behind the paddle.
 			float ax = x;
 			float ay = y + 0.05F + lift * 0.05F;

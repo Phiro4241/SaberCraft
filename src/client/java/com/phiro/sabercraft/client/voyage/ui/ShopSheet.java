@@ -274,8 +274,8 @@ final class ShopSheet extends Glass {
 		ink.push().pale(in).move((1.0F - in) * 5.0F, 0.0F);
 		boolean clothes = looks != null && looks[0].equals("outfit");
 		// (Clothes want to be seen from head to foot: beside the words where there is room.)
-		boolean beside = clothes && x1 - x0 > 210.0F;
-		float px1 = beside ? x0 + (x1 - x0) * 0.46F : x1;
+		boolean beside = clothes && x1 - x0 > 136.0F;
+		float px1 = beside ? x0 + (x1 - x0) * (x1 - x0 > 210.0F ? 0.46F : 0.43F) : x1;
 		float py1 = beside ? foot : y0 + Math.clamp((foot - y0) * (clothes ? 0.60F : 0.38F), 36.0F, clothes ? 190.0F : 110.0F);
 		ink.glass(x0, y0, px1, py1, 5.0F, Ink.tone(0x0B2C32, 0.85F), Ink.tone(0x041418, 0.9F));
 		ink.edge(x0, y0, px1, py1, 5.0F, Ink.tone(SALT, 0.28F));
@@ -308,13 +308,14 @@ final class ShopSheet extends Glass {
 		}
 
 		ink.layer();
-		float ax = beside ? px1 + 9.0F : x0;
+		float ax = beside ? px1 + (x1 - x0 > 210.0F ? 9.0F : 6.0F) : x0;
 		float ay = beside ? y0 : py1 + 5.0F;
 		float off = this.area("about", ax, ay, x1, foot - 1.0F);
 		float y = ay + 1.0F - off;
 		float wide = x1 - ax - 4.0F;
-		float size = tight || !beside && x1 - x0 < 190.0F ? SMALL : BODY;
-		y = ink.block(Words.of("ware." + id), ax, y, wide, Ink.tone(0xFFF0D6, 1.0F), BODY) + 2.0F;
+		float size = tight || x1 - x0 < (beside ? 210.0F : 190.0F) ? SMALL : BODY;
+		String name = Words.of("ware." + id);
+		y = ink.block(name, ax, y, wide, Ink.tone(0xFFF0D6, 1.0F), ink.width(name, BODY) > wide && !name.contains(" ") ? SMALL : BODY) + 2.0F;
 		y = ink.block(this.withKeys(Words.of("ware." + id + ".about")), ax, y, wide, Ink.tone(WORDS, 0.95F), size) + 3.0F;
 		String how = "shop.how." + Shops.use(id);
 

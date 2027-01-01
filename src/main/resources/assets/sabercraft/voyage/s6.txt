@@ -245,6 +245,7 @@ vesko: Da drüben liegt ein zweiter Pinsel. Wenn du es wiedergutmachen willst: D
 # --- b: Old Tooth --------------------------------------------------------------------------------------------------------------------------
 
 $s6.b.edge = Vor dem Bau stehen sechs Lampen im Kreis, alle aus. Damit hat der Jagdverein früher junge Nebelhunde angelockt. | Six lamps stand in a circle outside the den, all of them out. The hunting club used them to lure fogjaw pups.
+$s6.b.snare = Ein altes Fischernetz hängt an ihm. Das Seil schneidet ihm in den Hals, und ein Vorderbein steckt in den Maschen. | An old fishing net is hanging on him. The rope cuts into his neck, and one foreleg is caught in the meshes.
 $s6.b.nest = Im Bau liegen elf Laternen, alle blank geleckt. Er sammelt sie. Er mag Licht noch immer. | There are eleven lanterns in the den, all licked clean. He collects them. He still likes light.
 $s6.b.net = Das alte Netz um seinen Hals ist gerissen! Er bleibt verwirrt stehen. Es hat ihm all die Jahre wehgetan. | The old net round his neck has torn! He stops, confused. It's been hurting him all these years.
 $s6.b.calm = Jetzt greift er nur noch aus Angst an. Früher mochte er Licht. Vielleicht hilft es, die Klinge wegzustecken und die Lampe einzuschalten. | Now he's only attacking out of fear. He used to like light. Maybe it'd help to put the blade away and turn on the lamp.

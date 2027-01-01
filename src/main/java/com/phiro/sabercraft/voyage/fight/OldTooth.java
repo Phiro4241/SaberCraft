@@ -5,6 +5,8 @@ import java.util.List;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
+import org.jspecify.annotations.Nullable;
+
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Force;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -43,6 +45,10 @@ public class OldTooth extends Boss {
 	private Vec3 from = Vec3.ZERO;
 	private Vec3 to = Vec3.ZERO;
 	private boolean met;
+	/** When it last pulled at the net, and how long it still does. */
+	private int tugged = -60;
+	private int tugs;
+	private @Nullable Vec3 fell;
 
 	public OldTooth(VoyageSession s, Actor actor) {
 		super(s, actor, KIND);
@@ -76,13 +82,17 @@ public class OldTooth extends Boss {
 
 		if (phase == 2) {
 			this.actor.state |= FREE;
-			s.effect("dust", this.actor.pos(), 1.6);
 		}
 	}
 
 	@Override
 	protected List<Move> follows(VoyageSession s, Move move) {
 		return move == POUNCE && this.phase == 2 && s.random.nextInt(10) < 6 ? List.of(AGAIN) : List.of();
+	}
+
+	/** Where the net came off it, or null. */
+	public @Nullable Vec3 fell() {
+		return this.fell;
 	}
 
 	private boolean lit(VoyageSession s) {
@@ -105,6 +115,10 @@ public class OldTooth extends Boss {
 		Actor a = this.actor;
 
 		if (distance < 5.0 && this.pause > 8 && this.clock - this.sprung > 80 && this.springs(s)) {
+			return true;
+		}
+
+		if (this.phase == 1 && this.pulls(s, distance)) {
 			return true;
 		}
 
@@ -140,8 +154,31 @@ public class OldTooth extends Boss {
 
 		double floor = s.ways(a.place).floor(x, me.y, z, 4.0);
 		boolean near = distance < 5.0;
-		this.go(s, new Vec3(x, Double.isNaN(floor) ? me.y : floor, z), near ? this.kind.run() : this.pause < 10 ? 2.2 : 4.2, 0.8);
+		this.go(s, new Vec3(x, Double.isNaN(floor) ? me.y : floor, z), (near ? this.kind.run() : this.pause < 10 ? 2.2 : 4.2) * (this.phase == 1 ? 0.88 : 1.16), 0.8);
 		a.act(near || this.pause > 24 ? "" : "stalk");
+		return true;
+	}
+
+	/** As long as the net is on it, it stops now and then, snatches at the meshes and tugs at the caught leg: somebody may use that. */
+	private boolean pulls(VoyageSession s, double distance) {
+		Actor a = this.actor;
+
+		if (this.tugs > 0) {
+			this.tugs--;
+			a.stop();
+			a.act(this.tugs > 2 ? "tug" : "");
+			this.pause = Math.max(this.pause, 12);
+			return true;
+		}
+
+		if (distance < 5.5 || this.pause < 16 || this.clock - this.tugged < 150) {
+			return false;
+		}
+
+		this.tugged = this.clock + s.random.nextInt(70);
+		this.tugs = 34;
+		s.sound("voyage.rope_creak", a.eye(), 1.0F, 0.75F);
+		s.sound("voyage.jaw_yelp", a.eye(), 0.7F, 0.45F);
 		return true;
 	}
 
@@ -342,16 +379,28 @@ public class OldTooth extends Boss {
 		Actor a = this.actor;
 		this.body.held = false;
 
-		if (age == 10) {
-			a.act("shake");
+		if (age == 8) {
+			a.act("tug");
+			s.sound("voyage.rope_creak", a.eye(), 1.3F, 0.7F);
 			s.sound("voyage.jaw_growl", a.eye(), 1.8F, 0.6F);
-		} else if (age == 34) {
+		} else if (age == 22) {
+			a.act("shake");
+			s.sound("voyage.rope_creak", a.eye(), 1.4F, 0.9F);
+		} else if (age == 30) {
+			// It tears: what it has worn for years lies on the ground.
+			a.state |= FREE;
+			this.fell = a.pos();
+			s.sound("voyage.string_snap", a.eye(), 1.6F, 0.6F);
+			s.sound("voyage.rope_creak", a.eye(), 1.6F, 1.5F);
+			s.effect("dust", a.pos(), 1.6);
+			s.shake(0.5, 8);
+		} else if (age == 50) {
 			a.act("howl");
 			s.sound("voyage.jaw_growl", a.eye(), 2.0F, 0.42F);
 			s.shake(0.9, 20);
 		}
 
-		return age >= 60;
+		return age >= 76;
 	}
 
 	@Override

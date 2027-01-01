@@ -220,7 +220,7 @@ $ui.looks.blade = Klinge | Blade
 $ui.looks.hilt = Griff | Hilt
 $ui.looks.outfit = Kleidung | Clothes
 $ui.looks.paint = Speeder | Speeder
-$ui.looks.own = Eigene Kleidung | Your own clothes
+$ui.looks.own = Dein eigener Skin | Your own skin
 $ui.looks.more.hilt = {0} weitere kannst du an der Küste finden oder kaufen. | You can find or buy {0} more along the coast.
 $ui.looks.more.outfit = {0} weitere bekommst du bei Bexa auf dem Markt. | You can get {0} more from Bexa at the market.
 
