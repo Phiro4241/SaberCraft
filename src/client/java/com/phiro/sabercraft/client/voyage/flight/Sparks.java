@@ -19,7 +19,7 @@ final class Sparks {
 	private static final int MOST = 420;
 	/** No flash or cloud is wider than this part of its distance (each way from its middle). */
 	private static final float WIDEST = 0.42F;
-	private static final int[] PUFFS = {EffectsTiles.PUFF_A, EffectsTiles.PUFF_B, EffectsTiles.PUFF_C};
+	static final int[] PUFFS = {EffectsTiles.PUFF_A, EffectsTiles.PUFF_B, EffectsTiles.PUFF_C};
 
 	private enum Sort {
 		FLASH, FIRE, SMOKE, SPARK, CHIP, RING
@@ -243,7 +243,7 @@ final class Sparks {
 		b.layer(Layer.SOLID).worldLight().white().fit(InteriorAtlas.WHITE);
 	}
 
-	static void board(MeshBuilder b, float x, float y, float z, float r, float turn, Vector3f right, Vector3f up, Vector3f to) {
+	public static void board(MeshBuilder b, float x, float y, float z, float r, float turn, Vector3f right, Vector3f up, Vector3f to) {
 		float c = (float) Math.cos(Math.toRadians(turn)) * r;
 		float s = (float) Math.sin(Math.toRadians(turn)) * r;
 		Vector3f u = new Vector3f(right).mul(c).add(new Vector3f(up).mul(s));
@@ -252,12 +252,12 @@ final class Sparks {
 		b.quad(new Vector3f(p).sub(u).add(v), new Vector3f(p).add(u).add(v), new Vector3f(p).add(u).sub(v), new Vector3f(p).sub(u).sub(v), 0.0F, 0.0F, 1.0F, 1.0F, new Vector3f(to).negate());
 	}
 
-	static int shade(int colour, float k) {
+	public static int shade(int colour, float k) {
 		k = Math.max(0.0F, Math.min(1.0F, k));
 		return Math.round((colour >> 16 & 255) * k) << 16 | Math.round((colour >> 8 & 255) * k) << 8 | Math.round((colour & 255) * k);
 	}
 
-	static int mix(int a, int b, float t) {
+	public static int mix(int a, int b, float t) {
 		return Math.round((a >> 16 & 255) * (1 - t) + (b >> 16 & 255) * t) << 16 | Math.round((a >> 8 & 255) * (1 - t) + (b >> 8 & 255) * t) << 8 | Math.round((a & 255) * (1 - t) + (b & 255) * t);
 	}
 }

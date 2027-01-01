@@ -50,10 +50,10 @@ final class SceneFilm {
 					new Shot(0, 36, v(48.2, H + 1.95, -9.6), v(47.6, H + 1.8, -10.3), v(44.6, H + 1.3, -12.6), v(44.6, H + 1.25, -12.5)),
 					// Low in the room: he steps in and comes up to the player.
 					new Shot(36, 76, v(50.4, H + 0.95, -12.2), v(49.9, H + 1.05, -11.6), v(45.2, H + 1.55, -12.6), v(47.1, H + 1.6, -9.6)),
-					// From the side of the room: he stands before the player, the door shuts behind him, the bolt goes home.
-					new Shot(76, 104, v(49.9, H + 1.7, -10.9), v(49.7, H + 1.65, -10.3), v(45.6, H + 1.4, -11.6), v(45.9, H + 1.35, -11.1)),
-					// Over his right shoulder onto the player (a cut back to the player's eyes as the talk begins).
-					new Shot(104, 130, v(46.0, H + 1.9, -9.85), v(46.2, H + 1.85, -9.7), v(48.6, H + 1.5, -7.6), v(48.6, H + 1.55, -7.6))),
+					// Beside the player, his face in the picture: he comes to a stop, behind him the door shuts and the bolt goes home.
+					new Shot(76, 104, v(49.35, H + 1.60, -9.35), v(49.05, H + 1.62, -9.15), v(46.6, H + 1.52, -10.5), v(46.7, H + 1.56, -10.2)),
+					// From behind him onto the player, both in the picture (a cut back to the player's eyes as the talk begins).
+					new Shot(104, 130, v(45.1, H + 2.0, -9.9), v(45.3, H + 1.95, -9.6), v(48.3, H + 1.42, -7.9), v(48.4, H + 1.45, -7.8))),
 			"service", List.of(
 					// Outside, on the walkway: the troopers come running to the door the player bolted.
 					new Shot(0, 54, v(50.8, R + 1.6, 21.8), v(50.3, R + 1.7, 21.0), v(48.9, R + 1.3, 16.2), v(49.0, R + 1.2, 14.6)),

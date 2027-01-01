@@ -23,6 +23,8 @@ import com.phiro.sabercraft.client.interior.ArrivalFilm;
 import com.phiro.sabercraft.client.planet.OsmaraSky;
 import com.phiro.sabercraft.client.story.FilmCamera;
 import com.phiro.sabercraft.client.story.StoryKeys;
+import com.phiro.sabercraft.client.voyage.ui.GameInk;
+import com.phiro.sabercraft.client.voyage.ui.HudArt;
 import com.phiro.sabercraft.voyage.Film;
 import com.phiro.sabercraft.voyage.Films;
 import com.phiro.sabercraft.voyage.Point;
@@ -590,22 +592,36 @@ public final class FilmPlayer {
 		}
 
 		private void words(GuiGraphicsExtractor graphics, int bar, Film.Line line, float in) {
-			int alpha = Math.max(4, Math.round(in * 255.0F));
-			boolean scene = line.voice() == Script.Voice.SCENE;
-			Component name = line.speaker().isEmpty() ? Component.empty() : VoyageHud.name(line.speaker());
-			List<FormattedCharSequence> rows = this.font.split(VoyageClient.text(line.key()), Math.max(120, Math.min(420, this.width - 60)));
-			int count = Math.min(3, rows.size());
-			int high = (line.speaker().isEmpty() ? 0 : 11) + 10 * count;
-			int y = Math.min(this.height - bar + Math.max(2, (bar - high) / 2), this.height - 4 - high);
+			boolean told = line.speaker().isEmpty();
+			subtitle(graphics, this.font, this.width, this.height, bar, told ? null : VoyageHud.name(line.speaker()), told ? 0 : VoyageHud.colour(line.speaker(), line.voice() == Script.Voice.RADIO),
+					VoyageClient.text(line.key()), line.voice() == Script.Voice.SCENE ? 0xB0B8C4 : 0xECEFF4, in);
+		}
+	}
 
-			if (!line.speaker().isEmpty()) {
-				graphics.centeredText(this.font, name, this.width / 2, y, alpha << 24 | VoyageHud.colour(line.speaker(), line.voice() == Script.Voice.RADIO));
-				y += 11;
-			}
+	/** What is said in a film, in the lower bar (both chapters' films): who says it, up to three rows. */
+	public static void subtitle(GuiGraphicsExtractor graphics, net.minecraft.client.gui.Font font, int width, int height, int bar, @Nullable Component name, int colour, Component words, int tint, float in) {
+		int alpha = Math.max(4, Math.round(in * 255.0F));
+		List<FormattedCharSequence> rows = font.split(words, Math.max(120, Math.min(420, width - 60)));
+		int count = Math.min(3, rows.size());
+		int high = (name == null ? 0 : 11) + 10 * count;
+		int y = Math.min(height - bar + Math.max(2, (bar - high) / 2), height - 4 - high);
 
-			for (int i = 0; i < count; i++) {
-				graphics.centeredText(this.font, rows.get(i), this.width / 2, y + i * 10, alpha << 24 | (scene ? 0xB0B8C4 : 0xECEFF4));
-			}
+		if (name != null) {
+			graphics.centeredText(font, name, width / 2, y, alpha << 24 | colour);
+			y += 11;
+		}
+
+		for (int i = 0; i < count; i++) {
+			graphics.centeredText(font, rows.get(i), width / 2, y + i * 10, alpha << 24 | tint);
+		}
+	}
+
+	/** Large words over a film's picture, with smaller ones under them (both chapters' films). */
+	public static void title(GuiGraphicsExtractor graphics, String title, String under, float in) {
+		if (in > 0.02F) {
+			GameInk ink = new GameInk(graphics);
+			HudArt.title(ink, title, under, in, VoyageClient.age() / 20.0F);
+			ink.layer();
 		}
 	}
 

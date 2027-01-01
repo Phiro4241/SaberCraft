@@ -133,11 +133,13 @@ def _():
 
 
 def high(upper, seed):
+    # (Broad ribs with soft sides: narrow lines run into waves where one sees a hall's wall from far away.)
     img = plate((146, 152, 163), seed)
-    for x in range(0, 64, 16):
-        rect(img, x, 0, x + 2, 64, factor=0.52)
-        line_v(img, x + 2, 1.28)
-        line_v(img, x + 15, 0.8)
+    for x in range(0, 64, 32):
+        for i, k in enumerate((0.84, 0.70, 0.60, 0.58, 0.60, 0.70, 0.86, 1.08, 1.16, 1.12, 1.06)):
+            line_v(img, x + i, k)
+        line_v(img, x + 30, 0.95)
+        line_v(img, x + 31, 0.90)
     if upper:
         joint_h(img, 0, deep=0.4)
         rect(img, 0, 4, 64, 7, factor=0.8)
@@ -304,10 +306,10 @@ def _():
     rect(img, 6, 6, 58, 58, (62, 66, 75))
     img = grain(img, 8942, 0.02)
     inset(img, 6, 6, 58, 58, 1.35, 0.45)
-    for x in range(12, 56, 8):
-        rect(img, x, 8, x + 3, 56, (104, 110, 121))
-        line_v(img, x, 1.2, 8, 56)
-        line_v(img, x + 3, 0.5, 8, 56)
+    for x in range(11, 54, 16):
+        rect(img, x, 8, x + 9, 56, (88, 94, 104))
+        for i, k in enumerate((0.82, 1.06, 1.14, 1.10, 1.05, 1.0, 0.96, 0.90, 0.78)):
+            line_v(img, x + i, k, 8, 56)
     return img
 
 

@@ -306,13 +306,13 @@ final class DestroyerFittings {
 		float gx0 = CX - 8.5F;
 		float gx1 = CX + 9.5F;
 		float front = z0 + 0.5F;
-		b.tile(ImperiumTiles.FRAME_LIGHT, 1.5F);
+		b.tile(ImperiumTiles.CEILING_PLAIN, 2.25F).colour(0xFFC8CCD4);
 
 		for (float gx = gx0; gx < gx1 - 0.1F; gx += 2.25F) {
 			b.box(gx + 0.06F, H + 0.5F, z0 + 0.1F, gx + 2.19F, H + 10.0F, front + 0.1F, MeshBuilder.EAST | MeshBuilder.WEST | MeshBuilder.SOUTH | MeshBuilder.UP);
 		}
 
-		b.tile(InteriorAtlas.IMP_HAZARD, 1.0F);
+		b.white().tile(InteriorAtlas.IMP_HAZARD, 1.0F);
 		b.box(gx0 - 0.2F, H, z0 + 0.1F, gx1 + 0.2F, H + 0.5F, front + 0.2F, MeshBuilder.ALL & ~MeshBuilder.DOWN & ~MeshBuilder.NORTH);
 		b.box(gx0 - 0.2F, H + 10.0F, z0 + 0.1F, gx1 + 0.2F, H + 10.6F, front + 0.25F, MeshBuilder.ALL & ~MeshBuilder.NORTH);
 		b.tile(ImperiumTiles.FRAME, 1.0F);

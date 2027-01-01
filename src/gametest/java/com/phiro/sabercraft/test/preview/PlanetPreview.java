@@ -129,6 +129,7 @@ public final class PlanetPreview {
 
 			switch (args[i]) {
 				case "--ship" -> code |= ShipPreview.run(args[++i], args[++i], args[++i], width, height, atlas);
+				case "--escape" -> code |= FilmPreview.run(args[++i], args[++i], args[++i], width, height, atlas);
 				case "--hour" -> hour = Double.parseDouble(args[++i]);
 				case "--tide" -> tide = Double.parseDouble(args[++i]);
 				case "--radius" -> radius = Integer.parseInt(args[++i]);
