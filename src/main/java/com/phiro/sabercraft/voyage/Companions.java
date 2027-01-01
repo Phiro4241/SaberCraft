@@ -273,7 +273,7 @@ public final class Companions implements Feature {
 		for (Vec3 step : of(s).steps) {
 			double off = step.distanceTo(s.pos());
 
-			if (off > 4.0 && off < 15.0 && !Battle.watched(s, step)) {
+			if (off > 4.0 && off < 15.0 && !Battle.pictured(s, step)) {
 				// (Where the player jumped or climbed there is nothing to stand on.)
 				double floor = s.ways(s.place()).floor(step.x, step.y, step.z, 0.6);
 				found = Double.isNaN(floor) ? found : new Vec3(step.x, floor, step.z);
@@ -285,12 +285,13 @@ public final class Companions implements Feature {
 
 	/**
 	 * Only for {@link Mate}: it cannot keep up. Unseen it is nearer all at once, where the player has
-	 * walked. {@code must}: also when the player happens to look (then as far behind as can be).
+	 * walked. {@code must}: where that is nowhere, right behind the player. Never while the player can see
+	 * them go or come: then they wait for the next moment, and the picture has nothing to hide.
 	 */
 	public static boolean catchUp(VoyageSession s, Mate mate, boolean must) {
 		Actor a = mate.actor;
 
-		if (!must && Battle.watched(s, a.pos()) && a.distance(s.pos()) < 40.0) {
+		if (Battle.pictured(s, a.pos())) {
 			return false;
 		}
 
@@ -298,7 +299,7 @@ public final class Companions implements Feature {
 
 		if (found == null && must) {
 			Where behind = behind(s, mate.place);
-			found = behind.at().distanceToSqr(s.pos()) > 1.0 ? behind.at() : null;
+			found = behind.at().distanceToSqr(s.pos()) > 1.0 && !Battle.pictured(s, behind.at()) ? behind.at() : null;
 		}
 
 		if (found == null) {

@@ -85,6 +85,8 @@ import com.phiro.sabercraft.voyage.Where;
  * run set x; give 20                   commands of the script
  * hour 19.5 / tide 0.8 / weather 1     the hour, the fog, the weather at once
  * monkey 8 [seed]                      somebody plays who listens to nobody: walks, jumps, strikes, answers anything, skips, for so many seconds
+ * leaps 20 [seed] [plain|still]        runs about (still: on the spot) and leaps again and again: jump, jump once more in the air, land, at once again (plain: only jumps)
+ * dark? on | off | none                looks at the light of every picture;  none: fails if one was suddenly dark ({@link BlackWatch})
  * key space 5 / attack / click         a key held for some ticks; the attack key; the use key;  twice right|left [2]: a double click, with so many ticks between
  * smash s6.probe 12 cond               strikes at that thing, wherever it goes, at most so often, until the condition holds
  * cast key look x y z [yaw act held pose]     somebody at a point of the map (- for nothing);  walkto key x y z [blocks a second]
@@ -716,7 +718,7 @@ public final class VoyagePlay {
 					throw new AssertionError("the goal is " + told);
 				}
 			}
-			case "reel" -> this.reel(first, (int) number(words, 2, 40));
+			case "reel" -> this.reel(first, (int) number(words, 2, 40), (int) number(words, 3, 0));
 			// dark m8.fell 10 20 12: into black with these words, there, and out (ticks).
 			case "dark" -> this.server(s -> s.fade((int) number(words, 2, 10), (int) number(words, 3, 20), (int) number(words, 4, 12), first));
 			// cards read: they stay as for a player; cards hasty: they go by themselves at once (as at the beginning).
@@ -892,6 +894,22 @@ public final class VoyagePlay {
 				this.host = this.reopen.get();
 				this.loaded();
 				VoyageJumps.fresh();
+			}
+			case "pain" -> this.pain((int) (number(words, 1, 60.0) * 20.0), words.length > 2 ? words[2] : "");
+			case "leaps" -> this.leaps((int) (number(words, 1, 20.0) * 20.0), (long) number(words, 2, 1.0), words.length > 3 ? words[3] : "");
+			case "dark?" -> {
+				if (first.equals("none")) {
+					this.context.waitTicks(2);
+					SaberCraft.LOGGER.info("PLAY dark? {}", BlackWatch.told());
+					List<String> dark = BlackWatch.found();
+					BlackWatch.watch(false);
+
+					if (!dark.isEmpty()) {
+						throw new AssertionError(dark.size() + " times suddenly dark: " + dark.getFirst());
+					}
+				} else {
+					this.context.runOnClient(client -> BlackWatch.watch(first.equals("on")));
+				}
 			}
 			case "monkey" -> this.monkey((int) (number(words, 1, 8.0) * 20.0), (long) number(words, 2, 1.0));
 			case "die" -> {
@@ -3126,8 +3144,8 @@ public final class VoyagePlay {
 	}
 
 	/** Pictures of the running film, as many as a contact sheet needs; the ticks of the film in their names. */
-	private void reel(String name, int every) {
-		int next = 0;
+	private void reel(String name, int every, int from) {
+		int next = from;
 
 		for (int i = 0; i < 100 && !this.context.computeOnClient(client -> FilmPlayer.running()); i++) {
 			this.context.waitTick();
@@ -3137,7 +3155,7 @@ public final class VoyagePlay {
 			int age = this.context.computeOnClient(client -> FilmPlayer.ageForTest());
 
 			// (Another film right after the first begins anew.)
-			if (age >= next || age < next - every) {
+			if (age >= next || age < next - every && age >= from) {
 				next = age - age % every + every;
 				this.picture(name + "_" + String.format(java.util.Locale.ROOT, "%04d", age));
 			}
@@ -3183,6 +3201,117 @@ public final class VoyagePlay {
 	 * Plays like somebody who listens to nobody. What it leaves behind is what a mission has to cope
 	 * with; whatever the script says after it has to work all the same.
 	 */
+	/** The jump key, once more in the air, and again as soon as the feet are on the ground: as one goes who likes to leap. */
+	private void leaps(int ticks, long seed, String how) {
+		java.util.Random random = new java.util.Random(seed);
+		int done = 0;
+		int left = ticks;
+		float[] yaw = {this.context.computeOnClient(client -> client.player.getYRot())};
+		Vec3 was = this.context.computeOnClient(client -> client.player.position());
+
+		if (!how.equals("still")) {
+			this.hold("w", true);
+			this.hold("ctrl", true);
+		}
+
+		while (left > 0) {
+			if (!how.equals("still")) {
+				// (Where there is most room, as somebody would who looks where they go; now and then anywhere.)
+				float[] to = this.context.computeOnClient(client -> {
+					float best = yaw[0];
+					double most = -1.0;
+
+					for (int i = 0; i < 16; i++) {
+						float one = yaw[0] + (i % 2 == 0 ? 1 : -1) * (i / 2) * 24.0F;
+						Vec3 eye = client.player.getEyePosition();
+						Vec3 end = eye.add(Vec3.directionFromRotation(4.0F, one).scale(14.0));
+						double far = client.level.clip(new net.minecraft.world.level.ClipContext(eye, end, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.ANY, client.player)).getLocation().distanceTo(eye) - i * 0.25;
+
+						if (far > most) {
+							most = far;
+							best = one;
+						}
+					}
+
+					return new float[] {best};
+				});
+				yaw[0] = to[0] + (random.nextFloat() - 0.5F) * 30.0F;
+				float pitch = random.nextFloat() * 36.0F - 18.0F;
+				this.context.runOnClient(client -> {
+					client.player.setYRot(yaw[0]);
+					client.player.setXRot(pitch);
+				});
+			}
+
+			this.hold("space", true);
+			this.context.waitTicks(2);
+			this.hold("space", false);
+			this.context.waitTicks(2);
+			left -= 4;
+
+			if (!how.equals("plain")) {
+				this.hold("space", true);
+				this.context.waitTicks(2);
+				this.hold("space", false);
+				left -= 2;
+			}
+
+			done++;
+
+			for (int i = 0; i < 40 && !this.<Boolean>onClient(client -> client.player.onGround() || client.player.isInWater()); i++) {
+				if (how.equals("click") && random.nextInt(3) > 0) {
+					// (Both buttons, as fast as a hand can, in the air as well.)
+					this.context.getInput().pressMouse(random.nextInt(4) == 0 ? GLFW.GLFW_MOUSE_BUTTON_RIGHT : GLFW.GLFW_MOUSE_BUTTON_LEFT);
+				}
+
+				this.context.waitTick();
+				left--;
+			}
+		}
+
+		this.command("release");
+		Vec3 is = this.context.computeOnClient(client -> client.player.position());
+		SaberCraft.LOGGER.info("PLAY leaps: {} of them, {} leaps counted by the server so far, from {} to {}", done, this.<Integer>compute(s -> com.phiro.sabercraft.voyage.fight.FightData.of(s).tally.getOrDefault("leap", 0)), was, is);
+	}
+
+	/** Stands there, lets itself be hit for so long and writes down what each blow really takes; well again after every one. {@code guard}: with the blade held up. */
+	private void pain(int ticks, String guard) {
+		java.util.Map<String, List<Float>> taken = new java.util.TreeMap<>();
+		java.util.Map<String, Integer> counted = new java.util.HashMap<>(this.<java.util.Map<String, Integer>>compute(s -> new java.util.HashMap<>(com.phiro.sabercraft.voyage.fight.FightData.of(s).tally)));
+		float[] before = {this.<Float>compute(s -> com.phiro.sabercraft.voyage.fight.FightData.of(s).damage)};
+
+		if (guard.equals("guard")) {
+			this.command("hold guard");
+		}
+
+		for (int i = 0; i < ticks; i++) {
+			this.server(s -> {
+				var d = com.phiro.sabercraft.voyage.fight.FightData.of(s);
+
+				if (d.damage > before[0] + 0.01F) {
+					String by = d.tally.entrySet().stream().filter(one -> (one.getKey().startsWith("hurt.") || one.getKey().equals("broken")) && one.getValue() > counted.getOrDefault(one.getKey(), 0)).map(java.util.Map.Entry::getKey).sorted().reduce((x, y) -> x + "+" + y).orElse("?");
+					taken.computeIfAbsent(by, k -> new ArrayList<>()).add(d.damage - before[0]);
+					s.player().setHealth(s.player().getMaxHealth());
+					before[0] = d.damage;
+				}
+
+				counted.clear();
+				counted.putAll(d.tally);
+			});
+			this.context.waitTick();
+		}
+
+		this.server(s -> {
+			StringBuilder told = new StringBuilder();
+			taken.forEach((by, list) -> told.append(String.format(Locale.ROOT, " | %s %dx %.2f..%.2f", by, list.size(), list.stream().min(Float::compare).orElse(0.0F), list.stream().max(Float::compare).orElse(0.0F))));
+			SaberCraft.LOGGER.info("PLAY pain on {} of {} health, armour {}:{}", s.difficulty(), s.player().getMaxHealth(), s.player().getArmorValue(), told);
+		});
+	}
+
+	private <T> T onClient(java.util.function.Function<Minecraft, T> what) {
+		return this.context.computeOnClient(what::apply);
+	}
+
 	private void monkey(int ticks, long seed) {
 		java.util.Random random = new java.util.Random(seed);
 		String[] keys = {"w", "a", "s", "d", "shift", "ctrl"};
@@ -3668,6 +3797,12 @@ public final class VoyagePlay {
 		if (cond.startsWith("there:") || cond.startsWith("!there:")) {
 			String whom = cond.substring(cond.indexOf(':') + 1);
 			return this.compute(s -> who(s, whom) != null && !who(s, whom).hidden) == cond.startsWith("there:");
+		}
+
+		// near:648.5/140/30.4/1.2: the player stands there, so many blocks off at most.
+		if (cond.startsWith("near:")) {
+			String[] parts = cond.substring(5).split("/");
+			return this.compute(s -> s.pos().distanceTo(new Vec3(Double.parseDouble(parts[0]), Double.parseDouble(parts[1]), Double.parseDouble(parts[2]))) <= Double.parseDouble(parts[3]));
 		}
 
 		if (cond.startsWith("up:")) {

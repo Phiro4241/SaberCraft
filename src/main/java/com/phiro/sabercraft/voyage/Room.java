@@ -15,6 +15,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.voyage.fight.Battle;
 import com.phiro.sabercraft.voyage.quest.Sit;
 import com.phiro.sabercraft.voyage.vehicle.Craft;
 
@@ -170,6 +171,8 @@ public final class Room {
 			if (before != null && this.leapt(a, before)) {
 				this.comes(a, before);
 			}
+
+			a.put = false;
 
 			// (Whoever is just sitting down is not there yet.)
 			boolean walks = a.walking() || a.quest.isEmpty() && a.between;
@@ -335,6 +338,12 @@ public final class Room {
 
 		if (!body(a) || a.pose == Actor.Pose.RIDE || a.track() != null || a.side == Actor.Side.ENEMY || this.unseen() || flies(a)) {
 			return false;
+		}
+
+		if (a.brain != null) {
+			// (Whoever keeps up with a player who leaps is fast, and one who falls faster still: nobody put them there. And
+			// a companion who comes after does so behind the player's back, which is nothing the picture has to go black for.)
+			return a.put && s.film == null && !this.borne(a) && (Battle.pictured(s, before.at) || Battle.pictured(s, a.pos())) && s.ways(a.place).loaded(before.at.x, before.at.z) && s.ways(a.place).loaded(a.x, a.z);
 		}
 
 		if (s.film != null && before.at.distanceTo(a.pos()) > 2.6 || this.borne(a)) {

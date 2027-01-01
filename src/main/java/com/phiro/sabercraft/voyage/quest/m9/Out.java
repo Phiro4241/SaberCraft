@@ -84,7 +84,7 @@ public final class Out {
 			s.show("dusk.anchor." + n + ".cut", true);
 		}
 
-		s.show("dusk.core.gone", true);
+		Shaft.open(s);
 		s.show("dusk.sealed", false);
 		Dusk.alarm(s);
 		s.sound("voyage.alarm_loop");
@@ -136,6 +136,10 @@ public final class Out {
 
 		if (--run.left <= 0) {
 			s.fail("fail.m9.late");
+			return;
+		}
+
+		if (Shaft.fell(s)) {
 			return;
 		}
 

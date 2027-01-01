@@ -74,6 +74,9 @@ final class Motion {
 	double laidZ;
 	float laidYaw;
 	int laidSide;
+	/** How long what was taken up is still on its way into the hand (seconds). */
+	private static final float TAKES = 0.35F;
+	private float taking;
 	/** How far ahead of them the hand comes down on what stands there ({@link #table}). */
 	float tableZ = 0.46F;
 	private float tableR = Float.NaN;
@@ -340,6 +343,62 @@ final class Motion {
 		}
 
 		this.rig.solve(shown, this.b);
+		this.taken();
+	}
+
+	/** Just taken up: for a moment the thing is still on its way from where it lay into the hand. */
+	private void taken() {
+		if (this.taking <= 0.0F) {
+			return;
+		}
+
+		this.taking -= this.dt;
+		Things.Thing one = this.laidSide < 0 ? this.right : this.left;
+
+		if (one == null || this.taking <= 0.0F) {
+			this.taking = 0.0F;
+			return;
+		}
+
+		float k = smooth(this.taking / TAKES);
+		float[] from = this.laidAt(one.model(this.laidSide).lowest());
+		float[] m = this.rig.m;
+		int o = (this.laidSide < 0 ? Rig.ITEM_R : Rig.ITEM_L) * Rig.N;
+
+		for (int i = 0; i < Rig.N; i++) {
+			m[o + i] += (from[i] - m[o + i]) * k;
+		}
+
+		// (Its three axes, upright to each other again.)
+		for (int i = 0; i < 3; i++) {
+			int p = o + i * 3;
+
+			for (int j = 0; j < i; j++) {
+				int q = o + j * 3;
+				float dot = m[p] * m[q] + m[p + 1] * m[q + 1] + m[p + 2] * m[q + 2];
+				m[p] -= dot * m[q];
+				m[p + 1] -= dot * m[q + 1];
+				m[p + 2] -= dot * m[q + 2];
+			}
+
+			float length = Math.max(1.0E-4F, Mth.sqrt(m[p] * m[p] + m[p + 1] * m[p + 1] + m[p + 2] * m[p + 2]));
+			m[p] /= length;
+			m[p + 1] /= length;
+			m[p + 2] /= length;
+		}
+	}
+
+	/** Where what they put down is, as a bone of theirs: upright, turned as it was put down; {@code lowest}: how far its model goes down. */
+	float[] laidAt(float lowest) {
+		float scale = this.a.def.scale();
+		double yaw = this.a.yaw * Mth.DEG_TO_RAD;
+		double dx = this.laidX - this.a.x;
+		double dz = this.laidZ - this.a.z;
+		float turn = (this.a.yaw - this.laidYaw) * Mth.DEG_TO_RAD;
+		float c = Mth.cos(turn);
+		float n = Mth.sin(turn);
+		return new float[] {c, 0.0F, -n, 0.0F, 1.0F, 0.0F, n, 0.0F, c, (float) ((dx * Math.cos(yaw) + dz * Math.sin(yaw)) / scale), (float) ((this.laidY - this.a.y) / scale) - lowest,
+				(float) ((-dx * Math.sin(yaw) + dz * Math.cos(yaw)) / scale)};
 	}
 
 	/** What is in the hands now: as told, but for a gesture that takes something up, puts it down or puts it away. */
@@ -373,7 +432,11 @@ final class Motion {
 			}
 		}
 
-		// What lies there is taken up again, or left behind.
+		// What lies there is taken up again (and goes into the hand from where it was), or left behind.
+		if (this.laid != null && has && (this.right == this.laid || this.left == this.laid) && Math.hypot(this.laidX - this.a.x, this.laidZ - this.a.z) <= 1.5) {
+			this.taking = TAKES;
+		}
+
 		if (this.laid != null && (has && (this.right == this.laid || this.left == this.laid) || Math.hypot(this.laidX - this.a.x, this.laidZ - this.a.z) > 1.5)) {
 			this.laid = null;
 		}
@@ -381,7 +444,8 @@ final class Motion {
 
 	/** Puts it down where the hand comes down on what stands there; without anything there it is in a pocket. */
 	private void lay(Things.Thing one, int side) {
-		float top = this.table(side);
+		float[] lies = Shows.lies(this.act);
+		float top = lies != null ? lies[1] : this.table(side);
 
 		if (Float.isNaN(top)) {
 			return;
@@ -389,8 +453,8 @@ final class Motion {
 
 		float scale = this.a.def.scale();
 		double yaw = this.a.yaw * Mth.DEG_TO_RAD;
-		double x = side * 0.15 * scale;
-		double z = this.tableZ * scale;
+		double x = (lies != null ? lies[0] : side * 0.15) * scale;
+		double z = (lies != null ? lies[2] : this.tableZ) * scale;
 		this.laid = one;
 		this.laidSide = side;
 		this.laidX = this.a.x + Math.cos(yaw) * x - Math.sin(yaw) * z;

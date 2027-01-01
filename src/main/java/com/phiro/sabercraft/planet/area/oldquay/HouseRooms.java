@@ -499,7 +499,7 @@ final class HouseRooms {
 		this.put("shelf_jars", 305.5, y + 1.0, 353.5, 0, 4);
 		this.put("shelf_tools", 308.5, y + 1.0, 358.5, 90, 0);
 		this.put("boat_row", 303.2, y - 0.35, 364.4, 80, 3);
-		this.put("barrel_lying", 300.2, y - 0.5, 355.6, 30, 0);
+		this.put("barrel_lying", 300.2, y - 0.88, 355.6, 30, 0);
 		this.put("toy_boat", 297.4, y - 0.12, 355.4, 20, 0);
 		this.put("toy_boat", 299.0, y - 0.12, 358.4, 100, 3);
 		this.put("toy_boat", 295.4, y - 0.12, 356.0, 190, 6);

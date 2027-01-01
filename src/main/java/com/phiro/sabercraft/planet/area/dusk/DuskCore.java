@@ -109,11 +109,10 @@ final class DuskCore {
 			}
 		}
 
-		// The eye: glass in the ceiling, and in the floor of the room above.
+		// The eye in the ceiling: a shaft up to the hatch in the floor of the room above (see DuskShaft).
 		Plan eye = Plan.circle(X, Z, 3.0);
 		Soft.fill(c, eye.grow(1.2), 153, 157, OsmaraBlocks.IMP_PANEL_DARK);
 		Soft.fill(c, eye, 153, 156, Blocks.AIR);
-		Soft.fill(c, eye, 157, 157, Blocks.GLASS);
 	}
 
 	/** Windows from the upper corridor into the hall; doors into it. */
@@ -209,6 +208,13 @@ final class DuskCore {
 		Plan shell = room.grow(1.5);
 		// The deck round it, open to the wind.
 		Soft.ring(c, X, Z, 13.0, 20.4, 0.0, 360.0, DECK - 1, DECK - 1, (x, y, z) -> {
+			// (Where the shuttle stands: a pad of plates with its painted ring, no gratings.)
+			double pad = Math.hypot(x + 0.5 - 657.9, z + 0.5 - 52.2);
+
+			if (pad < 6.0) {
+				return (pad < 4.3 ? OsmaraBlocks.DECK_PLATE : pad < 5.2 ? OsmaraBlocks.IMP_HAZARD : OsmaraBlocks.FORT_CONCRETE).state();
+			}
+
 			double a = Soft.angle(X, Z, x + 0.5, z + 0.5) % 30.0;
 			return (Math.abs(a - 15.0) < 2.6 ? OsmaraBlocks.GRATING : OsmaraBlocks.FORT_CONCRETE).state();
 		});
@@ -219,7 +225,7 @@ final class DuskCore {
 		Soft.fill(c, room, TOP, 163, Blocks.AIR);
 		Soft.fill(c, room, TOP - 1, TOP - 1, (x, y, z) -> {
 			double r = Math.hypot(x + 0.5 - X, z + 0.5 - Z);
-			return r < 3.0 ? Blocks.GLASS.defaultBlockState() : r < 4.2 ? OsmaraBlocks.IMP_PANEL.state() : r > 7.4 && r < 8.4 || r > 10.7 ? OsmaraBlocks.WARD_TILE.state()
+			return r < 4.2 ? OsmaraBlocks.IMP_PANEL.state() : r > 7.4 && r < 8.4 || r > 10.7 ? OsmaraBlocks.WARD_TILE.state()
 					: (r < 7.5 ? Blocks.SMOOTH_QUARTZ : Blocks.CONCRETE.white()).defaultBlockState();
 		});
 		Soft.ring(c, X, Z, 12.0, 13.5, 0.0, 360.0, TOP + 1, TOP + 4, (x, y, z) -> {
@@ -227,7 +233,7 @@ final class DuskCore {
 			double a = (Soft.angle(X, Z, x + 0.5, z + 0.5) + 7.5) % 30.0;
 			return a < 3.4 ? null : r < 12.6 ? Blocks.GLASS.defaultBlockState() : Blocks.AIR.defaultBlockState();
 		});
-		// (The eye goes through both floors: from up here one looks down into the hall.)
+		// (The eye goes through both floors.)
 		Soft.fill(c, Plan.circle(X, Z, 3.0), 154, TOP - 2, Blocks.AIR);
 		Soft.roof(c, Plan.circle(X, Z, 14.6), 164, Soft.shoulder(4.0, 9.0, 0.0), Soft.white(163, 40));
 		Soft.cove(c, room, 164, 2.0, 4.0);

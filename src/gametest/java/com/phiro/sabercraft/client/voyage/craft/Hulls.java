@@ -55,7 +55,7 @@ public final class Hulls {
 			all.put("skiff." + i, b -> Boats.skiff(b, kind, 0.0F, false, 2, 0.0F));
 		}
 
-		all.put("shuttle", b -> Fighters.shuttle(b, 0.0F, 1.0F, 0.0F, 2, 0.0F));
+		all.put("shuttle", b -> Shuttle.draw(b, 0.0F, 1.0F, 1.0F, 0.0F, 2, 0.0F));
 		all.put("xwing", b -> Fighters.xwing(b, 0xB8402E, 0.0F, 1.0F, 0.0F, 2, 0.0F, false));
 		all.put("tie", b -> Ties.fighter(b, 0, 0.0F, 2, 0.0F));
 		all.put("petrel", b -> {

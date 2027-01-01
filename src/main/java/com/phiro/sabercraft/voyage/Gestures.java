@@ -16,7 +16,7 @@ import org.jspecify.annotations.Nullable;
  * {@code F=place} the free hand (or the one with the thing) is there, {@code O=} the other one, {@code B=} both;
  * {@code place+x/y/z} so far from there, {@code ~axis,size,times} moving to and fro so often a second ({@code c}: in a circle);
  * {@code o}: how far the fingers are stretched; {@code back= head= tilt=} degrees (tilt: towards the hand's side);
- * {@code take drop gone laid} what becomes of the thing. The places are in the client's {@code Shows}.
+ * {@code take drop gone laid} what becomes of the thing ({@code lies=x/y/z}: where it stands at first, its foot, if not on a table). The places are in the client's {@code Shows}.
  */
 public final class Gestures {
 	/** One of them. {@code moments}: for the figures. */
@@ -170,6 +170,8 @@ public final class Gestures {
 				offer 2.4 hold,thing > .5 F=out back=4 brow=.2
 				overhang 3.0 hold,thing > .5 F=out+.02/.06/.1 back=3 brow=-.3
 				letslip 2.2 hold,thing > 0 F=out+.02/.06/.1 back=3 brow=-.3 > .14 F=out+.02/-.1/.12 back=7 brow=.6 > .5 F=out+.02/-.08/.12~x,.02,1 back=6 brow=-.2 > 1.3 F=out+.02/.04/.1 back=3 brow=-.5
+				takecore 3.6 hold,thing > 0 laid lies=0/.965/.62 > .7 B=socket+.07/.05/-.08 o.9 back=8 head=12 look=.5 > 1.05 B=socket o.5 back=11 head=14 look=.5 > 1.8 B=socket o.5 back=11 head=13 look=.5 take > 2.0 B=socket+0/.045/-.01 o.5 back=7 head=12 look=.5 > 2.2 B=socket+0/.035/-.01 o.5 back=8 head=12 look=.5 > 2.8 B=socket+0/.2/-.08 o.5 back=2 head=4 look=.6 > 3.5 B=load+-.06/.1/0 o.5 back=0 head=6
+				pulllever 2.0 hold > .45 F=lever+0/.329/.146 o.6 tilt=6/16/0 look=.5 back=5 > .6 F=lever+0/.329/.146 o0 tilt=6/16/0 look=.5 back=5 > .82 F=lever+0/.332/-.14 o0 tilt=6/18/0 look=.5 back=1 > 1.05 F=lever+0/.123/-.338 o0 tilt=8/16/0 look=.6 back=-3 > 1.5 F=lever+0/.123/-.338 o.3 back=0 > 1.9 F=low
 				askhand 3.0 hold > .5 F=out+.02/-.07/.03 o1 back=3 brow=.2 > 1.4 F=out+.02/-.06/.05 o1 back=4 head=2
 				layfloor 2.0 once,thing,crouch > .8 B=floor o.6 head=16 look=.4 > 1.15 B=floor o.6 head=16 look=.4 gone > 1.5 B=floor+0/.12/-.04 o.8 head=10
 				takefloor 2.0 once,thing,crouch > 0 gone > .7 B=floor o.7 head=15 look=.4 > 1.0 B=floor o.6 head=15 look=.4 take > 1.7 B=load o.6

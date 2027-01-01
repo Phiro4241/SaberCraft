@@ -48,8 +48,8 @@ public final class Force implements Feature {
 	private static final int PUSH_PAUSE = 100;
 	private static final int PULL_PAUSE = 60;
 	private static final int LEAP_PAUSE = 44;
-	/** So much of it is left at most once one has landed. */
-	private static final int LEAP_LANDED = 8;
+	/** So much of it is left once one has landed: a short breath between two leaps. The jump from the ground never waits for it. */
+	private static final int LEAP_LANDED = 12;
 	private static final int LAMP_PAUSE = 180;
 	/** How long the blade is held up before it shines. */
 	private static final int LAMP_HOLD = 9;
@@ -504,12 +504,8 @@ public final class Force implements Feature {
 			if (s.time() - d.leaptAt > 6 && (s.player().onGround() || s.player().isInWater()) || s.time() - d.leaptAt > 200) {
 				d.leaping = false;
 				// (With ground underfoot one has one's strength back soon: whoever goes from deck to deck must not find it missing in the air.)
-				int left = (int) (d.leapAt - s.time());
-
-				if (left > LEAP_LANDED) {
-					d.leapAt = s.time() + LEAP_LANDED;
-					SaberAbilities.showCooldown(s.player(), SaberAbility.JUMP, LEAP_LANDED, s.has("up.leap2") ? LEAP_PAUSE / 2 : LEAP_PAUSE);
-				}
+				d.leapAt = s.time() + LEAP_LANDED;
+				SaberAbilities.showCooldown(s.player(), SaberAbility.JUMP, LEAP_LANDED, LEAP_LANDED);
 			}
 		}
 

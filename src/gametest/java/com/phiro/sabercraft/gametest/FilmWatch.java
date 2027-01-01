@@ -47,6 +47,8 @@ final class FilmWatch {
 			return;
 		}
 
+		turns(client, film);
+
 		if (film == null) {
 			if (client.player.tickCount % 40 == 0) {
 				ActorScene.actors().forEach(actor -> settled(client, actor));
@@ -57,6 +59,7 @@ final class FilmWatch {
 		}
 
 		int age = FilmPlayer.ageForTest();
+		swings(film);
 
 		for (int i = 0; i < film.shots().size(); i++) {
 			Film.Shot shot = film.shots().get(i);
@@ -75,6 +78,88 @@ final class FilmWatch {
 				}
 			}
 		}
+	}
+
+	private static float headed = Float.NaN;
+	private static double circle;
+	private static int turning;
+	private static int still;
+
+	/** The eye itself, film or not: every turn of more than a third of a circle in one go is told ({@code TURN}), with what was going on. */
+	private static void turns(Minecraft client, Film film) {
+		float yaw = client.gameRenderer.mainCamera().yRot();
+		float step = Float.isNaN(headed) ? 0.0F : net.minecraft.util.Mth.wrapDegrees(yaw - headed);
+		headed = yaw;
+
+		if (Math.abs(step) > 0.4F && Math.abs(step) < 60.0F && (circle == 0.0 || Math.signum(step) == Math.signum(circle))) {
+			circle += step;
+			turning++;
+			still = 0;
+			return;
+		}
+
+		if (circle != 0.0 && (Math.abs(step) >= 0.4F || ++still > 3)) {
+			if (Math.abs(circle) > 100.0) {
+				SaberCraft.LOGGER.info("TURN {} degrees in {} ticks; film {}, screen {}, at {}", Math.round(circle), turning, film == null ? "none" : film.id + " shot " + FilmPlayer.shotForTest(),
+						client.gui.screen() == null ? "none" : client.gui.screen().getClass().getSimpleName(), client.player.position().subtract(Vec3.atLowerCornerOf(ActorScene.origin())));
+			}
+
+			circle = 0.0;
+			turning = 0;
+			still = 0;
+		}
+	}
+
+	private static String swung = "";
+	private static Vec3 way = Vec3.ZERO;
+	private static double turned;
+	private static double most;
+	private static double round;
+	private static double least;
+	private static double widest;
+
+	/**
+	 * How the camera turns within one picture, from tick to tick: one that goes round by more than a third of a circle, or whips round
+	 * (over an actor that passes right above or beside it), makes people dizzy and is told ({@code SWING}).
+	 */
+	private static void swings(Film film) {
+		var camera = FilmPlayer.camera(0.0F);
+		String now = film.id + " shot " + FilmPlayer.shotForTest();
+
+		if (!now.equals(swung) || camera == null) {
+			if (!swung.isEmpty() && (most > 5.0 || widest - least > 100.0 || turned > 130.0)) {
+				SaberCraft.LOGGER.info("SWING {}: turns {} degrees in all, {} a tick at most, its heading goes over {}", swung, Math.round(turned), Math.round(most * 10.0) / 10.0, Math.round(widest - least));
+			}
+
+			swung = camera == null ? "" : now;
+			way = Vec3.ZERO;
+			turned = 0.0;
+			most = 0.0;
+			round = 0.0;
+			least = 0.0;
+			widest = 0.0;
+		}
+
+		if (camera == null) {
+			return;
+		}
+
+		Vec3 to = Vec3.directionFromRotation(camera.pitch(), camera.yaw());
+
+		if (way != Vec3.ZERO) {
+			double angle = Math.toDegrees(Math.acos(Math.clamp(way.dot(to), -1.0, 1.0)));
+			turned += angle;
+			most = Math.max(most, angle);
+			round += Math.toDegrees(Math.atan2(way.z * to.x - way.x * to.z, way.x * to.x + way.z * to.z));
+			least = Math.min(least, round);
+			widest = Math.max(widest, round);
+
+			if (System.getenv("VOYAGE_CAM") != null) {
+				SaberCraft.LOGGER.info("CAM {} {} yaw {} pitch {} turned {} at {}", now, FilmPlayer.ageForTest(), camera.yaw(), camera.pitch(), angle, camera.position().subtract(Vec3.atLowerCornerOf(ActorScene.origin())));
+			}
+		}
+
+		way = to;
 	}
 
 	private static void look(Minecraft client, Film film, int number, int age) {

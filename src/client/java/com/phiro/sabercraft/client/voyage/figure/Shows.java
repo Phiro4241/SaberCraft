@@ -40,6 +40,8 @@ final class Shows {
 
 	private static final Map<String, Place> PLACES = new HashMap<>();
 	private static final Map<String, List<Moment>> ALL = new HashMap<>();
+	/** Where the thing stands before it is taken, for what is not on a table: x (to their left), its foot over the floor, ahead. */
+	private static final Map<String, float[]> LIES = new HashMap<>();
 	private static final ThreadLocal<Stance> FROM = ThreadLocal.withInitial(Stance::new);
 	private static final ThreadLocal<Stance> TO = ThreadLocal.withInitial(Stance::new);
 
@@ -99,6 +101,9 @@ final class Shows {
 		place("sip", 'h', 0.05, 1.47, 0.33, 0.8, -0.6, 0.1, -0.7, 0.25, 0.6, 0.1, 1.0, -0.25, 0.0);
 		// On what stands before them; on the floor.
 		place("table", 't', 0.15, 0.06, 0.46, 0.75, -0.2, -0.6, -0.2, -0.1, 1.0, -0.8, 0.6, 0.0, 0.0);
+		// At the core in its stand; at the lever beside the hatch (the station's uppermost room).
+		place("socket", 'f', 0.15, 1.1, 0.6, 0.8, -0.5, -0.3, -0.12, 0.1, 1.0, 0.1, 1.0, 0.0, 0.5);
+		place("lever", 'f', 0.52, 1.0, 0.33, 0.7, -0.6, -0.3, 0.05, 0.0, 1.0, -1.0, 0.1, 0.0, 0.0);
 		place("floor", 'f', 0.16, 0.07, 0.42, 0.7, 0.0, -0.6, -0.15, -0.45, 0.9, -0.95, 0.2, 0.0, 0.0);
 
 		for (Gestures.Gesture gesture : Gestures.all()) {
@@ -177,6 +182,7 @@ final class Shows {
 					case "take" -> thing = HAND;
 					case "gone" -> thing = GONE;
 					case "drop", "laid" -> thing = LAID;
+					case "lies" -> LIES.put(gesture.name(), numbers(value));
 					default -> {
 						if (word.startsWith(SWAP)) {
 							swap = word.substring(SWAP.length());
@@ -231,6 +237,11 @@ final class Shows {
 		}
 
 		return new Hand(place, off[0], off[1], off[2], Float.isNaN(open) ? place.v[12] : open, axis, size, times);
+	}
+
+	/** Where the thing of a gesture stands at first, or null: on what is before them. */
+	static float @Nullable [] lies(String act) {
+		return LIES.get(act);
 	}
 
 	static boolean has(String act) {

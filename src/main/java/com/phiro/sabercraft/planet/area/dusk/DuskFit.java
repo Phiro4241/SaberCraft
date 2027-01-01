@@ -498,31 +498,33 @@ final class DuskFit {
 	private static void archive(Canvas c, Lamps lamps) {
 		int y = GROUND;
 
-		// Drawers up all the walls, on both floors.
-		for (int level = 0; level < 4; level++) {
-			int up = y + (level < 2 ? 0 : 6);
-			double at = up + (level & 1) * 2.6;
+		// Drawers up the straight pieces of the walls, two cabinets high under the gallery: the upper one stands on the lower one. Kept free: the door, and
+		// three blocks before the rungs to the gallery, from the floor up.
+		for (int i = 0; i < 4; i++) {
+			cabinets(c, 640.5 + i * 2.0, y, 17.5, Direction.SOUTH, i);
+		}
 
-			if (level == 3) {
-				continue;
-			}
+		for (int i = 0; i < 3; i++) {
+			cabinets(c, 635.5, y, 22.0 + i * 2.0, Direction.EAST, i * 2 + 1);
+		}
 
-			for (int i = 0; i < 4; i++) {
-				wall(c, "dusk_drawers", 640.0 + i * 2.0, at, 24.0, Direction.NORTH, i + level);
-			}
+		for (int i = 0; i < 2; i++) {
+			cabinets(c, 651.5, y, 21.95 + i * 2.0, Direction.WEST, i + 2);
+			cabinets(c, 640.5 + i * 2.0, y, 31.5, Direction.NORTH, i + 2);
+		}
 
-			for (int i = 0; i < 3; i++) {
-				wall(c, "dusk_drawers", 640.0, at, 22.0 + i * 2.0, Direction.WEST, i * 2 + level);
+		// On the gallery one row, on its floor.
+		for (int i = 0; i < 4; i++) {
+			wall(c, "dusk_drawers", 640.0 + i * 2.0, y + 6, 24.0, Direction.NORTH, i + 2);
+		}
 
-				if (level > 0 || i == 0) {
-					wall(c, "dusk_drawers", 646.0, at, 22.0 + i * 2.0, Direction.EAST, i + 1 + level);
-				}
-			}
+		for (int i = 0; i < 3; i++) {
+			wall(c, "dusk_drawers", 640.0, y + 6, 22.0 + i * 2.0, Direction.WEST, i * 2 + 2);
+			wall(c, "dusk_drawers", 646.0, y + 6, 22.0 + i * 2.0, Direction.EAST, i + 3);
+		}
 
-			// (Below it stands the ladder, above it is the door to the stair.)
-			for (int i = 0; i < (level == 1 ? 4 : 2); i++) {
-				wall(c, "dusk_drawers", 640.0 + i * 2.0, at, 24.0, Direction.SOUTH, i + 2);
-			}
+		for (int i = 0; i < 2; i++) {
+			wall(c, "dusk_drawers", 640.0 + i * 2.0, y + 6, 24.0, Direction.SOUTH, i + 2);
 		}
 
 		// Two rows in the middle, back to back; one can stand between them and not be seen.
@@ -544,7 +546,7 @@ final class DuskFit {
 		c.prop("dusk_chair", 641.4, y, 29.0, 180.0F, 1);
 		c.prop("books_stack", 645.0, y, 21.0, 0.0F, 0);
 		c.prop("dusk_rug", 643.0, y, 24.4, 0.0F, 3);
-		c.prop("dusk_crate", 648.6, y, 29.0, 40.0F, 3);
+		c.prop("dusk_crate", 650.1, y, 28.3, 24.0F, 3);
 		c.prop("dusk_crate", 637.2, y, 19.4, 40.0F, 1);
 		lamps.hang("dusk_ceiling", 1, 643.0, y + 7.6, 24.0, 0, 0, 1.0, 15);
 		Building.light(c, 643.0, y + 2, 25.5, 12);
@@ -565,6 +567,12 @@ final class DuskFit {
 		}
 
 		c.air(648, y + 6, 29);
+	}
+
+	/** Two cabinets of drawers, one on the other, their backs against the wall, their fronts to a side. */
+	private static void cabinets(Canvas c, double x, double y, double z, Direction front, int variant) {
+		c.prop("dusk_drawers", x, y, z, Building.yaw(front), variant);
+		c.prop("dusk_drawers", x, y + 2.6, z, Building.yaw(front), variant + 1);
 	}
 
 	// --- The staff -----------------------------------------------------------------------------------

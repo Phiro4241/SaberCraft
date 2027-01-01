@@ -112,7 +112,7 @@ final class DockYard {
 		c.prop("cups", 303.5, y + 0.76, 231.3, 60.0F, 1);
 		c.prop("plates", 303.9, y + 0.76, 231.6, 0.0F, 1);
 		c.prop("stool", 304.4, y, 231.7, 0.0F, 2);
-		c.prop("stool", 303.2, y, 232.4, 0.0F, 0);
+		c.prop("stool", 304.25, y, 232.6, 0.0F, 0);
 		c.prop("barrel_open", 302.4, y, 230.6, 0.0F, 0);
 		c.prop("kelp_pot", 302.5, y, 231.55, 0.0F, 2);
 		Building.span(c, "span_laundry", 305.9, 88.4, 220.8, 300.55, 88.3, 232.9, 5);
@@ -139,7 +139,7 @@ final class DockYard {
 		c.prop("tool_rack", 302.5, y + 1.3, 219.9, -90.0F, 12);
 		c.mark("town.dock.shrine", 303.7, y, 213.6, 90);
 		c.mark("town.dock.corner", 305.0, y, 230.4, -90);
-		c.mark("town.dock.corner.seat", 303.2, y, 232.4, 200);
+		c.mark("town.dock.corner.seat", 304.25, y, 232.6, 170);
 		c.mark("town.dock.roof.seat", 303.1, y + 2.5, 225.0, -75);
 		c.mark("town.idle.12", 303.85, y, 233.45, 160);
 	}

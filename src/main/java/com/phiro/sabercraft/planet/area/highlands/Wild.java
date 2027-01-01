@@ -404,7 +404,7 @@ final class Wild {
 		Turf.pole(c, 163, 143, 6);
 		c.mark("highlands.shrine", x, Land.ground(c, x, z - 1.8), z - 1.8, 0);
 		// A milk stand at the farms' end of the road, a cart that waits for somebody.
-		c.prop("crate_stack", 157.0, Land.ground(c, 157.0, 141.6), 141.6, 0, 2);
+		c.prop("crate_stack", 157.0, Land.ground(c, 157.0, 141.6) - 0.125, 141.6, 0, 2);
 		c.prop("sheaf", 155.2, Land.ground(c, 155.2, 141.4), 141.4, 0, 1);
 
 		// Lamps where the road is near a drop.

@@ -366,6 +366,10 @@ public final class PlanetPreview {
 					code = PlanetStairs.run(java.util.Arrays.copyOfRange(args, i + 1, args.length));
 					i = args.length;
 				}
+				case "--shelves" -> {
+					code = PlanetShelves.run(java.util.Arrays.copyOfRange(args, i + 1, args.length));
+					i = args.length;
+				}
 				case "--ladders" -> {
 					code = PlanetStairs.ladders(java.util.Arrays.copyOfRange(args, i + 1, args.length));
 					i = args.length;

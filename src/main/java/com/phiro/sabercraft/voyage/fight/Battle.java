@@ -125,6 +125,13 @@ public final class Battle {
 				&& (open(s, at.add(0.0, 1.0, 0.0)) || open(s, at.add(0.0, 1.75, 0.0)));
 	}
 
+	/** Whether somebody who stands there can be on the player's screen now, however wide the picture is (and wider than that, for who turns round quickly). */
+	public static boolean pictured(VoyageSession s, Vec3 at) {
+		Vec3 to = at.add(0.0, 1.0, 0.0).subtract(s.eye());
+		return to.length() < 72.0 && (to.length() < 3.0 || to.normalize().dot(s.player().getLookAngle()) > 0.2)
+				&& (open(s, at.add(0.0, 1.0, 0.0)) || open(s, at.add(0.0, 1.75, 0.0)) || open(s, at.add(0.0, 0.3, 0.0)));
+	}
+
 	/** Whether the player could see that point from here (through panes, and past what one only bumps into). */
 	private static boolean open(VoyageSession s, Vec3 at) {
 		return s.level().clip(new ClipContext(s.world(s.eye()), s.world(at), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, s.player())).getType() == HitResult.Type.MISS;

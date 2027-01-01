@@ -42,6 +42,7 @@ public final class QuestModels {
 			}
 		});
 		ActorModels.add("dusk_cage", 72.0F, 7.0F, (b, a, detail) -> cage(b, a.variant.equals("dark") ? 1 : 0));
+		ActorModels.add("dusk_move", 96.0F, 5.0F, (b, a, detail) -> com.phiro.sabercraft.client.planet.prop.DuskShaft.moving(b, a.variant, a.progress()));
 		ActorModels.add("hilt", 48.0F, 1.4F, (b, a, detail) -> MovingStones.hilt(b, a.variant.equals("lit")));
 		ActorModels.add("hat", 48.0F, 0.5F, (b, a, detail) -> hat(b));
 		ActorModels.add("crumpled", 32.0F, 0.6F, (b, a, detail) -> crumpled(b));

@@ -166,7 +166,7 @@ public final class Rests {
 		}
 
 		c.prop("bollard", 441.6, 79, 226.3, 30, 2);
-		Building.lamp(c, "cairn_lamp", 442.8, 79, 225.0, 0, 3);
+		Building.lamp(c, "cairn_lamp", 442.8, 79, 225.35, 0, 3);
 		c.mark("leap.lighthouse.leap1", 443.6, 79, 226.6, 90);
 		c.mark("find.lighthouse.4", 442.5, 79, 226.5, 90);
 		// A shelf in the cave's wall, four blocks up.

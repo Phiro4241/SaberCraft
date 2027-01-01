@@ -43,10 +43,10 @@ final class StationDuskModels {
 		PropModels.add("dusk_camera", Kit.of(StationDuskModels::camera));
 		PropModels.add("dusk_speaker", Kit.of(StationDuskModels::speaker));
 		PropModels.add("dusk_crate", Kit.of(StationDuskModels::crate));
-		PropModels.add("dusk_core", Kit.of(StationDuskModels::core));
 		PropModels.add("dusk_shutter", Kit.of(StationDuskModels::shutter));
 		PropModels.add("dusk_slats", Kit.of(StationDuskModels::slats));
 		PropModels.add("dusk_buttress", Kit.of(StationDuskModels::buttress));
+		DuskShaft.init();
 		DuskRooms.init();
 	}
 
@@ -464,9 +464,15 @@ final class StationDuskModels {
 
 		for (int i = 0; i < 8; i++) {
 			k.at(0, 0, 0, i * 45);
-			k.mat(ImperialTiles.ARMOUR_DARK).beam(0, 0.2, 4.8, 0, 0.7, 1.4, 0.2, 0.2);
+			k.mat(ImperialTiles.ARMOUR_DARK).beam(0, 0.2, 4.8, 0, k.v == 2 ? 0.55 : 0.7, k.v == 2 ? 2.5 : 1.4, 0.2, 0.2);
 			k.mat(CommonTiles.CHAIN).bar(0, 0.3, 4.2, 0, 2.4, 3.6, 0.04, 0.04, 5);
 			k.end();
+		}
+
+		if (k.v == 2) {
+			// (The pipe to the reactor goes through its hub.)
+			k.mat(ImperialTiles.ARMOUR_DARK).lathe(24, 2.3, 0.4, 2.62, 0.4, 2.62, 0.8, 2.3, 0.8, 2.3, 0.4);
+			return;
 		}
 
 		k.mat(ImperialTiles.SHELL, STONE).lathe(12, 0.9, 0.5, 1.5, 0.6, 1.5, 0.95, 0.9, 1.1);
@@ -528,21 +534,6 @@ final class StationDuskModels {
 
 			k.end();
 		}
-	}
-
-	/** What everything here is for: a small light under a glass bell, on a stand with a handle. */
-	private static void core(Kit k) {
-		k.mat(ImperialTiles.SHELL, WHITE).lathe(16, 0.42, 0, 0.42, 0.08, 0.2, 0.2, 0.16, 0.74, 0.34, 0.86, 0.34, 0.94, 0.0, 0.94);
-		k.mat(HomeTiles.COPPER).lathe(12, 0.16, 0.94, 0.2, 1.0, 0.1, 1.05, 0.03, 1.13);
-		k.mat(ImperialTiles.CHARGE_GLOW, 0xFFE8FFFA).bright().ball(0, 1.25, 0, 0.13, 10, 8);
-		k.holo(ImperialTiles.NODE_GLOW, 0xC0FFF4, 110).both(true).onSouth(-0.4, 0.85, 0.4, 1.65, 0, 0, 0, 1, 1).onEast(-0.4, 0.85, 0.4, 1.65, 0, 0, 0, 1, 1).both(false).lit();
-
-		for (int i = 0; i < 3; i++) {
-			k.at(0, 0, 0, 60 + i * 120).mat(HomeTiles.COPPER).bow(0, 0.98, 0.18, 0, 1.55, 0.02, 0, 0, 0.16, 0.014, 7, 4).end();
-		}
-
-		k.glass(ImperialTiles.SHELL, 0xDDF4F0, 46).lathe(16, 0.3, 0.94, 0.3, 1.4, 0.22, 1.6, 0, 1.68).lit();
-		k.mat(CommonTiles.STEEL).bow(-0.3, 1.0, 0, 0.3, 1.0, 0, 0, 0.92, 0, 0.022, 12, 5);
 	}
 
 	/** A shutter of slats before a door 4 wide and 4 high (it hangs at the foot's height). */

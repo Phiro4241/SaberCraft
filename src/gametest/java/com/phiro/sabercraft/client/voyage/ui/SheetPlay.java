@@ -21,6 +21,8 @@ import com.phiro.sabercraft.voyage.VoyageSession;
  * ui book [chart|journal|finds|abilities|looks]   opens the book
  * ui shop nilo / ui game router id [step] / ui lamp / ui finds      the server opens a trader or a game; the hand lamp; looks for the marks anew
  * ui press id                 presses something on the screen;  ui point id: only points at it;  ui ids: what is there (log)
+ * ui click id [2]             the same with the real mouse: the cursor goes there and the button is pressed (a number: so often, a tick apart)
+ * ui tap key [2]              clicks a button of an ordinary screen with the real mouse: the one whose words hold this text
  * ui solve [seconds]          plays the open game to its end
  * ui is book|shop|game|read|chapters|none [seconds]        waits until such a screen (or none) is open, fails otherwise
  * ui chapters                 the choice of the chapter (in the chapter: its menu)
@@ -38,6 +40,20 @@ public final class SheetPlay {
 	private static final Map<String, Class<? extends Sheet>> KINDS = Map.of("book", Book.class, "shop", ShopSheet.class, "game", GameSheet.class, "read", ReadSheet.class, "chapters", ChaptersSheet.class);
 
 	private SheetPlay() {
+	}
+
+	/** The real mouse goes to a place on the screen (as the interface counts) and clicks there. */
+	private static void mouse(ClientGameTestContext context, double x, double y, int times) {
+		double scale = context.computeOnClient(client -> (double) client.getWindow().getScreenWidth() / client.getWindow().getGuiScaledWidth());
+		context.getInput().setCursorPos(x * scale, y * scale);
+		context.waitTicks(2);
+
+		for (int i = 0; i < times; i++) {
+			context.getInput().pressMouse(org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_LEFT);
+			context.waitTick();
+		}
+
+		context.waitTicks(3);
 	}
 
 	public static void run(ClientGameTestContext context, Server server, String[] words) {
@@ -99,6 +115,28 @@ public final class SheetPlay {
 				}
 
 				context.waitTicks(3);
+			}
+			case "click" -> {
+				float[] box = context.computeOnClient(client -> SheetScreen.shown() == null ? null : SheetScreen.shown().boxForTest(first));
+
+				if (box == null) {
+					throw new AssertionError("nothing to click: " + first + " in " + context.<String, RuntimeException>computeOnClient(client -> SheetScreen.shown() == null ? String.valueOf(client.gui.screen()) : String.valueOf(SheetScreen.shown().boxesForTest())));
+				}
+
+				mouse(context, (box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0, words.length > 3 ? Integer.parseInt(words[3]) : 1);
+			}
+			case "tap" -> {
+				String text = first.replace('_', ' ');
+				double[] at = context.computeOnClient(client -> client.gui.screen() == null ? null : client.gui.screen().children().stream()
+						.filter(net.minecraft.client.gui.components.AbstractWidget.class::isInstance).map(net.minecraft.client.gui.components.AbstractWidget.class::cast)
+						.filter(one -> one.visible && one.getMessage().getString().contains(text)).findFirst()
+						.map(one -> new double[] {one.getX() + one.getWidth() / 2.0, one.getY() + one.getHeight() / 2.0}).orElse(null));
+
+				if (at == null) {
+					throw new AssertionError("no button with the words " + text + " on " + context.<String, RuntimeException>computeOnClient(client -> String.valueOf(client.gui.screen())));
+				}
+
+				mouse(context, at[0], at[1], words.length > 3 ? Integer.parseInt(words[3]) : 1);
 			}
 			case "point" -> {
 				context.runOnClient(client -> SheetScreen.shown().pointForTest(first));

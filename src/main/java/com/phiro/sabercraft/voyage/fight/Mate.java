@@ -21,6 +21,8 @@ import com.phiro.sabercraft.voyage.Where;
 public final class Mate extends Soldier {
 	/** Further off than that they catch up unseen. */
 	private static final double LOST = 20.0;
+	/** As fast as anybody runs (blocks a second), however far the player leaps ahead. */
+	private static final double RUN = 6.8;
 	/** How long one stays down without help. */
 	private static final int DOWN = 500;
 
@@ -230,7 +232,7 @@ public final class Mate extends Soldier {
 
 		if (off > 3.4 && left > 1.0 || moving && left > 2.4) {
 			// As fast as it takes: strolling beside, running after.
-			double pace = off > 9.0 ? 6.8 : off > 5.0 ? Math.max(4.4, speed * 21.0) : Math.max(1.8, Math.min(6.0, speed * 20.0 * (left > 2.0 ? 1.12 : 0.95)));
+			double pace = off > 9.0 ? RUN : off > 5.0 ? Math.min(RUN, Math.max(4.4, speed * 21.0)) : Math.max(1.8, Math.min(6.0, speed * 20.0 * (left > 2.0 ? 1.12 : 0.95)));
 			this.go(s, slot, pace, 0.7);
 			return;
 		}

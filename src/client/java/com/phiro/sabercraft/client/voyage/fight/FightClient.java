@@ -53,6 +53,9 @@ public final class FightClient {
 	private static boolean pullHeld;
 	private static boolean jumpWas;
 	private static boolean leapt;
+	/** For how many ticks more the second press of the jump key counts while the leap is not ready yet. */
+	private static int leapWanted;
+	private static final int LEAP_KEPT = 6;
 	private static int airTicks;
 	/** Where each solid actor was a tick ago, for who stands on it. */
 	private static final Map<Integer, Vec3> WAS = new HashMap<>();
@@ -310,10 +313,20 @@ public final class FightClient {
 
 		if (held) {
 			leapt = false;
+			leapWanted = 0;
 		}
 
-		if (jump && !jumpWas && airTicks > 2 && VoyageInput.free(client)) {
-			tryLeap(client, player);
+		if (jump && !jumpWas && airTicks > 2) {
+			leapWanted = LEAP_KEPT;
+		}
+
+		if (leapWanted > 0) {
+			// (Pressed a moment too soon after the last one: it comes as soon as the strength is back, and nobody has to press twice.)
+			leapWanted = leapWanted > 1 && ForceScene.leapWaits() ? leapWanted - 1 : 0;
+
+			if (leapWanted == 0 && VoyageInput.free(client)) {
+				tryLeap(client, player);
+			}
 		}
 
 		jumpWas = jump;

@@ -251,6 +251,7 @@ public final class DuskHeart {
 		c.prop("dusk_tea_chair", X + 1.9, y, Z + 6.9, 80.0F);
 		// Opposite, in the north, what it is all for.
 		c.prop("dusk_core", X, y, Z - 7.4, 0.0F);
+		DuskShaft.build(c);
 		Building.light(c, X, y + 1, Z - 6.0, 10);
 		at(c, "dusk_console", 238.0, 8.6, y, 180, 0);
 		at(c, "dusk_console", 302.0, 8.6, y, 180, 2);

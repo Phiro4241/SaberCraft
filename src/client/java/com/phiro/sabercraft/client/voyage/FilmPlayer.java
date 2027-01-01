@@ -1,7 +1,9 @@
 package com.phiro.sabercraft.client.voyage;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -108,6 +110,7 @@ public final class FilmPlayer {
 		waited = 0;
 		lastShot = -1;
 		FilmCamera.reset();
+		LAST.clear();
 
 		if (!hudHidden && !client.gui.hud.isHidden()) {
 			client.gui.hud.toggle();
@@ -137,6 +140,7 @@ public final class FilmPlayer {
 		VoyageCredits.clear();
 		OsmaraSky.grey(0.0F);
 		FilmCamera.reset();
+		LAST.clear();
 
 		if (!hudHidden && client.gui.hud.isHidden()) {
 			client.gui.hud.toggle();
@@ -269,7 +273,14 @@ public final class FilmPlayer {
 			ActorView actor = key.isEmpty() ? null : ActorScene.actor(key);
 
 			if (actor != null) {
+				LAST.put(key, new double[] {actor.x, actor.y, actor.z, actor.yaw});
 				return new Vec3(actor.x, actor.y, actor.z);
+			}
+
+			double[] last = LAST.get(key);
+
+			if (last != null) {
+				return new Vec3(last[0], last[1], last[2]);
 			}
 
 			return Minecraft.getInstance().player.getPosition(this.partial).subtract(this.corner);
@@ -278,9 +289,13 @@ public final class FilmPlayer {
 		@Override
 		public float yaw(String key) {
 			ActorView actor = key.isEmpty() ? null : ActorScene.actor(key);
-			return actor != null ? actor.yaw : Minecraft.getInstance().player.getViewYRot(this.partial);
+			double[] last = LAST.get(key);
+			return actor != null ? actor.yaw : last != null ? (float) last[3] : Minecraft.getInstance().player.getViewYRot(this.partial);
 		}
 	}
+
+	/** Where whom the camera follows was seen last in this film: once they are gone it stays there (it used to whip round to the player). */
+	private static final Map<String, double[]> LAST = new HashMap<>();
 
 	private static float ease(Film.Ease ease, float u) {
 		return switch (ease) {

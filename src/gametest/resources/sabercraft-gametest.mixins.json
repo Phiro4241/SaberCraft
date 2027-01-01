@@ -3,6 +3,7 @@
   "package": "com.phiro.sabercraft.test.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
+    "PaintedMixin",
     "SparseMixin"
   ],
   "injectors": {

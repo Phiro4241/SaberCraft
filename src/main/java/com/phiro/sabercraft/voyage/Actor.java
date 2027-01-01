@@ -111,6 +111,8 @@ public final class Actor {
 	public float moved;
 	/** How far its {@link Brain} moved it by itself in this tick (blocks; it is on no way then). */
 	public float driven;
+	/** Put somewhere at once since {@link Room} last looked; whoever has a {@link Brain} goes, runs, falls or is thrown there otherwise, however fast. */
+	boolean put;
 	/** Just sitting down or getting up: on its way between a seat and the floor before it. */
 	public boolean between;
 	/** What it does for a moment on top of what it is doing (the gestures a conversation tells of), or null. */
@@ -162,6 +164,7 @@ public final class Actor {
 	/** Puts it there at once. */
 	public Actor at(Where where) {
 		this.stop();
+		this.put = true;
 		this.place = where.place();
 		this.x = where.at().x;
 		this.y = where.at().y;

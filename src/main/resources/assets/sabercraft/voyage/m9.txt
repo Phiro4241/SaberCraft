@@ -62,6 +62,7 @@ $use.m9.photo = Das Bild umdrehen | Turn the picture round
 $use.m9.rope = Klettern | Climb
 
 $fail.m9.late = Zu spät. Du bist nicht rechtzeitig herausgekommen. | Too late. You didn't get out in time.
+$fail.m9.shaft = Du bist in den Schacht zum Reaktor gestürzt. | You fell down the shaft to the reactor.
 $fail.m9.seen = Die Wachen haben dich bemerkt. | The guards have noticed you.
 
 $who.nurse = Pflegerin Runa Maur | Nurse Runa Maur

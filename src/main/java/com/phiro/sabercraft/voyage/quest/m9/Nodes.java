@@ -68,6 +68,17 @@ public final class Nodes {
 		return heart;
 	}
 
+	/** All five are off and nothing cools it any more: what was dark begins to burn by itself. */
+	static void burning(VoyageSession s) {
+		s.show("dusk.core.dead", false);
+		s.showNow("dusk.core.bare", true);
+		Actor heart = s.cast(HEART, "dusk_heart", new Where(Where.PLANET, FOOT, 0.0F));
+		heart.radius = 0.0F;
+		heart.attentive = false;
+		heart.safe = true;
+		heart.state = 4 | 31 << 3;
+	}
+
 	/** How it sounds (called every tick by whoever is near): it hums while it runs well, it howls and shudders while it carries too much. */
 	static void hums(VoyageSession s, int clock, int off) {
 		if (clock % 20 == 0) {

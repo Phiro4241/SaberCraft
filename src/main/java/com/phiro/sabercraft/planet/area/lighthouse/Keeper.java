@@ -320,7 +320,7 @@ final class Keeper {
 		ring(c, "barrel", 212, 4.9, y, 0);
 		ring(c, "barrel_lying", 236, 4.9, y, 1);
 		ring(c, "canisters", 196, 4.6, y, 1);
-		ring(c, "crate_stack", 262, 4.9, y, 1);
+		ring(c, "crate_stack", 262, 4.5, y, 1);
 		ring(c, "shelf_jars", 226, 5.2, y + 1.3, 3);
 		c.prop("toy_boat", 475.9, y + 0.9, 229.9, 20, 1);
 		c.prop("guide_rope_2", 478.5, y + 1.1, 225.6, 90, 2);

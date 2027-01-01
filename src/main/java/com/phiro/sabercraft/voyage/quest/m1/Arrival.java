@@ -427,7 +427,7 @@ public final class Arrival {
 				.radio(0, "dax", "m1.hit.1")
 				.show(4, s -> s.sound("voyage.tie_pass", null, 0.7F, 0.9F))
 				// From above on her other side: it comes down on her back from behind, and it does not miss.
-				.shot(52, Point.at(-15.5, 130.0, 25.0), Point.near(SHIP, 2.0, 2.4, -9.0), Point.at(-15.0, 129.0, 26.0), Point.near(SHIP, 1.0, 1.0, 1.0))
+				.shot(52, Point.at(-17.0, 131.0, 44.0), Point.near(SHIP, 2.0, 2.4, -9.0), Point.at(-18.0, 130.0, 47.0), Point.near(SHIP, 1.0, 1.0, 1.0))
 				.free().without()
 				.show(2, s -> s.sound("voyage.tie_pass", null, 1.0F, 1.08F))
 				.at(BLOW - 46, s -> {
@@ -503,8 +503,9 @@ public final class Arrival {
 				.radio(10, "dax", "m1.dive.1")
 				.show(84, s -> s.sound("voyage.bell_low", null, 0.7F, 1.0F))
 				// Low over the fog, under the walls.
-				.shot(136, Point.at(326.0, 78.0, 404.0), Point.near("falcon", 0.0, 0.0, 0.0), Point.at(320.0, 80.0, 406.0), Point.near("falcon", 0.0, 2.0, 0.0))
-				.free().without()
+				// (From outside of its turn: it passes across the picture. Right under its way the eye would have to go round with it.)
+				.shot(136, Point.at(392.0, 82.0, 420.0), Point.near("falcon", 0.0, -3.0, 0.0), Point.at(386.0, 84.0, 424.0), Point.near("falcon", 0.0, -5.0, 0.0))
+				.free().without().fov(0.62, 0.5)
 				.show(22, s -> s.sound("voyage.bell_low", null, 1.0F, 1.0F))
 				.show(40, s -> s.sound("voyage.engine_pass", null, 1.0F, 0.85F))
 				.radio(34, "kestrel", "m1.dive.2")
@@ -520,8 +521,9 @@ public final class Arrival {
 				// (Round over the roofs, over the gate, slower and slower, and down between the walls: its nose to the open side.)
 				.at(0, s -> Skippers.fly(s, Track.flight(224.0, 134.0, 312.0).to(34, 222.0, 132.0, 268.0).to(25, 230.0, 129.0, 240.0).to(22, 250.0, 126.0, 227.0).to(26, 276.0, 122.5, 224.5).to(30, 300.0, 119.5, 224.5).to(62, PAD.x, 116.0, PAD.z).arrives(-90.0).stops()
 						.lift(DOWN_FROM, DOWN_TO, PAD.y - 116.0)))
-				.shot(96, Point.at(300.0, 97.0, 236.0), Point.near("falcon", 0.0, -2.0, 0.0), Point.at(304.0, 94.0, 235.0), Point.near("falcon", 0.0, 0.0, 0.0))
-				.free().without()
+				// (From a roof beside its way, over the harbour to the north.)
+				.shot(96, Point.at(300.0, 100.0, 262.0), Point.near("falcon", 0.0, -4.0, 0.0), Point.at(303.0, 99.0, 260.0), Point.near("falcon", 0.0, -3.0, 0.0))
+				.free().without().fov(0.9, 0.8)
 				.at(20, s -> legs(s, true))
 				// Down between the walls.
 				.shot(110, Point.at(311.4, 81.2, 214.6), Point.near("falcon", 0.0, 0.0, 0.0), Point.at(309.6, 81.2, 217.6), Point.near("falcon", 0.0, 1.0, 0.0))

@@ -50,8 +50,9 @@ public final class CraftActors {
 			Haulers.draw(b, number(a), legs(a), a.memory[1], Lamps.on(), detail, a.time);
 		});
 		ActorModels.add("shuttle", 384.0F, 9.0F, (b, a, detail) -> {
+			// (state 8: its ramp is shut though it stands.)
 			fly(a, 0.4F);
-			Fighters.shuttle(b, a.memory[0], 1.0F - legs(a), a.memory[1], detail, a.time);
+			Shuttle.draw(b, smooth(a.memory[0]), 1.0F - legs(a), soft(a, 6, (a.state() & 10) != 0 || a.speed > 0.05F ? 0.0F : 1.0F, 0.6F), a.memory[1], detail, a.time);
 		});
 		ActorModels.add("xwing", 320.0F, 8.0F, (b, a, detail) -> {
 			fly(a, 0.6F);
@@ -129,6 +130,10 @@ public final class CraftActors {
 		a.memory[4] = passed;
 		a.memory[0] = Mth.approach(a.memory[0], flies ? 1.0F : 0.0F, passed * quick);
 		a.memory[1] += (power - a.memory[1]) * Math.min(1.0F, passed * 1.8F);
+	}
+
+	private static float smooth(float t) {
+		return t * t * (3.0F - 2.0F * t);
 	}
 
 	/** 1: its legs are in. */

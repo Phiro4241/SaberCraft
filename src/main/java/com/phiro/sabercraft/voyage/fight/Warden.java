@@ -64,23 +64,23 @@ public class Warden extends Boss {
 	private static final int BLUE = 0x9CD8FF;
 	private static final int RED = 0xFF5A3C;
 
-	private static final Move LOW = new Move(new Blow("low", 38, BEAM, 180.0, 4.5F, 0.0F, 0.5, 0, Blow.BREAKS), 1.2, 0.0, 26.0, 90, 48, 6);
-	private static final Move HIGH = new Move(new Blow("high", 38, BEAM, 180.0, 5.0F, 0.28F, 0.6, 0), 1.0, 0.0, 26.0, 90, 48, 6);
-	private static final Move THROW = new Move(new Blow("throw", 26, 1.0, 180.0, 4.5F, 0.22F, 0.8, 0), 1.2, 4.0, 40.0, 110, 0, 4);
-	private static final Move DROP = new Move(new Blow("slam", 30, 3.0, 180.0, 7.0F, 0.0F, 1.0, 0, Blow.BREAKS), 1.1, 0.0, 12.0, 110, 40, 10);
-	private static final Move PULL = new Move(new Blow("pull", 28, 3.0, 180.0, 6.5F, 0.0F, 1.2, 0, Blow.BREAKS), 1.2, 3.0, 20.0, 240, 46, 6);
+	private static final Move LOW = new Move(new Blow("low", 38, BEAM, 180.0, 5.5F, 0.0F, 0.5, 0, Blow.BREAKS), 1.2, 0.0, 26.0, 90, 48, 6);
+	private static final Move HIGH = new Move(new Blow("high", 38, BEAM, 180.0, 6.0F, 0.28F, 0.6, 0), 1.0, 0.0, 26.0, 90, 48, 6);
+	private static final Move THROW = new Move(new Blow("throw", 26, 1.0, 180.0, 5.0F, 0.22F, 0.8, 0), 1.2, 4.0, 40.0, 110, 0, 4);
+	private static final Move DROP = new Move(new Blow("slam", 30, 3.0, 180.0, 9.0F, 0.0F, 1.0, 0, Blow.BREAKS), 1.1, 0.0, 12.0, 110, 40, 10);
+	private static final Move PULL = new Move(new Blow("pull", 28, 3.0, 180.0, 8.5F, 0.0F, 1.2, 0, Blow.BREAKS), 1.2, 3.0, 20.0, 240, 46, 6);
 
-	private static final Move STAB = new Move(new Blow("stab", 16, 2.7, 32.0, 4.5F, 0.2F, 0.5, 0), 1.3, 0.0, 4.6, 10, 26, 4);
+	private static final Move STAB = new Move(new Blow("stab", 16, 2.7, 32.0, 5.0F, 0.2F, 0.5, 0), 1.3, 0.0, 4.6, 10, 26, 4);
 	private static final Move JAB = new Move(new Blow("stab", 12, 2.7, 32.0, 4.0F, 0.18F, 0.4, 0), 0.0, 0.0, 6.0, 0, 28, 4);
-	private static final Move SPIN = new Move(new Blow("spin", 24, 2.4, 180.0, 3.5F, 0.17F, 0.9, 0), 0.8, 0.0, 6.0, 170, 46, 0);
-	private static final Move LEAP = new Move(new Blow("slam", 24, 2.8, 180.0, 6.5F, 0.0F, 1.0, 0, Blow.BREAKS), 1.2, 3.0, 16.0, 110, 42, 8);
-	private static final Move SCYTHE = new Move(new Blow("low", 28, BEAM, 180.0, 4.5F, 0.0F, 0.5, 0, Blow.BREAKS), 0.9, 0.0, 16.0, 170, 40, 5);
+	private static final Move SPIN = new Move(new Blow("spin", 24, 2.4, 180.0, 4.0F, 0.17F, 0.9, 0), 0.8, 0.0, 6.0, 170, 46, 0);
+	private static final Move LEAP = new Move(new Blow("slam", 24, 2.8, 180.0, 8.5F, 0.0F, 1.0, 0, Blow.BREAKS), 1.2, 3.0, 16.0, 110, 42, 8);
+	private static final Move SCYTHE = new Move(new Blow("low", 28, BEAM, 180.0, 5.5F, 0.0F, 0.5, 0, Blow.BREAKS), 0.9, 0.0, 16.0, 170, 40, 5);
 
 	/** Out of its eye: so far it reaches, so near its line one is burnt, so long it burns. */
 	private static final double GAZE_FAR = 24.0;
 	private static final double GAZE_WIDE = 0.72;
 	private static final int GAZE_BURNS = 15;
-	private static final Move GAZE = new Move(new Blow("gaze", 48, GAZE_FAR, 180.0, 7.0F, 0.0F, 1.1, 0, Blow.BREAKS), 1.2, 2.0, 40.0, 190, 56, 13);
+	private static final Move GAZE = new Move(new Blow("gaze", 48, GAZE_FAR, 180.0, 9.5F, 0.0F, 1.1, 0, Blow.BREAKS), 1.2, 2.0, 40.0, 190, 56, 13);
 
 	private static final List<Move> FIRST = List.of(LOW, HIGH, THROW, DROP, GAZE);
 	private static final List<Move> SECOND = List.of(LOW, HIGH, THROW, DROP, PULL, GAZE);
@@ -898,7 +898,7 @@ public class Warden extends Boss {
 			s.effect("dust", a.pos(), 2.2);
 			s.shake(1.3, 16);
 			this.land(s, move.blow());
-			Waves.start(s, a.pos().add(0.0, 0.05, 0.0), 0.44, 10.0, 3.0F, BLUE);
+			Waves.start(s, a.pos().add(0.0, 0.05, 0.0), 0.44, 10.0, 4.0F, BLUE);
 		}
 
 		return this.state == State.ACTIVE && age >= 10;
@@ -920,7 +920,7 @@ public class Warden extends Boss {
 			s.shake(1.2, 14);
 			a.act("strike.slam");
 			this.land(s, move.blow());
-			Waves.start(s, a.pos().add(0.0, 0.05, 0.0), 0.46, 9.0, 3.0F, BLUE);
+			Waves.start(s, a.pos().add(0.0, 0.05, 0.0), 0.46, 9.0, 4.0F, BLUE);
 		}
 
 		return this.state == State.ACTIVE && age >= 8;

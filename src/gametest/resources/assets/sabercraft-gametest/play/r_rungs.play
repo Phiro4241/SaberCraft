@@ -1,0 +1,27 @@
+# The archive of the station: to the rungs over the floor, up to the gallery, off at the top, and down the same way, with the keys alone.
+enter m9.archive c2.hale.left,tmp.m9.archive,skills
+lang de
+wait 20
+tough on
+skip
+at 645 140 26 -60 10
+wait 5
+walk 648.5 140 28.4 8
+look 0 0
+shot rungs_foot
+climb 648.5 146 31.2 14
+wait 5; shot rungs_top; where
+# The rungs end at a pillar: one steps back onto the gallery.
+look 0 30
+hold s; wait 24; release; wait 10
+where
+until near:648.5/146/28.9/1.0 4
+shot rungs_off
+# Forward into the gap again: the hands stay on the rungs, slowly down to the floor.
+hold w; wait 7; release; wait 60
+where
+until near:648.5/140/30.4/1.2 4
+shot rungs_down
+hold s; wait 20; release
+where
+until near:648.5/140/27.5/2.0 4

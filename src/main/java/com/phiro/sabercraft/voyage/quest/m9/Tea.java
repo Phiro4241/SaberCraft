@@ -220,7 +220,7 @@ public final class Tea {
 				.music("music.voyage_grave")
 				.enter(s -> {
 					room(s);
-					s.show("dusk.core.gone", true);
+					Shaft.open(s);
 					Dusk.alarm(s);
 					s.sound("voyage.alarm_loop");
 					Companions.stay(s, Dusk.mate(s), Where.of("dusk.deck.door"));
@@ -234,6 +234,7 @@ public final class Tea {
 					s.unset("c2.thorne.seal");
 					s.talk("m9.choice");
 				})
+				.tick(Shaft::fell)
 				.until(s -> !s.talking() && (s.has("c2.thorne.open") || s.has("c2.thorne.seal")));
 	}
 }

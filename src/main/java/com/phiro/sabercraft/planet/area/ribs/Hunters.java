@@ -42,6 +42,11 @@ final class Hunters {
 		c.prop(id, x, y(c, x, z), z, (float) yaw, variant);
 	}
 
+	/** A little sunk in: where the ground falls away under a part of its foot. */
+	private static void sunk(Canvas c, String id, double x, double z, double down, double yaw, int variant) {
+		c.prop(id, x, y(c, x, z) - down, z, (float) yaw, variant);
+	}
+
 	private static void lamp(Canvas c, String id, double x, double z, double yaw, int variant) {
 		Building.lamp(c, id, x, y(c, x, z), z, (float) yaw, variant);
 	}
@@ -83,7 +88,7 @@ final class Hunters {
 	/** East of the pass, in the lee of the great ribs: two tents, a roof to work under, a fire, what they brought home. */
 	private static void camp(Canvas c) {
 		level(c, 632.0, 615.0, 9.5, 44, 5531);
-		prop(c, "ribs_tent", 639.4, 609.6, 38, 0);
+		sunk(c, "ribs_tent", 639.4, 609.6, 0.19, 38, 0);
 		prop(c, "ribs_tent", 627.6, 606.4, -20, 1);
 		prop(c, "ribs_tarp", 640.6, 618.4, 82, 1);
 		lamp(c, "campfire", 631.5, 614.0, 0, 1);
@@ -107,15 +112,15 @@ final class Hunters {
 		prop(c, "basket", 626.6, 606.8, 0, 1);
 		lamp(c, "lantern", 628.6, 606.6, 0, 2);
 		// Work: hides, a bench, tools, a smoke rack.
-		prop(c, "workbench", 640.4, 618.2, 82, 1);
+		sunk(c, "workbench", 640.4, 618.2, 0.0625, 82, 1);
 		lamp(c, "lantern", 641.0, 619.6, 0, 0);
-		prop(c, "barrel_open", 642.0, 616.6, 0, 1);
+		sunk(c, "barrel_open", 642.0, 616.6, 0.0625, 0, 1);
 		prop(c, "crate_long", 639.0, 620.4, 10, 1);
 		prop(c, "ribs_rack", 636.4, 622.0, 170, 0);
 		prop(c, "ribs_rack", 633.4, 622.8, 184, 1);
 		prop(c, "ribs_rack", 630.3, 622.4, 196, 2);
 		prop(c, "smoke_rack", 623.8, 612.4, 80, 1);
-		prop(c, "fish_rack", 623.2, 608.4, 70, 0);
+		sunk(c, "fish_rack", 623.2, 608.4, 0.31, 70, 0);
 		prop(c, "bucket", 625.0, 611.0, 0, 0);
 		prop(c, "sacks", 635.8, 606.6, 10, 1);
 		// Trophies along the way in, the great sign at the gate.

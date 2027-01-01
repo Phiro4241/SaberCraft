@@ -109,8 +109,8 @@ final class DockGate {
 		against(c, "fort_locker", 293, y, 243, Direction.EAST, -0.2, 1);
 		c.prop("lute", 296.5, y, 243.6, 90.0F, 0);
 		c.prop("fish_crate", 296.44, y, 242.52, 4.0F, 3);
-		// (In the corner: people come and go through here.)
-		c.prop("net_heap", 294.95, y, 245.2, 0.0F, 2);
+		// (In the corner: people come and go through here, and up the ladder.)
+		c.prop("net_heap", 295.25, y, 245.25, 90.0F, 2);
 		c.prop("accordion", 296.5, y + 0.32, 242.52, 30.0F, 1);
 		wall(c, "notices", 296, y + 1.3, 244, Direction.WEST, 3);
 		Building.lamp(c, "lamp_cage", 294.5, y + 1.8, 245.5, 180.0F, 3);

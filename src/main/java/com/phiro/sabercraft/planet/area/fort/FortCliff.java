@@ -148,7 +148,7 @@ final class FortCliff {
 		Building.lamp(c, "lantern_hung", 368.5, 112, 135.5, 0, 0);
 		c.prop("chain_hung", 370.5, 112, 135.5, 90, 1);
 		c.prop("buoys_hung", 366.5, 109, 134.5, 180, 0);
-		c.prop("crate_stack", 366.6, c.ground(366, 132), 132.4, 20, 1);
+		c.prop("crate_stack", 366.6, c.ground(366, 132) - 0.125, 132.4, 20, 1);
 		c.prop("barrel", 362.1, c.ground(362, 134), 134.4, 0, 1);
 
 		// Worn steps up to it from the road: nobody has to look for where one gets up here.

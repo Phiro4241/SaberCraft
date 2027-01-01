@@ -58,7 +58,8 @@ final class HousesWest {
 		c.prop("telescope", 251.4, y, 247.8, -70, 0);
 		TownKit.mark(c, "house2.wheel", 249.9, y, 249.5, -90);
 		TownKit.against(c, "stove_iron", 244, y, 250, E, 0, 0);
-		c.prop("counter_1", 244.5, y, 251.8, -90, 0);
+		// (Beside the ladder, not in it.)
+		c.prop("counter_1", 244.5, y, 251.46, -90, 0);
 		TownKit.against(c, "desk_papers", 249, y, 245, S, 0.2, 1);
 		TownKit.wall(c, "map_wall", 249, y + 1.2, 245, S, 2);
 		c.prop("table_plank", 247.4, y, 249.0, 90, 1);
@@ -132,7 +133,7 @@ final class HousesWest {
 		c.prop("table_plank", 250.0, y, 268.9, 0, 0);
 		c.prop("meal", 249.6, y + 0.77, 269.2, 0, 1);
 		TownKit.seat(c, "bench_wood", 250.0, y, 270.1, 180, 1, "house8.table.seat");
-		TownKit.against(c, "stove_tiled", 247, y, 269, E, 0, 0);
+		TownKit.against(c, "stove_tiled", 247, y, 267, E, 0, 0);
 		c.prop("counter_1", 253.5, y, 270.5, 180, 1);
 		TownKit.wall(c, "shelf_crockery", 252, y + 1.2, 270, N, 1);
 		c.prop("rug_round", 252.4, y, 267.4, 0, 1);

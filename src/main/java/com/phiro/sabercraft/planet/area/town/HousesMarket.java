@@ -308,7 +308,7 @@ final class HousesMarket {
 		TownKit.seat(c, "bench_wood", 276.4, k, 276.7, 180, 1, "house7.table.seat");
 		TownKit.seat(c, "chair_wood", 276.4, k, 274.6, 0, 2, null);
 		TownKit.against(c, "cupboard", 273, k, 274, E, 0, 3);
-		c.prop("crate_stack", 273.9, k, 278.6, 90, 1);
+		c.prop("crate_stack", 273.9, k, 278.16, 90, 1);
 		c.prop("harmonium", 273.4, k, 276.4, -90, 1);
 		Building.lamp(c, "lamp_oil_hung", 276.5, k + 2, 275.5, 0, 0);
 		Building.light(c, 278, k + 2, 278, 11);

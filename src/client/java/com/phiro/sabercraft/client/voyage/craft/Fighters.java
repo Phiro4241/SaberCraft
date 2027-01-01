@@ -10,7 +10,7 @@ import com.phiro.sabercraft.client.interior.tiles.ShipsTiles;
 
 /**
  * Phase 34: the small ships of war, a few blocks long, noses to +z. Zero is the ground under a ship that
- * stands (X-wing on its legs, shuttle on its feet) or the middle of one that only flies (TIE).
+ * stands (X-wing on its legs) or the middle of one that only flies (TIE).
  */
 public final class Fighters {
 	private static final int WHITE = InteriorAtlas.WHITE;
@@ -33,15 +33,6 @@ public final class Fighters {
 		Ties.fighter(b, 0, 0.8F, 2, 1.0F);
 		b.translate(9.0, 0.0, 0.0);
 		Ties.fighter(b, 1, 0.8F, 2, 1.0F);
-	}
-
-	static void previewShuttle(MeshBuilder b) {
-		shuttle(b, 0.0F, 1.0F, 0.0F, 2, 1.0F);
-	}
-
-	static void previewShuttleUp(MeshBuilder b) {
-		b.translate(0.0, 3.0, 0.0);
-		shuttle(b, 1.0F, 0.0F, 0.8F, 2, 1.0F);
 	}
 
 	private static float[] oval(float z, float y, float rx, float ry) {
@@ -204,100 +195,5 @@ public final class Fighters {
 		float back = -3.35F + 0.30F * t;
 		float front = -0.70F - 0.65F * t;
 		return new Vector3f(s * 5.6F * t, y, front + (back - front) * v);
-	}
-
-	/** A shuttle of the Empire: three wings, the lower two fold up to land. fly 0..1: wings down; legs, power 0..1. */
-	public static void shuttle(MeshBuilder b, float fly, float legs, float power, int detail, float seconds) {
-		b.push().translate(0.0, 2.6, 0.0);
-		b.layer(Layer.SOLID).worldLight().colour(0xF2F4F6);
-		int[] pale = {ShipsTiles.WING};
-		float[][] body = {Loft.half(-4.6F, 0.0F, 1.5F, 1.2F, 1.45F, 1.75F, 0.5F, 1.5F, -0.9F, 0.9F, -1.3F, 0.0F, -1.3F), Loft.half(-1.0F, 0.0F, 1.9F, 1.2F, 1.8F, 1.85F, 0.5F, 1.6F, -1.0F, 0.9F, -1.4F, 0.0F, -1.4F),
-				Loft.half(1.8F, 0.0F, 1.5F, 1.0F, 1.4F, 1.4F, 0.4F, 1.2F, -0.8F, 0.7F, -1.1F, 0.0F, -1.1F), Loft.half(3.6F, 0.0F, 0.7F, 0.65F, 0.6F, 0.85F, 0.1F, 0.75F, -0.5F, 0.45F, -0.8F, 0.0F, -0.8F)};
-		Loft.skin(b, 1.5F, pale, 3, body);
-		Loft.cap(b, ShipsTiles.FIGHTER_DARK, body[0], false);
-		// The neck and the head with its windows.
-		float[][] head = {Loft.half(3.6F, 0.0F, 0.6F, 0.6F, 0.5F, 0.8F, 0.0F, 0.5F, -0.6F, 0.0F, -0.7F), Loft.half(5.2F, 0.0F, 0.45F, 0.75F, 0.35F, 1.05F, -0.15F, 0.6F, -0.8F, 0.0F, -0.85F),
-				Loft.half(7.2F, 0.0F, 0.15F, 0.55F, 0.05F, 0.80F, -0.35F, 0.45F, -0.85F, 0.0F, -0.9F), Loft.half(8.1F, 0.0F, -0.45F, 0.25F, -0.48F, 0.35F, -0.6F, 0.2F, -0.8F, 0.0F, -0.82F)};
-		Loft.skin(b, 1.5F, pale, 9, head);
-		b.white().fit(ShipsTiles.CANOPY);
-		b.quad(new Vector3f(0.50F, 0.12F, 7.24F), new Vector3f(-0.50F, 0.12F, 7.24F), new Vector3f(-0.26F, -0.42F, 8.08F), new Vector3f(0.26F, -0.42F, 8.08F), 0, 0, 1, 1, new Vector3f(0.0F, 0.8F, 0.6F));
-
-		for (int side = -1; side <= 1; side += 2) {
-			b.quad(new Vector3f(side * 0.62F, 0.05F, 7.0F), new Vector3f(side * 0.80F, -0.28F, 6.9F), new Vector3f(side * 0.40F, -0.58F, 7.95F), new Vector3f(side * 0.32F, -0.44F, 7.95F), 0, 0, 1, 1,
-					new Vector3f(side, 0.4F, 0.4F));
-		}
-
-		// The high fin.
-		b.colour(0xF2F4F6);
-		fin(b, 0.0F, 1.7F, 0.0F, 8.6F, 0.13F);
-		// The two that fold.
-		float angle = 162.0F - (162.0F - 118.0F) * 0.0F;
-
-		for (int side = -1; side <= 1; side += 2) {
-			b.push().translate(side * 1.75, 0.35, 0.0).rotateZ(-side * (18.0F + (angle - 48.0F) * fly));
-			fin(b, 0.0F, 0.0F, 0.0F, 7.6F, 0.11F);
-			b.pop();
-			b.fit(ShipsTiles.FIGHTER_DARK).white().can(new Vector3f(side * 1.75F, 0.35F, -3.7F), new Vector3f(0.0F, 0.0F, 4.6F), 0.34F, 0.34F, 8, 4.0F, true, true);
-			b.fit(ShipsTiles.PLATE).pipe(0.06F, 5, side * 1.75F, 0.05F, 0.9F, side * 1.75F, 0.05F, 2.8F).pipe(0.06F, 5, side * 1.9F, 0.30F, 0.9F, side * 1.9F, 0.30F, 2.8F);
-			b.colour(0xF2F4F6);
-		}
-
-		b.white();
-		float flicker = 0.94F + 0.06F * (float) Math.sin(seconds * 33.0);
-		b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.JET_GLOW).colour(Speeder.shade(0xBFDCFF, 0.15F + 0.85F * power * flicker));
-		b.box(-1.0, -0.2, -4.68, 1.0, 0.7, -4.62, MeshBuilder.NORTH);
-
-		if (power > 0.05F) {
-			Loft.halo(b, 0.0F, 0.25F, -4.9F, 2.6F, Speeder.shade(0x5A90E0, 0.6F * power * flicker));
-		}
-
-		b.layer(Layer.SOLID).worldLight().white();
-
-		if (legs > 0.02F) {
-			float foot = -2.6F + (1.0F - legs) * 1.4F;
-
-			for (float[] l : new float[][] {{-1.0F, 2.0F}, {1.0F, 2.0F}, {-1.1F, -3.2F}, {1.1F, -3.2F}}) {
-				b.fit(ShipsTiles.FIGHTER_DARK).box(l[0] - 0.14, foot + 0.1, l[1] - 0.14, l[0] + 0.14, -0.9, l[1] + 0.14).box(l[0] - 0.4, foot, l[1] - 0.55, l[0] + 0.4, foot + 0.14, l[1] + 0.55);
-			}
-
-			// The ramp under the neck.
-			b.push().translate(0.0, -1.0, 2.4).rotateX(38.0F * legs);
-			b.fit(ShipsTiles.GRATING).box(-0.7, -0.05, 0.0, 0.7, 0.03, 2.7);
-			b.pop();
-		}
-
-		b.pop();
-	}
-
-	/** A wing plate standing up from a root. */
-	private static void fin(MeshBuilder b, float x, float y, float z, float high, float thick) {
-		float[][] outline = {{0.0F, 1.2F}, {high, -2.6F}, {high, -4.2F}, {0.0F, -4.0F}};
-		int parts = 4;
-
-		for (int i = 0; i < parts; i++) {
-			float t0 = i / (float) parts;
-			float t1 = (i + 1) / (float) parts;
-			float f0 = 1.2F - 3.8F * t0;
-			float f1 = 1.2F - 3.8F * t1;
-			float r0 = -4.0F - 0.2F * t0;
-			float r1 = -4.0F - 0.2F * t1;
-			float w0 = thick * (1.0F - 0.6F * t0);
-			float w1 = thick * (1.0F - 0.6F * t1);
-
-			for (int side = -1; side <= 1; side += 2) {
-				b.fit(ShipsTiles.WING);
-				b.quad(new Vector3f(x + side * w1, y + high * t1, z + f1), new Vector3f(x + side * w1, y + high * t1, z + r1), new Vector3f(x + side * w0, y + high * t0, z + r0),
-						new Vector3f(x + side * w0, y + high * t0, z + f0), 0, 0, 1, 1, new Vector3f(side, 0.0F, 0.0F));
-			}
-
-			b.fit(ShipsTiles.FIGHTER);
-			b.quad(new Vector3f(x - w1, y + high * t1, z + f1), new Vector3f(x + w1, y + high * t1, z + f1), new Vector3f(x + w0, y + high * t0, z + f0), new Vector3f(x - w0, y + high * t0, z + f0), 0, 0, 1, 1,
-					new Vector3f(0.0F, 0.3F, 1.0F));
-			b.quad(new Vector3f(x - w1, y + high * t1, z + r1), new Vector3f(x + w1, y + high * t1, z + r1), new Vector3f(x + w0, y + high * t0, z + r0), new Vector3f(x - w0, y + high * t0, z + r0), 0, 0, 1, 1,
-					new Vector3f(0.0F, 0.0F, -1.0F));
-		}
-
-		b.quad(new Vector3f(x - thick * 0.4F, y + high, z + outline[1][1]), new Vector3f(x + thick * 0.4F, y + high, z + outline[1][1]), new Vector3f(x + thick * 0.4F, y + high, z + outline[2][1]),
-				new Vector3f(x - thick * 0.4F, y + high, z + outline[2][1]), 0, 0, 1, 1, new Vector3f(0.0F, 1.0F, 0.0F));
 	}
 }

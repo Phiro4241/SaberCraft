@@ -87,9 +87,9 @@ final class SitesNorth {
 		g.put("scrap_heap", 570.2, 55.6, 10, 6);
 		// The pilot sat here for a while. He left his helmet and went.
 		g.put("campfire_off", 543.6, 60.2, 0, 1);
-		g.put("crate_imperial", 542.0, 61.0, 30, 1);
+		g.put("crate_imperial", 542.0, 61.0, -0.0625, 30, 1);
 		g.c.prop("fort_helmets", 542.0, g.feet(542, 61) + 0.72, 61.0, 100, 1);
-		g.put("tarp_heap", 544.2, 57.8, 60, 2);
+		g.put("tarp_heap", 544.2, 57.8, -0.0625, 60, 2);
 
 		for (int i = 0; i < 5; i++) {
 			g.put("w_lying", 540.0 - i * 2.8, 58.4 - i * 1.5, 118, 4 + 8 * i);

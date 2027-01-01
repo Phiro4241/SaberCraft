@@ -136,7 +136,7 @@ final class QuayEdge {
 		c.prop("fenders", 327.5, LOW + 2.6, 273.5, -90.0F, 0);
 		c.prop("tide_mark", 327.5, LOW + 2.4, 268.8, -90.0F, 0);
 		c.prop("tide_gauge", 330.2, LOW, 260.4, -90.0F, 0);
-		c.prop("crab_pots", 329.8, LOW, 257.4, 90.0F, 2);
+		c.prop("crab_pots", 329.8, LOW - 0.44, 257.4, 90.0F, 2);
 		c.prop("bollard", 330.2, LOW, 254.5, 0.0F, 1);
 		c.prop("bollard", 330.2, LOW, 269.4, 0.0F, 2);
 		c.prop("bench_stone", 329.8, LOW, 252.0, -90.0F, 0);

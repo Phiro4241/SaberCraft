@@ -313,29 +313,11 @@ public final class Figures {
 
 	/** What they have put down: it lies (or stands) there, however they turn. */
 	private static void laid(MeshBuilder b, Motion m, ActorView a, FigureModel.Pen pen, int detail) {
-		float scale = a.def.scale();
-		double yaw = a.yaw * Mth.DEG_TO_RAD;
-		double dx = m.laidX - a.x;
-		double dz = m.laidZ - a.z;
 		int o = (m.laidSide < 0 ? Rig.ITEM_R : Rig.ITEM_L) * Rig.N;
 		float[] w = m.rig.m;
 		float[] was = java.util.Arrays.copyOfRange(w, o, o + Rig.N);
-		float turn = (a.yaw - m.laidYaw) * Mth.DEG_TO_RAD;
-		float c = Mth.cos(turn);
-		float n = Mth.sin(turn);
 		FigureModel model = m.laid.model(m.laidSide);
-		w[o] = c;
-		w[o + 1] = 0.0F;
-		w[o + 2] = -n;
-		w[o + 3] = 0.0F;
-		w[o + 4] = 1.0F;
-		w[o + 5] = 0.0F;
-		w[o + 6] = n;
-		w[o + 7] = 0.0F;
-		w[o + 8] = c;
-		w[o + 9] = (float) ((dx * Math.cos(yaw) + dz * Math.sin(yaw)) / scale);
-		w[o + 10] = (float) ((m.laidY - a.y) / scale) - model.lowest();
-		w[o + 11] = (float) ((-dx * Math.sin(yaw) + dz * Math.cos(yaw)) / scale);
+		System.arraycopy(m.laidAt(model.lowest()), 0, w, o, Rig.N);
 		pen.take(b, w, Rig.COUNT);
 		int groups = pen.groups;
 		pen.groups = 1;
