@@ -202,10 +202,14 @@ public final class PlanetPreview {
 					done(args[i], start);
 				}
 				case "--icons" -> {
-					// The small pictures of the ships in the menu: into that directory.
+					// The small pictures of the ships and the droids in the menus: into that directory (gui/sprites).
 					for (com.phiro.sabercraft.ship.ShipType ship : com.phiro.sabercraft.ship.ShipType.ALL) {
 						float small = 5.0F / ship.handling().modelRadius();
-						icon(b -> com.phiro.sabercraft.client.ship.ShipHulls.draw(b.scale(small, small, small), ship, new com.phiro.sabercraft.client.ship.ShipModels.Pose(1.0F, 30.0F, 0.0F), 0.6F, false, 1.0F), 64, args[i + 1] + "/" + ship.id() + ".png");
+						icon(b -> com.phiro.sabercraft.client.ship.ShipHulls.draw(b.scale(small, small, small), ship, new com.phiro.sabercraft.client.ship.ShipHulls.Pose(1.0F, 30.0F, 0.0F), 0.6F, false, 1.0F), 64, args[i + 1] + "/ship/" + ship.id() + ".png");
+					}
+
+					for (com.phiro.sabercraft.droid.DroidType droid : com.phiro.sabercraft.droid.DroidType.values()) {
+						icon(b -> com.phiro.sabercraft.client.voyage.ShipFolk.picture(b, droid.id(), (byte) 0, 0.0F, 0.0F, 100.0), 64, args[i + 1] + "/droid/" + droid.id() + ".png");
 					}
 
 					done(args[++i], start);

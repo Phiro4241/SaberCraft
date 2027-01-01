@@ -41,6 +41,16 @@ public final class ShipHulls {
 	private static @Nullable MeshPainter destroyer;
 	private static int destroyerLight = -1;
 
+	/**
+	 * How the moving parts of a ship stand (Phase 13).
+	 *
+	 * @param foils how far the X-Wing's S-foils are open, 0 closed to 1 open
+	 * @param dish  the Falcon's radar dish, degrees around its post
+	 * @param legs  the Falcon's landing legs, 0 drawn in to 1 out
+	 */
+	public record Pose(float foils, float dish, float legs) {
+	}
+
 	private ShipHulls() {
 	}
 
@@ -60,7 +70,7 @@ public final class ShipHulls {
 	 * @param power how hard its engines burn, 0..1
 	 * @param inside seen by the one who sits in it
 	 */
-	public static void draw(MeshBuilder b, ShipType ship, ShipModels.Pose pose, float power, boolean inside, float seconds) {
+	public static void draw(MeshBuilder b, ShipType ship, Pose pose, float power, boolean inside, float seconds) {
 		Fit fit = FITS.get(ship.id());
 		b.push().translate(0.0, fit.up(), 0.0).scale(fit.scale(), fit.scale(), fit.scale());
 
@@ -81,7 +91,7 @@ public final class ShipHulls {
 	}
 
 	/** In the world: the pose is at the ship's place, not turned yet. */
-	public static void submit(PoseStack poseStack, SubmitNodeCollector collector, ShipType ship, ShipModels.Pose pose, float yaw, float pitch, float roll, float power, boolean inside, int light) {
+	public static void submit(PoseStack poseStack, SubmitNodeCollector collector, ShipType ship, Pose pose, float yaw, float pitch, float roll, float power, boolean inside, int light) {
 		float seconds = seconds();
 		float pivot = pivot(ship);
 
@@ -119,7 +129,7 @@ public final class ShipHulls {
 	}
 
 	/** In a menu: the pose is at the middle of the picture, its y up; the light comes from above the one who looks. */
-	static void picture(PoseStack poseStack, SubmitNodeCollector collector, ShipType ship, ShipModels.Pose pose, float yaw, float pitch) {
+	static void picture(PoseStack poseStack, SubmitNodeCollector collector, ShipType ship, Pose pose, float yaw, float pitch) {
 		MeshPainter painter = new MeshPainter();
 		MeshBuilder b = painter.pen();
 		Vector3f sun = new Matrix4f().rotateX(pitch * Mth.DEG_TO_RAD).rotateY((yaw + 180.0F) * Mth.DEG_TO_RAD).invert().transformDirection(new Vector3f(0.45F, 0.75F, 0.6F));

@@ -119,9 +119,9 @@ public final class HintCard implements HudElement {
 		}
 
 		// A screen open (a dialog, a menu, the inventory), a film, a mission's title card or the HUD
-		// hidden: the card waits.
+		// hidden: the card waits. So it does in a starship, whose own keys stand there.
 		if (client.player == null || client.gui.screen() != null || client.gui.hud.isHidden() || com.phiro.sabercraft.client.story.StoryCinema.active()
-				|| StoryClient.titleShowing() || busy()) {
+				|| StoryClient.titleShowing() || com.phiro.sabercraft.client.ship.ShipClient.piloting(client) != null || busy()) {
 			last = null;
 			return;
 		}

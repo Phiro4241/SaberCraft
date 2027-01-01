@@ -183,6 +183,9 @@ final class NightPlay {
 			case "mouse" -> this.context.getInput().holdMouseFor(first.equals("right") ? 1 : 0, (int) number(words, 2, 2));
 			case "press" -> this.context.getInput().holdKeyFor(options -> java.util.Arrays.stream(options.keyMappings).filter(key -> key.getName().endsWith(first)).findFirst().orElseThrow(), (int) number(words, 2, 2));
 			case "fx" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.voyage.VoyageEffects.show(first, client.player.getEyePosition().add(client.player.getLookAngle().scale(number(words, 3, 3.0))), number(words, 2, 1.0)));
+			// (A stroke takes the last opponent to half of her strength, or to her last quarter.)
+			case "half" -> this.server.runOnServer(s -> StoryTesting.halfStrength(this.session(s), this.session(s).figure("shadow"), this.me(s)));
+			case "last" -> this.server.runOnServer(s -> StoryTesting.lastStrength(this.session(s), this.session(s).figure("shadow"), this.me(s)));
 			case "figures" -> SaberCraft.LOGGER.info("PLAY figures {}", this.<String>on(s -> {
 				StringBuilder names = new StringBuilder();
 

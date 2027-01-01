@@ -110,12 +110,9 @@ public final class CockpitView {
 			}
 		}
 
-		/** The X-Wing: the canopy struts rising from the corners and the dashboard with its lights. */
+		/** The X-Wing: the dashboard with its lights (the canopy's frame is the ship's own, seen from inside). */
 		private static void xwing(GuiGraphicsExtractor g, int w, int h, long blink) {
 			int dash = (int) (h * 0.84);
-			strut(g, (int) (w * 0.12), dash, (int) (w * 0.33), 0, 7);
-			strut(g, (int) (w * 0.88), dash, (int) (w * 0.67), 0, 7);
-			g.fill(0, 0, w, 6, HULL);
 			g.fill(0, dash, w, h, HULL);
 			g.fill(0, dash, w, dash + 1, EDGE);
 			// Targeting display in the middle, lights left and right.

@@ -12,6 +12,7 @@ import com.phiro.sabercraft.client.SaberCraftClient;
 import com.phiro.sabercraft.client.ability.SaberAbilityClient;
 import com.phiro.sabercraft.client.combat.CombatConfig;
 import com.phiro.sabercraft.client.droid.DroidControl;
+import com.phiro.sabercraft.client.lang.KeyNames;
 
 /**
  * Combat, powers and keys: the keys of all moves and powers at a glance (changed in the vanilla
@@ -86,7 +87,7 @@ public class CombatMenuScreen extends SaberMenuScreen {
 			KeyMapping key = KEYS.get(i);
 			int x = this.column(i % 2);
 			int y = this.row(0) + i / 2 * 12;
-			float wide = this.look.key(key.getTranslatedKeyMessage().getString(), x + this.columnWide - 4, y);
+			float wide = this.look.key(KeyNames.of(key).getString(), x + this.columnWide - 4, y);
 			this.look.words(Component.translatable(key.getName()), x, y, this.columnWide - 10 - wide, TEXT);
 		}
 

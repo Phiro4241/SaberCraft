@@ -25,6 +25,7 @@ import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.ability.SaberAbilityClient;
 import com.phiro.sabercraft.client.combat.FirstPersonPose;
 import com.phiro.sabercraft.client.interior.MeshBuilder;
+import com.phiro.sabercraft.client.lang.KeyNames;
 import com.phiro.sabercraft.client.planet.OsmaraSky;
 import com.phiro.sabercraft.client.voyage.ActorScene;
 import com.phiro.sabercraft.client.voyage.ActorView;
@@ -380,12 +381,12 @@ final class ForceScene {
 		int y = height / 2 - 4;
 
 		if (!held && VoyageClient.has("skill.pull")) {
-			row(graphics, font, width, y, SaberAbilityClient.PULL_KEY.getTranslatedKeyMessage(), VoyageClient.text("use.force_pull"));
+			row(graphics, font, width, y, KeyNames.of(SaberAbilityClient.PULL_KEY), VoyageClient.text("use.force_pull"));
 			y += 13;
 		}
 
 		if (VoyageClient.has("skill.push") && !(lever && !held)) {
-			row(graphics, font, width, y, SaberAbilityClient.PUSH_KEY.getTranslatedKeyMessage(), VoyageClient.text(held ? "use.force_throw" : "use.force_push"));
+			row(graphics, font, width, y, KeyNames.of(SaberAbilityClient.PUSH_KEY), VoyageClient.text(held ? "use.force_throw" : "use.force_push"));
 		}
 	}
 

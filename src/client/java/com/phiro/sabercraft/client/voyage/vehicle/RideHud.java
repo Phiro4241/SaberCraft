@@ -16,6 +16,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.client.lang.KeyNames;
 import com.phiro.sabercraft.client.voyage.ActorScene;
 import com.phiro.sabercraft.client.voyage.FilmPlayer;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
@@ -199,7 +200,7 @@ public final class RideHud implements HudElement {
 
 		y += steer;
 		// (Whoever has no key to jump says it with the one to use things.)
-		String yes = (options.keyJump.isUnbound() ? options.keyUse : options.keyJump).getTranslatedKeyMessage().getString();
+		String yes = KeyNames.of(options.keyJump.isUnbound() ? options.keyUse : options.keyJump).getString();
 		String words = VoyageClient.text("race.ready").getString();
 		float all = ink.width(yes, Ink.TEXT) + 8.0F + 6.0F + ink.width(words, Ink.TEXT);
 		float pulse = 0.72F + 0.28F * (float) Math.sin((RideGame.introAge + partial) * 0.16);
@@ -347,7 +348,7 @@ public final class RideHud implements HudElement {
 	}
 
 	private static Component key(Object key) {
-		return key instanceof net.minecraft.client.KeyMapping mapping ? mapping.getTranslatedKeyMessage() : VoyageClient.text((String) key);
+		return key instanceof net.minecraft.client.KeyMapping mapping ? KeyNames.of(mapping) : VoyageClient.text((String) key);
 	}
 
 	private static int keyWide(Font font, Object key) {

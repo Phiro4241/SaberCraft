@@ -70,12 +70,23 @@ final class StoryModels {
 		Vec3 eye = client.gameRenderer.mainCamera().position();
 		InquisitorSaber.EYE.set((float) (eye.x - plot.origin().getX()), (float) (eye.y - plot.origin().getY()), (float) (eye.z - plot.origin().getZ()));
 
+		boolean duel = com.phiro.sabercraft.client.story.StoryCinema.duelling();
+
+		if (!duel) {
+			ASIDE.clear();
+		}
+
 		for (StoryClient.Pose pose : people) {
 			StoryFiguresPayload.Fig fig = pose.fig();
 
+			if (duel && !"shadow".equals(fig.kind()) && aside(fig.id(), pose)) {
+				continue;
+			}
+
 			switch (fig.kind()) {
-				case "droid_mouse" -> mouse(b, pose, t);
-				case "droid_r2" -> astromech(b, pose, t);
+				// M-31: tipped over in a tangle of cable.
+				case "droid_mouse" -> ShipFolk.waiting(b, plot.level(), plot.origin(), pose, "m31", 16.0F, plot.level().getGameTime() + partial);
+				case "droid_r2" -> ShipFolk.waiting(b, plot.level(), plot.origin(), pose, "r2v7", 0.0F, plot.level().getGameTime() + partial);
 				default -> person(b, plot, pose, t, dt, plot.level().getGameTime() + partial);
 			}
 
@@ -114,6 +125,25 @@ final class StoryModels {
 		}
 
 		b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false);
+	}
+
+	/** Who has stepped out of the picture in this scene (their ids). */
+	private static final java.util.Set<Integer> ASIDE = new java.util.HashSet<>();
+
+	/**
+	 * Phase 34: whether one of the men standing round the duel would fill the picture: right before
+	 * the scene's camera (they stand wherever the fight has left them).
+	 */
+	private static boolean aside(int id, StoryClient.Pose pose) {
+		double far = Math.hypot(InquisitorSaber.EYE.x - pose.x(), InquisitorSaber.EYE.z - pose.z());
+
+		if (Math.abs(InquisitorSaber.EYE.y - pose.y() - 1.0) < 2.0 && far < (ASIDE.contains(id) ? 3.0 : 2.0)) {
+			ASIDE.add(id);
+			return true;
+		}
+
+		ASIDE.remove(id);
+		return false;
 	}
 
 	// --- People ------------------------------------------------------------------------------------
@@ -711,74 +741,5 @@ final class StoryModels {
 		b.colourAlpha(health > 0.5F ? 0xF0E8A04A : 0xF0E0503A);
 		b.rect(ox + fx, top, oz + fz, rx * width * fill, 0.0F, rz * width * fill, 0.0F, -height, 0.0F);
 		b.layer(Layer.SOLID).worldLight().white().twoSided(false);
-	}
-
-	// --- The droids before they join ---------------------------------------------------------------
-
-	/** M-31: a mouse droid, tipped over in a tangle of cable, its eye blinking for help. */
-	private static void mouse(MeshBuilder b, StoryClient.Pose pose, float t) {
-		b.push().translate(pose.x(), pose.y(), pose.z()).rotateY(-pose.yaw()).rotateZ(16.0F);
-		mouse(b);
-		b.pop();
-	}
-
-	/** Phase 34: M-31 where the pen stands (also for the second chapter). */
-	static void mouse(MeshBuilder b) {
-		b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false);
-		b.fit(InteriorAtlas.IMP_BLACK);
-		b.box(-0.15F, 0.06F, -0.26F, 0.15F, 0.27F, 0.24F);
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
-		b.box(-0.12F, 0.27F, -0.21F, 0.12F, 0.3F, 0.17F);
-		b.box(-0.13F, 0.1F, 0.24F, 0.13F, 0.22F, 0.27F);
-
-		for (int side = -1; side <= 1; side += 2) {
-			b.fit(InteriorAtlas.IMP_BLACK);
-			b.box(side * 0.17F - 0.03F, 0.0F, -0.2F, side * 0.17F + 0.03F, 0.1F, -0.1F);
-			b.box(side * 0.17F - 0.03F, 0.0F, 0.1F, side * 0.17F + 0.03F, 0.1F, 0.2F);
-		}
-
-		b.layer(Layer.GLOW).fullBright().anim(InteriorScene.ANIM_BLINK).colour(0xFFFF3A2A).fit(InteriorAtlas.IMP_CEILING_LIGHT_GLOW);
-		b.box(-0.03F, 0.14F, 0.27F, 0.03F, 0.19F, 0.275F, MeshBuilder.SOUTH);
-		b.layer(Layer.SOLID).worldLight().white().anim(0);
-	}
-
-	/** R2-V7: an astromech clamped to the wall by a restraining bolt, its lights flickering. */
-	private static void astromech(MeshBuilder b, StoryClient.Pose pose, float t) {
-		b.push().translate(pose.x(), pose.y(), pose.z()).rotateY(-pose.yaw());
-		astromech(b);
-		b.pop();
-	}
-
-	/** Phase 34: R2-V7 where the pen stands (also for the second chapter). */
-	static void astromech(MeshBuilder b) {
-		b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false);
-		// The legs at the sides, the middle foot.
-		b.tile(InteriorAtlas.IMP_METAL_LIGHT, 1.0F);
-
-		for (int side = -1; side <= 1; side += 2) {
-			b.box(side * 0.36F - 0.05F, 0.12F, -0.07F, side * 0.36F + 0.05F, 0.72F, 0.09F);
-			b.box(side * 0.36F - 0.07F, 0.0F, -0.13F, side * 0.36F + 0.07F, 0.12F, 0.15F);
-			b.box(side * 0.29F - 0.04F, 0.6F, -0.05F, side * 0.29F + 0.0F, 0.68F, 0.05F);
-		}
-
-		b.box(-0.08F, 0.0F, -0.1F, 0.08F, 0.2F, 0.1F);
-		// The body: white, copper panels.
-		b.colour(0xFFE6E8EC).fit(InteriorAtlas.WHITE);
-		b.cylinder(new Vector3f(0.0F, 0.16F, 0.0F), new Vector3f(0.0F, 0.58F, 0.0F), 0.25F, 0.25F, 16, 1.0F, true, false);
-		b.colour(0xFFB0602F);
-		b.box(-0.1F, 0.42F, 0.2F, 0.1F, 0.58F, 0.255F);
-		b.box(-0.14F, 0.24F, 0.2F, -0.03F, 0.36F, 0.25F);
-		b.box(0.03F, 0.24F, 0.2F, 0.14F, 0.36F, 0.25F);
-		// The dome.
-		b.white().tile(InteriorAtlas.IMP_METAL_LIGHT, 1.0F);
-		b.dome(new Vector3f(0.0F, 0.74F, 0.0F), 0.25F, 16, 5, 0.0F, 90.0F);
-		b.colour(0xFFB0602F).fit(InteriorAtlas.WHITE);
-		b.box(-0.07F, 0.82F, 0.17F, 0.07F, 0.9F, 0.23F);
-		b.white();
-		b.layer(Layer.GLOW).fullBright().anim(InteriorScene.ANIM_FLICKER).colour(0xFF5A78FF).fit(InteriorAtlas.IMP_CEILING_LIGHT_GLOW);
-		b.box(-0.035F, 0.84F, 0.23F, 0.035F, 0.88F, 0.235F, MeshBuilder.SOUTH);
-		b.anim(InteriorScene.ANIM_BLINK).colour(0xFFFF4030);
-		b.box(0.1F, 0.76F, 0.2F, 0.13F, 0.79F, 0.205F, MeshBuilder.SOUTH);
-		b.layer(Layer.SOLID).worldLight().white().anim(0);
 	}
 }

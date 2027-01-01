@@ -16,8 +16,6 @@ import net.minecraft.util.Util;
 
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.droid.DroidClient;
-import com.phiro.sabercraft.client.droid.DroidModels;
-import com.phiro.sabercraft.client.droid.DroidPose;
 import com.phiro.sabercraft.client.droid.DroidPreview;
 import com.phiro.sabercraft.droid.DroidType;
 import com.phiro.sabercraft.network.DroidStatusPayload;
@@ -188,16 +186,6 @@ public class DroidMenuScreen extends SaberMenuScreen {
 		return x >= x0 && x < x0 + this.previewWide && y >= y0 && y < y0 + this.previewHigh;
 	}
 
-	/** The preview walks on the spot every few seconds, so its moving parts show. */
-	private DroidPose previewPose(long now) {
-		float seconds = (now - this.opened) / 1000.0F;
-		float cycle = seconds % 8.0F;
-		float speed = cycle < 4.0F ? 0.0F : Math.min(1.0F, Math.min(cycle - 4.0F, 8.0F - cycle) * 2.0F) * 0.8F;
-		float talk = (now - this.talkStart) / 1200.0F;
-		return new DroidPose(seconds * 2.4F, speed, (float) Math.sin(seconds * 0.7) * 25.0F, 0.0F, seconds * 20.0F,
-				talk < 1.0F ? DroidPose.TALK : 0, Math.max(0.0F, talk));
-	}
-
 	@Override
 	protected void extractPanel(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 		long now = Util.getMillis();
@@ -213,11 +201,7 @@ public class DroidMenuScreen extends SaberMenuScreen {
 			Button button = card.button();
 			int iconX = button.getX() + (this.cardWide - 24) / 2;
 			int iconY = button.getY() + Math.max(3, (this.cardHigh - 34) / 2 - 1);
-			graphics.pose().pushMatrix();
-			graphics.pose().translate(iconX, iconY);
-			graphics.pose().scale(1.5F, 1.5F);
-			graphics.fakeItem(DroidModels.icon(card.type()), 0, 0);
-			graphics.pose().popMatrix();
+			graphics.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, com.phiro.sabercraft.SaberCraft.id("droid/" + card.type().id()), iconX, iconY, 24, 24);
 			graphics.centeredText(this.font, Component.translatable(card.type().translationKey() + ".short"), button.getX() + this.cardWide / 2, button.getY() + this.cardHigh - 11,
 					TEXT);
 
@@ -234,7 +218,11 @@ public class DroidMenuScreen extends SaberMenuScreen {
 		int x0 = this.left + this.previewLeft;
 		int y0 = this.top + 22;
 		this.look.well(x0, y0, x0 + this.previewWide, y0 + this.previewHigh);
-		DroidPreview.draw(graphics, this.chosen, this.previewPose(now), this.yaw, this.pitch, this.real(x0 + 2), this.real(y0 + 2), this.real(x0 + this.previewWide - 2),
+		// It walks on the spot every few seconds, so one sees how it goes.
+		float since = (now - this.opened) / 1000.0F;
+		float cycle = since % 8.0F;
+		float walks = cycle < 4.0F ? 0.0F : Math.min(1.0F, Math.min(cycle - 4.0F, 8.0F - cycle) * 2.0F) * 1.9F;
+		DroidPreview.draw(graphics, this.chosen, now - this.talkStart < 1800L ? DroidClient.TALK : 0, walks, (float) Math.sin(since * 0.7) * 25.0F, this.yaw, this.pitch, this.real(x0 + 2), this.real(y0 + 2), this.real(x0 + this.previewWide - 2),
 				this.real(y0 + this.previewHigh - 2));
 
 		// Name, ability and state.

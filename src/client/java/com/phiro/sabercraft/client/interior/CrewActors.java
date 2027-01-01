@@ -26,14 +26,4 @@ public final class CrewActors {
 		float out = InquisitorSaber.HAND;
 		InquisitorSaber.draw(b, at.moved(a[0] * out, a[1] * out, a[2] * out), angle, first, second, colour, blur, 0.0F);
 	}
-
-	/** The astromech of chapter one. */
-	public static void astromech(MeshBuilder b) {
-		StoryModels.astromech(b);
-	}
-
-	/** The mouse droid of chapter one. */
-	public static void mouse(MeshBuilder b) {
-		StoryModels.mouse(b);
-	}
 }

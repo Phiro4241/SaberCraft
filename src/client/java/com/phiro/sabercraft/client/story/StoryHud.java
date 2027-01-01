@@ -19,6 +19,7 @@ import net.minecraft.util.Util;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.client.ImmersionConfig;
+import com.phiro.sabercraft.client.lang.KeyNames;
 import com.phiro.sabercraft.client.voyage.fight.FightHud;
 import com.phiro.sabercraft.client.voyage.ui.GameInk;
 import com.phiro.sabercraft.client.voyage.ui.HudArt;
@@ -127,7 +128,8 @@ public final class StoryHud implements HudElement {
 	}
 
 	private static @Nullable Goals goals(@Nullable StoryStatePayload state) {
-		if (state == null || !state.active() || state.objective().isEmpty()) {
+		// (Nor do they shine through the chapter's last card.)
+		if (state == null || !state.active() || state.objective().isEmpty() || StoryClient.ended()) {
 			return null;
 		}
 
@@ -135,7 +137,7 @@ public final class StoryHud implements HudElement {
 		// only that chapter 1 is complete, quietly, and how to play it again.
 		if (StoryClient.has("chapter.done")) {
 			return new Goals(say("sabercraft.story.hud.chapter_done"), Component.translatable("sabercraft.story.hud.chapter_done_hint",
-					com.phiro.sabercraft.client.SaberCraftClient.CUSTOMIZE_KEY.getTranslatedKeyMessage()).getString(), List.of(say("sabercraft.story.hud.chapter_done_state")), new boolean[] {true}, List.of());
+					KeyNames.of(com.phiro.sabercraft.client.SaberCraftClient.CUSTOMIZE_KEY)).getString(), List.of(say("sabercraft.story.hud.chapter_done_state")), new boolean[] {true}, List.of());
 		}
 
 		List<String> parts = new ArrayList<>();
@@ -271,7 +273,7 @@ public final class StoryHud implements HudElement {
 			return;
 		}
 
-		Component text = Component.translatable("sabercraft.story.hud.droid_tip", com.phiro.sabercraft.client.droid.DroidControl.ABILITY_KEY.getTranslatedKeyMessage());
+		Component text = Component.translatable("sabercraft.story.hud.droid_tip", KeyNames.of(com.phiro.sabercraft.client.droid.DroidControl.ABILITY_KEY));
 		HudArt.gain(ink, "look", text.getString(), 0xE8D8A8, height - 34.0F, 1.0F, time);
 	}
 
@@ -427,7 +429,7 @@ public final class StoryHud implements HudElement {
 
 		if (StoryClient.meterShown()) {
 			int meter = Mth.clamp(StoryClient.focusMeter(), 0, 100);
-			FightHud.focus(graphics, client.font, width / 2 - 98, height - 13, 255, meter / 100.0F, 1, StoryClient.focusOn(), StoryClient.FOCUS_KEY.getTranslatedKeyMessage());
+			FightHud.focus(graphics, client.font, width / 2 - 98, height - 13, 255, meter / 100.0F, 1, StoryClient.focusOn(), KeyNames.of(StoryClient.FOCUS_KEY));
 		}
 
 		if (StoryClient.stuns() > 0 && StoryClient.stunAge() < 200) {
@@ -615,7 +617,7 @@ public final class StoryHud implements HudElement {
 
 		// Phase 31: a takedown while one stands: crouch first (that key is shown then).
 		boolean crouch = target.takedown() && !crouching(client);
-		Component key = (crouch ? client.options.keyShift : target.hack() ? com.phiro.sabercraft.client.droid.DroidControl.ABILITY_KEY : client.options.keyUse).getTranslatedKeyMessage();
+		Component key = KeyNames.of(crouch ? client.options.keyShift : target.hack() ? com.phiro.sabercraft.client.droid.DroidControl.ABILITY_KEY : client.options.keyUse);
 		Component words = crouch ? Component.translatable("sabercraft.story.hud.crouch_first", words(target.label(), "sabercraft.story.point.generic"))
 				: target.hack() ? Component.translatable("sabercraft.story.hud.hack", words(target.label(), "sabercraft.story.point.generic"))
 				: target.figure() > 0 && !target.takedown() ? Component.translatable("sabercraft.story.hud.talk_to", StoryPortraits.name(target.speaker()))
@@ -633,12 +635,12 @@ public final class StoryHud implements HudElement {
 	 * (while one stands, it says to crouch first).
 	 */
 	private static Component promptText(Minecraft client, StoryInput.Target target) {
-		Component key = client.options.keyUse.getTranslatedKeyMessage();
+		Component key = KeyNames.of(client.options.keyUse);
 
 		if (target.takedown()) {
 			Component label = words(target.label(), "sabercraft.story.point.generic");
 			return crouching(client) ? Component.translatable("sabercraft.story.hud.use", key, label)
-					: Component.translatable("sabercraft.story.hud.takedown_crouch", client.options.keyShift.getTranslatedKeyMessage(),
+					: Component.translatable("sabercraft.story.hud.takedown_crouch", KeyNames.of(client.options.keyShift),
 							Component.translatable("sabercraft.story.hud.use", key, label));
 		}
 
@@ -995,7 +997,7 @@ public final class StoryHud implements HudElement {
 		graphics.fill(0, 0, width, height, Math.round(fade * 200) << 24);
 		GameInk ink = new GameInk(graphics);
 		int y = Math.round(HudArt.title(ink, say("sabercraft.story.hud.end_title"), Component.translatable("sabercraft.story.end",
-				com.phiro.sabercraft.client.SaberCraftClient.CUSTOMIZE_KEY.getTranslatedKeyMessage()).getString(), fade, time)) + 6;
+				KeyNames.of(com.phiro.sabercraft.client.SaberCraftClient.CUSTOMIZE_KEY)).getString(), fade, time)) + 6;
 		ink.layer();
 
 		// Phase 32: who made it, a small credit in the mission cards' style (their gold, a gold rule

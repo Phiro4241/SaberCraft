@@ -24,6 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.ability.SaberAbilityClient;
+import com.phiro.sabercraft.client.lang.KeyNames;
 import com.phiro.sabercraft.client.story.StoryClient;
 import com.phiro.sabercraft.client.voyage.ActorScene;
 import com.phiro.sabercraft.client.voyage.ActorView;
@@ -493,7 +494,7 @@ public final class FightClient {
 	}
 
 	static String keyName(KeyMapping key) {
-		return key.getTranslatedKeyMessage().getString();
+		return KeyNames.of(key).getString();
 	}
 
 	/** Whether it stands beside the crosshair what the Force can do there now. */

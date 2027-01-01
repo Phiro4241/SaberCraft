@@ -31,7 +31,7 @@ import com.phiro.sabercraft.client.interior.tiles.ShipsTiles;
 /**
  * Phase 34: the Falcon as one walks round it on a landing pad: 28 blocks long, the belly at 2.6. Zero is
  * the ground under the middle of the saucer, the fork points to +z, the cockpit is on its right (-x),
- * the ramp comes down behind it. The same ship as {@code ShipModels} draws small.
+ * the ramp comes down behind it. The one a player flies is the same, drawn smaller ({@code ShipHulls}).
  */
 public final class Falcon {
 	/** Saucer: distance from the middle, height of the top and of the belly there. */

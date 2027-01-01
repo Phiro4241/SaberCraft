@@ -359,6 +359,11 @@ public final class StoryCinema {
 	}
 
 	/** Whether a film runs now. */
+	/** Phase 34: a scene of the duel runs (the men standing round it are in nobody's way then). */
+	public static boolean duelling() {
+		return active() && film != null && (film.startsWith("duel") || film.startsWith("boss"));
+	}
+
 	public static boolean active() {
 		return film != null;
 	}

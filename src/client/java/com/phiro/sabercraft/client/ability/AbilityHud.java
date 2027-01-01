@@ -11,6 +11,7 @@ import net.minecraft.world.entity.HumanoidArm;
 
 import com.phiro.sabercraft.ability.SaberAbility;
 import com.phiro.sabercraft.client.combat.CombatConfig;
+import com.phiro.sabercraft.client.lang.KeyNames;
 import com.phiro.sabercraft.client.story.StoryCinema;
 import com.phiro.sabercraft.client.voyage.ui.HudPlate;
 import com.phiro.sabercraft.saber.SaberVariant;
@@ -72,7 +73,7 @@ final class AbilityHud implements HudElement {
 				continue;
 			}
 
-			Component key = SaberAbilityClient.keyOf(ability).getTranslatedKeyMessage();
+			Component key = KeyNames.of(SaberAbilityClient.keyOf(ability));
 			int labelWidth = Math.min(font.width(key), 40);
 			int width = labelWidth + 3 + BAR_WIDTH;
 			int x = right ? graphics.guiWidth() / 2 + 96 : graphics.guiWidth() / 2 - 96 - width;

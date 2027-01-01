@@ -13,6 +13,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.client.lang.KeyNames;
 import com.phiro.sabercraft.client.voyage.ActorScene;
 import com.phiro.sabercraft.client.voyage.ActorView;
 import com.phiro.sabercraft.client.voyage.FilmPlayer;
@@ -314,7 +315,7 @@ public final class FightHud implements HudElement {
 		int y = height - 13;
 		int most = VoyageClient.has("up.focus2") ? 2 : 1;
 		boolean on = FightClient.told.getIntOr("focused", 0) > 0;
-		Component key = FightClient.focusKey().getTranslatedKeyMessage();
+		Component key = KeyNames.of(FightClient.focusKey());
 
 		focus(graphics, font, right, y, alpha, focusShown, most, on, key);
 		int bacta = VoyageClient.count("bacta");
@@ -337,7 +338,7 @@ public final class FightHud implements HudElement {
 				x -= 8;
 			}
 
-			Component heal = FightClient.healKey().getTranslatedKeyMessage();
+			Component heal = KeyNames.of(FightClient.healKey());
 			graphics.text(font, heal, x + 4 - font.width(heal), y, alpha << 24 | (bacta > 0 && client.player.getHealth() < client.player.getMaxHealth() - 1.0F ? 0xB8F0F4 : VoyageHud.DIM));
 		}
 	}

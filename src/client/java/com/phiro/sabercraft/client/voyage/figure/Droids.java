@@ -30,6 +30,7 @@ final class Droids {
 		Machine.add("fogeye", FogEye::new);
 		Machine.add("salvor", Salvor::new);
 		Hover.init();
+		Companions.init();
 	}
 
 	static void all(Map<String, Figures.Maker> to) {
@@ -38,12 +39,13 @@ final class Droids {
 		to.put("repair", v -> mender(Troops.number(v)));
 		to.put("clerk", v -> clerk(Troops.number(v)));
 		to.put("lamper", v -> lamper(Troops.number(v)));
+		Companions.all(to);
 	}
 
 	// --- Parts ----------------------------------------------------------------------------------------------
 
 	/** A lying drum from side to side, turning in the bone's joint. */
-	private static void drum(Tailor t, int bone, double y, double z, double r, double half, int n) {
+	static void drum(Tailor t, int bone, double y, double z, double r, double half, int n) {
 		int from = t.quads();
 		t.on(bone).round(0.0, y - half, z, r, y + half, r, n, true, true).turn(from, 2, 90.0F, 0.0, y, z);
 	}
@@ -59,7 +61,7 @@ final class Droids {
 	}
 
 	/** Two thick fingers and a thumb. */
-	private static void gripper(Tailor t, Build b, int side, int colour) {
+	static void gripper(Tailor t, Build b, int side, int colour) {
 		float w = b.handW;
 		t.all().solid().on(side < 0 ? Rig.PALM_R : Rig.PALM_L);
 		t.tint(DARK).tile(Folk2Tiles.JOINT).box(-w * 0.75F, -w * 0.8F, -w * 1.25F, w * 0.75F, w * 0.8F, -w * 0.75F);

@@ -238,7 +238,7 @@ final class DestroyerFittings {
 		float x1 = HANGAR_X1;
 		float z0 = HANGAR_Z0 + 1;
 		float z1 = HANGAR_Z1;
-		float y = H + Skin.EPS * 2.5F;
+		float y = H + Skin.EPS * 6;
 		// Lanes on the deck: round the opening in the floor, from the corridor's door to it, to the flight control room.
 		b.layer(Layer.SOLID).worldLight();
 		lane(b, FIELD_X0 - 3, FIELD_Z0 - 3, FIELD_X1 + 4, FIELD_Z0 - 3, y);
@@ -434,7 +434,7 @@ final class DestroyerFittings {
 		}
 
 		b.layer(Layer.SOLID).worldLight().colour(0xFFB03428).fit(ImperiumTiles.LINE_YELLOW);
-		float y = H + Skin.EPS * 2.5F;
+		float y = H + Skin.EPS * 6;
 
 		for (int x = (int) DETENTION.minX; x < DETENTION.maxX; x++) {
 			b.rect(x, y, CELL_FRONT + 1.55F, 1, 0, 0, 0, 0, 0.5F);
@@ -448,7 +448,7 @@ final class DestroyerFittings {
 		bulkhead(b, Direction.SOUTH, south, 31.5F, H + 1.7F, 0xFFFFE0C0);
 		screen(b, Direction.SOUTH, south, 29.6F, H + 1.1F, 1.2F, 0.8F, ImperiumTiles.WALL_SCREEN);
 		cabinet(b, Direction.WEST, west, 8.2F, H + 0.5F, 1.1F, 1.5F, 0.14F, ImperiumTiles.BREAKER);
-		stencil(b, Direction.EAST, east, 3.9F, H + 1.05F, 0.8F, 0.8F, ImperiumTiles.NUMBER, 0.5F, 0.5F, 1.0F, 1.0F, 0xFFB8493A);
+		stencil(b, Direction.EAST, east, 7.7F, H + 1.05F, 0.8F, 0.8F, ImperiumTiles.NUMBER, 0.5F, 0.5F, 1.0F, 1.0F, 0xFFB8493A);
 		// Two watching eyes under the ceiling.
 		for (float[] at : new float[][] {{west + 0.45F, south - 0.45F}, {east - 0.45F, CELL_FRONT + 1.5F}}) {
 			b.tile(ImperiumTiles.FRAME, 1.0F);

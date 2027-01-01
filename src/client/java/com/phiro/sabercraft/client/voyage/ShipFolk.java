@@ -5,14 +5,23 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
+import com.phiro.sabercraft.client.droid.DroidClient;
 import com.phiro.sabercraft.client.interior.MeshBuilder;
+import com.phiro.sabercraft.client.interior.MeshPainter;
+import com.phiro.sabercraft.client.render.ShaderCompat;
 import com.phiro.sabercraft.client.story.StoryClient;
 import com.phiro.sabercraft.client.voyage.figure.Figures;
 import com.phiro.sabercraft.client.voyage.figure.Moves;
@@ -86,7 +95,75 @@ public final class ShipFolk {
 			pitch = toEyes(origin, pose);
 		}
 
-		show(b, level, origin, one, doing, pose.x(), pose.y(), pose.z(), pose.yaw(), pose.head(), pitch, 0.0F, fig.speed() / 20.0F, fig.health() / 255.0F, clock);
+		show(b, level, origin, one, doing, pose.x(), pose.y(), pose.z(), pose.yaw(), pose.head(), pitch, 0.0F, fig.speed() / 20.0F, fig.health() / 255.0F, LEAST, clock);
+	}
+
+	/** One of the story's two droids where it waits until it is freed ({@code look}: who it is; {@code roll}: lying askew, degrees). */
+	public static void waiting(MeshBuilder b, Level level, BlockPos origin, StoryClient.Pose pose, String look, float roll, double clock) {
+		StoryFiguresPayload.Fig fig = pose.fig();
+		One one = one(fig.id(), origin, look);
+		int talks = StoryClient.talking(fig.speaker());
+		Doing doing = new Doing(Actor.Pose.STAND, talks == 2 ? "talk" : talks == 1 ? "listen" : "", "", talks > 0 ? VoyageActorsPayload.ADDRESSED : 0, 0.0F, 0);
+		show(b, level, origin, one, doing, pose.x(), pose.y(), pose.z(), pose.yaw(), pose.head(), toEyes(origin, pose), roll, 0.0F, 1.0F, LEAST, clock);
+	}
+
+	/** A droid that goes with the player: its picture, and how far its zero is from the droid's own place. */
+	public record Drive(MeshPainter painter, Vec3 off, float seconds) {
+		public void submit(PoseStack pose, SubmitNodeCollector collector) {
+			pose.pushPose();
+			pose.translate(this.off.x, this.off.y, this.off.z);
+			this.painter.submit(collector, pose, this.seconds, ShaderCompat.renderingShadowPass());
+			pose.popPose();
+		}
+	}
+
+	/**
+	 * A droid that goes with a player.
+	 *
+	 * @param look  who it is, as the second chapter's figures are called
+	 * @param event what it does just now, as {@link DroidClient} names it (0: nothing)
+	 * @param head  where its head is turned (degrees, as its body)
+	 */
+	public static @Nullable Drive drive(Entity droid, String look, Vec3 at, float yaw, float head, float headPitch, byte event, float partial) {
+		if (!(droid.level() instanceof ClientLevel level)) {
+			return null;
+		}
+
+		// (What is drawn has its zero near the droid, and keeps it while the droid drives about: it watches its own way.)
+		BlockPos origin = new BlockPos(Mth.floor(at.x / 64.0) * 64, Mth.floor(at.y / 64.0) * 64, Mth.floor(at.z / 64.0) * 64);
+		double clock = level.getGameTime() + partial;
+		float speed = (float) Math.sqrt(Mth.square(droid.getX() - droid.xo) + Mth.square(droid.getZ() - droid.zo));
+		// (Aboard a ship nobody is darker than its rooms.)
+		int light = com.phiro.sabercraft.interior.ShipInteriors.isInterior(level) ? LEAST : 0;
+		MeshPainter painter = new MeshPainter();
+		show(painter.pen(), level, origin, one(droid.getId() + 100_000, BlockPos.ZERO, look), doing(look, event), at.x - origin.getX(), at.y - origin.getY(), at.z - origin.getZ(), yaw, head, headPitch, 0.0F,
+				speed, 1.0F, light, clock);
+		painter.light(level, origin, light);
+		return new Drive(painter, Vec3.atLowerCornerOf(origin).subtract(at), (float) (clock % 72000.0) / 20.0F);
+	}
+
+	/** What a droid does with its body when it talks, does what it can do, or works on something. */
+	private static Doing doing(String look, byte event) {
+		boolean legs = look.equals("c3po") || look.equals("k2so") || look.equals("b1");
+		String act = switch (event) {
+			case DroidClient.TALK -> legs ? "wave" : "talk";
+			case DroidClient.ABILITY -> switch (look) {
+				case "b1", "k2so" -> "aim";
+				case "c3po" -> "handsup";
+				case "probe" -> "lookout";
+				case "r2d2", "r2v7" -> "open";
+				default -> "sing";
+			};
+			case DroidClient.WORK -> look.equals("m31") || look.equals("mouse") ? "type" : "weld";
+			default -> "";
+		};
+		return new Doing(Actor.Pose.STAND, act, look.equals("b1") ? "rifle" : look.equals("k2so") && event == DroidClient.ABILITY ? "pistol" : "", 0, 0.0F, 0);
+	}
+
+	/** A droid in a menu's picture: the pen's zero is where it stands. {@code walks}: blocks a second. */
+	public static void picture(MeshBuilder b, String look, byte event, float walks, float head, double clock) {
+		One one = one(-7, BlockPos.ZERO, look);
+		show(b, null, BlockPos.ZERO, one, doing(look, event), 0.0, 0.0, 0.0, 0.0F, head, 0.0F, 0.0F, walks / 20.0F, 1.0F, 0, clock);
 	}
 
 	/**
@@ -117,7 +194,7 @@ public final class ShipFolk {
 
 		int talks = StoryClient.talking(fig.speaker());
 		Doing doing = new Doing(Actor.Pose.STAND, talks == 2 ? "speaks" : "", "", VoyageActorsPayload.LED | VoyageActorsPayload.ENEMY, 0.0F, 0);
-		show(b, level, origin, one, doing, pose.x(), pose.y(), pose.z(), yaw, head, toEyes(origin, pose), roll, fig.speed() / 20.0F, 1.0F, clock);
+		show(b, level, origin, one, doing, pose.x(), pose.y(), pose.z(), yaw, head, toEyes(origin, pose), roll, fig.speed() / 20.0F, 1.0F, LEAST, clock);
 	}
 
 	/** Where the lamp under somebody's rifle is (the plot's own coordinates), or null when they are not drawn. */
@@ -260,7 +337,7 @@ public final class ShipFolk {
 				}
 			}
 
-			show(b, level, origin, one(-index, origin, look), doing, at[0], at[1], at[2], yaw, head, pitch, 0.0F, walks ? (float) one.speed() / 20.0F : 0.0F, 1.0F, clock);
+			show(b, level, origin, one(-index, origin, look), doing, at[0], at[1], at[2], yaw, head, pitch, 0.0F, walks ? (float) one.speed() / 20.0F : 0.0F, 1.0F, LEAST, clock);
 		}
 	}
 
@@ -293,8 +370,8 @@ public final class ShipFolk {
 				doing.progress(), (byte) doing.react(), reactAge, reactYaw, health);
 	}
 
-	private static void show(MeshBuilder b, Level level, BlockPos origin, One one, Doing doing, double x, double y, double z, float yaw, float head, float headPitch, float roll, float speed, float health,
-			double clock) {
+	private static void show(MeshBuilder b, @Nullable BlockAndLightGetter level, BlockPos origin, One one, Doing doing, double x, double y, double z, float yaw, float head, float headPitch, float roll, float speed, float health,
+			int light, double clock) {
 		ActorView view = one.view;
 		float passed = Double.isNaN(one.seen) ? 0.0F : (float) Mth.clamp(clock - one.seen, 0.0, 4.0);
 		boolean first = Double.isNaN(one.seen) || clock - one.seen > 40.0 || clock < one.seen;
@@ -345,12 +422,12 @@ public final class ShipFolk {
 		view.actAge = (float) (clock - one.actAt);
 		view.reactAge = (float) (clock - one.reactAt);
 		view.poseIn = Math.min(1.0F, view.poseIn + passed / 9.0F);
-		Vec3 camera = Minecraft.getInstance().gameRenderer.mainCamera().position();
-		Vec3 eye = camera.subtract(origin.getX(), origin.getY(), origin.getZ());
-		view.distance = eye.distanceTo(new Vec3(x, y + 1.0, z));
+		Vec3 eye = level == null ? new Vec3(0.0, 1.0, 3.0) : Minecraft.getInstance().gameRenderer.mainCamera().position().subtract(origin.getX(), origin.getY(), origin.getZ());
+		// (In a menu's picture it is always near.)
+		view.distance = level == null ? 3.0 : eye.distanceTo(new Vec3(x, y + 1.0, z));
 		Vec3 before = ActorScene.eye();
 		ActorScene.eye(eye);
-		Figures.level(level, origin, LEAST);
+		Figures.level(level, origin, light);
 		Figures.dimmed(false);
 		ActorScene.draw(b, view, view.distance < 22.0 ? 2 : view.distance < 52.0 ? 1 : 0);
 		ActorScene.eye(before);

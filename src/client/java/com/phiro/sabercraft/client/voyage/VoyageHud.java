@@ -22,6 +22,7 @@ import org.joml.Vector4f;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.client.lang.KeyNames;
 import com.phiro.sabercraft.client.voyage.ui.GameInk;
 import com.phiro.sabercraft.client.voyage.ui.HudArt;
 import com.phiro.sabercraft.client.voyage.ui.Ink;
@@ -721,7 +722,7 @@ public final class VoyageHud implements HudElement {
 
 		prompted = true;
 		Component words = target.actor() != null ? name(target.actor()) : VoyageClient.text("use." + target.thing().text());
-		HudArt.prompt(ink, client.options.keyUse.getTranslatedKeyMessage().getString(), words.getString(), target.thing() != null && target.thing().hold() > 0, VoyageInput.held(target, partial));
+		HudArt.prompt(ink, KeyNames.of(client.options.keyUse).getString(), words.getString(), target.thing() != null && target.thing().hold() > 0, VoyageInput.held(target, partial));
 	}
 
 	static Component name(ActorView actor) {

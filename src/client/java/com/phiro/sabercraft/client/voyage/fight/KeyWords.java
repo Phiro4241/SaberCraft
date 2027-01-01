@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
 import com.phiro.sabercraft.client.ability.SaberAbilityClient;
+import com.phiro.sabercraft.client.lang.KeyNames;
 import com.phiro.sabercraft.client.story.StoryClient;
 
 /**
@@ -38,7 +39,7 @@ public final class KeyWords {
 	}
 
 	private static String word(KeyMapping key) {
-		return key.isUnbound() ? com.phiro.sabercraft.client.voyage.VoyageClient.text("keys.none").getString() : key.getTranslatedKeyMessage().getString();
+		return key.isUnbound() ? com.phiro.sabercraft.client.voyage.VoyageClient.text("keys.none").getString() : KeyNames.of(key).getString();
 	}
 
 	/** Whether the words name something that has no key now. */
@@ -58,7 +59,7 @@ public final class KeyWords {
 	public static String name(String key) {
 		known();
 		KeyMapping mapping = KEYS.get(key);
-		return mapping == null ? "" : mapping.getTranslatedKeyMessage().getString();
+		return mapping == null ? "" : KeyNames.of(mapping).getString();
 	}
 
 	private static void known() {
