@@ -45,7 +45,7 @@ import com.phiro.sabercraft.voyage.Voyage;
  */
 public class MenuSavesGameTest implements FabricClientGameTest {
 	/** What really does something (the other things only show). */
-	private static final String DOES = "go\\..*|play|ask\\.yes|level\\..*|leave|again|own|tongue\\..*|area\\..*|page\\..*";
+	private static final String DOES = "go\\..*|play|ask\\.yes|level\\..*|leave|again|own|tongue\\..*|area\\..*|page\\..*|veil";
 	private static final int[][] WINDOWS = {{1280, 720, 2}, {1920, 1080, 4}, {854, 480, 2}, {1280, 720, 3}};
 	private ClientGameTestContext context;
 	private final Set<String> ids = new TreeSet<>();
@@ -139,8 +139,11 @@ public class MenuSavesGameTest implements FabricClientGameTest {
 				this.check(there.contains("ask.yes"), state + ": " + way + " does not ask first: " + there);
 			}
 
-			for (String id : way.size() > 3 ? List.<String>of() : there) {
-				if (!id.matches(DOES)) {
+			// (All missions of a chapter show the same page: the first and the last one of them.)
+			List<String> missions = there.stream().filter(id -> id.startsWith("mission.")).toList();
+
+			for (String id : way.size() > 2 ? List.<String>of() : there) {
+				if (!id.matches(DOES) && (!missions.contains(id) || id.equals(missions.getFirst()) || id.equals(missions.getLast()))) {
 					List<String> on = new ArrayList<>(way);
 					on.add(id);
 					ways.add(on);

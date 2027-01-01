@@ -27,7 +27,7 @@ Built on `main` after Phase 33 (merge commit `a5953bd`). No release, no tag, not
 | Combat and Force | `voyage/fight`, `voyage/force` | On top of the mod's own saber (its styles, guard and dash). |
 | Sound and music | `tools/synth_voyage*.py`, `tools/voyage_audio` | Written and synthesized for this chapter; nothing sampled, no film music. |
 
-**Hooks in what existed before** are small: the places that asked `Story` whether a story is running now ask `Stories` (either chapter). Chapter 1's own code is unchanged apart from a few members that became visible for reuse.
+**Hooks in what existed before** are small: the places that asked `Story` whether a story is running now ask `Stories` (either chapter). Until the fourth rework (section 7) chapter 1's own code was unchanged apart from a few members that became visible for reuse; since then it is drawn by chapter 2's engine, while its rules are still its own.
 
 **Saves.** Chapter 1 keeps its file; chapter 2 has its own beside it (`<uuid>.ch2.json`). Chapter 1's file is only read (what was decided), never changed. The player's own items wait in the same way as in chapter 1. Both chapters can be begun again, and every mission of chapter 2 that was finished can be played once more without touching the story's file.
 
@@ -161,7 +161,27 @@ Played by hand to the end of the main story, the chapter came back with 33 point
 
 Measured side by side with the version before, a picture costs the same on average over 13 places of the chapter (market +2 ms, choir -3 ms, the others within 1 to 2 ms). The light of the lamps costs about 0.6 ms at the square by night. As before, this was a computer without a graphics card; only the comparison counts.
 
-## 7. Not tested, and known limits
+## 7. Fourth rework
+
+After the main story had been finished by hand, the order was 14 sections, for both chapters and the whole mod. Without the story, in short:
+
+| What | How |
+| --- | --- |
+| A black picture on the second jump | The extra jump has a breath of its own, and no ground is asked for twice in one tick. Nothing else about climbing and running changed. |
+| Furniture | It stands with its foot on a floor or hangs on a wall, and nothing stands before a ladder: `PlanetPreview --shelves` looks over the whole map, `PlanetGameTest` in every build. |
+| A great opponent | The announced blows are heavier (about a fifth more damage in all in every phase, measured with the test's fighter before and after); pace, phases, health and dodging are as they were. |
+| What moves | Doors, hatches, gates and platforms are seen moving, and stand where they belong when a scene is skipped or a game is loaded in the middle of it (`client/voyage`, slides and gates). |
+| Water | Breaking up through it, spray, run-off and waves, with the sound when it really meets (`Surges`). |
+| One menu | The key **I** opens the same glass as the title screen's choice of the chapter: story, blade, abilities, looks, settings, and the language at its foot. Looking at anything never touches a saved game and beginning anew asks first (`MenuSavesGameTest`: nine combinations of saved games in four windows). |
+| Language | Words, subtitles and voices change together, at any moment, and stay (`r_lang` in the scripts). |
+| Clothes | Worn over the player's own skin, each with a cut of its own (`tools/paint_clothes.py` is the only source), tried on on one's own figure, changed or taken off in the menu. |
+| Chapter 1 | It has the figures, faces, hands and movements of chapter 2 (`client/voyage/ShipFolk`, `client/interior/StoryModels`), new surfaces, light and fittings in both ships, conversations, goals and hints in the same look, ships and explosions in its films, and its own places for the camera. What happens in it, when and where, is unchanged: its test classes ran on all of it. |
+| The rest of the mod | Droids and ships one can call are drawn by the same engine; their item models and generators are gone. The displays of ships, droids, blasters, abilities and lifts share one look and name the keys as they are bound. |
+| From one chapter to the next | The end of the first one leads to the second one's page, and what was decided is taken along. |
+
+`NightGameTest` plays scripts in chapter 1 (`NIGHT_PLAY`, commands in `NightPlay`), as `VoyageGameTest` does in chapter 2. Without the game, `PlanetPreview` draws its ships, its films (`--escape`), droids and menu pictures (`--icons`).
+
+## 8. Not tested, and known limits
 
 - **Two people on one server for long.** Two real games were on one server once: each player has a planet, a story, people and enemies of their own by design. Both were in the chapter at different hours, one played a part of a mission while the other stood and walked, one left and came back; neither disturbed the other. Longer than those minutes, or over a real network, was not tried.
 - **A real graphics card.** Every picture and every measurement comes from a computer that draws with its processor. Frame rates on a player's machine were not measured.

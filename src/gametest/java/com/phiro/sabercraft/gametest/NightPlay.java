@@ -109,11 +109,20 @@ final class NightPlay {
 			case "wait" -> this.context.waitTicks((int) number(words, 1, 20));
 			// pace name [ticks]: how long a tick with its picture takes there (run alone, every picture painted)
 			case "pace" -> {
-				this.context.waitTicks(20);
-				int ticks = (int) number(words, 2, 60);
-				long start = System.nanoTime();
-				this.context.waitTicks(ticks);
-				SaberCraft.LOGGER.info("NIGHT pace {} {} ms", first, String.format(java.util.Locale.ROOT, "%.1f", (System.nanoTime() - start) / 1.0E6 / ticks));
+				this.context.runOnClient(client -> {
+					client.options.framerateLimit().set(260);
+					client.options.enableVsync().set(false);
+				});
+				this.context.waitTicks(25);
+				int sum = 0;
+				int times = (int) number(words, 2, 4);
+
+				for (int i = 0; i < times; i++) {
+					this.context.waitTicks(20);
+					sum += this.context.computeOnClient(net.minecraft.client.Minecraft::getFps);
+				}
+
+				SaberCraft.LOGGER.info("NIGHT pace {} {} ms", first, String.format(java.util.Locale.ROOT, "%.1f", 1000.0 * times / Math.max(1, sum)));
 			}
 			case "hud" -> this.context.runOnClient(client -> {
 				if (client.gui.hud.isHidden() != first.equals("off")) {
@@ -161,6 +170,20 @@ final class NightPlay {
 				}
 			}
 			case "reel" -> this.reel(first, (int) number(words, 2, 20));
+			// ui click go.2: the screens both chapters share (see SheetPlay);  music: what is heard;  second flag,flag: the second chapter goes on, and these are known there
+			case "ui" -> com.phiro.sabercraft.client.voyage.ui.SheetPlay.menu(this.context, java.util.Arrays.copyOfRange(words, 1, words.length));
+			case "music" -> SaberCraft.LOGGER.info("NIGHT music {} {}", first, this.context.computeOnClient(client -> com.phiro.sabercraft.client.music.StoryMusic.levelsForTest()));
+			case "second" -> {
+				this.until(600, "the second chapter", () -> this.on(s -> com.phiro.sabercraft.voyage.Voyage.session(this.me(s)) != null));
+				var flags = this.on(s -> java.util.Set.copyOf(com.phiro.sabercraft.voyage.Voyage.session(this.me(s)).progress().flags));
+				SaberCraft.LOGGER.info("NIGHT second {}", flags);
+
+				for (String flag : first.split(",")) {
+					if (flag.startsWith("!") ? flags.contains(flag.substring(1)) : !flags.contains(flag)) {
+						throw new AssertionError("in the second chapter: " + flag + " does not hold: " + flags);
+					}
+				}
+			}
 			case "film" -> this.until(number(words, 1, 200), "a film", () -> this.film() != null);
 			case "played" -> this.until(number(words, 1, 1200), "the film's end", () -> this.film() == null);
 			case "skip" -> {
