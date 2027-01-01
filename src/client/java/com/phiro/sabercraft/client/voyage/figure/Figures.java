@@ -61,9 +61,17 @@ public final class Figures {
 
 	/** The level that lights them (none in the offline preview: then each block lights what is in it). */
 	public static void level(@Nullable BlockAndLightGetter in, BlockPos origin) {
+		level(in, origin, 0);
+	}
+
+	/** The same, but nobody is darker than in that block light (a ship's rooms have a least light of their own). */
+	public static void level(@Nullable BlockAndLightGetter in, BlockPos origin, int light) {
 		level = in;
 		corner = origin;
+		least = light;
 	}
+
+	private static int least;
 
 	/** The names of all looks (for the contact sheets). */
 	public static Iterable<String> looks() {
@@ -195,6 +203,18 @@ public final class Figures {
 		m.update(a);
 		int o = (side < 0 ? Rig.PALM_R : Rig.PALM_L) * Rig.N + 9;
 		org.joml.Vector3f p = new org.joml.Vector3f(m.rig.m[o], m.rig.m[o + 1], m.rig.m[o + 2]).mul(a.def.scale());
+		p.rotateZ(a.roll * Mth.DEG_TO_RAD).rotateX(a.pitch * Mth.DEG_TO_RAD).rotateY(-a.yaw * Mth.DEG_TO_RAD);
+		return new Vec3(a.x + p.x, a.y + p.y, a.z + p.z);
+	}
+
+	/** Where a point of what the right hand holds is just now (that thing's own measure), in their place's own coordinates. */
+	public static Vec3 held(ActorView a, float x, float y, float z) {
+		Motion m = motion(a);
+		m.update(a);
+		float[] w = m.rig.m;
+		int o = Rig.ITEM_R * Rig.N;
+		org.joml.Vector3f p = new org.joml.Vector3f(w[o] * x + w[o + 3] * y + w[o + 6] * z + w[o + 9], w[o + 1] * x + w[o + 4] * y + w[o + 7] * z + w[o + 10],
+				w[o + 2] * x + w[o + 5] * y + w[o + 8] * z + w[o + 11]).mul(a.def.scale());
 		p.rotateZ(a.roll * Mth.DEG_TO_RAD).rotateX(a.pitch * Mth.DEG_TO_RAD).rotateY(-a.yaw * Mth.DEG_TO_RAD);
 		return new Vec3(a.x + p.x, a.y + p.y, a.z + p.z);
 	}
@@ -354,11 +374,11 @@ public final class Figures {
 			}
 
 			at.set(corner.getX() + x0 + (i & 1), corner.getY() + y, corner.getZ() + z0 + (i >> 1));
-			int lb = in.getBrightness(LightLayer.BLOCK, at);
+			int lb = Math.max(least, in.getBrightness(LightLayer.BLOCK, at));
 			int ls = in.getBrightness(LightLayer.SKY, at);
 
 			// (A solid block beside it is no shadow.)
-			if (lb == 0 && ls == 0 && in.getBlockState(at).canOcclude()) {
+			if (lb <= least && ls == 0 && in.getBlockState(at).canOcclude()) {
 				continue;
 			}
 

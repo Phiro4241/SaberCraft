@@ -132,7 +132,7 @@ public final class VoyageHud implements HudElement {
 		voice("rorrak", 0xD8B088, 0.7F);
 	}
 
-	static int colour(String who, boolean radio) {
+	public static int colour(String who, boolean radio) {
 		return COLOURS.getOrDefault(base(who), radio ? 0x8CC0FF : LAMP);
 	}
 
@@ -625,6 +625,11 @@ public final class VoyageHud implements HudElement {
 	}
 
 	private static void marker(GameInk ink, Minecraft client, int width, int height, float partial, float time, Vec3 at, boolean speeder) {
+		lead(ink, client, width, height, partial, time, at, speeder, title != null ? titled(partial) : -1.0F);
+	}
+
+	/** The way to a place in the world: a small lamp where it is or at the edge; {@code titled}: how much of large words shows (-1: there are none). */
+	public static void lead(GameInk ink, Minecraft client, int width, int height, float partial, float time, Vec3 at, boolean speeder, float titled) {
 		double distance = at.distanceTo(client.player.getEyePosition(partial));
 
 		if (distance < 3.0) {
@@ -653,8 +658,8 @@ public final class VoyageHud implements HudElement {
 		y = free[1];
 
 		// (Not across large words.)
-		boolean across = title != null && Math.abs(x - width / 2.0F) < width * 0.38F && y > height * 0.16F && y < height * 0.46F;
-		float strong = across ? Math.max(1.0F - 2.0F * titled(partial), 0.0F) : 1.0F;
+		boolean across = titled >= 0.0F && Math.abs(x - width / 2.0F) < width * 0.38F && y > height * 0.16F && y < height * 0.46F;
+		float strong = across ? Math.max(1.0F - 2.0F * titled, 0.0F) : 1.0F;
 		strong *= Mth.clamp((float) (distance - 3.0) / 4.0F, 0.0F, 1.0F) * (seen ? 0.85F : 0.7F);
 		HudArt.marker(ink, x, y, seen, Math.round(distance) + " m", speeder ? strong * 0.85F : strong, time, speeder);
 	}

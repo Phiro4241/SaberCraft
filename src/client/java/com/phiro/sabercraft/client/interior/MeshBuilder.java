@@ -952,7 +952,8 @@ public final class MeshBuilder {
 			}
 		}
 
-		this.sink.quad(layer, corners, nx, ny, nz, cornerColours, light == -2 ? Mesh.LIGHT_WORLD : light == -1 ? Mesh.LIGHT_FULL : Mesh.LIGHT_FIXED, light, anim | this.hurt,
+		this.sink.quad(layer, corners, nx, ny, nz, cornerColours, light == -2 ? Mesh.LIGHT_WORLD : light == -1 ? Mesh.LIGHT_FULL : Mesh.LIGHT_FIXED, light,
+				(this.inside ? anim | Mesh.INSIDE : anim) | this.hurt,
 				this.samples);
 		this.quads++;
 	}

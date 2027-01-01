@@ -14,6 +14,8 @@ import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
 import com.phiro.sabercraft.client.story.StoryClient;
+import com.phiro.sabercraft.client.voyage.ShipFolk;
+import com.phiro.sabercraft.client.voyage.figure.Moves;
 import com.phiro.sabercraft.interior.Crew;
 import com.phiro.sabercraft.network.StoryFiguresPayload;
 import com.phiro.sabercraft.story.StaffThrow;
@@ -74,7 +76,7 @@ final class StoryModels {
 			switch (fig.kind()) {
 				case "droid_mouse" -> mouse(b, pose, t);
 				case "droid_r2" -> astromech(b, pose, t);
-				default -> person(b, pose, t, dt, plot.origin());
+				default -> person(b, plot, pose, t, dt, plot.level().getGameTime() + partial);
 			}
 
 			if ((fig.flags() & StoryFiguresPayload.LAMP) != 0 && !"down".equals(fig.pose())) {
@@ -116,7 +118,8 @@ final class StoryModels {
 
 	// --- People ------------------------------------------------------------------------------------
 
-	private static void person(MeshBuilder b, StoryClient.Pose pose, float t, float dt, net.minecraft.core.BlockPos origin) {
+	private static void person(MeshBuilder b, InteriorVisuals.PlotView plot, StoryClient.Pose pose, float t, float dt, double clock) {
+		net.minecraft.core.BlockPos origin = plot.origin();
 		StoryFiguresPayload.Fig fig = pose.fig();
 		boolean down = "down".equals(fig.pose());
 		String kind = kind(fig, origin);
@@ -162,8 +165,22 @@ final class StoryModels {
 			RingSound.heard(fig.id(), turns ? state[10] : 0.0F, turns && state[15] > 0.0F, origin.getX() + pose.x() - Mth.sin(facing) * StoryFiguresPayload.DISC_AHEAD,
 					origin.getY() + pose.y() + StoryFiguresPayload.DISC_HEIGHT, origin.getZ() + pose.z() + Mth.cos(facing) * StoryFiguresPayload.DISC_AHEAD);
 		}
-		CrewModels.figure(b, crew, look, pose.x(), pose.y(), pose.z(), yaw, pose.walk(), t, seed, head, gear);
+		if (!(shadow && saber && !down)) {
+			// Phase 34: everybody has the second chapter's body, clothes and manners.
+			ShipFolk.person(b, plot.level(), origin, pose, kind, clock);
+			return;
+		}
+
+		// Phase 34: she too; but where her hands are, how she leans and crouches is worked out as ever by what
+		// she holds, and what she holds is drawn there.
+		LED[Moves.LED_LEAN] = 0.0F;
+		LED[Moves.LED_HAND] = 0.0F;
+		LED[Moves.LED_HAND + 4] = 0.0F;
+		float roll = CrewModels.led(b, crew, look, pose.x(), pose.y(), pose.z(), yaw, pose.walk(), t, seed, head, gear, LED);
+		ShipFolk.led(b, plot.level(), origin, pose, kind, yaw, Float.isNaN(head) ? pose.head() : yaw - head, roll, LED, clock);
 	}
+
+	private static final float[] LED = new float[Moves.LED_HAND + 8];
 
 	/**
 	 * Phase 32: her spin's whirl (per figure): how far round the staff has gone (radians from where
@@ -607,11 +624,16 @@ final class StoryModels {
 
 	/** A lamp's beam: two cones of light along where they look, a little down, stopped by walls. */
 	private static void beam(MeshBuilder b, InteriorVisuals.PlotView plot, StoryClient.Pose pose) {
-		float yaw = pose.yaw() * Mth.DEG_TO_RAD;
-		float[] at = CrewModels.LAMP_AT;
-		float lx = (float) pose.x() + at[0] * Mth.cos(yaw) - at[2] * Mth.sin(yaw);
-		float ly = (float) pose.y() + at[1];
-		float lz = (float) pose.z() + at[0] * Mth.sin(yaw) + at[2] * Mth.cos(yaw);
+		// (Phase 34: from the lamp under the rifle, wherever that is held.)
+		Vec3 at = ShipFolk.lamp(plot.origin(), pose.fig().id());
+
+		if (at == null) {
+			return;
+		}
+
+		float lx = (float) at.x;
+		float ly = (float) at.y;
+		float lz = (float) at.z;
 		float head = pose.head() * Mth.DEG_TO_RAD;
 		Vector3f dir = new Vector3f(-Mth.sin(head), -0.16F, Mth.cos(head)).normalize();
 		float length = BEAM_LENGTH;

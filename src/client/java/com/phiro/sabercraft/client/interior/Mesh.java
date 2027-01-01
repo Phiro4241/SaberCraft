@@ -240,7 +240,7 @@ final class Mesh {
 			int raw = this.ints[i + 9];
 			int anim = raw & 0xFFFF;
 			float factor = anim == 0 ? 1.0F : animator.factor(anim, q);
-			float dim = (raw & INSIDE) == 0 ? 1.0F : this.ints[i + 8] == LIGHT_WORLD ? lit : glow;
+			float dim = (raw & INSIDE) == 0 ? 1.0F : this.ints[i + 8] != LIGHT_FULL ? lit : glow;
 
 			if (factor <= 0.004F) {
 				continue;
@@ -262,7 +262,7 @@ final class Mesh {
 				}
 
 				if (tint != null && (raw & INSIDE) != 0) {
-					int k = this.ints[i + 8] == LIGHT_WORLD ? 0 : 3;
+					int k = this.ints[i + 8] != LIGHT_FULL ? 0 : 3;
 					colour = tint(colour, tint[k], tint[k + 1], tint[k + 2]);
 				}
 

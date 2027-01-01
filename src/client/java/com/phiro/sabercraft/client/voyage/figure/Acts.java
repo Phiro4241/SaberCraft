@@ -114,6 +114,24 @@ final class Acts {
 		}
 
 		switch (m.act) {
+			// Behind a mask: the head and the weight speak, the hands hold on to what they hold.
+			case "speaks" -> {
+				s.add(Stance.HEAD_PITCH, m.wander(m.t * 1.3F, 63) * 5.0F + Mth.sin(m.t * 6.3F + m.wander(m.t, 60) * 2.0F) * 1.6F);
+				s.add(Stance.HEAD_ROLL, m.wander(m.t * 0.8F, 64) * 6.0F);
+				s.add(Stance.BACK_YAW, m.wander(m.t * 0.5F, 65) * 4.0F);
+				lips(s, m);
+			}
+			// Two fingers at the ear, the head a little down to them: calls somebody, listens to what comes back.
+			case "comlink" -> {
+				float press = Mth.sin(m.t * 2.3F) * 0.006F;
+				s.v[Stance.BOTH] = 0.0F;
+				s.hand(1, 0.235F, 1.535F + press, 0.045F).belongs(1, 0.0F, 1.0F).hangs(1, 0.0F).elbow(1, 0.95F, -0.45F, 0.15F).wrist(1, -0.35F, 0.9F, -0.1F, 0.1F, 0.1F, 0.95F).open(1, 0.6F);
+				s.add(Stance.HEAD_PITCH, 9.0F);
+				s.add(Stance.HEAD_ROLL, -7.0F);
+				s.v[Stance.LOOK] = 0.35F;
+				s.face(-0.6F, m.b.mood - 0.2F, 0.0F, 0.0F);
+				lips(s, m);
+			}
 			case "explain" -> talk(s, m, life);
 			case "listen" -> {
 				nods(s, m, 4.6F, 8.0F);

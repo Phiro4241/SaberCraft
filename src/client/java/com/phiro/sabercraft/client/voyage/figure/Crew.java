@@ -20,7 +20,7 @@ final class Crew {
 		to.put("mira", Crew::mira);
 		to.put("dax", Crew::dax);
 		to.put("rorrak", v -> rorrak());
-		to.put("tamsin", v -> tamsin());
+		to.put("tamsin", Crew::tamsin);
 		to.put("hale", Crew::hale);
 	}
 
@@ -181,12 +181,21 @@ final class Crew {
 		return w.done();
 	}
 
-	private static FigureModel tamsin() {
+	/** {@code cell}: as one found her, in the overall they had given her. */
+	private static FigureModel tamsin(String v) {
 		Build b = new Build().broad(0.93F);
 		b.life = 1.05F;
 		b.rest = 5;
 		Wardrobe w = new Wardrobe(b).colours(0xE2B490, 0x72492E, 0x4E8A5A);
 		suit(w, InteriorAtlas.STORY_PRISONER_SUIT, InteriorAtlas.STORY_PRISONER_SUIT, InteriorAtlas.STORY_PRISONER_SUIT, WHITE);
+
+		if (v.equals("cell")) {
+			// (The sleeves pushed up, no shoelaces, a number on the chest.)
+			w.hands(0).boots(PeopleTiles.SHOE, 0x3A3632, 0.006F, 0.0F).belt(0x6E5A42, 0.01F, true).collar(PeopleTiles.CANVAS, 0x8A6A48, 0.035F, -0.004F);
+			known(w, InteriorAtlas.STORY_TAMSIN_FACE, 0, 0, 0, 0.9F).hair(Wardrobe.BOB);
+			return w.done();
+		}
+
 		w.hands(0).boots(PeopleTiles.BOOT, 0x4A3828, 0.01F, 0.5F);
 		// Since then she wears a scout's jacket and scarf over it.
 		w.coat(PeopleTiles.JACKET, PeopleTiles.BACK, 0x5F6E58, 0x8A7A5C, 0.02F, 0.075F, 0.0F);

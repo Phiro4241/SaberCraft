@@ -66,6 +66,20 @@ public final class GameInk extends Ink {
 		}
 	}
 
+	/** Only to measure by: nothing can be drawn with it. */
+	@SuppressWarnings("NullAway")
+	private GameInk(float width, float height) {
+		super(width, height, Math.round(Minecraft.getInstance().getWindow().getGuiScale()));
+		this.graphics = null;
+		this.font = Minecraft.getInstance().font;
+		this.own = false;
+	}
+
+	/** How wide and high things would be in a picture of that size, without drawing any. */
+	public static Ink measure(float width, float height) {
+		return new GameInk(width, height);
+	}
+
 	/** What draws the rest of the interface (after {@link #layer}). */
 	public GuiGraphicsExtractor graphics() {
 		return this.graphics;

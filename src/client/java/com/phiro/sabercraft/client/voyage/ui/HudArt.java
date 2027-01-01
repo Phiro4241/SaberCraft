@@ -50,8 +50,20 @@ public final class HudArt {
 
 	/** The same from another height on (a boss's strength stands over it). */
 	public static void goals(Ink ink, float y, String title, String goal, List<String> parts, boolean[] done, float fresh, float time) {
+		goals(ink, y, title, goal, parts, done, List.of(), fresh, time);
+	}
+
+	/** How things stand while one is at it (somebody's clothes worn, looked for, an alarm), under what is to be done; {@code beats}: it is pressing. */
+	public record State(String words, int colour, boolean beats) {
+	}
+
+	/** How the words of what is to be done lie: their rows, and the box they take. */
+	private record Laid(float size, float step, List<String> rows, List<List<String>> lists, float wide, float high) {
+	}
+
+	private static Laid lay(Ink ink, String title, String goal, List<String> parts, boolean[] done, List<State> states) {
 		float wide = Math.min(176.0F, ink.width * 0.34F);
-		float all = 12.0F + ink.split(goal, wide, Ink.TEXT).size() * 10.0F;
+		float all = 12.0F + ink.split(goal, wide, Ink.TEXT).size() * 10.0F + states.size() * 12.0F;
 
 		for (String part : parts) {
 			all += ink.split(part, wide - 4.0F, Ink.TEXT).size() * 10.0F + 2.0F;
@@ -85,6 +97,25 @@ public final class HudArt {
 			}
 		}
 
+		for (State state : states) {
+			w = Math.max(w, ink.width(state.words, Ink.TEXT) + 4.0F);
+			h += 12.0F;
+		}
+
+		return new Laid(size, step, rows, lists, w, h);
+	}
+
+	/** Where what is to be done would stand: its left edge and its foot. */
+	public static float[] goalsBox(Ink ink, float y, String title, String goal, List<String> parts, boolean[] done, List<State> states) {
+		Laid laid = lay(ink, title, goal, parts, done, states);
+		return new float[] {ink.width - laid.wide - 9.0F - 8.5F - 8.0F, y + laid.high + 3.0F};
+	}
+
+	/** What is to be done, and how things stand. */
+	public static void goals(Ink ink, float y, String title, String goal, List<String> parts, boolean[] done, List<State> states, float fresh, float time) {
+		Laid laid = lay(ink, title, goal, parts, done, states);
+		float w = laid.wide;
+		float h = laid.high;
 		float x = ink.width - w - 9.0F;
 		float line = x - 8.5F;
 		breath(ink, line - 34.0F, y - 6.0F, ink.width, y + h + 3.0F, 0.62F, true);
@@ -109,12 +140,12 @@ public final class HudArt {
 		ink.text(title, x, y, Ink.tone(Sheet.LAMP, 1.0F), Ink.TEXT);
 		float at = y + 12.0F;
 
-		for (String row : rows) {
+		for (String row : laid.rows) {
 			ink.text(row, x, at, Ink.tone(Sheet.WORDS, 1.0F), Ink.TEXT);
 			at += 10.0F;
 		}
 
-		for (int i = 0; i < lists.size(); i++) {
+		for (int i = 0; i < laid.lists.size(); i++) {
 			at += 2.0F;
 
 			if (done[i]) {
@@ -124,10 +155,19 @@ public final class HudArt {
 				ink.diamond(line, at + 3.5F, 1.8F, Ink.tone(0x04141A, 1.0F));
 			}
 
-			for (String row : lists.get(i)) {
-				ink.text(row, x + 4.0F, at, done[i] ? Ink.tone(Sheet.DIM, 0.85F) : Ink.tone(0xBDCFCB, 1.0F), size);
-				at += step;
+			for (String row : laid.lists.get(i)) {
+				ink.text(row, x + 4.0F, at, done[i] ? Ink.tone(Sheet.DIM, 0.85F) : Ink.tone(0xBDCFCB, 1.0F), laid.size);
+				at += laid.step;
 			}
+		}
+
+		for (State state : states) {
+			at += 2.0F;
+			float strong = state.beats ? 0.62F + 0.38F * (float) Math.sin(time * 7.0F) : 1.0F;
+			ink.glow(line, at + 3.5F, 7.0F, Ink.tone(state.colour, 0.34F * strong));
+			ink.diamond(line, at + 3.5F, 2.4F, Ink.tone(state.colour, 0.4F + 0.6F * strong));
+			ink.text(state.words, x + 4.0F, at, Ink.tone(state.colour, state.beats ? 0.7F + 0.3F * strong : 1.0F), Ink.TEXT);
+			at += 10.0F;
 		}
 	}
 
@@ -262,6 +302,11 @@ public final class HudArt {
 
 	/** A voice in the ear, at the top left. Returns where the next one may begin. */
 	public static float radio(Ink ink, String name, String words, int colour, float y, float in, float time) {
+		return radio(ink, name, words, colour, y, in, time, true);
+	}
+
+	/** {@code ear}: it comes over the comlink (else somebody says it near by who is not in the picture). */
+	public static float radio(Ink ink, String name, String words, int colour, float y, float in, float time, boolean ear) {
 		float wide = Math.min(220.0F, ink.width * 0.40F);
 		List<String> rows = ink.split(words, wide, Ink.TEXT);
 		float w = ink.width(name, Ink.TEXT) + 22.0F;
@@ -278,7 +323,7 @@ public final class HudArt {
 		ink.text(name, 9.0F, y + 2.0F, tint, Ink.TEXT);
 		float at = 9.0F + ink.width(name, Ink.TEXT) + 7.0F;
 
-		for (int i = 0; i < 6; i++) {
+		for (int i = 0; i < 6 && ear; i++) {
 			// The voice as a few strokes that move.
 			float tall = 1.0F + 3.2F * (float) Math.abs(Math.sin(time * (5.0F + i * 1.3F) + i * 1.9F));
 			ink.line(at + i * 2.6F, y + 5.6F - tall, at + i * 2.6F, y + 5.6F + tall, 0.9F, Ink.tone(colour, 0.62F));

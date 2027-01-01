@@ -561,6 +561,19 @@ public final class StoryCinema {
 		return film != null ? length : -1;
 	}
 
+	/** Who says a line of the film just now (empty: nobody, or no film). */
+	static String says() {
+		if (film != null) {
+			for (Line line : lines()) {
+				if (age >= line.from() && age < line.to()) {
+					return line.speaker();
+				}
+			}
+		}
+
+		return "";
+	}
+
 	/** Only for tests: which film runs, or null. */
 	public static @Nullable String filmForTest() {
 		return film;

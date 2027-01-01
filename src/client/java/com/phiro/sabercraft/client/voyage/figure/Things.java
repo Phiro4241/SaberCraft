@@ -596,6 +596,16 @@ final class Things {
 			t.glow(InteriorScene.ANIM_SLOW).tint(0xFF6A3A).box(-0.036, 0.05, -0.06, -0.034, 0.06, -0.02, Tailor.RIGHT);
 			t.solid().far().tint(0x24262A).box(-0.035, -0.02, -0.12, 0.035, 0.1, 0.55);
 		}).both(0.0, 0.0, 0.27);
+		// The same with a lamp under the barrel, lit: for those who search the dark.
+		add("lamprifle", Hold.RIFLE, t -> {
+			ALL.get("rifle").make.accept(t);
+			t.near().solid().tint(0x1C1D20).tile(PeopleTiles.METAL).box(-0.032, -0.055, 0.2, 0.032, 0.008, 0.33).all().glow(0).tint(0xFFF2D0).plain().box(-0.024, -0.047, 0.33, 0.024, 0.0, 0.336, Tailor.FRONT).solid();
+		}).both(0.0, 0.0, 0.27);
+		// The pike of the guard of honour, longer than who holds it.
+		add("pike", Hold.POLE, t -> {
+			t.mid().tint(0x1E1C20).tile(PeopleTiles.METAL).bar(0.0, -1.0, 0.0, 0.0, 1.16, 0.0, 0.02, 0.02).tint(0xB0B4BC).box(-0.032, 1.1, -0.032, 0.032, 1.16, 0.032).box(-0.028, -1.0, -0.028, 0.028, -0.95, 0.028);
+			t.block(-0.014, 1.16, -0.055, 0.014, 1.5, 0.055, 0.004, 0.045, 0.0, 0.0, Tailor.ALL).near().tint(0xC81E18).tile(PeopleTiles.FELT).box(-0.036, 1.04, -0.036, 0.036, 1.1, 0.036);
+		});
 		// A long one of the coast: a wooden stock, brass, a wide mouth.
 		add("fogrifle", Hold.RIFLE, t -> {
 			t.mid().tint(0x7A5230).tile(PeopleTiles.WOOD).block(-0.026, -0.06, -0.36, 0.026, 0.06, -0.02, 0.0, 0.0, 0.0, 0.0, Tailor.ALL).box(-0.026, -0.015, -0.02, 0.026, 0.045, 0.3);

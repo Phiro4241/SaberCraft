@@ -39,6 +39,12 @@ final class CrewModels {
 	/** The hair colours of the four faces (as in the texture generator). */
 	static final int[] HAIR = {0xFF463224, 0xFF28221E, 0xFF96928C, 0xFF28221E};
 
+	/** Phase 34: a ship's crew with the second chapter's bodies and manners (see {@link com.phiro.sabercraft.client.voyage.ShipFolk}). */
+	static void draw(MeshBuilder b, InteriorVisuals.PlotView plot, List<Crew> crew, double ticks) {
+		com.phiro.sabercraft.client.voyage.ShipFolk.crew(b, plot.level(), plot.origin(), crew, ticks);
+	}
+
+	/** The crew as plain figures (without a world: the tools' pictures). */
 	static void draw(MeshBuilder b, List<Crew> crew, double ticks) {
 		float t = (float) (ticks / 20.0);
 		int index = 0;
@@ -230,6 +236,23 @@ final class CrewModels {
 	 * {@code headTurn} degrees from the body (NaN: looking about by itself), and what it carries.
 	 */
 	static void figure(MeshBuilder b, Crew crew, Look look, double x, double y, double z, float yaw, float walk, float t, int seed, float headTurn, Gear gear) {
+		figure(b, crew, look, x, y, z, yaw, walk, t, seed, headTurn, gear, null);
+	}
+
+	/**
+	 * Phase 34: only what she holds is drawn; the body to go with it ({@code to}, see
+	 * {@link com.phiro.sabercraft.client.voyage.figure.Moves#LED}): how low its hips are, how it leans, where its hands are.
+	 * Returns how far she is tilted to the side as a whole (degrees).
+	 */
+	static float led(MeshBuilder b, Crew crew, Look look, double x, double y, double z, float yaw, float walk, float t, int seed, float headTurn, Gear gear, float[] to) {
+		figure(b, crew, look, x, y, z, yaw, walk, t, seed, headTurn, gear, to);
+		return gear.react() == DODGE ? Mth.sin(Mth.clamp(gear.reactP(), 0.0F, 1.0F) * Mth.PI) * 12.0F : 0.0F;
+	}
+
+	private static void figure(MeshBuilder b, Crew crew, Look look, double x, double y, double z, float yaw, float walk, float t, int seed, float headTurn, Gear gear,
+			float @org.jspecify.annotations.Nullable [] led) {
+		// (Phase 34: with {@code led} the body is somebody else's: nothing of it is drawn here.)
+		boolean bare = led != null;
 		String pose = gear.down() ? Crew.STAND : crew.pose();
 		String kind = crew.kind();
 		boolean sit = Crew.SIT.equals(pose);
@@ -271,8 +294,12 @@ final class CrewModels {
 			b.scale(k, k, k);
 		}
 
+		org.joml.Matrix4f feet = bare ? b.transform(new org.joml.Matrix4f()).invert() : null;
+
 		// The legs (under a guard's robe: the robe instead).
-		if (gear.skirt()) {
+		if (bare) {
+			led[com.phiro.sabercraft.client.voyage.figure.Moves.LED_LOW] = LEG - hip + bob;
+		} else if (gear.skirt()) {
 			// Phase 19: a robe's skirt over the legs, to the knees.
 			for (int side = -1; side <= 1; side += 2) {
 				legs(b, look, side, hip, sit, side * swing, walking ? Math.max(0.0F, -side * Mth.cos(walk)) * 38.0F : 0.0F);
@@ -297,6 +324,11 @@ final class CrewModels {
 		float reactLean = gear.down() ? 0.0F : reactLean(gear, t, seed);
 		float reactRoll = gear.down() ? 0.0F : reactRoll(gear, seed);
 
+		if (bare) {
+			led[com.phiro.sabercraft.client.voyage.figure.Moves.LED_LEAN] = tilt(gear, reactLean);
+			led[com.phiro.sabercraft.client.voyage.figure.Moves.LED_ROLL] = reactRoll;
+		}
+
 		if (gear.lean() != 0.0F || gear.crouch() != 0.0F || gear.aim() != 0.0F || reactLean != 0.0F || reactRoll != 0.0F) {
 			b.rotateX(tilt(gear, reactLean));
 
@@ -304,13 +336,16 @@ final class CrewModels {
 				b.rotateZ(reactRoll);
 			}
 		}
-		// The chest in front only; sides, back and shoulders from the tile's edge (its belt line
-		// goes round, the badges and buttons stay in front).
-		tint(b, look.tint()).fit(look.body());
-		b.box(-HALF_W, 0, -HALF_D, HALF_W, BODY + breathe, HALF_D, MeshBuilder.SOUTH);
-		b.fit(look.body(), 0.0F, 0.0F, 0.14F, 1.0F);
-		b.box(-HALF_W, 0, -HALF_D, HALF_W, BODY + breathe, HALF_D, MeshBuilder.ALL & ~MeshBuilder.SOUTH);
-		b.white();
+		if (!bare) {
+			// The chest in front only; sides, back and shoulders from the tile's edge (its belt line
+			// goes round, the badges and buttons stay in front).
+			tint(b, look.tint()).fit(look.body());
+			b.box(-HALF_W, 0, -HALF_D, HALF_W, BODY + breathe, HALF_D, MeshBuilder.SOUTH);
+			b.fit(look.body(), 0.0F, 0.0F, 0.14F, 1.0F);
+			b.box(-HALF_W, 0, -HALF_D, HALF_W, BODY + breathe, HALF_D, MeshBuilder.ALL & ~MeshBuilder.SOUTH);
+			b.white();
+		}
+
 		float shoulder = BODY - 0.06F;
 
 		if (Crew.SMUGGLER.equals(kind)) {
@@ -414,6 +449,20 @@ final class CrewModels {
 				float k = Mth.clamp(gear.aim(), 0.0F, 1.0F);
 				hand = new float[] {hand[0] * (1.0F - k * 0.4F), hand[1] + k * 0.24F, hand[2] + k * 0.04F};
 			}
+			if (bare) {
+				// (A hand that does nothing of this is left to the body.)
+				boolean held = hilt != null || ring != null || staff != null || thrown && side < 0 || gear.react() == DISARMED && side < 0 || gear.react() == COMLINK && side > 0 || fling > 0.0F
+						|| gear.hand() > 0.0F && side > 0;
+				boolean idle = gear.react() == THROW_WIND && side > 0;
+				int o = com.phiro.sabercraft.client.voyage.figure.Moves.LED_HAND + (side < 0 ? 0 : 4);
+				org.joml.Vector3f at = feet.transformPosition(b.point(hand[0], hand[1], hand[2]));
+				led[o] = held && !idle ? 1.0F : 0.0F;
+				led[o + 1] = at.x;
+				led[o + 2] = at.y;
+				led[o + 3] = at.z;
+				continue;
+			}
+
 			float[] pole = hilt != null || staff != null ? new float[] {side * 0.9F, -0.8F, -0.2F} : pole(crew, side, rifle, walking);
 			arm(b, look, sx, shoulder, 0.0F, hand[0], hand[1], hand[2], pole);
 		}
@@ -495,9 +544,12 @@ final class CrewModels {
 		}
 
 		// The head: looking about (Phase 19: or where the story has them look).
-		b.push().translate(0, BODY, 0).rotateY(Float.isNaN(headTurn) || gear.down() ? glance : headTurn);
-		head(b, look, Crew.TROOPER.equals(kind) ? 0.01F : 0.0F);
-		b.pop();
+		if (!bare) {
+			b.push().translate(0, BODY, 0).rotateY(Float.isNaN(headTurn) || gear.down() ? glance : headTurn);
+			head(b, look, Crew.TROOPER.equals(kind) ? 0.01F : 0.0F);
+			b.pop();
+		}
+
 		b.pop();
 		b.pop();
 		b.white();

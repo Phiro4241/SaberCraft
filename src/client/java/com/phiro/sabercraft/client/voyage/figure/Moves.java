@@ -2,6 +2,7 @@ package com.phiro.sabercraft.client.voyage.figure;
 
 import net.minecraft.util.Mth;
 
+import com.phiro.sabercraft.client.voyage.ActorView;
 import com.phiro.sabercraft.voyage.Actor;
 
 /**
@@ -55,6 +56,10 @@ public final class Moves {
 			Acts.act(s, m);
 		}
 
+		if (m.a.memory[LED] > 0.0F) {
+			led(s, m);
+		}
+
 		if (m.addressed && !m.show && s.v[Stance.LOOK] < 0.9F) {
 			// (Spoken to at work: the hands go on, the face comes up.)
 			s.v[Stance.LOOK] = 0.9F;
@@ -64,6 +69,42 @@ public final class Moves {
 		}
 
 		stoop(s, m, 1.0F);
+	}
+
+	/**
+	 * Of {@link ActorView#memory}, for a body whose hands are led by what they hold (worked out elsewhere, see
+	 * {@code ShipFolk}): whether it is, how far its hips are down, how far it leans ahead and to the side
+	 * (degrees); then for each hand (right, left) how much it is led and where it is (x to the left, y from
+	 * the floor, z ahead; the plain body's blocks).
+	 */
+	public static final int LED = 0;
+	public static final int LED_LOW = 1;
+	public static final int LED_LEAN = 2;
+	public static final int LED_ROLL = 3;
+	public static final int LED_HAND = 4;
+
+	private static void led(Stance s, Motion m) {
+		float[] to = m.a.memory;
+		s.add(Stance.HIP_Y, -to[LED_LOW]);
+		s.add(Stance.HIP_PITCH, to[LED_LEAN]);
+		s.add(Stance.HIP_ROLL, to[LED_ROLL]);
+		s.v[Stance.SHRUG_R] = 0.0F;
+		s.v[Stance.SHRUG_L] = 0.0F;
+		s.v[Stance.BOTH] = 0.0F;
+
+		for (int side = -1; side <= 1; side += 2) {
+			int o = LED_HAND + (side < 0 ? 0 : 4);
+			float k = to[o];
+
+			if (k <= 0.0F) {
+				continue;
+			}
+
+			Stance hand = TO.get();
+			hand.set(s);
+			hand.hand(side, side * to[o + 1], to[o + 2], to[o + 3]).belongs(side, 1.0F, 0.0F).hangs(side, 0.0F).elbow(side, 0.9F, -0.8F, -0.2F).loose(side).open(side, 0.0F);
+			s.toward(hand, k);
+		}
 	}
 
 	/** An act may need another posture than the actor was given: praying kneels, sitting on the floor sits. */

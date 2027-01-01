@@ -74,6 +74,8 @@ public final class SheetHud implements HudElement {
 	}
 
 	static void tick(Minecraft client) {
+		raise += ((((com.phiro.sabercraft.mixin.client.HudAccessor) client.gui.hud).sabercraft$overlayMessageTime() > 0 ? 14.0F : 0.0F) - raise) * 0.4F;
+
 		if (!VoyageClient.active()) {
 			lamp = false;
 			thought = "";
@@ -84,7 +86,6 @@ public final class SheetHud implements HudElement {
 			thought = "";
 		}
 
-		raise += ((((com.phiro.sabercraft.mixin.client.HudAccessor) client.gui.hud).sabercraft$overlayMessageTime() > 0 ? 14.0F : 0.0F) - raise) * 0.4F;
 		emberShown += (ember - emberShown) * 0.15F;
 		shown += ((lamp ? 1.0F : 0.0F) - shown) * 0.2F;
 	}

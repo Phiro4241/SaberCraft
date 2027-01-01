@@ -8,23 +8,32 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
-import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.client.ImmersionConfig;
+import com.phiro.sabercraft.client.voyage.TalkScreen;
+import com.phiro.sabercraft.client.voyage.VoyageHud;
+import com.phiro.sabercraft.client.voyage.ui.GameInk;
+import com.phiro.sabercraft.client.voyage.ui.HudArt;
+import com.phiro.sabercraft.client.voyage.ui.Ink;
+import com.phiro.sabercraft.client.voyage.ui.Sheet;
 import com.phiro.sabercraft.network.StoryActionPayload;
 import com.phiro.sabercraft.network.StoryDialogPayload;
 
 /**
- * Phase 19: a story dialog. At the bottom of the screen a panel with the face and name of who
- * speaks and their words, which appear letter by letter (as fast as the menu says, or at once),
- * with a soft sound; over the comlink the face is blue and flickers. Below come the answers, to
- * click or to choose with 1 to 4 (or the arrow keys and Enter). A line without answers goes on
- * with Space, Enter, a click or Escape; a first press only shows the whole line. The game goes
- * on behind it (nobody watches the player while they talk, though).
+ * Phase 19: a story dialog. Low in the picture stand the name of who speaks and their words, which
+ * appear letter by letter (as fast as the menu says, or at once), with a soft sound. Below come the
+ * answers, to click or to choose with 1 to 4 (or the arrow keys and Enter). A line without answers
+ * goes on with Space, Enter, a click or Escape; a first press only shows the whole line. The game
+ * goes on behind it (nobody watches the player while they talk, though).
+ *
+ * <p>Phase 34: drawn as the second chapter's conversations ({@link HudArt#talk}): no panel with a small
+ * face any more, the view turns to whoever speaks instead and closes in on them.
  *
  * <p>Phase 31: the arrow keys left and right page through the lines of this box: left shows the
  * line before (to read it again, with the answer chosen there), right the next one; at the
@@ -35,9 +44,6 @@ import com.phiro.sabercraft.network.StoryDialogPayload;
  * sends the choice back.
  */
 public final class DialogScreen extends Screen {
-	private static final int PORTRAIT = 56;
-	private static final int PAD = 10;
-	private static final int ANSWER_HEIGHT = 13;
 	/** Letters per tick at the settings normal (1) and slow (2); 0 shows a line at once. */
 	private static final float[] RATE = {Float.MAX_VALUE, 2.25F, 1.25F};
 
@@ -54,10 +60,22 @@ public final class DialogScreen extends Screen {
 	private boolean sent;
 	private int sentAge;
 	private int age;
+	private int begunAt;
 	/** Phase 31: the line of this box read again (its place in {@link StoryClient#seen}), -1: the current one. */
 	private int view = -1;
 	/** Where the answers are on screen (for the mouse). */
 	private final List<int[]> answerBoxes = new ArrayList<>();
+	/** Phase 34: when the line stood there whole (ticks of this screen), how much each answer glows, when that and the view were seen to last. */
+	private int wholeAt;
+	private float[] lit = new float[0];
+	private long drawn;
+	private long looked = Util.getMillis();
+	/** Who the player talks with (a figure's id): looked at while the player speaks, too. */
+	private int with;
+	/** So long the answers stand there before a click takes one (ticks): a second click meant for the line before is none for them. */
+	private static final int LOOK = 5;
+	/** Whether a key is down (it says so again and again as long as it is: that is no new press). */
+	private boolean holding;
 	private static int shownLines;
 
 	private DialogScreen(StoryDialogPayload line) {
@@ -90,6 +108,8 @@ public final class DialogScreen extends Screen {
 		this.sent = false;
 		this.sentAge = 0;
 		this.view = -1;
+		this.begunAt = this.age;
+		this.wholeAt = this.age;
 	}
 
 	/** Phase 31: where the current line is among the box's lines (their number when it is not among them). */
@@ -110,6 +130,11 @@ public final class DialogScreen extends Screen {
 		this.onClose();
 	}
 
+	/** Phase 34: the line has begun only just now, or its words still come: whoever says it speaks. */
+	boolean says() {
+		return this.typing() || this.age - this.begunAt < 24 + this.words.length() * 0.45F;
+	}
+
 	/** Phase 34: which line stands there, and whether it stands there whole. */
 	int stands() {
 		return shownLines * 2 + (this.typing() ? 0 : 1);
@@ -122,6 +147,10 @@ public final class DialogScreen extends Screen {
 	@Override
 	public void tick() {
 		this.age++;
+
+		if (this.typing()) {
+			this.wholeAt = this.age;
+		}
 
 		if (this.madeIn != net.minecraft.locale.Language.getInstance()) {
 			// The language changed (the menu, or Minecraft's): the same line in the new words.
@@ -196,7 +225,16 @@ public final class DialogScreen extends Screen {
 	// --- Input ---------------------------------------------------------------------------------------
 
 	@Override
+	public boolean keyReleased(KeyEvent event) {
+		this.holding = false;
+		return super.keyReleased(event);
+	}
+
+	@Override
 	public boolean keyPressed(KeyEvent event) {
+		boolean held = this.holding;
+		this.holding = true;
+
 		if (this.sent) {
 			// The server has not answered: Escape lets one out after a while.
 			if (event.isEscape() && this.sentAge > 40) {
@@ -253,12 +291,14 @@ public final class DialogScreen extends Screen {
 		int digit = event.getDigit();
 
 		if (digit >= 1 && digit <= answers.size()) {
-			this.choose(digit - 1);
+			if (!held) {
+				this.choose(digit - 1);
+			}
 		} else if (event.isUp()) {
 			this.selected = (this.selected + answers.size() - 1) % answers.size();
 		} else if (event.isDown() || event.isCycleFocus()) {
 			this.selected = (this.selected + 1) % answers.size();
-		} else if (event.isConfirmation()) {
+		} else if (event.isConfirmation() && !held) {
 			this.choose(this.selected);
 		}
 
@@ -287,7 +327,7 @@ public final class DialogScreen extends Screen {
 			return true;
 		}
 
-		for (int i = 0; i < this.answerBoxes.size(); i++) {
+		for (int i = 0; i < this.answerBoxes.size() && !doubleClick && this.age - this.wholeAt >= LOOK; i++) {
 			int[] box = this.answerBoxes.get(i);
 
 			if (event.x() >= box[0] && event.x() < box[2] && event.y() >= box[1] && event.y() < box[3]) {
@@ -345,13 +385,89 @@ public final class DialogScreen extends Screen {
 
 	// --- Drawing -------------------------------------------------------------------------------------
 
+	/** Whether this screen put the HUD away (the bar, the hand, the crosshair). */
+	private static boolean hid;
+
+	@Override
+	protected void init() {
+		Minecraft client = Minecraft.getInstance();
+
+		if (!client.gui.hud.isHidden()) {
+			client.gui.hud.toggle();
+			hid = true;
+		}
+	}
+
+	@Override
+	public void removed() {
+		Minecraft client = Minecraft.getInstance();
+
+		if (hid && client.gui.hud.isHidden()) {
+			client.gui.hud.toggle();
+		}
+
+		hid = false;
+	}
+
+	/** Phase 34: whether a talk of the story is open with somebody one stands before (the picture closes in on them). */
+	public static boolean faces(Minecraft client) {
+		return client.gui.screen() instanceof DialogScreen screen && !screen.line.radio();
+	}
+
 	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		// No blur: the ship stays in sight. Bars at the edges, like in a film, and a darker floor.
-		float in = Mth.clamp((this.age + a) / 8.0F, 0.0F, 1.0F);
-		int bar = Math.round(in * Math.min(22, this.height / 14));
-		graphics.fill(0, 0, this.width, bar, 0xF0000000);
-		graphics.fillGradient(0, this.height / 2, this.width, this.height, 0x00000000, Math.round(in * 0x90) << 24);
+		// No blur: the ship stays in sight.
+		this.view(a);
+	}
+
+	/** Phase 34: each frame the view turns gently to whoever speaks (or who listens, while the player does). */
+	private void view(float partial) {
+		Minecraft client = Minecraft.getInstance();
+		long now = Util.getMillis();
+		float passed = Math.min(4.0F, (now - this.looked) / 50.0F);
+		this.looked = now;
+
+		if (client.player == null || StoryCinema.active()) {
+			return;
+		}
+
+		BlockPos origin = StoryClient.figuresOrigin();
+
+		if (origin == null || this.line.radio()) {
+			TalkScreen.faceless();
+			return;
+		}
+
+		Vec3 corner = Vec3.atLowerCornerOf(origin);
+		StoryClient.Pose to = null;
+		double nearest = 7.0;
+		boolean self = "funke".equals(this.line.speaker());
+		List<AABB> others = new ArrayList<>();
+
+		for (StoryClient.Pose pose : StoryClient.figures(origin, partial)) {
+			double far = corner.add(pose.x(), pose.y(), pose.z()).distanceTo(client.player.position());
+			others.add(new AABB(pose.x() - 0.55, pose.y(), pose.z() - 0.55, pose.x() + 0.55, pose.y() + 2.1, pose.z() + 0.55).move(corner));
+
+			if (far < nearest && (self ? pose.fig().id() == this.with : pose.fig().speaker().equals(this.line.speaker()))) {
+				nearest = far;
+				to = pose;
+			}
+		}
+
+		if (to == null) {
+			TalkScreen.faceless();
+			return;
+		}
+
+		this.with = to.fig().id();
+		Vec3 feet = corner.add(to.x(), to.y(), to.z());
+		others.removeIf(box -> box.contains(feet.add(0.0, 0.5, 0.0)));
+		float high = switch (to.fig().kind()) {
+			case "droid_mouse" -> 0.25F;
+			case "droid_r2" -> 0.9F;
+			default -> com.phiro.sabercraft.interior.Crew.SIT.equals(to.fig().pose()) ? 1.25F : 1.62F;
+		};
+		TalkScreen.face(client, feet.add(0.0, high, 0.0), "shadow".equals(this.line.speaker()) ? 0.8F : 0.0F, others, passed);
 	}
 
 	@Override
@@ -361,170 +477,72 @@ public final class DialogScreen extends Screen {
 		StoryClient.Seen viewed = this.viewed();
 		StoryDialogPayload line = viewed != null ? viewed.line() : this.line;
 		String allWords = viewed != null ? Component.translatable(line.text()).getString() : this.words;
-		int shownCount = viewed != null ? allWords.length() : (int) this.shown;
-		boolean typing = viewed == null && this.typing();
 		int live = this.live();
-		boolean radio = line.radio();
-		boolean self = "funke".equals(line.speaker());
-		int panelWidth = Math.min(this.width - 16, 460);
-		int left = (this.width - panelWidth) / 2;
-		int textLeft = self ? left + PAD : left + PAD + PORTRAIT + PAD;
-		int textWidth = panelWidth - PORTRAIT - PAD * 3;
-
-		// The whole line is laid out at once, so the words do not jump while they appear.
-		List<FormattedText> rows = this.font.splitIgnoringLanguage(Component.literal(allWords), textWidth);
-		List<FormattedCharSequence> answers = new ArrayList<>();
-		List<Integer> answerOf = new ArrayList<>();
-
-		for (int i = 0; i < line.answers().size(); i++) {
-			Component text = Component.literal((i + 1) + "  ").append(Component.translatable(line.answers().get(i)));
-
-			for (FormattedCharSequence part : this.font.split(text, textWidth - 8)) {
-				answers.add(part);
-				answerOf.add(i);
-			}
-		}
-
-		int textHeight = rows.size() * 10;
-		int answersHeight = answers.isEmpty() ? 0 : 6 + answers.size() * ANSWER_HEIGHT;
-		int panelHeight = Math.max(PORTRAIT + PAD * 2, PAD * 2 + 4 + textHeight + answersHeight + 10);
-		int top = this.height - panelHeight - 10;
-		float in = Mth.clamp((this.age + a) / 6.0F, 0.0F, 1.0F);
-		top += Math.round((1.0F - in) * 14.0F);
-		int alpha = Math.round(in * 255);
-		int edge = radio ? 0x4A7AB8 : "shadow".equals(line.speaker()) ? 0x8A3030 : 0x56647A;
-
-		graphics.fillGradient(left, top, left + panelWidth, top + panelHeight, alpha * 15 / 16 << 24 | 0x0C121A, alpha * 15 / 16 << 24 | 0x06090E);
-		graphics.outline(left, top, panelWidth, panelHeight, alpha << 24 | edge);
-		graphics.fill(left + 1, top + 1, left + panelWidth - 1, top + 2, alpha / 2 << 24 | edge);
-
-		// The face, and the name on a plate above the panel.
-		int portraitX = self ? left + panelWidth - PAD - PORTRAIT : left + PAD;
-		StoryPortraits.draw(graphics, line.speaker(), portraitX, top + PAD, PORTRAIT, radio, alpha);
+		boolean whole = viewed != null || !this.typing() && !this.sent;
 		Component name = StoryPortraits.name(line.speaker());
 
-		if (radio) {
+		if (line.radio()) {
 			name = Component.translatable("sabercraft.story.dialog.comlink", name);
 		}
 
-		int nameWidth = this.font.width(name) + 12;
-		int nameX = self ? left + panelWidth - nameWidth - PAD : left + PAD;
-		graphics.fill(nameX, top - 12, nameX + nameWidth, top, alpha * 15 / 16 << 24 | 0x0C121A);
-		graphics.outline(nameX, top - 12, nameWidth, 13, alpha << 24 | edge);
-		graphics.text(this.font, name, nameX + 6, top - 9, alpha << 24 | this.nameColour(line.speaker(), radio));
+		List<HudArt.Offer> offers = new ArrayList<>();
 
-		// The words, as far as they are shown.
-		int y = top + PAD + 2;
-		int left2 = shownCount;
-
-		for (FormattedText row : rows) {
-			String text = row.getString();
-
-			if (left2 <= 0) {
-				break;
-			}
-
-			String part = text.length() <= left2 ? text : text.substring(0, left2);
-			left2 -= text.length();
-			// A wrapped line lost the space it broke at.
-			left2 -= left2 > 0 && allWords.length() > 0 ? 1 : 0;
-			graphics.text(this.font, part, textLeft, y, alpha << 24 | (radio ? 0xD8E6FA : 0xECEFF4));
-			y += 10;
+		for (int i = 0; i < line.answers().size(); i++) {
+			offers.add(new HudArt.Offer(Component.translatable(line.answers().get(i)).getString(), viewed != null && i != viewed.chosen()));
 		}
 
-		y = top + PAD + 2 + textHeight + 6;
+		long now = Util.getMillis();
+		float passed = Math.min(4.0F, (now - this.drawn) / 50.0F);
+		this.drawn = now;
+
+		if (this.lit.length != offers.size()) {
+			this.lit = new float[offers.size()];
+		}
+
+		for (int i = 0; i < this.lit.length; i++) {
+			boolean on = viewed != null ? i == viewed.chosen() : i == this.selected;
+			this.lit[i] += ((on ? 1.0F : 0.0F) - this.lit[i]) * Math.min(1.0F, passed * 0.45F);
+		}
+
+		// (Dark at the edges before somebody who threatens.)
+		int dark = Math.round(116.0F * TalkScreen.tense(a)) << 24;
+
+		if (dark != 0) {
+			graphics.fillGradient(0, 0, this.width, this.height / 3, dark, 0);
+			graphics.fillGradient(0, this.height / 2, this.width, this.height, 0, dark);
+		}
+
+		float since = viewed != null ? offers.isEmpty() ? -1.0F : 100.0F : whole ? this.age - this.wholeAt + a : -1.0F;
+		float in = Mth.clamp((this.age + a) / 6.0F, 0.0F, 1.0F);
+		GameInk ink = new GameInk(graphics);
+		List<float[]> at = HudArt.talk(ink, new HudArt.Talk(name.getString(), nameColour(line.speaker(), line.radio()), line.radio(), false, allWords,
+				viewed != null ? allWords.length() : (int) this.shown, offers, this.lit, since, in), (this.age + a) / 20.0F);
 		this.answerBoxes.clear();
 
-		if (viewed != null && !answers.isEmpty()) {
-			// Phase 31: the answers of an earlier line, dimmed, the one chosen marked; none to click.
-			for (int i = 0; i < answers.size(); i++) {
-				boolean chosen = answerOf.get(i) == viewed.chosen();
-
-				if (chosen) {
-					graphics.fill(textLeft - 4, y - 2, textLeft - 2, y + ANSWER_HEIGHT - 2, alpha << 24 | (radio ? 0x8CC0FF : 0xE8C878));
-				}
-
-				graphics.text(this.font, answers.get(i), textLeft + 2, y + 1, alpha << 24 | (chosen ? 0xD8DEE8 : 0x6A7484));
-				y += ANSWER_HEIGHT;
-			}
-		} else if (!typing && !answers.isEmpty()) {
-			int[] box = null;
-			int current = -1;
-
-			for (int i = 0; i < answers.size(); i++) {
-				int answer = answerOf.get(i);
-
-				if (answer != current) {
-					current = answer;
-					box = new int[] {textLeft - 4, y - 2, textLeft + textWidth, y + ANSWER_HEIGHT - 2};
-					this.answerBoxes.add(box);
-				} else if (box != null) {
-					box[3] = y + ANSWER_HEIGHT - 2;
-				}
-
-				y += ANSWER_HEIGHT;
-			}
-
-			for (int i = 0; i < this.answerBoxes.size(); i++) {
-				int[] b = this.answerBoxes.get(i);
-				boolean on = i == this.selected && !this.sent;
-
-				if (on) {
-					graphics.fill(b[0], b[1], b[2], b[3], alpha / 6 << 24 | 0xFFFFFF);
-					graphics.fill(b[0], b[1], b[0] + 2, b[3], alpha << 24 | (radio ? 0x8CC0FF : 0xE8C878));
-				}
-			}
-
-			y = top + PAD + 2 + textHeight + 6;
-
-			for (int i = 0; i < answers.size(); i++) {
-				boolean on = answerOf.get(i) == this.selected && !this.sent;
-				graphics.text(this.font, answers.get(i), textLeft + 2, y + 1, alpha << 24 | (on ? 0xFFFFFF : 0xA8B4C4));
-				y += ANSWER_HEIGHT;
-			}
+		if (viewed == null) {
+			at.forEach(box -> this.answerBoxes.add(new int[] {Math.round(box[0]), Math.round(box[1]), Math.round(box[2]), Math.round(box[3])}));
 		}
 
-		// How to go on, small in the corner; a blinking mark while the line is done.
-		if (viewed != null) {
-			// Phase 31: which earlier line this is, and how to get back.
-			Component how = Component.translatable("sabercraft.story.dialog.history", this.view + 1, live + 1);
-			int w = this.font.width(how);
-			int hx = self ? left + PAD : left + panelWidth - PAD - w;
-			graphics.text(this.font, how, hx, top + panelHeight - 11, alpha * 3 / 5 << 24 | 0x8890A0);
-		} else if (!typing && !this.sent) {
-			Component how = answers.isEmpty() ? Component.translatable("sabercraft.story.dialog.continue")
-					: Component.translatable("sabercraft.story.dialog.choose", line.answers().size());
+		// Phase 31: which earlier line this is and how to get back; or that there are earlier ones to read again.
+		Component how = viewed != null ? Component.translatable("sabercraft.story.dialog.history", this.view + 1, live + 1)
+				: whole && live > 0 ? Component.translatable("sabercraft.story.dialog.back") : null;
 
-			if (live > 0) {
-				// Phase 31: there are earlier lines to read again.
-				how = how.copy().append(Component.translatable("sabercraft.story.dialog.back"));
-			}
-
-			int w = this.font.width(how);
-			int hx = self ? left + PAD : left + panelWidth - PAD - w;
-			graphics.text(this.font, how, hx, top + panelHeight - 11, alpha * 3 / 5 << 24 | 0x8890A0);
-
-			if (answers.isEmpty() && Util.getMillis() / 400L % 2L == 0L) {
-				int mx = self ? hx + w + 6 : hx - 8;
-				int my = top + panelHeight - 9;
-				graphics.fill(mx, my, mx + 5, my + 1, alpha << 24 | 0xE8C878);
-				graphics.fill(mx + 1, my + 1, mx + 4, my + 2, alpha << 24 | 0xE8C878);
-				graphics.fill(mx + 2, my + 2, mx + 3, my + 3, alpha << 24 | 0xE8C878);
-			}
+		if (how != null) {
+			float wide = Math.min(ink.width - 44.0F, 400.0F);
+			ink.text(how.getString(), Math.round((ink.width - wide) / 2.0F), ink.height - 14.0F, Ink.tone(viewed != null ? Sheet.LAMP : Sheet.DIM, 0.8F * in), Sheet.SMALL);
 		}
+
+		ink.layer();
 	}
 
-	private int nameColour(String speaker, boolean radio) {
-		if (radio) {
-			return 0x8CC0FF;
-		}
-
+	/** The colour of a name: the one they have in the second chapter, and their own for those who are only in the first. */
+	static int nameColour(String speaker, boolean radio) {
 		return switch (speaker) {
 			case "shadow" -> 0xFF6A5A;
-			case "m31", "r2v7", "terminal" -> 0xE8C860;
+			case "terminal" -> 0xE8C860;
 			case "funke" -> 0x9CE0A0;
-			case "trooper", "guard", "tech", "pilot_a", "pilot_b", "quartermaster", "vorr", "hale" -> 0xC8CCD4;
-			default -> 0xE8D8B0;
+			case "trooper", "guard", "tech", "pilot_a", "pilot_b", "quartermaster", "vorr" -> radio ? 0x8CC0FF : 0xC8CCD4;
+			default -> VoyageHud.colour(speaker, radio);
 		};
 	}
 

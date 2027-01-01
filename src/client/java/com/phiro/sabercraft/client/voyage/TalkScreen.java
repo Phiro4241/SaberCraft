@@ -267,16 +267,32 @@ public final class TalkScreen extends Screen {
 		}
 
 		Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
-		Vec3 at = corner.add(to.x, to.y + to.face(), to.z);
+		String act = to.act();
+		float threat = act.equals("talk.fury") ? 1.0F : act.equals("talk.hard") ? 0.8F : act.equals("loom") || act.equals("ease") ? 0.6F : 0.0F;
+		List<AABB> others = new ArrayList<>();
+
+		for (ActorView other : ActorScene.actors()) {
+			if (other != to) {
+				others.add(new AABB(other.x - 0.55, other.y, other.z - 0.55, other.x + 0.55, other.y + 2.1, other.z + 0.55).move(corner));
+			}
+		}
+
+		face(client, corner.add(to.x, to.y + to.face(), to.z), threat, others, passed);
+	}
+
+	/**
+	 * The view turns gently to a face ({@code at}) and closes in on it; {@code threat}: how threatening they are
+	 * (0 to 1); {@code others}: who stands about (the view does not draw back into them); {@code passed}: ticks since the last time.
+	 */
+	public static void face(Minecraft client, Vec3 at, float threat, List<AABB> others, float passed) {
 		com.phiro.sabercraft.client.voyage.vehicle.Seat.View seat = com.phiro.sabercraft.client.voyage.vehicle.Seat.view(1.0F);
 		Vec3 way = at.subtract(seat != null && !seat.outside() ? seat.at() : com.phiro.sabercraft.client.voyage.vehicle.Seat.sits()
 				? client.player.getEyePosition().subtract(0.0, com.phiro.sabercraft.client.voyage.vehicle.RiderPose.LOW, 0.0) : client.player.getEyePosition());
-		String act = to.act();
 		boolean near = seat == null && !com.phiro.sabercraft.client.voyage.vehicle.Seat.sits() && way.length() > 1.2;
-		tenseWanted = !near ? 0.0F : act.equals("talk.fury") ? 1.0F : act.equals("talk.hard") ? 0.8F : act.equals("loom") || act.equals("ease") ? 0.6F : 0.0F;
+		tenseWanted = near ? threat : 0.0F;
 		way = way.add(0.0, UNDER * tense, 0.0);
 		wanted = close(way.length());
-		backWanted = seat != null || com.phiro.sabercraft.client.voyage.vehicle.Seat.sits() ? 0.0F : (float) behind(client, to, corner, way);
+		backWanted = seat != null || com.phiro.sabercraft.client.voyage.vehicle.Seat.sits() ? 0.0F : (float) behind(client, others, way);
 		tight += (Mth.clamp((float) (1.7 - way.length() - backWanted) / 0.6F, 0.0F, 1.0F) - tight) * Math.min(1.0F, 0.14F * passed);
 
 		if (way.horizontalDistanceSqr() < 0.04) {
@@ -290,13 +306,20 @@ public final class TalkScreen extends Screen {
 		client.player.setXRot(client.player.getXRot() + (pitch - client.player.getXRot()) * share);
 	}
 
+	/** There is nobody to look at just now: the picture opens again. */
+	public static void faceless() {
+		wanted = 0.0F;
+		backWanted = 0.0F;
+		tenseWanted = 0.0F;
+	}
+
 	/** How much closer the picture is for somebody that far away: across a table one still sees a face. */
 	private static float close(double far) {
 		return Mth.clamp((float) (far - 2.6) / 3.6F, 0.0F, 1.0F);
 	}
 
 	/** How far the view can draw back from somebody who stands right before one's eyes: not into a wall, nor into whoever stands behind. */
-	private static double behind(Minecraft client, ActorView from, Vec3 corner, Vec3 way) {
+	private static double behind(Minecraft client, List<AABB> others, Vec3 way) {
 		double far = way.length();
 		double least = Math.min(MOST_BACK, FACE - far);
 
@@ -313,15 +336,10 @@ public final class TalkScreen extends Screen {
 			least = Math.min(least, hit.getLocation().distanceTo(eye) - 0.3);
 		}
 
-		for (ActorView other : ActorScene.actors()) {
-			if (other == from) {
-				continue;
-			}
-
-			AABB box = new AABB(other.x - 0.55, other.y, other.z - 0.55, other.x + 0.55, other.y + 2.1, other.z + 0.55).move(corner);
-
+		for (AABB box : others) {
 			if (!box.contains(eye)) {
-				least = Math.min(least, box.clip(eye, end).map(at -> at.distanceTo(eye)).orElse(least));
+				double most = least;
+				least = Math.min(least, box.clip(eye, end).map(at -> at.distanceTo(eye)).orElse(most));
 			}
 		}
 
@@ -358,11 +376,11 @@ public final class TalkScreen extends Screen {
 		}
 
 		openBefore = open;
-		open = Mth.clamp(open + (client.gui.screen() instanceof TalkScreen ? 1 : -1), 0, 10);
+		open = Mth.clamp(open + (client.gui.screen() instanceof TalkScreen || com.phiro.sabercraft.client.story.DialogScreen.faces(client) ? 1 : -1), 0, 10);
 	}
 
 	/** A little light on whoever one talks to, however dark it is. */
-	static int light(float partial) {
+	public static int light(float partial) {
 		return Math.round((LIGHT + 2.0F * tense(partial)) * Mth.lerp(partial, openBefore, open) / 10.0F);
 	}
 
@@ -371,7 +389,7 @@ public final class TalkScreen extends Screen {
 		return 1.0F - (0.12F * (1.0F - tight) + 0.24F * Mth.lerp(partial, closerBefore, closer) + 0.12F * tense(partial)) * in(partial);
 	}
 
-	private static float tense(float partial) {
+	public static float tense(float partial) {
 		float t = Mth.lerp(partial, tenseBefore, tense);
 		return t * t * (3.0F - 2.0F * t);
 	}

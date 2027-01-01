@@ -27,7 +27,7 @@ import com.phiro.sabercraft.voyage.Actor;
  * enemies over their heads, and a boss's name and strength at the top. Nothing that is full, calm
  * or over.
  */
-final class FightHud implements HudElement {
+public final class FightHud implements HudElement {
 	private static final int[] MIND = {0xFFF2E6B8, 0xFFF0B050, 0xFFE8503C};
 
 	/** The boss's strength as shown (it runs after the real one), what it lost just now, how it came in. */
@@ -119,7 +119,7 @@ final class FightHud implements HudElement {
 	}
 
 	/** An arc round the crosshair, its middle at that angle (0 ahead, 90 to the right), filled from the middle. */
-	private static void arc(GuiGraphicsExtractor graphics, int cx, int cy, float radius, float angle, float span, float fill, int argb, int empty) {
+	public static void arc(GuiGraphicsExtractor graphics, int cx, int cy, float radius, float angle, float span, float fill, int argb, int empty) {
 		int steps = Math.max(6, Math.round(span * radius * 0.012F * 1.6F));
 
 		for (int i = 0; i <= steps; i++) {
@@ -204,10 +204,11 @@ final class FightHud implements HudElement {
 			arc(graphics, cx, cy, 22.0F, angle(client, corner.add(actor.x, actor.y, actor.z), partial), 34.0F, mind / 100.0F, colour(mind), 0x38FFFFFF);
 		}
 
-		float seen = FightClient.seen;
-		int colour = colour(Math.round(seen * 100.0F));
-		int y = cy + 32;
-		// An almond that opens.
+		eye(graphics, cx, cy + 32, FightClient.seen, colour(Math.round(FightClient.seen * 100.0F)));
+	}
+
+	/** An almond that opens the more they have seen (0 to 1). */
+	public static void eye(GuiGraphicsExtractor graphics, int cx, int y, float seen, int colour) {
 		int open = Math.round(1.0F + seen * 3.0F);
 
 		for (int x = -6; x <= 6; x++) {
@@ -221,7 +222,8 @@ final class FightHud implements HudElement {
 		}
 	}
 
-	private static int colour(int mind) {
+	/** The colour of what somebody has noticed by now (0 to 100). */
+	public static int colour(int mind) {
 		return mind < 45 ? MIND[0] : mind < 85 ? MIND[1] : MIND[2];
 	}
 
@@ -314,20 +316,7 @@ final class FightHud implements HudElement {
 		boolean on = FightClient.told.getIntOr("focused", 0) > 0;
 		Component key = FightClient.focusKey().getTranslatedKeyMessage();
 
-		for (int i = most - 1; i >= 0; i--) {
-			float share = Mth.clamp(focusShown - i, 0.0F, 1.0F);
-			boolean full = share > 0.985F;
-			int x = right - 30 - (most - 1 - i) * 34;
-			graphics.fill(x, y + 3, x + 30, y + 6, alpha / 2 << 24 | 0x0A1018);
-			graphics.fill(x, y + 3, x + Math.round(30 * share), y + 6, alpha << 24 | (on ? 0xD0E4FF : full ? 0x78AEF4 : 0x3C64A0));
-
-			if (full) {
-				graphics.fill(x, y + 2, x + 30, y + 3, alpha / 2 << 24 | 0xB8D4FF);
-			}
-		}
-
-		int kx = right - 30 - (most - 1) * 34 - 4 - font.width(key);
-		graphics.text(font, key, kx, y, alpha << 24 | (focusShown >= 0.985F ? 0xB8D4FF : VoyageHud.DIM));
+		focus(graphics, font, right, y, alpha, focusShown, most, on, key);
 		int bacta = VoyageClient.count("bacta");
 		int all = Math.max(bacta, FightClient.told.getIntOr("bacta_most", 1));
 
@@ -353,6 +342,24 @@ final class FightHud implements HudElement {
 		}
 	}
 
+	/** The Focus: {@code share} of {@code most} bars, ending at {@code right}, and its key. */
+	public static void focus(GuiGraphicsExtractor graphics, Font font, int right, int y, int alpha, float shown, int most, boolean on, Component key) {
+		for (int i = most - 1; i >= 0; i--) {
+			float share = Mth.clamp(shown - i, 0.0F, 1.0F);
+			boolean full = share > 0.985F;
+			int x = right - 30 - (most - 1 - i) * 34;
+			graphics.fill(x, y + 3, x + 30, y + 6, alpha / 2 << 24 | 0x0A1018);
+			graphics.fill(x, y + 3, x + Math.round(30 * share), y + 6, alpha << 24 | (on ? 0xD0E4FF : full ? 0x78AEF4 : 0x3C64A0));
+
+			if (full) {
+				graphics.fill(x, y + 2, x + 30, y + 3, alpha / 2 << 24 | 0xB8D4FF);
+			}
+		}
+
+		int kx = right - 30 - (most - 1) * 34 - 4 - font.width(key);
+		graphics.text(font, key, kx, y, alpha << 24 | (shown >= 0.985F ? 0xB8D4FF : VoyageHud.DIM));
+	}
+
 	private static void healing(GuiGraphicsExtractor graphics, Font font, int width, int height) {
 		int share = FightClient.told.getIntOr("heal", 0);
 
@@ -365,7 +372,7 @@ final class FightHud implements HudElement {
 	// --- The boss ----------------------------------------------------------------------------------------------------------
 
 	static float foot() {
-		return boss.isEmpty() ? 0.0F : 24.0F * bossIn * bossIn * (3.0F - 2.0F * bossIn);
+		return boss.isEmpty() ? 0.0F : foot(bossIn);
 	}
 
 	/** Name and strength: a thin line of light that narrows to its ends, cut where a phase ends. */
@@ -374,33 +381,46 @@ final class FightHud implements HudElement {
 			return;
 		}
 
-		float in = bossIn * bossIn * (3.0F - 2.0F * bossIn);
+		ListTag marks = boss.getListOrEmpty("marks");
+		int[] at = new int[marks.size()];
+
+		for (int i = 0; i < at.length; i++) {
+			at[i] = marks.getIntOr(i, 0);
+		}
+
+		boss(graphics, font, width, VoyageClient.text(boss.getStringOr("name", "")), bossIn, bossHealth, bossGhost, at, boss.getIntOr("poise", 0));
+	}
+
+	/** So much room it takes at the top when it is there (0 to 1). */
+	public static float foot(float come) {
+		return 24.0F * come * come * (3.0F - 2.0F * come);
+	}
+
+	/** {@code come}: how far it has come in; {@code health} and what it was just now (0 to 1); {@code marks}: where a phase ends (thousandths). */
+	public static void boss(GuiGraphicsExtractor graphics, Font font, int width, Component name, float come, float health, float was, int[] marks, int poise) {
+		float in = come * come * (3.0F - 2.0F * come);
 		int alpha = Math.round(in * 255.0F);
 		int half = Math.min(112, width / 4);
 		int cx = width / 2;
 		int y = 22;
 		int shown = Math.round(half * (0.3F + 0.7F * in));
-		Component name = VoyageClient.text(boss.getStringOr("name", ""));
 		graphics.centeredText(font, name, cx, y - 13, Math.max(5, alpha) << 24 | 0xF4EFE4);
 		graphics.fill(cx - shown - 1, y - 1, cx + shown + 1, y + 5, alpha * 5 / 9 << 24 | 0x080C14);
 		// Tapering ends.
 		graphics.fill(cx - shown - 4, y + 1, cx - shown - 1, y + 3, alpha << 24 | VoyageHud.LAMP);
 		graphics.fill(cx + shown + 1, y + 1, cx + shown + 4, y + 3, alpha << 24 | VoyageHud.LAMP);
 		int wide = shown * 2;
-		int ghost = Math.round(wide * bossGhost);
-		int health = Math.round(wide * bossHealth);
+		int ghost = Math.round(wide * was);
+		int left = Math.round(wide * health);
 		graphics.fill(cx - shown, y, cx - shown + ghost, y + 4, alpha << 24 | 0xF0DCC0);
-		graphics.fillGradient(cx - shown, y, cx - shown + health, y + 4, alpha << 24 | 0xD85A44, alpha << 24 | 0x9C2C28);
-		ListTag marks = boss.getListOrEmpty("marks");
+		graphics.fillGradient(cx - shown, y, cx - shown + left, y + 4, alpha << 24 | 0xD85A44, alpha << 24 | 0x9C2C28);
 
-		for (int i = 0; i < marks.size(); i++) {
-			int x = cx - shown + Math.round(wide * marks.getIntOr(i, 0) / 1000.0F);
+		for (int mark : marks) {
+			int x = cx - shown + Math.round(wide * mark / 1000.0F);
 			graphics.fill(x - 1, y - 1, x + 1, y + 5, alpha << 24 | 0x080C14);
-			boolean past = bossHealth * 1000.0F <= marks.getIntOr(i, 0) + 1;
+			boolean past = health * 1000.0F <= mark + 1;
 			graphics.fill(x - 1, y + 6, x + 1, y + 8, alpha << 24 | (past ? 0x5A6470 : VoyageHud.LAMP));
 		}
-
-		int poise = boss.getIntOr("poise", 0);
 
 		if (poise > 0) {
 			// How much its guard still stands: a hair under the bar, from the middle outwards.

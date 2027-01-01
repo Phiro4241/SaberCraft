@@ -43,6 +43,7 @@ final class Looks {
 		to.put("twin", Looks::twin);
 		Crew.all(to);
 		Troops.all(to);
+		Imperials.all(to);
 		Crowds.all(to);
 		Droids.all(to);
 	}

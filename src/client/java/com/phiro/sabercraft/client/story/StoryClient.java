@@ -267,7 +267,7 @@ static final int CHECKPOINT_TICKS = 60;
 	 * {@code width} when none is shown: hints and toasts keep left of it.
 	 */
 	public static int objectivesLeftEdge(int width) {
-		return width - StoryHud.objectivesWidth(shownState());
+		return width - StoryHud.objectivesWidth(shownState(), width);
 	}
 
 	/** Phase 28: where the comlink line's box at the top left ends now (GUI y), 0 when none shows. */
@@ -282,7 +282,7 @@ static final int CHECKPOINT_TICKS = 60;
 	 */
 	public static int topRightReserved() {
 		StoryStatePayload shown = shownState();
-		int bottom = shown == null ? 0 : StoryHud.objectivesBottom(Minecraft.getInstance().font, shown);
+		int bottom = shown == null ? 0 : StoryHud.objectivesBottom(shown);
 		return bottom <= 0 ? 0 : bottom + 4;
 	}
 
@@ -1531,6 +1531,33 @@ static final int CHECKPOINT_TICKS = 60;
 		}
 
 		return false;
+	}
+
+	/**
+	 * Phase 34: what somebody of the story does just now as far as talking goes: 2: says the line in the box,
+	 * of the film or over the comlink; 1: is being talked with and listens; 0: neither.
+	 */
+	public static int talking(String speaker) {
+		if (speaker.isEmpty()) {
+			return 0;
+		}
+
+		if (speaker.equals(StoryCinema.says())) {
+			return 2;
+		}
+
+		StoryDialogPayload line = dialog;
+
+		if (line != null && !line.radio()) {
+			if (line.speaker().equals(speaker) && Minecraft.getInstance().gui.screen() instanceof DialogScreen screen && screen.says()) {
+				return 2;
+			}
+
+			return 1;
+		}
+
+		Line radio = radioNow;
+		return radio != null && radio.heard() && radio.who().equals(speaker) ? 2 : 0;
 	}
 
 	/** One person, between the last two snapshots (plot space): where, which way, how far their legs walked. */

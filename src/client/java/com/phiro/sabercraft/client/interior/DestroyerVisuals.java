@@ -120,7 +120,7 @@ public final class DestroyerVisuals implements InteriorVisuals {
 			if (StoryModels.drawsCrew(plot)) {
 				StoryModels.draw(b, plot, partial);
 			} else {
-				CrewModels.draw(b, com.phiro.sabercraft.interior.DestroyerInterior.CREW, plot.level().getGameTime() + partial);
+				CrewModels.draw(b, plot, com.phiro.sabercraft.interior.DestroyerInterior.CREW, plot.level().getGameTime() + partial);
 			}
 
 			StoryRooms.animate(b, seconds, plot);
