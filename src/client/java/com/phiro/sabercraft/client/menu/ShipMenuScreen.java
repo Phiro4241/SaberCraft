@@ -186,11 +186,11 @@ public class ShipMenuScreen extends SaberMenuScreen {
 			graphics.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, com.phiro.sabercraft.SaberCraft.id("ship/" + card.type().id()), button.getX() + 3, button.getY() + 3, 24, 24);
 
 			int color = card.type().available() ? TEXT : QUIET;
-			graphics.text(this.font, Component.translatable(card.type().translationKey()), button.getX() + 31, button.getY() + 6, color);
+			this.look.words(Component.translatable(card.type().translationKey()), button.getX() + 31, button.getY() + 6, this.cardWide - 34, color);
 			Component note = !card.type().available() ? Component.translatable("sabercraft.ship.menu.planned")
 					: status != null && status.ship().equals(card.type().id()) ? Component.translatable("sabercraft.ship.menu.out")
 					: Component.translatable("sabercraft.ship.menu.ready");
-			graphics.text(this.font, note, button.getX() + 31, button.getY() + 17, card.type().available() ? FINE : WARM);
+			this.look.words(note, button.getX() + 31, button.getY() + 17, this.cardWide - 34, card.type().available() ? FINE : WARM);
 
 			if (card.type() == this.chosen) {
 				this.look.round(button);
@@ -213,10 +213,10 @@ public class ShipMenuScreen extends SaberMenuScreen {
 		}
 
 		int y = y0 + this.previewHigh + 4;
-		graphics.text(this.font, Component.translatable(this.chosen.translationKey()), x0, y, TITLE);
-		graphics.textWithWordWrap(this.font, description(this.chosen), x0, y + 11, this.previewWide, TEXT);
-		graphics.textWithWordWrap(this.font, this.state(status), this.left + 10, this.top + 22 + ShipType.ALL.size() * (CARD_HEIGHT + 3) + 4,
-				this.previewLeft - 16, WARM);
+		this.look.words(Component.translatable(this.chosen.translationKey()), x0, y, this.previewWide, TITLE);
+		this.look.block(description(this.chosen), x0, y + 11, this.previewWide, this.top + this.high - 31 - (y + 11), TEXT);
+		int stateY = this.top + 22 + ShipType.ALL.size() * (CARD_HEIGHT + 3) + 4;
+		this.look.block(this.state(status), this.left + 10, stateY, this.previewLeft - 20, this.top + this.high - (this.aboard != null && this.aboard.visible ? 26 : 7) - stateY, WARM);
 	}
 
 	private Component state(@Nullable ShipStatusPayload status) {
@@ -243,6 +243,16 @@ public class ShipMenuScreen extends SaberMenuScreen {
 	/** Chooses a ship as a click on its card would, for tests. */
 	public void chooseForTest(ShipType type) {
 		this.choose(type);
+	}
+
+	@Override
+	public boolean chooseForTest(int number) {
+		if (number >= ShipType.ALL.size()) {
+			return false;
+		}
+
+		this.choose(ShipType.ALL.get(number));
+		return true;
 	}
 
 	/** A card of the hangar: only its frame is drawn by the button, icon and text come on top. */

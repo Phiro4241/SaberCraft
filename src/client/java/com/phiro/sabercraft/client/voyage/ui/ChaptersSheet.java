@@ -556,7 +556,8 @@ public final class ChaptersSheet extends Glass {
 		float lower = button + row + (tight ? 4.0F : 6.0F);
 		float small = ink.row(SMALL);
 		float body = ink.row(BODY);
-		int about = tight ? 0 : y1 - y0 > 230.0F ? 3 : 2;
+		// (As many lines as the longer of the two needs, so that both pictures stay of one size.)
+		int about = tight ? 0 : Math.clamp(Math.max(ink.split(Words.of("chap.1.about"), x1 - x0, SMALL).size(), ink.split(Words.of("chap.2.about"), x1 - x0, SMALL).size()), 2, 4);
 		float lines = (tight ? 5.0F : 9.0F) + small + 1.0F + body + 2.0F + (tight ? small : small * about + 3.0F + body) + (tight ? 4.0F : 7.0F);
 		float py = y1 - lower - lines;
 		this.picture(chapter, x0, y0, x1, py, near);
@@ -627,6 +628,12 @@ public final class ChaptersSheet extends Glass {
 		if (x1 - x0 - 8.0F - all - more > 24.0F) {
 			words3[2] = named;
 			all += more;
+		}
+
+		if (x1 - x0 - 8.0F - all < 15.0F) {
+			all -= ink.width(words3[1], SMALL);
+			words3[1] = Words.of("chap.anew.short");
+			all += ink.width(words3[1], SMALL);
 		}
 
 		float spare = (x1 - x0 - 8.0F - all) / 3.0F;

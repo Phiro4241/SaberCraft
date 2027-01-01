@@ -263,6 +263,13 @@ public abstract class SaberMenuScreen extends Screen {
 			this.look.done();
 			graphics.pose().popMatrix();
 		}
+
+		// (What had too little room is there as a whole under the mouse.)
+		Component whole = this.look.whole(mx, my);
+
+		if (whole != null) {
+			graphics.setTooltipForNextFrame(this.font, this.font.split(whole, 200), mouseX, mouseY);
+		}
 	}
 
 	/** Draws over the widgets of the area. */
@@ -326,6 +333,11 @@ public abstract class SaberMenuScreen extends Screen {
 
 	protected int column(int column) {
 		return this.left + 10 + column * (this.columnWide + 6);
+	}
+
+	/** For the tests: chooses the page's so-and-so-many-th thing, as a click on its card would; false: it has not as many. */
+	public boolean chooseForTest(int number) {
+		return false;
 	}
 
 	protected int row(int row) {

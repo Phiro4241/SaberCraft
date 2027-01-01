@@ -233,6 +233,16 @@ public class SaberCustomizeScreen extends SaberMenuScreen {
 		return new SaberVariant(this.hilt, this.color, this.style);
 	}
 
+	@Override
+	public boolean chooseForTest(int number) {
+		if (number >= this.hiltButtons.size()) {
+			return false;
+		}
+
+		this.selectHilt(this.hiltButtons.get(number).hilt());
+		return true;
+	}
+
 	private void selectColor(Identifier id) {
 		this.color = id;
 	}
@@ -273,7 +283,7 @@ public class SaberCustomizeScreen extends SaberMenuScreen {
 	/** Top of the fighting style buttons, below the name and description of the hilt. */
 	private int styleTop() {
 		int hiltRows = (SaberHilts.all().size() + HILTS_PER_ROW - 1) / HILTS_PER_ROW;
-		return this.top + 37 + hiltRows * (this.hiltIcon + 2) + 54 + Math.max(0, this.high - 236) / 3;
+		return this.top + 37 + hiltRows * (this.hiltIcon + 2) + 66 + Math.max(0, this.high - 236) / 3;
 	}
 
 	@Override
@@ -315,14 +325,11 @@ public class SaberCustomizeScreen extends SaberMenuScreen {
 		Component line = chosen.displayName().copy().append(" · ").append(colorName(this.color)).append(" · ").append(styleName(this.style));
 		int hiltRows = (SaberHilts.all().size() + HILTS_PER_ROW - 1) / HILTS_PER_ROW;
 		int textTop = this.top + 37 + hiltRows * (this.hiltIcon + 2) + 3;
-		graphics.text(this.font, line, this.left + 10, textTop, TITLE);
+		this.look.words(line, this.left + 10, textTop, colorLeft - this.left - 20, TITLE);
 		// A problem (no server support, no saber) replaces the description, so nothing overlaps.
 		boolean problem = !this.status.getString().isEmpty();
-		graphics.textWithWordWrap(
-				this.font, problem ? this.status : chosen.description().copy().append(" ").append(traitsLine(chosen.id())), this.left + 10, textTop + 12,
-				colorLeft - this.left - 20,
-				problem ? BAD : QUIET
-		);
+		this.look.block(problem ? this.status : chosen.description().copy().append(" ").append(traitsLine(chosen.id())), this.left + 10, textTop + 12,
+				colorLeft - this.left - 20, this.styleTop() - 11 - (textTop + 12), problem ? BAD : QUIET);
 	}
 
 	/** The fighting edge of a hilt in one line, for example "Damage +8 % · Parry +1" (Phase 10). */

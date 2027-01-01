@@ -1,6 +1,8 @@
 package com.phiro.sabercraft.client.menu;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import org.jspecify.annotations.Nullable;
@@ -96,6 +98,7 @@ public final class MenuLook extends Glass {
 		this.frame = frame;
 		this.title = title;
 		this.share = share;
+		this.shortened.clear();
 		this.render(new GameInk(graphics, share), mouseX, mouseY, passed);
 	}
 
@@ -186,7 +189,7 @@ public final class MenuLook extends Glass {
 
 		float room = x1 - x0 - 6.0F;
 		float size = this.ink.width(words, BODY) > room ? SMALL : BODY;
-		this.ink.middle(this.ink.fit(words, room, size), (x0 + x1) / 2.0F, mid - 4.0F * this.ink.size(size), this.tone(widget, message), size);
+		this.ink.middle(this.fits(words, room, size), (x0 + x1) / 2.0F, mid - 4.0F * this.ink.size(size), this.tone(widget, message), size);
 		this.ink.layer();
 	}
 
@@ -208,12 +211,12 @@ public final class MenuLook extends Glass {
 		}
 
 		float vs = ink.width(value, BODY) > (x1 - x0) * 0.5F ? SMALL : BODY;
-		String shown = ink.fit(value, (x1 - x0) * 0.62F, vs);
+		String shown = this.fits(value, (x1 - x0) * 0.62F, vs);
 		float vw = ink.width(shown, vs);
 		ink.text(shown, x1 - vw, mid - 4.0F * ink.size(vs), Ink.tone(lamp == 0 ? DIM : 0xFFE3B4, much), vs);
 		float room = x1 - vw - x0 - 4.0F;
 		float ns = ink.width(name, BODY) > room ? SMALL : BODY;
-		ink.text(ink.fit(name, room, ns), x0, mid - 4.0F * ink.size(ns), Ink.tone(at ? 0xFFF3DC : WORDS, 0.95F * much), ns);
+		ink.text(this.fits(name, room, ns), x0, mid - 4.0F * ink.size(ns), Ink.tone(at ? 0xFFF3DC : WORDS, 0.95F * much), ns);
 		ink.layer();
 	}
 
@@ -238,7 +241,7 @@ public final class MenuLook extends Glass {
 		float ty = slider.getY() + slider.getHeight() / 2.0F - 6.5F;
 		ink.text(shown, x1 - vw, ty, Ink.tone(0xFFE3B4, 1.0F), BODY);
 		float ns = ink.width(name, BODY) > x1 - x0 - vw - 4.0F ? SMALL : BODY;
-		ink.text(ink.fit(name, x1 - x0 - vw - 4.0F, ns), x0, ty + (ns == SMALL ? 1.0F : 0.0F), Ink.tone(at ? 0xFFF3DC : WORDS, 0.95F), ns);
+		ink.text(this.fits(name, x1 - x0 - vw - 4.0F, ns), x0, ty + (ns == SMALL ? 1.0F : 0.0F), Ink.tone(at ? 0xFFF3DC : WORDS, 0.95F), ns);
 		ink.layer();
 	}
 
@@ -251,7 +254,7 @@ public final class MenuLook extends Glass {
 		this.ink.layer();
 	}
 
-	void between(java.util.List<Rail.Place> places) {
+	void between(List<Rail.Place> places) {
 		this.parted(places);
 		this.ink.layer();
 	}
@@ -299,8 +302,80 @@ public final class MenuLook extends Glass {
 	public void words(Component words, float x, float y, float wide, int argb) {
 		String text = words.getString();
 		float size = this.ink.width(text, BODY) > wide ? SMALL : BODY;
-		this.ink.text(this.ink.fit(text, wide, size), x, y + (size == SMALL ? 1.0F : 0.0F), argb, size);
+		String shown = this.fits(text, wide, size);
+
+		if (!shown.equals(text)) {
+			this.shortened.add(new Shortened(words, x, y, x + wide, y + 9.0F));
+		}
+
+		this.ink.text(shown, x, y + (size == SMALL ? 1.0F : 0.0F), argb, size, true);
 		this.ink.layer();
+	}
+
+	/**
+	 * Words on several lines that stay in so much room: in smaller letters where they would need more, and if that is
+	 * still too much, they end with dots. Returns where the next thing may begin.
+	 */
+	public float block(Component words, float x, float y, float wide, float high, int argb) {
+		String text = words.getString();
+		float size = BODY;
+		List<String> rows = this.ink.split(text, wide, size);
+
+		if (rows.size() * 9.0F > high + 1.0F && this.ink.size(SMALL) < 1.0F) {
+			size = SMALL;
+			rows = this.ink.split(text, wide, size);
+		}
+
+		float row = size == BODY ? 9.0F : 10.0F * this.ink.size(size);
+		int most = Math.max(1, (int) ((high + 1.0F) / row));
+
+		if (rows.size() > most) {
+			rows = this.ink.split(text, wide, size, most);
+			this.shortened.add(new Shortened(words, x, y, x + wide, y + most * row));
+		}
+
+		for (String one : rows) {
+			this.ink.text(one, x, y, argb, size, true);
+			y += row;
+		}
+
+		this.ink.layer();
+		return y;
+	}
+
+	/**
+	 * One line. Where it is too long, what only explains it goes first ("Dodge / lunge": "Dodge", "Call (look at it)":
+	 * "Call"), and only then it ends with dots.
+	 */
+	private String fits(String text, float room, float size) {
+		String shown = text;
+
+		for (String part : List.of(" (", " / ")) {
+			int cut = shown.lastIndexOf(part);
+
+			if (cut > 0 && this.ink.width(shown, size) > room) {
+				shown = shown.substring(0, cut);
+			}
+		}
+
+		return this.ink.fit(shown, room, size);
+	}
+
+	/** Words of this picture that are not there as a whole, and where they stand. */
+	private record Shortened(Component words, float x0, float y0, float x1, float y1) {
+	}
+
+	private final List<Shortened> shortened = new ArrayList<>();
+
+	/** The whole of what is shortened under the mouse, or null. */
+	@Nullable Component whole(float x, float y) {
+		for (Shortened one : this.shortened) {
+			if (x >= one.x0 && x < one.x1 && y >= one.y0 && y < one.y1) {
+				return one.words;
+			}
+		}
+
+		return null;
 	}
 
 	/** A small lamp that burns or not. */

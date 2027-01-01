@@ -28,11 +28,14 @@ import net.minecraft.world.level.storage.LevelResource;
 
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.SaberCraftClient;
+import com.phiro.sabercraft.client.character.CharacterConfig;
 import com.phiro.sabercraft.client.lang.SaberLanguage;
 import com.phiro.sabercraft.client.menu.MenuPages;
+import com.phiro.sabercraft.client.menu.SaberMenuScreen;
 import com.phiro.sabercraft.client.story.StoryClient;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
 import com.phiro.sabercraft.client.voyage.ui.SheetPlay;
+import com.phiro.sabercraft.client.voyage.ui.Ink;
 import com.phiro.sabercraft.client.voyage.ui.SheetScreen;
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.story.Story;
@@ -49,6 +52,8 @@ public class MenuSavesGameTest implements FabricClientGameTest {
 	private static final int[][] WINDOWS = {{1280, 720, 2}, {1920, 1080, 4}, {854, 480, 2}, {1280, 720, 3}};
 	private ClientGameTestContext context;
 	private final Set<String> ids = new TreeSet<>();
+	/** Words that ended with dots on the pages of the chapters. */
+	private final Set<String> cut = new TreeSet<>();
 
 	private static String first(boolean over) {
 		return "{\"format\": 1, \"chapter\": \"nightshade\", \"active\": false, \"mission\": " + (over ? 5 : 2) + ", \"step\": 0, \"completed\": " + (over ? "[0, 1, 2, 3, 4, 5]" : "[0, 1]")
@@ -82,6 +87,13 @@ public class MenuSavesGameTest implements FabricClientGameTest {
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			context.waitTicks(40);
 			TestServerContext server = world.getServer();
+
+			// (MENU_SAVES=room: only that part.)
+			if ("room".equals(System.getenv("MENU_SAVES"))) {
+				this.room(server);
+				return;
+			}
+
 			UUID me = context.computeOnClient(client -> client.player.getUUID());
 			Path folder = server.computeOnServer(s -> s.getWorldPath(LevelResource.ROOT).resolve("sabercraft").resolve("story"));
 			Path one = folder.resolve(me + ".json");
@@ -102,11 +114,13 @@ public class MenuSavesGameTest implements FabricClientGameTest {
 				}
 			}
 
-			SaberCraft.LOGGER.info("MENUSAVES all that was there: {}", this.ids);
+			SaberCraft.LOGGER.info("MENUSAVES all that was there: {}; too little room for {}", this.ids, this.cut);
+			this.check(this.cut.isEmpty(), "words without room: " + String.join("; ", this.cut));
 			this.size(WINDOWS[0]);
 			this.put(one, first(false));
 			this.put(two, second(false));
 			this.anew(server, folder, one, two);
+			this.room(server);
 		}
 
 		context.getInput().resizeWindow(window[0], window[1]);
@@ -143,6 +157,7 @@ public class MenuSavesGameTest implements FabricClientGameTest {
 
 			pages++;
 			this.ids.addAll(there);
+			this.context.computeOnClient(client -> Ink.cutForTest()).forEach(words -> this.cut.add(state + ", " + way + ": " + words));
 
 			if (!way.isEmpty() && way.getLast().startsWith("anew.")) {
 				this.check(there.contains("ask.yes"), state + ": " + way + " does not ask first: " + there);
@@ -225,6 +240,60 @@ public class MenuSavesGameTest implements FabricClientGameTest {
 		this.check(first.equals(this.read(one)), "beginning the second chapter anew has changed the first one's file");
 		server.runOnServer(s -> Voyage.leave(s.getPlayerList().getPlayers().getFirst()));
 		this.until("the second chapter is not left", client -> !VoyageClient.active(), 200);
+	}
+
+	/** Whatever one looks at in the areas of the menu: its words have room, in both languages and in every window. */
+	private void room(TestServerContext server) {
+		server.runCommand("item replace entity @a weapon.mainhand with minecraft:netherite_sword[minecraft:custom_model_data={strings:[\"sabercraft:skywalker\",\"sabercraft:blue\"]}]");
+		this.context.waitTicks(5);
+		String outfit = this.context.computeOnClient(client -> CharacterConfig.get().outfit);
+		Set<String> cut = new TreeSet<>();
+		int looked = 0;
+		Ink.cutForTest();
+
+		for (int[] window : WINDOWS) {
+			this.size(window);
+
+			for (String language : List.of(SaberLanguage.GERMAN, SaberLanguage.ENGLISH)) {
+				// (The build server: each window in one of the two.)
+				if ("true".equals(System.getenv("CI")) && language.equals(SaberLanguage.GERMAN) == (window[2] == 2)) {
+					continue;
+				}
+
+				this.context.runOnClient(client -> SaberLanguage.set(language));
+
+				for (SaberMenuScreen.Tab tab : SaberMenuScreen.Tab.values()) {
+					this.context.runOnClient(client -> SaberMenuScreen.open(client, tab));
+					this.context.waitTicks(2);
+
+					for (int i = 0; ; i++) {
+						int number = i;
+
+						if (!this.context.computeOnClient(client -> client.gui.screen() instanceof SaberMenuScreen menu && menu.chooseForTest(number))) {
+							break;
+						}
+
+						this.context.waitTicks(1);
+						looked++;
+					}
+
+					String where = language + " " + window[0] + "x" + window[1] + "@" + window[2] + " " + tab.id() + ": ";
+					// (In the smallest window descriptions may end with dots: under the mouse they are there as a whole.)
+					boolean least = window[0] == 854;
+					this.context.computeOnClient(client -> Ink.cutForTest()).stream().filter(words -> !(least && words.matches("(?s).* \\(\\d+ x \\d+\\)")))
+							.forEach(words -> cut.add(where + words));
+
+					if (System.getenv("MENU_SAVES_LOOK") != null) {
+						this.context.takeScreenshot("room-" + tab.id() + "-" + window[0] + "-" + window[2] + "-" + language.substring(0, 2));
+					}
+				}
+			}
+		}
+
+		this.context.runOnClient(client -> CharacterConfig.get().outfit = outfit);
+		this.shut();
+		SaberCraft.LOGGER.info("MENUSAVES room: {} things looked at, too little room for {}", looked, cut);
+		this.check(cut.isEmpty(), "words without room: " + String.join("; ", cut));
 	}
 
 	/** The menu opened at the story, and these things pressed one after the other: what is there then. */

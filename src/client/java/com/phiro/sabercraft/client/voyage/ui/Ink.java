@@ -525,6 +525,7 @@ public abstract class Ink {
 			return text;
 		}
 
+		cut(text + " (" + Math.round(wide) + ")");
 		int end = text.length();
 
 		while (end > 1 && this.width(text.substring(0, end).stripTrailing() + "…", size) > wide) {
@@ -542,6 +543,7 @@ public abstract class Ink {
 			return rows;
 		}
 
+		cut(text + " (" + Math.round(wide) + " x " + most + ")");
 		List<String> out = new ArrayList<>(rows.subList(0, Math.max(1, most)));
 		String last = out.removeLast();
 
@@ -551,6 +553,21 @@ public abstract class Ink {
 
 		out.add(last + " …");
 		return out;
+	}
+
+	private static final java.util.Set<String> CUT = new java.util.LinkedHashSet<>();
+
+	private static void cut(String words) {
+		if (CUT.size() < 400) {
+			CUT.add(words);
+		}
+	}
+
+	/** For the tests: the words that ended with dots since it was last asked, and the room they had (wide, or wide x lines). */
+	public static List<String> cutForTest() {
+		List<String> cut = List.copyOf(CUT);
+		CUT.clear();
+		return cut;
 	}
 
 	/** The height of a line of words. */

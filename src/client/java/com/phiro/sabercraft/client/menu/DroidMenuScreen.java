@@ -105,6 +105,16 @@ public class DroidMenuScreen extends SaberMenuScreen {
 		this.updateButtons();
 	}
 
+	@Override
+	public boolean chooseForTest(int number) {
+		if (number >= this.cards.size()) {
+			return false;
+		}
+
+		this.choose(this.cards.get(number).type());
+		return true;
+	}
+
 	/** The droid in the preview says something. */
 	private void talk() {
 		this.talkStart = Util.getMillis();
@@ -227,16 +237,17 @@ public class DroidMenuScreen extends SaberMenuScreen {
 
 		// Name, ability and state.
 		int y = y0 + this.previewHigh + 4;
-		graphics.text(this.font, Component.translatable(this.chosen.translationKey()), x0, y, TITLE);
+		this.look.words(Component.translatable(this.chosen.translationKey()), x0, y, this.previewWide, TITLE);
 		y += 11;
-		graphics.textWithWordWrap(this.font, Component.translatable("sabercraft.droid." + this.chosen.id() + ".ability"), x0, y, this.previewWide, TEXT);
-		// (Above the buttons, however many lines it takes.)
-		graphics.textWithWordWrap(this.font, this.state(), x0, this.top + this.high - 53 - this.font.split(this.state(), this.previewWide).size() * 9, this.previewWide, WARM);
+		// (The state above the buttons, however many lines it takes; the ability in what is left.)
+		int stateY = this.top + this.high - 53 - this.font.split(this.state(), this.previewWide).size() * 9;
+		this.look.block(Component.translatable("sabercraft.droid." + this.chosen.id() + ".ability"), x0, y, this.previewWide, stateY - 2 - y, TEXT);
+		graphics.textWithWordWrap(this.font, this.state(), x0, stateY, this.previewWide, WARM);
 
 		// Under the gallery: what the droid is like, and how to talk to droids in the world.
 		int noteY = this.top + 22 + 3 * (this.cardHigh + 3) + 2;
-		graphics.textWithWordWrap(this.font, description(this.chosen), this.left + 10, noteY, this.previewLeft - 16, QUIET);
-		graphics.textWithWordWrap(this.font, this.hint(), this.left + 10, this.top + this.high - 40, this.previewLeft - 16, QUIET);
+		this.look.block(description(this.chosen), this.left + 10, noteY, this.previewLeft - 20, this.top + this.high - 42 - noteY, QUIET);
+		this.look.block(this.hint(), this.left + 10, this.top + this.high - 40, this.previewLeft - 20, 34, QUIET);
 	}
 
 	private Component state() {

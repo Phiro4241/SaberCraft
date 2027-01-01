@@ -38,8 +38,8 @@ public final class StoryVitals {
 		HudElementRegistry.replaceElement(VanillaHudElements.INFO_BAR, StoryVitals::outsideOnly);
 		HudElementRegistry.replaceElement(VanillaHudElements.ARMOR_BAR, StoryVitals::outsideOnly);
 		HudElementRegistry.replaceElement(VanillaHudElements.HEALTH_BAR, vanilla -> (graphics, delta) -> {
-			if (com.phiro.sabercraft.client.voyage.flight.FlightClient.flying() || com.phiro.sabercraft.client.voyage.vehicle.Glass.on()) {
-				// (Phase 34: what counts there is how the ship is, which has its own; and nobody is hurt behind a field glass.)
+			if (StoryClient.ended() || com.phiro.sabercraft.client.voyage.flight.FlightClient.flying() || com.phiro.sabercraft.client.voyage.vehicle.Glass.on()) {
+				// (Phase 34: not behind the chapter's last card; what counts in a ship is how the ship is, which has its own; and nobody is hurt behind a field glass.)
 				return;
 			}
 

@@ -4,9 +4,9 @@
 $chap.title = Kapitel | Chapters
 $chap.number = Kapitel {0} | Chapter {0}
 $chap.1 = Nachtschatten | Nightshade
-$chap.1.about = Ein Spion ist an Bord eines Sternzerstörers verschwunden. Finde ihn und erfahre, was „Nachtschatten“ bedeutet. | A spy has gone missing aboard a Star Destroyer. Find them, and learn what "Nightshade" means.
+$chap.1.about = Ein Spion ist auf einem Sternzerstörer verschwunden. Finde ihn und erfahre, was „Nachtschatten“ bedeutet. | A spy has gone missing aboard a Star Destroyer. Find them, and learn what "Nightshade" means.
 $chap.2 = Das stille Meer | The Silent Sea
-$chap.2.about = Auf dem Planeten Osmara ist vor zweiundzwanzig Jahren über Nacht das Meer verschwunden. Finde heraus, was damals passiert ist und was es mit dir zu tun hat. | On the planet Osmara the sea disappeared overnight twenty-two years ago. Find out what happened back then and what it has to do with you.
+$chap.2.about = Vor zweiundzwanzig Jahren verschwand über Nacht das Meer von Osmara. Finde heraus, was das mit dir zu tun hat. | Twenty-two years ago the sea of Osmara vanished overnight. Find out what that has to do with you.
 
 $chap.loading = Kapitel wird geladen ... | Loading the chapter ...
 $chap.failed = Das hat nicht geklappt. Bitte versuch es noch einmal. | That didn't work. Please try again.
@@ -24,6 +24,7 @@ $chap.walk = Osmara weiter erkunden | Keep exploring Osmara
 $chap.back.story = Zurück zu meinem Spielstand | Back to my own progress
 $chap.missions = Missionen | Missions
 $chap.anew = Neu beginnen | Start over
+$chap.anew.short = Neustart | Restart
 $chap.level = Schwierigkeit | Difficulty
 $chap.level.easy = Leicht | Easy
 $chap.level.normal = Normal | Normal

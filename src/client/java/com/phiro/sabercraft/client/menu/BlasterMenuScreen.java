@@ -110,6 +110,16 @@ public class BlasterMenuScreen extends SaberMenuScreen {
 		this.updateButtons();
 	}
 
+	@Override
+	public boolean chooseForTest(int number) {
+		if (number >= this.cards.size()) {
+			return false;
+		}
+
+		this.choose(this.cards.get(number).type());
+		return true;
+	}
+
 	/** The hand with a bow (converted or not): the main hand first. */
 	private @Nullable InteractionHand bowHand() {
 		if (this.minecraft == null || this.minecraft.player == null) {
@@ -233,7 +243,7 @@ public class BlasterMenuScreen extends SaberMenuScreen {
 
 		// Name, values and description.
 		int y = y0 + this.previewHigh + 4;
-		graphics.text(this.font, name(this.chosen), x0, y, TITLE);
+		this.look.words(name(this.chosen), x0, y, this.previewWide, TITLE);
 		y += 11;
 		float maxDamage = 0.0F;
 		float maxRate = 0.0F;
@@ -252,9 +262,9 @@ public class BlasterMenuScreen extends SaberMenuScreen {
 
 		// Under the gallery: what is in the hand, the arrows, or why the buttons are off.
 		int noteY = this.top + 22 + 3 * (this.cardHigh + 3) + 2;
-		graphics.textWithWordWrap(this.font, description(this.chosen), this.left + 10, noteY, this.previewLeft - 16, QUIET);
+		this.look.block(description(this.chosen), this.left + 10, noteY, this.previewLeft - 20, this.top + this.high - 32 - noteY, QUIET);
 		Component status = this.status();
-		graphics.textWithWordWrap(this.font, status, this.left + 10, this.top + this.high - 30, this.previewLeft - 16, WARM);
+		this.look.block(status, this.left + 10, this.top + this.high - 30, this.previewLeft - 20, 25, WARM);
 	}
 
 	/** One labelled bar: 0..1. Returns the y of the next line. */
