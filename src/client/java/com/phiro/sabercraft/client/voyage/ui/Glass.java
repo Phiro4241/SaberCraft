@@ -105,10 +105,10 @@ public abstract class Glass extends Sheet {
 		String id = german ? "tongue.de" : "tongue.en";
 		this.slip(id, box[0], box[1], box[2], box[3], on, true, at, 0.0F);
 		String words = german ? "Deutsch" : "English";
-		// (Both in the same letters.)
+		// (Both in the same letters, and both whole or both short.)
 		float size = Math.max(this.ink.width("Deutsch", BODY), this.ink.width("English", BODY)) > box[2] - box[0] - 6.0F ? SMALL : BODY;
 
-		if (this.ink.width(words, size) > box[2] - box[0] - 3.0F) {
+		if (Math.max(this.ink.width("Deutsch", size), this.ink.width("English", size)) > box[2] - box[0] - 3.0F) {
 			words = german ? "DE" : "EN";
 		}
 

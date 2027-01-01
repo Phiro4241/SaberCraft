@@ -188,6 +188,11 @@ public final class Chapters {
 	/** The world one is in. */
 	private static final class World implements ChaptersSheet.Link {
 		@Override
+		public boolean over() {
+			return StoryClient.active() && StoryClient.has("chapter.done");
+		}
+
+		@Override
 		public CompoundTag first() {
 			StoryStatePayload state = StoryClient.state();
 			CompoundTag tag = new CompoundTag();

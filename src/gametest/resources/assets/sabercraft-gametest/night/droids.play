@@ -1,0 +1,15 @@
+# The droids one calls, close by, going after their owner, and talking.
+lang de; frame 1440 810 3; hud off
+cmd time set 4000; cmd gamemode creative @a; cmd fill -24 -61 -24 24 -61 24 minecraft:smooth_stone; cmd fill -24 -60 -24 24 -50 24 minecraft:air; cmd tp @a 0 -60 0 0 15; wait 30
+cmd execute as @a at @a run sabercraft droid r2d2; cmd execute as @a at @a run sabercraft droid bb8; wait 50
+cmd execute as @a at @e[type=pig,limit=1,sort=nearest] run tp @s ~1.3 ~ ~1.3 facing entity @e[type=pig,limit=1,sort=nearest]; wait 6; shot d1; mouse right 2; strip d1talk 4 5
+cmd tp @a 12 -60 0 90 15; wait 12; strip d1go 6 6
+cmd execute as @a at @a run sabercraft droid dismiss r2d2; cmd execute as @a at @a run sabercraft droid dismiss bb8; wait 10; cmd execute as @a at @a run sabercraft droid c3po; cmd execute as @a at @a run sabercraft droid k2so; wait 50
+cmd execute as @a at @e[type=pig,limit=1,sort=nearest] run tp @s ~1.9 ~ ~1.9 facing entity @e[type=pig,limit=1,sort=nearest] eyes; wait 6; shot d2; mouse right 2; strip d2talk 4 5
+cmd tp @a 0 -60 0 -90 10; wait 12; strip d2go 6 6
+cmd execute as @a at @a run sabercraft droid dismiss c3po; cmd execute as @a at @a run sabercraft droid dismiss k2so; wait 10; cmd execute as @a at @a run sabercraft droid b1; cmd execute as @a at @a run sabercraft droid chopper; wait 50
+cmd execute as @a at @e[type=pig,limit=1,sort=nearest] run tp @s ~1.7 ~ ~1.7 facing entity @e[type=pig,limit=1,sort=nearest] eyes; wait 6; shot d3; mouse right 2; strip d3talk 4 5
+cmd tp @a 12 -60 0 90 10; wait 12; strip d3go 6 6
+cmd execute as @a at @a run sabercraft droid dismiss b1; cmd execute as @a at @a run sabercraft droid dismiss chopper; wait 10; cmd execute as @a at @a run sabercraft droid probe; cmd execute as @a at @a run sabercraft droid mouse; wait 50
+cmd execute as @a at @e[type=pig,limit=1,sort=nearest] run tp @s ~1.9 ~ ~1.9 facing entity @e[type=pig,limit=1,sort=nearest] eyes; wait 6; shot d4
+cmd tp @a 0 -60 0 -90 10; wait 12; strip d4go 6 6

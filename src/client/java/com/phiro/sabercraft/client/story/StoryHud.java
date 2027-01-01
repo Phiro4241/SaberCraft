@@ -605,7 +605,8 @@ public final class StoryHud implements HudElement {
 	// --- What the crosshair is on ------------------------------------------------------------------
 
 	private static void prompt(Ink ink, Minecraft client, float partial) {
-		if (client.gui.screen() != null) {
+		// (Nor through the chapter's last card.)
+		if (client.gui.screen() != null || StoryClient.ended()) {
 			return;
 		}
 

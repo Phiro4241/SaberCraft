@@ -19,6 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.client.droid.DroidClient;
+import com.phiro.sabercraft.client.interior.InteriorScene;
 import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.interior.MeshPainter;
 import com.phiro.sabercraft.client.render.ShaderCompat;
@@ -425,13 +426,17 @@ public final class ShipFolk {
 		Vec3 eye = level == null ? new Vec3(0.0, 1.0, 3.0) : Minecraft.getInstance().gameRenderer.mainCamera().position().subtract(origin.getX(), origin.getY(), origin.getZ());
 		// (In a menu's picture it is always near.)
 		view.distance = level == null ? 3.0 : eye.distanceTo(new Vec3(x, y + 1.0, z));
-		Vec3 before = ActorScene.eye();
-		ActorScene.eye(eye);
-		Figures.level(level, origin, light);
-		Figures.dimmed(false);
-		ActorScene.draw(b, view, view.distance < 22.0 ? 2 : view.distance < 52.0 ? 1 : 0);
-		ActorScene.eye(before);
-		b.layer(MeshBuilder.Layer.SOLID).worldLight().white().anim(0).twoSided(false);
+
+		// (Whoever is out of the picture need not be drawn; but a lamp in their hand may shine into it from there.)
+		if (level == null || doing.held().equals("lamprifle") || InteriorScene.before(origin, x, y, z, 1.8, 3.4)) {
+			Vec3 before = ActorScene.eye();
+			ActorScene.eye(eye);
+			Figures.level(level, origin, light);
+			Figures.dimmed(false);
+			ActorScene.draw(b, view, view.distance < 22.0 ? 2 : view.distance < 52.0 ? 1 : 0);
+			ActorScene.eye(before);
+			b.layer(MeshBuilder.Layer.SOLID).worldLight().white().anim(0).twoSided(false);
+		}
 
 		if (clock - cleaned > FORGOTTEN || clock < cleaned) {
 			cleaned = clock;

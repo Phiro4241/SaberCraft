@@ -52,6 +52,11 @@ public final class ChaptersSheet extends Glass {
 			return null;
 		}
 
+		/** Whether the chapter one is in has just come to its end: nothing in it is left to be paused. */
+		default boolean over() {
+			return false;
+		}
+
 		/** Whether there is a story to be asked for at all. */
 		default boolean known() {
 			return true;
@@ -247,7 +252,7 @@ public final class ChaptersSheet extends Glass {
 		this.told.clear();
 		this.question = 0;
 
-		if (this.in() != 0 && this.in() != chapter && !this.asks.equals("switch")) {
+		if (this.in() != 0 && this.in() != chapter && !this.asks.equals("switch") && !this.link.over()) {
 			this.asks = "switch";
 			return;
 		}

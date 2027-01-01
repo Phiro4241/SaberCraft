@@ -376,7 +376,7 @@ public final class StoryCinema {
 	public static boolean hidesHud() {
 		// Phase 34: and in the films and conversations of the second chapter.
 		return film != null || isFilmScreen(Minecraft.getInstance().gui.screen()) || com.phiro.sabercraft.client.voyage.FilmPlayer.running()
-				|| com.phiro.sabercraft.client.voyage.TalkScreen.is(Minecraft.getInstance().gui.screen());
+				|| com.phiro.sabercraft.client.voyage.TalkScreen.is(Minecraft.getInstance().gui.screen()) || StoryClient.ended();
 	}
 
 	/**

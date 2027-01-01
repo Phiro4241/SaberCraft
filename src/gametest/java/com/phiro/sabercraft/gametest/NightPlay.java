@@ -122,7 +122,8 @@ final class NightPlay {
 					sum += this.context.computeOnClient(net.minecraft.client.Minecraft::getFps);
 				}
 
-				SaberCraft.LOGGER.info("NIGHT pace {} {} ms", first, String.format(java.util.Locale.ROOT, "%.1f", 1000.0 * times / Math.max(1, sum)));
+				SaberCraft.LOGGER.info("NIGHT pace {} {} ms ({} quads)", first, String.format(java.util.Locale.ROOT, "%.1f", 1000.0 * times / Math.max(1, sum)),
+						this.context.computeOnClient(client -> com.phiro.sabercraft.client.interior.InteriorScene.lastQuads()));
 			}
 			case "hud" -> this.context.runOnClient(client -> {
 				if (client.gui.hud.isHidden() != first.equals("off")) {

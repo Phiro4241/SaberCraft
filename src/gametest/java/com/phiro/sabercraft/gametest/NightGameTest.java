@@ -15,6 +15,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.CameraType;
 
 import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.client.lang.SaberLanguage;
 
 /**
  * Plays scripts of the first chapter in the real game, as {@link VoyageGameTest} does with the second
@@ -22,7 +23,7 @@ import com.phiro.sabercraft.SaberCraft;
  */
 public class NightGameTest implements FabricClientGameTest {
 	/** What every test run plays. */
-	private static final List<String> SHORT = List.of();
+	private static final List<String> SHORT = List.of("onward");
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
@@ -36,6 +37,9 @@ public class NightGameTest implements FabricClientGameTest {
 		if (scripts.isEmpty()) {
 			return;
 		}
+
+		int[] window = context.computeOnClient(client -> new int[] {client.getWindow().getWidth(), client.getWindow().getHeight(), client.options.guiScale().get()});
+		String language = context.computeOnClient(client -> SaberLanguage.setting());
 
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			context.waitTicks(60);
@@ -57,6 +61,14 @@ public class NightGameTest implements FabricClientGameTest {
 			if (!failures.isEmpty()) {
 				throw new AssertionError(String.join("\n", failures));
 			}
+		} finally {
+			// (Whatever comes next finds the window and the language as they were.)
+			context.getInput().resizeWindow(window[0], window[1]);
+			context.runOnClient(client -> {
+				client.options.guiScale().set(window[2]);
+				client.resizeGui();
+				SaberLanguage.set(language);
+			});
 		}
 	}
 

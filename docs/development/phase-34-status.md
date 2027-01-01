@@ -179,6 +179,20 @@ After the main story had been finished by hand, the order was 14 sections, for b
 | The rest of the mod | Droids and ships one can call are drawn by the same engine; their item models and generators are gone. The displays of ships, droids, blasters, abilities and lifts share one look and name the keys as they are bound. |
 | From one chapter to the next | The end of the first one leads to the second one's page, and what was decided is taken along. |
 
+**Performance of chapter 1's rooms**, milliseconds for a picture (no graphics card, 640x360, one game alone; only the comparison counts; the values before the rework and just after it are the middle of two runs):
+
+| Place | Before the rework | Reworked | Reworked, hidden things left out |
+| --- | --- | --- | --- |
+| The small ship, main hold | 26 | 28 | 24 |
+| The small ship, cockpit | 21 | 22 | 15 |
+| Hangar, three views | 42 / 59 / 40 | 51 / 78 / 49 | 43 / 63 / 39 |
+| Hangar corridor | 43 | 59 | 44 |
+| Detention block | 43 | 52 | 39 |
+| Reactor | 60 | 70 | 51 |
+| Laboratory | 33 | 34 | 33 |
+
+Of the rooms and of whoever is in them only what the eye can see is worked out for a picture (`InteriorScene`, `Mesh.Sight`); with a shader pack, whose shadows need the rest, all of it.
+
 `NightGameTest` plays scripts in chapter 1 (`NIGHT_PLAY`, commands in `NightPlay`), as `VoyageGameTest` does in chapter 2. Without the game, `PlanetPreview` draws its ships, its films (`--escape`), droids and menu pictures (`--icons`).
 
 ## 8. Not tested, and known limits

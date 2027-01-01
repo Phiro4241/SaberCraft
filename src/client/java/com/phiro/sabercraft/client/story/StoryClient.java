@@ -1770,7 +1770,8 @@ static final int CHECKPOINT_TICKS = 60;
 		return most;
 	}
 
-	static boolean ended() {
+	/** Whether the chapter's last card is shown. */
+	public static boolean ended() {
 		return ended;
 	}
 

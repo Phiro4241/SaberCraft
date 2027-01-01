@@ -1238,6 +1238,21 @@ public final class VoyagePlay {
 				}
 			});
 			case "walkto" -> this.server(s -> s.walk(s.actor(first), Where.map(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0), 0.0F), number(words, 5, 1.6), null));
+			// pulse name seconds: how long a picture takes, second by second (run alone, every picture painted)
+			case "pulse" -> {
+				this.context.runOnClient(client -> {
+					client.options.framerateLimit().set(260);
+					client.options.enableVsync().set(false);
+				});
+				StringBuilder each = new StringBuilder();
+
+				for (int i = 0; i < (int) number(words, 2, 10); i++) {
+					this.context.waitTicks(20);
+					each.append(String.format(Locale.ROOT, " %.0f", 1000.0 / Math.max(1, this.context.computeOnClient(Minecraft::getFps))));
+				}
+
+				SaberCraft.LOGGER.info("PLAY pulse {}:{} ms", first, each);
+			}
 			case "fps" -> SaberCraft.LOGGER.info("PLAY fps {} actors drawn {}", this.context.computeOnClient(Minecraft::getFps), ActorScene.drawnForTest());
 			case "perf" -> {
 				// What a tick with its frame costs here (small window: what is counted is the work, not the painting without a graphics card).

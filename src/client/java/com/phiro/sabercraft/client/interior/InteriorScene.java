@@ -319,6 +319,9 @@ public final class InteriorScene {
 		// out in the distance through the Star Destroyer's bridge windows.
 		BlockPos inside = ShipInteriors.originAt(camera.x, camera.z);
 		Mesh.daylight = com.phiro.sabercraft.client.planet.Outside.hull();
+		// Phase 34: of the rooms only what the eye can see is worked out for the picture. (A shader pack casts shadows
+		// with what is behind the eye and with the backs: it gets all of it.)
+		view = ShaderCompat.shaderPackInUse() ? null : new View(camera, frustum, MeshPainter.Look.of(client));
 
 		for (Map.Entry<String, Integer> entry : PLOTS.entrySet()) {
 			String[] parts = entry.getKey().split("/", 2);
@@ -423,7 +426,7 @@ public final class InteriorScene {
 					}
 
 					quads += mesh.count;
-					submitMesh(collector, poseStack, layer.getKey(), mesh, seconds, dim, light);
+					submitMesh(collector, poseStack, layer.getKey(), mesh, seconds, dim, light, view);
 				}
 			}
 
@@ -433,7 +436,7 @@ public final class InteriorScene {
 			for (Map.Entry<Layer, Mesh> layer : moving.entrySet()) {
 				if (!layer.getValue().isEmpty() && !(shadow && layer.getKey() != Layer.SOLID)) {
 					quads += layer.getValue().count;
-					submitMesh(collector, poseStack, layer.getKey(), layer.getValue(), seconds, dim, light);
+					submitMesh(collector, poseStack, layer.getKey(), layer.getValue(), seconds, dim, light, null);
 				}
 			}
 
@@ -443,17 +446,49 @@ public final class InteriorScene {
 			poseStack.popPose();
 		}
 
+		view = null;
 		lastQuads = quads;
 		lastCells = cells;
 	}
 
-	private static void submitMesh(SubmitNodeCollector collector, PoseStack poseStack, Layer layer, Mesh mesh, float seconds, float brightness, float @org.jspecify.annotations.Nullable [] tint) {
+	/** Phase 34: the eye this picture is drawn for, what it has before it and how it looks (null: everything is to be drawn). */
+	private record View(Vec3 eye, Frustum frustum, MeshPainter.Look look) {
+	}
+
+	private static @Nullable View view;
+
+	/**
+	 * Phase 34: whether the eye has any of a box before it, {@code x, y, z} the middle of its foot in a plot's own space
+	 * (somebody behind one's back need not be drawn).
+	 */
+	public static boolean before(BlockPos origin, double x, double y, double z, double wide, double high) {
+		return view == null || view.frustum.isVisible(new AABB(x - wide, y - 0.5, z - wide, x + wide, y + high, z + wide).move(origin.getX(), origin.getY(), origin.getZ()));
+	}
+
+	/** Whether a quad shows the point its back (both of the triangles it is drawn as). */
+	private static boolean away(float[] q, float x, float y, float z) {
+		float ax = q[10] - q[0];
+		float ay = q[11] - q[1];
+		float az = q[12] - q[2];
+		float dx = q[0] - x;
+		float dy = q[1] - y;
+		float dz = q[2] - z;
+		return facing(q[5] - q[0], q[6] - q[1], q[7] - q[2], ax, ay, az, dx, dy, dz) >= 0.0F && facing(ax, ay, az, q[15] - q[0], q[16] - q[1], q[17] - q[2], dx, dy, dz) >= 0.0F;
+	}
+
+	private static float facing(float ax, float ay, float az, float bx, float by, float bz, float dx, float dy, float dz) {
+		return (ay * bz - az * by) * dx + (az * bx - ax * bz) * dy + (ax * by - ay * bx) * dz;
+	}
+
+	private static void submitMesh(SubmitNodeCollector collector, PoseStack poseStack, Layer layer, Mesh mesh, float seconds, float brightness, float @org.jspecify.annotations.Nullable [] tint,
+			@Nullable View view) {
 		boolean alpha = layer == Layer.GLASS || layer == Layer.HOLO;
 		float glow = com.phiro.sabercraft.interior.ShipLights.glow(brightness);
 		// A lamp is dimmed by the glow's share already: the rest makes it as dark as a lamp gets.
 		float lamp = com.phiro.sabercraft.interior.ShipLights.lamps(brightness) / glow;
 		collector.submitCustomGeometry(poseStack, renderType(layer), (pose, buffer) -> mesh.emit(pose, buffer,
-				(anim, quad) -> anim == ANIM_LAMP ? lamp : factor(anim, quad, seconds), alpha, brightness, glow, tint));
+				(anim, quad) -> anim == ANIM_LAMP ? lamp : factor(anim, quad, seconds), alpha, brightness, glow, tint,
+				view == null ? null : Mesh.Sight.of(pose.pose(), layer != Layer.SOLID, view.look)));
 	}
 
 	static RenderType renderType(Layer layer) {
@@ -483,7 +518,16 @@ public final class InteriorScene {
 			mesh.clear();
 		}
 
+		View seen = view;
+		float eyeX = seen == null ? 0.0F : (float) (seen.eye.x - model.origin.getX());
+		float eyeY = seen == null ? 0.0F : (float) (seen.eye.y - model.origin.getY());
+		float eyeZ = seen == null ? 0.0F : (float) (seen.eye.z - model.origin.getZ());
 		MeshBuilder builder = new MeshBuilder((layer, xyzuv, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> {
+			// (Half of a figure shows its back: nobody sees that, and its light is the dearest part of it.)
+			if (seen != null && layer == Layer.SOLID && away(xyzuv, eyeX, eyeY, eyeZ)) {
+				return;
+			}
+
 			Mesh mesh = moving.computeIfAbsent(layer, unused -> new Mesh());
 
 			if (layer == Layer.SOLID && lightMode == Mesh.LIGHT_WORLD && (anim & Mesh.INSIDE) != 0) {

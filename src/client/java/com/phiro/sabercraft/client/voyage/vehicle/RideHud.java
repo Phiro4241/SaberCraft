@@ -55,10 +55,10 @@ public final class RideHud implements HudElement {
 		HudElementRegistry.replaceElement(VanillaHudElements.HELD_ITEM_TOOLTIP, RideHud::walking);
 	}
 
-	/** Out of the way while the player sits in something. */
+	/** Out of the way while the player sits in something, and behind the first chapter's last card. */
 	private static HudElement walking(HudElement vanilla) {
 		return (graphics, delta) -> {
-			if (!Seat.bare()) {
+			if (!Seat.bare() && !com.phiro.sabercraft.client.story.StoryClient.ended()) {
 				vanilla.extractRenderState(graphics, delta);
 			}
 		};

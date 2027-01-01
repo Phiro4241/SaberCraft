@@ -1,0 +1,5 @@
+# The last fight: how she comes in, the change at half strength, the last quarter.
+lang de; frame 1440 810 3
+enter 5 m6.duel saber.taken,droid.m31,droid.r2v7; saber; cmd effect give @a minecraft:resistance 100000 4 true; at 40.5 20 -21 180 0; film 400; reel duel 10
+played 300; wait 60; half; film 200; reel half 8; played 400; strip after 10 10
+last; strip fierce 10 10

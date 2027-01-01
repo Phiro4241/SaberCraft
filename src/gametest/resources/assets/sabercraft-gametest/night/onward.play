@@ -1,0 +1,7 @@
+# The end of the first chapter and the beginning of the second one, one right after the other.
+lang de; frame 1440 810 3
+enter 5 m6.jump m1.briefed,trust.hale,opt.eavesdrop,saber.taken; unseen; flags tmp.jump_go; film 200; played 1600; wait 10; music after_film; shot end0
+step m6.epilogue 60; wait 60; shot end1; music epilogue; converse; wait 40; shot end2; wait 60; shot end3; music credits
+wait 200; shot end4; wait 200; shot end5; music page; ui is chapters 60; wait 20; shot onward; music onward
+ui click go.2; wait 10; wait 5; shot level; ui click level.normal; wait 20; shot begin0; second ch1.trust.hale,ch1.finished,ch1.opt.eavesdrop; music begin
+music film
