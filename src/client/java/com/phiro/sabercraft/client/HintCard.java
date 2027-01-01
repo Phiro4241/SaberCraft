@@ -136,7 +136,7 @@ public final class HintCard implements HudElement {
 
 		int width = graphics.guiWidth();
 		int height = graphics.guiHeight();
-		Layout layout = layout(client.font, current, width, height, StoryClient.objectivesLeftEdge(width), StoryClient.radioBottom(width));
+		Layout layout = layout(client.font, current, width, height, StoryClient.objectivesLeftEdge(width), Math.max(StoryClient.radioBottom(width), com.phiro.sabercraft.client.ship.ShipHud.bottom()));
 
 		if (drawnY < 0.0F) {
 			drawnY = layout.y();

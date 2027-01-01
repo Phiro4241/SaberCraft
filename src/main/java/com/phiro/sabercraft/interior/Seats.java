@@ -124,7 +124,7 @@ public final class Seats {
 		}
 
 		if (player.isPassenger()) {
-			return Component.translatableWithFallback("sabercraft.seat.stand_first", "Stand up first (sneak).");
+			return Component.translatableWithFallback("sabercraft.seat.stand_first", "Stand up first (sneak).", Component.keybind("key.sneak"));
 		}
 
 		UUID other = sitter(origin, seat);
@@ -160,8 +160,8 @@ public final class Seats {
 		face(player, seat.yaw());
 		sat++;
 		return switch (seat.role()) {
-			case Seat.GUNNER -> Component.translatableWithFallback("sabercraft.seat.gunner", "Aim with the mouse, attack to fire. Sneak to stand up.");
-			default -> Component.translatableWithFallback("sabercraft.seat.sit", "Sneak to stand up.");
+			case Seat.GUNNER -> Component.translatableWithFallback("sabercraft.seat.gunner", "Aim with the mouse, attack to fire. Sneak to stand up.", Component.keybind("key.sneak"), Component.keybind("key.attack"));
+			default -> Component.translatableWithFallback("sabercraft.seat.sit", "Sneak to stand up.", Component.keybind("key.sneak"));
 		};
 	}
 

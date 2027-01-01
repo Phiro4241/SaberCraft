@@ -694,7 +694,9 @@ public final class Starships {
 		park(player, ship);
 		sendStatus(player);
 		Component message = Component.translatableWithFallback("sabercraft.ship.controls",
-				"W/S: throttle, A/D: turn, Space/Sprint: nose up/down, Attack: lasers, Sneak: climb out");
+				"W/S: throttle, A/D: turn, Space/Sprint: nose up/down, Attack: lasers, Sneak: climb out",
+				Component.keybind("key.forward"), Component.keybind("key.back"), Component.keybind("key.left"), Component.keybind("key.right"),
+				Component.keybind("key.jump"), Component.keybind("key.sprint"), Component.keybind("key.attack"), Component.keybind("key.sneak"));
 		player.sendOverlayMessage(message);
 		return message;
 	}

@@ -1,0 +1,304 @@
+package com.phiro.sabercraft.gametest;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
+import java.util.UUID;
+import java.util.function.Predicate;
+
+import org.lwjgl.glfw.GLFW;
+
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.level.storage.LevelResource;
+
+import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.client.SaberCraftClient;
+import com.phiro.sabercraft.client.lang.SaberLanguage;
+import com.phiro.sabercraft.client.menu.MenuPages;
+import com.phiro.sabercraft.client.story.StoryClient;
+import com.phiro.sabercraft.client.voyage.VoyageClient;
+import com.phiro.sabercraft.client.voyage.ui.SheetPlay;
+import com.phiro.sabercraft.client.voyage.ui.SheetScreen;
+import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.story.Story;
+import com.phiro.sabercraft.voyage.Voyage;
+
+/**
+ * Phase 34: the menu in the game with every kind of saved game: each chapter not begun, half way and over, in several sizes of the
+ * window. Everything that only shows something is pressed, in every order that leads to a new page: no file may be different
+ * afterwards. Beginning anew asks first, and then touches the chapter it is about alone. And whoever shuts the menu is back in the game.
+ */
+public class MenuSavesGameTest implements FabricClientGameTest {
+	/** What really does something (the other things only show). */
+	private static final String DOES = "go\\..*|play|ask\\.yes|level\\..*|leave|again|own|tongue\\..*|area\\..*|page\\..*";
+	private static final int[][] WINDOWS = {{1280, 720, 2}, {1920, 1080, 4}, {854, 480, 2}, {1280, 720, 3}};
+	private ClientGameTestContext context;
+	private final Set<String> ids = new TreeSet<>();
+
+	private static String first(boolean over) {
+		return "{\"format\": 1, \"chapter\": \"nightshade\", \"active\": false, \"mission\": " + (over ? 5 : 2) + ", \"step\": 0, \"completed\": " + (over ? "[0, 1, 2, 3, 4, 5]" : "[0, 1]")
+				+ ", \"flags\": [\"trust.hale\"], \"journal\": [], \"finished\": " + over + ", \"captures\": 1}\n";
+	}
+
+	private static String second(boolean over) {
+		StringBuilder quests = new StringBuilder();
+
+		for (int i = 1; i <= 10; i++) {
+			if (over || i < 3) {
+				quests.append(i > 1 ? ", " : "").append("\"m").append(i).append("\": \"").append(over || i < 2 ? "done" : "town").append('"');
+			}
+		}
+
+		return "{\"format\": 1, \"active\": false, \"started\": true, \"finished\": " + over + ", \"difficulty\": \"normal\", \"flags\": [\"falcon.landed\"], \"quests\": {" + quests + "}}\n";
+	}
+
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		this.context = context;
+		context.runOnClient(client -> {
+			client.options.renderDistance().set(4);
+			client.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
+			SaberLanguage.set(SaberLanguage.GERMAN);
+		});
+		OsmaraMap.get().buildAll();
+
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			context.waitTicks(40);
+			TestServerContext server = world.getServer();
+			UUID me = context.computeOnClient(client -> client.player.getUUID());
+			Path folder = server.computeOnServer(s -> s.getWorldPath(LevelResource.ROOT).resolve("sabercraft").resolve("story"));
+			Path one = folder.resolve(me + ".json");
+			Path two = folder.resolve(me + ".ch2.json");
+			int n = 0;
+
+			for (int first = 0; first < 3; first++) {
+				for (int second = 0; second < 3; second++) {
+					this.size(WINDOWS[n++ % WINDOWS.length]);
+					this.put(one, first == 0 ? null : first(first == 2));
+					this.put(two, second == 0 ? null : second(second == 2));
+					this.looks(folder, first, second);
+				}
+			}
+
+			SaberCraft.LOGGER.info("MENUSAVES all that was there: {}", this.ids);
+			this.size(WINDOWS[0]);
+			this.put(one, first(false));
+			this.put(two, second(false));
+			this.anew(server, folder, one, two);
+		}
+
+		context.runOnClient(client -> {
+			client.options.guiScale().set(0);
+			client.resizeGui();
+		});
+	}
+
+	/** All pages that only show something, by every way there. */
+	private void looks(Path folder, int first, int second) {
+		String state = "first " + first + ", second " + second;
+		Map<String, String> before = this.files(folder);
+		List<String> start = this.open(List.of());
+		SaberCraft.LOGGER.info("MENUSAVES {}: {}", state, start);
+		this.context.takeScreenshot("menusaves_" + first + second);
+		this.check(start.contains("go.1") && start.contains("go.2"), state + ": a chapter cannot be begun or gone on with: " + start);
+		this.check(start.contains("anew.1") == first > 0, state + ": beginning the first one anew: " + start);
+		this.check(start.contains("anew.2") == second > 0, state + ": beginning the second one anew: " + start);
+
+		Deque<List<String>> ways = new ArrayDeque<>();
+		Set<String> seen = new HashSet<>();
+		ways.add(List.of());
+		int pages = 0;
+
+		while (!ways.isEmpty() && pages < 60) {
+			List<String> way = ways.poll();
+			List<String> there = this.open(way);
+
+			if (!seen.add(String.join(" ", new TreeSet<>(there)))) {
+				continue;
+			}
+
+			pages++;
+			this.ids.addAll(there);
+
+			if (!way.isEmpty() && way.getLast().startsWith("anew.")) {
+				this.check(there.contains("ask.yes"), state + ": " + way + " does not ask first: " + there);
+			}
+
+			for (String id : way.size() > 3 ? List.<String>of() : there) {
+				if (!id.matches(DOES)) {
+					List<String> on = new ArrayList<>(way);
+					on.add(id);
+					ways.add(on);
+				}
+			}
+		}
+
+		this.check(!this.context.computeOnClient(client -> StoryClient.active() || VoyageClient.active()), state + ": looking has begun a chapter");
+		this.check(before.equals(this.files(folder)), state + ": looking has changed a saved game");
+		SaberCraft.LOGGER.info("MENUSAVES {}: {} pages looked at, no file touched", state, pages);
+
+		// The same with the key and the mouse, and back into the game.
+		this.shut();
+		this.context.getInput().pressKey(options -> SaberCraftClient.CUSTOMIZE_KEY);
+		this.context.waitTicks(12);
+		this.check(this.context.computeOnClient(client -> SheetScreen.shown() != null), state + ": the key does not open the menu");
+
+		if (second > 0) {
+			this.ui("click", "missions.2");
+		}
+
+		for (int i = 0; i < 6 && this.context.computeOnClient(client -> client.gui.screen() != null); i++) {
+			this.context.getInput().pressKey(GLFW.GLFW_KEY_ESCAPE);
+			this.context.waitTicks(8);
+		}
+
+		this.check(this.context.computeOnClient(client -> client.gui.screen() == null && client.mouseHandler.isMouseGrabbed() && !client.gui.hud.isHidden()), state + ": not back in the game");
+		double[] from = this.context.computeOnClient(client -> new double[] {client.player.getX(), client.player.getZ()});
+		this.context.getInput().holdKeyFor(options -> options.keyUp, 8);
+		double gone = this.context.computeOnClient(client -> Math.hypot(client.player.getX() - from[0], client.player.getZ() - from[1]));
+		this.check(gone > 0.3, state + ": one cannot walk after the menu (" + gone + ")");
+		this.check(before.equals(this.files(folder)), state + ": opening and shutting the menu has changed a saved game");
+	}
+
+	/** Beginning anew, with a yes: only that chapter begins. */
+	private void anew(TestServerContext server, Path folder, Path one, Path two) {
+		String second = this.read(two);
+		this.open(List.of());
+		this.ui("click", "anew.1");
+		this.ui("click", "ask.yes");
+		this.context.waitTicks(4);
+		this.ui("click", "level.normal");
+		this.until("the first chapter does not begin anew", client -> StoryClient.active(), 400);
+		this.context.waitTicks(30);
+		int mission = server.computeOnServer(s -> Story.session(s.getPlayerList().getPlayers().getFirst().getUUID()).progress.mission);
+		this.check(mission == 0, "anew begins with mission " + mission);
+		this.check(second.equals(this.read(two)), "beginning the first chapter anew has changed the second one's file");
+		server.runOnServer(s -> Story.leave(s.getPlayerList().getPlayers().getFirst()));
+		this.until("the first chapter is not left", client -> !StoryClient.active(), 200);
+		this.context.waitTicks(20);
+		String first = this.read(one);
+		this.open(List.of());
+		this.ui("click", "anew.2");
+		this.ui("click", "ask.yes");
+		this.context.waitTicks(4);
+		SaberCraft.LOGGER.info("MENUSAVES second one anew: {}", this.shown());
+
+		// (The first one is not over: what happened in it is asked.)
+		for (int i = 0; i < 12 && !this.shown().contains("level.normal"); i++) {
+			List<String> there = this.shown();
+			this.ui("click", there.contains("ask.yes") ? "ask.yes" : i % 2 == 1 && there.contains("say.on") ? "say.on" : there.stream().filter(id -> id.startsWith("say.") && !id.equals("say.on")).findFirst().orElse("say.on"));
+			this.context.waitTicks(3);
+		}
+
+		this.ui("click", "level.normal");
+		this.until("the second chapter does not begin anew", client -> VoyageClient.active(), 600);
+		this.context.waitTicks(20);
+		String stands = server.computeOnServer(s -> String.valueOf(Voyage.session(s.getPlayerList().getPlayers().getFirst()).progress().quests));
+		this.check(!stands.contains("m2"), "anew begins with " + stands);
+		this.check(first.equals(this.read(one)), "beginning the second chapter anew has changed the first one's file");
+		server.runOnServer(s -> Voyage.leave(s.getPlayerList().getPlayers().getFirst()));
+		this.until("the second chapter is not left", client -> !VoyageClient.active(), 200);
+	}
+
+	/** The menu opened at the story, and these things pressed one after the other: what is there then. */
+	private List<String> open(List<String> way) {
+		this.shut();
+		this.context.runOnClient(client -> MenuPages.open("story"));
+		this.context.waitTicks(way.isEmpty() ? 14 : 4);
+
+		for (String id : way) {
+			this.ui("press", id);
+		}
+
+		return this.shown();
+	}
+
+	private List<String> shown() {
+		return this.context.computeOnClient(client -> SheetScreen.shown() == null ? List.of() : List.copyOf(SheetScreen.shown().boxesForTest()));
+	}
+
+	private void shut() {
+		this.context.runOnClient(client -> client.gui.setScreen(null));
+		this.context.waitTicks(2);
+	}
+
+	private void size(int[] window) {
+		this.context.getInput().resizeWindow(window[0], window[1]);
+		this.context.runOnClient(client -> {
+			client.options.guiScale().set(window[2]);
+			client.resizeGui();
+		});
+		this.context.waitTicks(5);
+	}
+
+	private void put(Path file, String text) {
+		try {
+			Files.createDirectories(file.getParent());
+
+			if (text == null) {
+				Files.deleteIfExists(file);
+			} else {
+				Files.writeString(file, text, StandardCharsets.UTF_8);
+			}
+		} catch (IOException error) {
+			throw new AssertionError(error);
+		}
+	}
+
+	private String read(Path file) {
+		try {
+			return Files.readString(file, StandardCharsets.UTF_8);
+		} catch (IOException error) {
+			throw new AssertionError(error);
+		}
+	}
+
+	private Map<String, String> files(Path folder) {
+		Map<String, String> all = new TreeMap<>();
+
+		try (var list = Files.list(folder)) {
+			list.filter(Files::isRegularFile).forEach(file -> all.put(file.getFileName().toString(), this.read(file)));
+		} catch (IOException error) {
+			throw new AssertionError(error);
+		}
+
+		return all;
+	}
+
+	private void ui(String... words) {
+		SheetPlay.menu(this.context, words);
+	}
+
+	private void check(boolean is, String problem) {
+		if (!is) {
+			throw new AssertionError(problem);
+		}
+	}
+
+	private void until(String problem, Predicate<Minecraft> is, int ticks) {
+		for (int i = 0; i < ticks; i++) {
+			if (this.context.computeOnClient(client -> is.test(client))) {
+				return;
+			}
+
+			this.context.waitTick();
+		}
+
+		throw new AssertionError(problem);
+	}
+}

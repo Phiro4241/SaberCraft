@@ -104,6 +104,7 @@ import com.phiro.sabercraft.voyage.Where;
  * loose on|off                         what fails is only noted from here on (a picture, a line in the log)
  * marks travel.                        whoever is set down at a place whose name begins so stands free
  * veil on|off                          wide veils of light and mist under a shader pack (off, as a rule; the land is painted anew)
+ * tongue de|en                         everything is in that language now: the setting (also on the disk), the goal, the words of whoever speaks, the voice, and no word is missing
  * lang de|en / again                   the language of the words; back into the chapter after quit, as saved (or straight away: as after a login)
  * skin wide|slim                       one's own figure with a loud skin: red hair, magenta second layer, blue and green limbs (nothing red may be seen on a limb)
  * cards read|hasty / dark key in stay out   the cards of the missions stay until a key puts them away (else they go by themselves at once);  into black with words
@@ -728,6 +729,7 @@ public final class VoyagePlay {
 			case "cards" -> com.phiro.sabercraft.client.voyage.ui.StoryCard.hastyForTest = first.equals("hasty");
 			case "lang" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.lang.SaberLanguage.set(first.equals("de") ? com.phiro.sabercraft.client.lang.SaberLanguage.GERMAN
 					: com.phiro.sabercraft.client.lang.SaberLanguage.ENGLISH));
+			case "tongue" -> this.tongue(first.equals("de"));
 			case "skin" -> SkinLayerGameTest.loud(this.context, first.equals("slim"));
 			case "run" -> this.server(s -> s.run(Script.parse(command.substring(4))));
 			case "hour" -> this.server(s -> s.hour(Double.parseDouble(first)));
@@ -3042,6 +3044,42 @@ public final class VoyagePlay {
 
 		if (!wrong.isEmpty()) {
 			throw new AssertionError(String.join("; ", wrong));
+		}
+	}
+
+	/** Everything of SaberCraft is in this language now, also after the settings have been read from the disk again as at a start of the game. */
+	private void tongue(boolean german) {
+		String fault = this.context.computeOnClient(client -> {
+			com.phiro.sabercraft.client.ImmersionConfig.load();
+			com.phiro.sabercraft.client.lang.SaberLanguage.apply();
+
+			if (com.phiro.sabercraft.client.lang.SaberLanguage.effective().startsWith("de") != german) {
+				return "the language is " + com.phiro.sabercraft.client.lang.SaberLanguage.effective();
+			}
+
+			var texts = com.phiro.sabercraft.voyage.Script.texts(german);
+			var other = com.phiro.sabercraft.voyage.Script.texts(!german);
+
+			for (var text : texts.entrySet()) {
+				String shown = net.minecraft.network.chat.Component.translatable(text.getKey()).getString();
+
+				if (shown.equals(other.get(text.getKey())) && !shown.equals(text.getValue())) {
+					return text.getKey() + " is still: " + shown;
+				}
+			}
+
+			for (String says : com.phiro.sabercraft.client.voyage.VoyageVoices.saysForTest()) {
+				if (!says.startsWith(german ? "voice.de." : "voice.en.")) {
+					return "heard is " + says;
+				}
+			}
+
+			var missing = com.phiro.sabercraft.client.lang.SaberLanguage.askedInVainForTest();
+			return missing.isEmpty() ? "" : "no words for " + missing;
+		});
+
+		if (!fault.isEmpty()) {
+			throw new AssertionError(fault);
 		}
 	}
 

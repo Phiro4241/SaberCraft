@@ -1,0 +1,20 @@
+# The language changed with the real mouse while a mission runs, German, English, German: menu, goal, conversation with its voice, chart, trader and film;
+# kept after the chapter has been left, after the world has been opened again and after the settings have been read from the disk again.
+normal; lang de
+enter m5.ring c2.mother.spared,c2.tamsin,c2.mate.tamsin,skills
+watch 40; wait 10; at 690.4 16 371 0 0; heard; wait 20; tongue de; shot lang_talk_de; listen on 2
+heard 60; wait 5; shot lang_goal_de
+# in the middle of the mission to English, at the foot of the menu
+ui menu story; wait 10; shot lang_menu_de; ui click tongue.en; wait 5; tongue en; shot lang_menu_en; key escape 2; wait 20; tongue en; shot lang_goal_en
+quit; wait 30; again; wait 40; tongue en; shot lang_again_en
+reload; wait 20; tongue en; where
+enter m6.frame c2.whistled
+at 295.9 90 357.6 -90 5; until at:m6.stairs 60; heard; wait 20; tongue en; shot lang_talk_en; listen on 2
+ui book chart; wait 10; shot lang_chart_en; ui close; wait 5; ui shop nilo; wait 10; shot lang_shop_en; ui close; wait 5
+# and back, on the page of the settings
+ui menu display; wait 10; shot lang_page_en; ui tap Deutsch; wait 5; tongue de; shot lang_page_de; key escape 2; wait 20
+ui book chart; wait 10; shot lang_chart_de; ui close; wait 5; ui shop nilo; wait 10; shot lang_shop_de; ui close; wait 5; tongue de
+at 290.4 90 361.2 115 -5; heard; tongue de; listen on 2 2
+# a film begun in the one language and seen in the other
+enter m10.hunter c2.taken.elin,m10.awake,skills
+wait 40; tough; at 694 16 352 -120 0; film m10.hush; wait 120; tongue de; picture; shot lang_film_de; lang en; wait 60; tongue en; wait 60; picture; shot lang_film_en; tongue en; lang de; watch 90; tongue de

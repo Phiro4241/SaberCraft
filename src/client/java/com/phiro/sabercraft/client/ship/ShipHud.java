@@ -3,6 +3,7 @@ package com.phiro.sabercraft.client.ship;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 
 import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -11,6 +12,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
 import com.phiro.sabercraft.client.ImmersionConfig;
+import com.phiro.sabercraft.client.lang.KeyNames;
 import com.phiro.sabercraft.client.voyage.ui.HudPlate;
 import com.phiro.sabercraft.network.ShipEnergyPayload;
 import com.phiro.sabercraft.ship.ShipMarker;
@@ -19,10 +21,12 @@ import com.phiro.sabercraft.ship.ShipType;
 /**
  * The flight display while flying a starship (Phase 11): a small panel at the top left with
  * the speed (bar and blocks per second), the height, the pitch of the nose and the lasers, the hull
- * (Phase 12), the flight energy with the time left (Phase 13), and the controls in one line.
+ * (Phase 12), the flight energy with the time left (Phase 13), and the controls under it.
  */
-final class ShipHud implements HudElement {
+public final class ShipHud implements HudElement {
 	private static final int WIDTH = 150;
+	private static int bottom;
+	private static long drawn;
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker delta) {
@@ -90,12 +94,47 @@ final class ShipHud implements HudElement {
 			HudPlate.bar(graphics, x + 112, y + 2, WIDTH - 112, 3, left, energyColor & 0xFFFFFF, 1.0F);
 		}
 
-		// The controls, small and dim, until the pilot has flown for a while.
+		y = 2 + height + 1;
+
+		// The controls, each with the key as it is bound now, until the pilot has flown for a while.
 		if (ship.tickCount < 20 * 60 || speed < 0.05F) {
-			Component keys = Component.translatableWithFallback("sabercraft.ship.hud.keys",
-					"W/S throttle · A/D turn · Space/Sprint nose · Attack fire · Sneak exit");
-			graphics.text(client.font, keys, x, 6 + height + 3, HudPlate.QUIET & 0xC0FFFFFF);
+			net.minecraft.client.Options keys = client.options;
+			Component[][] rows = {{both(keys.keyUp, keys.keyDown), means("throttle")}, {both(keys.keyLeft, keys.keyRight), means("turn")},
+					{KeyNames.of(keys.keyJump), means("climb")}, {KeyNames.of(keys.keySprint), means("sink")},
+					{KeyNames.of(keys.keyAttack), means("fire")}, {KeyNames.of(keys.keyShift), means("leave")}};
+			int wide = 0;
+
+			for (Component[] row : rows) {
+				wide = Math.max(wide, client.font.width(row[0]));
+			}
+
+			HudPlate.left(graphics, 0, y + 3, x + Math.max(WIDTH, wide + 90) + 34, y + 10 + rows.length * 10, 0.8F);
+			y += 8;
+
+			for (Component[] row : rows) {
+				graphics.text(client.font, row[0], x, y, HudPlate.WORDS);
+				graphics.text(client.font, row[1], x + Math.max(84, wide + 8), y, HudPlate.QUIET);
+				y += 10;
+			}
+
+			y += 2;
 		}
+
+		bottom = y;
+		drawn = Util.getMillis();
+	}
+
+	private static Component both(KeyMapping one, KeyMapping other) {
+		return Component.empty().append(KeyNames.of(one)).append(", ").append(KeyNames.of(other));
+	}
+
+	private static Component means(String what) {
+		return Component.translatable("sabercraft.ship.hud.key." + what);
+	}
+
+	/** How far down the left edge the display reaches now (0: nobody flies): cards stand below it. */
+	public static int bottom() {
+		return Util.getMillis() - drawn < 200L ? bottom : 0;
 	}
 
 	/** Seconds as m:ss. */
