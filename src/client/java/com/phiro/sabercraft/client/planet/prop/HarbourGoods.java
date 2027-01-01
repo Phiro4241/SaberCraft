@@ -14,6 +14,7 @@ final class HarbourGoods {
 	static void init() {
 		PropModels.add("net_hung", Kit.of(HarbourGoods::netHung));
 		PropModels.add("net_heap", Kit.of(HarbourGoods::netHeap));
+		PropModels.add("net_torn", Kit.of(HarbourGoods::netTorn));
 		PropModels.add("net_poles", Kit.of(HarbourGoods::netPoles));
 		PropModels.add("fog_net", Kit.of(HarbourGoods::fogNet));
 		PropModels.add("crab_pots", Kit.of(HarbourGoods::crabPots));
@@ -148,6 +149,75 @@ final class HarbourGoods {
 		}
 
 		k.mat(CommonTiles.ROPE).soft(0.02, 4, 0.5, 0.2, 0.3, 0.75, 0.04, 0.4, 0.9, 0.02, 0.15, 0.75, 0.02, -0.15, 0.95, 0.02, -0.4);
+	}
+
+	/**
+	 * The old drift net that was wound round a beast's neck for years, where it fell: single ropes
+	 * in the colours they had on the beast, in folds, torn open along one side, the thick neck rope
+	 * in a slack loop on top, floats and leads at the hem.
+	 */
+	private static void netTorn(Kit k) {
+		int rows = 9;
+		int cols = 8;
+		double[][][] at = new double[rows][cols][];
+
+		for (int r = 0; r < rows; r++) {
+			for (int c = 0; c < cols; c++) {
+				double u = r / (rows - 1.0) * 2 - 1;
+				double v = c / (cols - 1.0) * 2 - 1;
+				double x = u * 0.95 + 0.16 * Math.sin(v * 3.1 + u * 2.0) + k.r(100 + r * 11 + c, -0.05, 0.05);
+				double z = v * 0.68 + 0.15 * Math.sin(u * 4.3 + 0.7) + k.r(200 + r * 11 + c, -0.05, 0.05);
+				double far = Math.sqrt(x * x / 0.8 + z * z / 0.5);
+				double fold = 0.5 + 0.5 * Math.sin(u * 5.2 + v * 3.4);
+				at[r][c] = new double[] {x, 0.02 + Math.max(0.0, 1.0 - far) * (0.2 + 0.32 * fold), z};
+			}
+		}
+
+		for (int r = 0; r < rows; r++) {
+			for (int c = 0; c < cols; c++) {
+				double[] from = at[r][c];
+
+				for (int way = 0; way < 2; way++) {
+					int r1 = way == 0 ? r + 1 : r;
+					int c1 = way == 0 ? c : c + 1;
+
+					// (Torn open: the ropes across are missing along one line.)
+					if (r1 >= rows || c1 >= cols || way == 1 && c == 5 && r > 2 || k.r(300 + r * 23 + c * 2 + way, 0, 1) < 0.07) {
+						continue;
+					}
+
+					double[] to = at[r1][c1];
+					boolean hem = way == 0 && (c == 0 || c == cols - 1) || way == 1 && r == rows - 1;
+					double sag = Math.min(0.0, 0.03 - Math.min(from[1], to[1])) * 0.5;
+					k.mat(CommonTiles.ROPE, hem ? 0xFFE2CC98 : k.r(500 + r * 23 + c * 2 + way, 0, 1) < 0.35 ? 0xFFC9A266 : 0xFFE08A3C).soft(hem ? 0.02 : 0.013, 4, from[0], from[1], from[2],
+							(from[0] + to[0]) / 2, (from[1] + to[1]) / 2 + sag, (from[2] + to[2]) / 2, to[0], to[1], to[2]);
+				}
+
+				k.mat(CommonTiles.ROPE, 0xFFC9A266).ball(from[0], from[1], from[2], 0.025, 5, 3);
+			}
+		}
+
+		double[] neck = new double[3 * 11];
+
+		for (int i = 0; i <= 10; i++) {
+			double a = 0.4 + i * 0.58;
+			double wide = 0.34 + 0.05 * Math.sin(a * 2.0);
+			neck[i * 3] = 0.12 + Math.cos(a) * wide * 1.25;
+			neck[i * 3 + 1] = 0.3 + 0.13 * Math.sin(a * 1.5 + 0.6);
+			neck[i * 3 + 2] = -0.02 + Math.sin(a) * wide;
+		}
+
+		k.mat(CommonTiles.ROPE, 0xFFE2CC98).soft(0.032, 6, neck);
+
+		for (int r = 1; r < rows; r += 2) {
+			double[] a = at[r][0];
+			double[] b = at[r][cols - 1];
+			k.mat(CommonTiles.PAINT, r % 4 == 1 ? 0xFFD8432E : 0xFFEDE6D2).ball(a[0], a[1] + 0.05, a[2], 0.06, 8, 5);
+			k.mat(CommonTiles.PAINT, 0xFF59605F).ball(b[0], b[1] + 0.02, b[2], 0.035, 6, 4);
+		}
+
+		// The end that dragged along the ground behind it.
+		k.mat(CommonTiles.ROPE, 0xFFE2CC98).soft(0.018, 4, at[rows - 1][1][0], 0.03, at[rows - 1][1][2], 1.25, 0.02, -0.2, 1.4, 0.02, 0.1, 1.72, 0.02, 0.02);
 	}
 
 	/** A net hung out to dry between two poles, 4 wide, 2.6 high, along x. */

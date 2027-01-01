@@ -65,9 +65,7 @@ public final class DroidPreview {
 			// (Turned before it is drawn: the light stays where it is.)
 			double ticks = net.minecraft.util.Util.getMillis() % 3_600_000L / 50.0;
 			MeshPainter painter = new MeshPainter();
-			painter.pen().push().rotateY(state.yaw() + 180.0F);
-			ShipFolk.picture(painter.pen(), state.droid().id(), state.event(), state.walks(), state.head(), ticks);
-			painter.pen().pop();
+			ShipFolk.picture(painter.pen().rotateY(state.yaw() + 180.0F), state.droid().id(), state.event(), state.walks(), state.head(), ticks);
 			painter.light(0xF000F0);
 			painter.submit(collector, poseStack, (float) (ticks / 20.0), false);
 		}

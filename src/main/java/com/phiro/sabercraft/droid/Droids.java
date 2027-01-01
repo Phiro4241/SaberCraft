@@ -272,6 +272,8 @@ public final class Droids {
 	private static @Nullable DroidEntity spawn(ServerPlayer player, DroidType type, boolean arrived) {
 		ServerLevel level = player.level();
 		DroidEntity droid = new DroidEntity(level, type, player);
+		// (Phase 34: one of the story's is itself from the first moment on.)
+		com.phiro.sabercraft.story.Story.mark(player, droid, type);
 		droid.snapTo(player.getX(), player.getY(), player.getZ(), player.getYRot() + 180.0F, 0.0F);
 		droid.setYHeadRot(player.getYRot() + 180.0F);
 		droid.setYBodyRot(player.getYRot() + 180.0F);

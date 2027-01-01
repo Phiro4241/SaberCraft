@@ -59,7 +59,7 @@ public final class Tooth {
 		Vec3 to = at.subtract(DEN);
 		double far = Math.hypot(to.x, to.z);
 		Vec3 lies = far > 8.0 ? DEN.add(to.x / far * 8.0, 0.0, to.z / far * 8.0) : new Vec3(at.x, DEN.y, at.z);
-		Actor net = s.cast("s6.net", "prop:net_heap:1", new Where(Where.PLANET, lies, 40.0F));
+		Actor net = s.cast("s6.net", "prop:net_torn", new Where(Where.PLANET, lies, 40.0F));
 		net.attentive = false;
 		net.name = "";
 	}

@@ -1109,7 +1109,7 @@ final class StoryRooms {
 	/**
 	 * Phase 25: the light of something glowing on the open floor round it (added light, fading out
 	 * from {@code inner} to {@code radius}): on each floor cell near it where nothing stands, just
-	 * over the floor's plates.
+	 * over the floor's plates and whatever is painted on them (the landing place, lanes, numbers).
 	 */
 	static void floorLight(MeshBuilder b, InteriorVisuals.PlotView plot, float x, float y, float z, float inner, float radius, int colour,
 			int anim) {
@@ -1128,7 +1128,7 @@ final class StoryRooms {
 					continue;
 				}
 
-				Skin.face(b, cx, fy, cz, net.minecraft.core.Direction.DOWN, Skin.EPS * 3, 0.0F, 0.0F, 1.0F, 1.0F);
+				Skin.face(b, cx, fy, cz, net.minecraft.core.Direction.DOWN, Skin.EPS * 7.5F, 0.0F, 0.0F, 1.0F, 1.0F);
 			}
 		}
 

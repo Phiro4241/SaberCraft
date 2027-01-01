@@ -589,7 +589,7 @@ public final class InteriorScene {
 				yield t < 0.55F ? 1.0F : 0.12F;
 			}
 			case ANIM_FLICKER -> 0.78F + 0.12F * Mth.sin(seconds * 9.0F + (seed & 31)) + 0.1F * Mth.sin(seconds * 23.0F + (seed & 15));
-			case ANIM_PULSE -> 0.72F + 0.28F * Mth.sin(seconds * 1.7F);
+			case ANIM_PULSE -> 0.85F + 0.15F * Mth.sin(seconds * 1.7F);
 			case ANIM_SCREEN -> {
 				// Phase 22: a screen now and then changes its picture, dimming softly for a moment;
 				// it used to drop to a third at once, which read as a broken, flickering terminal.

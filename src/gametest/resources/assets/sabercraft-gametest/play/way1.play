@@ -3,7 +3,7 @@
 quick window
 enter - ch1.opt.prisoner,skill.echo
 ui chapters; ui press chapters; ui press anew.2; ui press ask.yes; ui press ask.yes; wait 3
-ui press say.a; ui press say.b; ui press say.a; ui press level.normal
+ui press say.a; ui press say.b; ui press say.a; ui press say.on; ui press level.normal
 wait 40; skip
 until at:m1.crew 20
 go 8.6 25.5; go 12.3 25.6; go 13.4 24.2; go 16.5 21.9; go 21 21.4; go 21 24.6

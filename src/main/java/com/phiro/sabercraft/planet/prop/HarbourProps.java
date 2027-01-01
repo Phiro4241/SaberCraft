@@ -115,6 +115,7 @@ public final class HarbourProps {
 		// Nets, traps, fish.
 		PropType.declare("net_hung");
 		PropType.declare("net_heap", -0.7, 0, -0.5, 0.7, 0.4, 0.5);
+		PropType.declare("net_torn");
 		PropType.declare("net_poles", -2.05, 0, -0.1, -1.85, 2.6, 0.1, 1.85, 0, -0.1, 2.05, 2.6, 0.1);
 		PropType.declare("fog_net", -2.55, 0, -0.1, -2.35, 4.8, 0.1, 2.35, 0, -0.1, 2.55, 4.8, 0.1);
 		PropType.declare("crab_pots", -0.65, 0, -0.25, 0.7, 0.5, 0.3, -0.35, 0.5, -0.25, 0.35, 0.85, 0.25)

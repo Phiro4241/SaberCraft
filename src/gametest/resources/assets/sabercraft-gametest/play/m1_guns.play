@@ -11,6 +11,7 @@ wait 3
 ui press say.a
 ui press say.b
 ui press say.a
+ui press say.on
 ui press level.hard
 wait 40; skip
 until at:m1.crew 20

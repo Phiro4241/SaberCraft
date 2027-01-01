@@ -26,7 +26,7 @@ public final class Rail {
 			float h = Math.min(Math.max(Math.min(372.0F, height - air * 2.0F), 236.0F), height);
 			float x0 = Math.round((width - w) / 2.0F);
 			float y0 = Math.round((height - h) / 2.0F);
-			float rail = Math.round(Math.clamp(w * 0.18F, 74.0F, 112.0F));
+			float rail = Math.round(Math.clamp(w * (tight ? 0.2F : 0.18F), 74.0F, 112.0F));
 			return new Frame(x0, y0, x0 + Math.round(w), y0 + Math.round(h), x0 + rail + (tight ? 7.0F : 12.0F), tight);
 		}
 

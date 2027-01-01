@@ -135,7 +135,8 @@ final class DestroyerFittings {
 	private static void stencil(MeshBuilder b, Direction wall, float plane, float at, float y, float wide, float tall, int tile, float u0, float v0, float u1, float v1, int colour) {
 		on(b, wall, plane, at, y);
 		b.layer(Layer.SOLID).worldLight().colour(colour).fit(tile, u0, v0, u1, v1);
-		b.rect(-wide * 0.5F, tall, OFF + 0.004F, wide, 0, 0, 0, -tall, 0);
+		// (Clear of the faint glow some walls carry two steps before them.)
+		b.rect(-wide * 0.5F, tall, OFF + 0.010F, wide, 0, 0, 0, -tall, 0);
 		b.white().pop();
 	}
 
