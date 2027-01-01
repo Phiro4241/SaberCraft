@@ -435,8 +435,8 @@ public final class ShipInteriors {
 			Vec3 spot = safeSpot(level, pos.add(Math.cos(angle) * distance, 1.0, Math.sin(angle) * distance));
 			teleport(player, level, spot, player.getYRot());
 			fairLanding(player, spot, level);
-			player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 100, 4));
-			player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200));
+			player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 100, 4, false, false, true));
+			player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200, 0, false, false, true));
 			player.sendOverlayMessage(Component.translatableWithFallback("sabercraft.interior.escape_pod",
 					"The ship is lost! An escape pod brought you down next to the wreck."));
 		}
@@ -1226,7 +1226,7 @@ public final class ShipInteriors {
 		BlockPos ground = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlockPos.containing(spot));
 
 		if (spot.y - ground.getY() > 3.0) {
-			player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 600));
+			player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 600, 0, false, false, true));
 		}
 	}
 

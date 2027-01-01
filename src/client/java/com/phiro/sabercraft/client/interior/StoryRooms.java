@@ -1124,7 +1124,11 @@ final class StoryRooms {
 				float dz = Math.max(0.0F, Math.abs(cz + 0.5F - z) - 0.5F);
 				BlockPos cell = plot.origin().offset(cx, fy, cz);
 
-				if (dx * dx + dz * dz >= radius * radius || !plot.level().getBlockState(cell).isAir() || !plot.level().getBlockState(cell.below()).canOcclude()) {
+				// (Phase 34: right at what glows its own foot may stand in the cell: the floor beside it is lit all the
+				// same. Without that the light began a block away from it.)
+				boolean foot = dx * dx + dz * dz < (inner + 0.6F) * (inner + 0.6F);
+
+				if (dx * dx + dz * dz >= radius * radius || !foot && !plot.level().getBlockState(cell).isAir() || !plot.level().getBlockState(cell.below()).canOcclude()) {
 					continue;
 				}
 
