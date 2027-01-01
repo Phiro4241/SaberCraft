@@ -37,6 +37,16 @@ public interface InteriorVisuals {
 	/** Roughly where the models are (plot space), to skip plots that are far away. */
 	AABB reach();
 
+	/** Phase 34: lamps besides the plan's light blocks (where the models draw one), for {@link InteriorBake}. */
+	default java.util.List<InteriorBake.Lamp> lamps() {
+		return java.util.List.of();
+	}
+
+	/** Phase 34: the light that comes from everywhere in a room. */
+	default InteriorBake.Ambience ambience() {
+		return InteriorBake.even(0.24F, 0.26F, 0.3F);
+	}
+
 	/** Machines and computers heard where they stand (plot space). */
 	default java.util.List<SoundSpot> sounds() {
 		return java.util.List.of();

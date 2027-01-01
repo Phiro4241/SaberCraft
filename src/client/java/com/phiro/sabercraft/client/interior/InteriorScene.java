@@ -155,6 +155,8 @@ public final class InteriorScene {
 		final List<Cell> cells = new ArrayList<>();
 		final EnumMap<Layer, Mesh> moving = new EnumMap<>(Layer.class);
 		final AABB bounds;
+		/** Phase 34: the light of its rooms. */
+		final InteriorBake bake;
 		int quads;
 		/** Phase 17: the step of the plot's dimmer (from its light blocks, looked at now and then). */
 		int lightStep;
@@ -174,21 +176,29 @@ public final class InteriorScene {
 			this.origin = origin;
 			this.visuals = visuals;
 			Map<Long, Cell> byKey = new HashMap<>();
+			List<InteriorBake.Quad> room = new ArrayList<>();
+			List<InteriorBake.Quad> glows = new ArrayList<>();
 			MeshBuilder builder = new MeshBuilder((layer, xyzuv, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> {
-				float cx = (xyzuv[0] + xyzuv[5] + xyzuv[10] + xyzuv[15]) * 0.25F;
-				float cy = (xyzuv[1] + xyzuv[6] + xyzuv[11] + xyzuv[16]) * 0.25F;
-				float cz = (xyzuv[2] + xyzuv[7] + xyzuv[12] + xyzuv[17]) * 0.25F;
-				int kx = Mth.floor(cx / CELL);
-				int ky = Mth.floor(cy / CELL);
-				int kz = Mth.floor(cz / CELL);
-				long k = BlockPos.asLong(kx, ky, kz);
-				Cell cell = byKey.computeIfAbsent(k, unused -> new Cell());
-				cell.mesh(layer).add(xyzuv, nx, ny, nz, colours, lightMode, fixedLight, anim, samples);
-				cell.include(xyzuv);
+				boolean inside = (anim & Mesh.INSIDE) != 0;
+
+				if (inside && layer == Layer.GLOW) {
+					glows.add(new InteriorBake.Quad(xyzuv.clone(), nx, ny, nz, colours.clone(), anim));
+				}
+
+				if (inside && layer == Layer.SOLID && lightMode == Mesh.LIGHT_WORLD) {
+					room.add(new InteriorBake.Quad(xyzuv.clone(), nx, ny, nz, colours.clone(), anim));
+				} else {
+					cell(byKey, xyzuv).mesh(layer).add(xyzuv, nx, ny, nz, colours, lightMode, fixedLight, anim, samples);
+				}
 			});
 			long start = System.nanoTime();
 			visuals.build(builder);
 			buildNanos = System.nanoTime() - start;
+			InteriorPlan plan = InteriorPlan.of(visuals.plan());
+			this.bake = new InteriorBake(plan, VirtualPlot.of(plan), room, glows, visuals.lamps(), visuals.ambience(), atlas());
+			this.bake.light(room, (xyzuv, nx, ny, nz, colours, anim) -> cell(byKey, xyzuv).mesh(Layer.SOLID).add(xyzuv, nx, ny, nz, colours, Mesh.LIGHT_FIXED,
+					LightCoordsUtil.pack(15, 0), anim | Mesh.BAKED, NO_SAMPLES));
+			bakeNanos = System.nanoTime() - start - buildNanos;
 			this.quads = builder.quads();
 			this.cells.addAll(byKey.values());
 			AABB all = null;
@@ -200,6 +210,34 @@ public final class InteriorScene {
 
 			this.bounds = all == null ? new AABB(origin) : all;
 		}
+	}
+
+	private static final int[] NO_SAMPLES = new int[15];
+	private static long bakeNanos;
+
+	private static Cell cell(Map<Long, Cell> byKey, float[] xyzuv) {
+		float cx = (xyzuv[0] + xyzuv[5] + xyzuv[10] + xyzuv[15]) * 0.25F;
+		float cy = (xyzuv[1] + xyzuv[6] + xyzuv[11] + xyzuv[16]) * 0.25F;
+		float cz = (xyzuv[2] + xyzuv[7] + xyzuv[12] + xyzuv[17]) * 0.25F;
+		Cell cell = byKey.computeIfAbsent(BlockPos.asLong(Mth.floor(cx / CELL), Mth.floor(cy / CELL), Mth.floor(cz / CELL)), unused -> new Cell());
+		cell.include(xyzuv);
+		return cell;
+	}
+
+	/** Phase 34: the colours of the rooms' picture, read once (what glows lights its surroundings in its own colour). */
+	private static InteriorBake.Paint atlas;
+
+	private static InteriorBake.Paint atlas() {
+		if (atlas == null) {
+			try (java.io.InputStream in = Minecraft.getInstance().getResourceManager().open(ATLAS); com.mojang.blaze3d.platform.NativeImage image = com.mojang.blaze3d.platform.NativeImage.read(in)) {
+				atlas = InteriorBake.paint(image.getPixels(), image.getWidth(), image.getHeight());
+			} catch (java.io.IOException error) {
+				SaberCraft.LOGGER.warn("Could not read the picture of the rooms", error);
+				atlas = (u, v) -> 0xFF808080;
+			}
+		}
+
+		return atlas;
 	}
 
 	static final class Cell {
@@ -249,8 +287,8 @@ public final class InteriorScene {
 				return null;
 			}
 
-			SaberCraft.LOGGER.info("Built the {} interior model: {} quads in {} cells, {} ms", plan, model.quads, model.cells.size(),
-					buildNanos / 1_000_000L);
+			SaberCraft.LOGGER.info("Built the {} interior model: {} quads in {} cells, {} ms, its light {} ms ({} lamps)", plan, model.quads, model.cells.size(),
+					buildNanos / 1_000_000L, bakeNanos / 1_000_000L, model.bake.lamps());
 			MODELS.put(origin, model);
 		}
 

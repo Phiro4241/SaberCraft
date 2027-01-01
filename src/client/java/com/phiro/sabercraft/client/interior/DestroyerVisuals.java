@@ -63,6 +63,11 @@ public final class DestroyerVisuals implements InteriorVisuals {
 	}
 
 	@Override
+	public InteriorBake.Ambience ambience() {
+		return room -> DestroyerLook.of(room).ambient;
+	}
+
+	@Override
 	public void build(MeshBuilder b) {
 		hull(b);
 		superstructure(b);

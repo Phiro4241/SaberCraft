@@ -82,6 +82,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --free out.txt left.txt                moves what sticks in a wall out of it (planet/out.txt)
  * --inside out.txt [x0 z0 x1 z1]         props that stick in a wall, a roof or a ceiling
  * --ghosts out.txt [x0 z0 x1 z1]         where one bumps into the air, and what one walks through
+ * --ship star_destroyer|falcon views.txt out.png   the rooms inside a ship, a view a line (see ShipPreview)
  * --seen convoy,gate,wreck,relay,turret  whether the pictures of these fights in space miss anything one would see
  * </pre>
  */
@@ -127,6 +128,7 @@ public final class PlanetPreview {
 			long start = System.nanoTime();
 
 			switch (args[i]) {
+				case "--ship" -> code |= ShipPreview.run(args[++i], args[++i], args[++i], width, height, atlas);
 				case "--hour" -> hour = Double.parseDouble(args[++i]);
 				case "--tide" -> tide = Double.parseDouble(args[++i]);
 				case "--radius" -> radius = Integer.parseInt(args[++i]);

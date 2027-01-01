@@ -380,12 +380,16 @@ def _():
 
 @tile("imp_floor_grate", "Imperial floor: grating")
 def _():
-    img = solid((44, 47, 54))
-    for y in range(0, 64, 6):
-        rect(img, 0, y, 64, y + 2, (18, 19, 22))
+    img = solid((84, 89, 99))
+    for y in range(0, 64, 8):
+        rect(img, 0, y, 64, y + 4, (30, 32, 38))
+        line_h(img, y + 4, 1.3)
+        line_h(img, y + 7, 0.72)
     for x in range(0, 64, 16):
-        rect(img, x, 0, x + 2, 64, (70, 74, 82))
-    return grain(img, 26, 0.04)
+        rect(img, x, 0, x + 3, 64, (104, 110, 121))
+        line_v(img, x, 1.15)
+        line_v(img, x + 3, 0.55)
+    return grain(img, 26, 0.05)
 
 
 @tile("imp_floor_walkway", "Imperial floor: the walkway with guide lines")
@@ -2101,7 +2105,7 @@ def _():
 
 GROUPS = {  # name: (first tile, how many at most)
     "clothes": (144, 16),
-    "common": (160, 64), "harbour": (224, 48), "home": (272, 64), "people": (336, 144), "creatures": (480, 48),
+    "common": (160, 64), "harbour": (224, 48), "home": (272, 64), "people": (336, 88), "imperium": (424, 56), "creatures": (480, 48),
     "ships": (528, 48), "imperial": (576, 64), "deep": (640, 48), "wilds": (688, 48), "upper": (736, 48),
     "oldquay": (784, 48), "outposts": (832, 32), "outposts2": (864, 32), "effects": (896, 48), "folk2": (944, 53), "droids": (997, 27),
 }

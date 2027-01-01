@@ -36,7 +36,8 @@ public final class FalconSigns {
 			Map.entry('O', "xxx x.x x.x x.x xxx"), Map.entry('P', "xxx x.x xxx x.. x.."), Map.entry('Q', "xxxx x..x x..x x.xx xxxx"), Map.entry('R', "xxx. x.x. xxx. x.x. x..x"),
 			Map.entry('S', "xxx x.. xxx ..x xxx"), Map.entry('T', "xxx .x. .x. .x. .x."), Map.entry('U', "x.x x.x x.x x.x xxx"), Map.entry('X', "x.x x.x .x. x.x x.x"),
 			Map.entry('Y', "x.x x.x .x. .x. .x."), Map.entry('F', "xxx x.. xx. x.. x.."), Map.entry('J', "..x ..x ..x x.x xxx"), Map.entry('V', "x.x x.x x.x x.x .x."),
-			Map.entry('W', "x...x x...x x.x.x xx.xx x...x"), Map.entry('Z', "xxx ..x .x. x.. xxx"), Map.entry(' ', ".. .. .. .. .."), Map.entry('<', "..x.. .x... xxxxx .x... ..x.."), Map.entry('>', "..x.. ...x. xxxxx ...x. ..x.."),
+			Map.entry('W', "x...x x...x x.x.x xx.xx x...x"), Map.entry('Z', "xxx ..x .x. x.. xxx"), Map.entry('0', "xxx x.x x.x x.x xxx"), Map.entry('1', ".x xx .x .x .x"), Map.entry('2', "xxx ..x xxx x.. xxx"), Map.entry('3', "xxx ..x .xx ..x xxx"), Map.entry('4', "x.x x.x xxx ..x ..x"),
+			Map.entry(' ', ".. .. .. .. .."), Map.entry('<', "..x.. .x... xxxxx .x... ..x.."), Map.entry('>', "..x.. ...x. xxxxx ...x. ..x.."),
 			Map.entry('^', "..x.. .xxx. x.x.x ..x.. ..x.."), Map.entry('v', "..x.. ..x.. x.x.x .xxx. ..x.."));
 
 	private FalconSigns() {
@@ -49,7 +50,7 @@ public final class FalconSigns {
 	public static java.util.List<String> unwritten() {
 		java.util.List<String> bad = new java.util.ArrayList<>();
 
-		for (String[] words : WORDS) {
+		for (String[] words : java.util.stream.Stream.of(WORDS, DestroyerFittings.WORDS).flatMap(java.util.Arrays::stream).toList()) {
 			for (String word : words) {
 				if (!word.chars().allMatch(c -> LETTERS.containsKey((char) c))) {
 					bad.add(word);
@@ -61,7 +62,12 @@ public final class FalconSigns {
 	}
 
 	private static String word(int which) {
-		return WORDS[which][Minecraft.getInstance() != null && SaberLanguage.effective().startsWith("de") ? 0 : 1];
+		return word(WORDS[which]);
+	}
+
+	/** One of the two: German or English. */
+	static String word(String[] words) {
+		return words[Minecraft.getInstance() != null && SaberLanguage.effective().startsWith("de") ? 0 : 1];
 	}
 
 	static void build(MeshBuilder b) {
@@ -121,7 +127,7 @@ public final class FalconSigns {
 	}
 
 	/** A dark plate round {@code middle} with lit letters: {@code right} and {@code out} as its reader sees them. */
-	private static void plate(MeshBuilder b, Vector3f middle, Vector3f right, Vector3f out, String text, int colour, float size) {
+	static void plate(MeshBuilder b, Vector3f middle, Vector3f right, Vector3f out, String text, int colour, float size) {
 		float wide = (columns(text) + 3) * size;
 		float tall = (ROWS + 2.4F) * size;
 		float deep = 0.025F;

@@ -35,6 +35,9 @@ final class Mesh {
 	/** Phase 34: a bit of the animation int: whoever this belongs to has just been hurt (the red of the game's own creatures). */
 	static final int HURT = 1 << 17;
 
+	/** Phase 34: a bit of the animation int: its light is in its colours already ({@link InteriorBake}), whichever way it faces. */
+	static final int BAKED = 1 << 18;
+
 	private static final int RED = OverlayTexture.pack(0, OverlayTexture.RED_OVERLAY_V);
 
 	float[] floats = new float[FLOATS * 64];
@@ -225,6 +228,8 @@ final class Mesh {
 	void emit(PoseStack.Pose pose, VertexConsumer buffer, Animator animator, boolean alphaAnim, float lit, float glow, float @Nullable [] tint, @Nullable Sight sight) {
 		Matrix4f matrix = pose.pose();
 		Matrix3f normals = pose.normal();
+		// (A shader pack works the light out by itself: it gets the real way a face looks.)
+		boolean packs = com.phiro.sabercraft.client.render.ShaderCompat.shaderPackInUse();
 
 		if (sight != null) {
 			this.measure();
@@ -246,7 +251,11 @@ final class Mesh {
 				continue;
 			}
 
-			normals.transform(this.normal.set(this.floats[f + 20], this.floats[f + 21], this.floats[f + 22]));
+			if ((raw & BAKED) != 0 && !packs) {
+				normals.transform(this.normal.set(0.0F, 1.0F, 0.0F));
+			} else {
+				normals.transform(this.normal.set(this.floats[f + 20], this.floats[f + 21], this.floats[f + 22]));
+			}
 
 			for (int v = 0; v < 4; v++) {
 				int o = f + v * 5;

@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Blocks;
 
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
+import com.phiro.sabercraft.client.interior.tiles.ImperiumTiles;
 import com.phiro.sabercraft.interior.InteriorPlan;
 import com.phiro.sabercraft.interior.InteriorPlan.Hatch;
 
@@ -42,7 +43,7 @@ final class HatchModels {
 
 			// The frame round the opening, standing a hair out of the wall (Phase 20: drawn from
 			// all sides, so that from inside the crawl way no edge shows the room through it).
-			b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.tile(ImperiumTiles.FRAME, 1.0F);
 			b.box(-0.5F, 0.0F, 0.44F, -0.42F, 1.0F, 0.53F);
 			b.box(0.42F, 0.0F, 0.44F, 0.5F, 1.0F, 0.53F);
 			b.box(-0.42F, 0.92F, 0.44F, 0.42F, 1.0F, 0.53F);
@@ -52,7 +53,7 @@ final class HatchModels {
 			b.box(-0.62F, 0.0F, 0.5F, -0.5F, 1.12F, 0.515F, MeshBuilder.ALL & ~MeshBuilder.NORTH & ~MeshBuilder.EAST & ~MeshBuilder.DOWN);
 			b.box(0.5F, 0.0F, 0.5F, 0.62F, 1.12F, 0.515F, MeshBuilder.ALL & ~MeshBuilder.NORTH & ~MeshBuilder.WEST & ~MeshBuilder.DOWN);
 			b.box(-0.5F, 1.0F, 0.5F, 0.5F, 1.12F, 0.515F, MeshBuilder.SOUTH | MeshBuilder.UP);
-			b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.tile(ImperiumTiles.FRAME, 1.0F);
 			b.box(-0.07F, 1.15F, 0.5F, 0.07F, 1.25F, 0.55F, MeshBuilder.ALL & ~MeshBuilder.NORTH);
 
 			if (closed) {
