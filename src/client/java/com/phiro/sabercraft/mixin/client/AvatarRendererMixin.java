@@ -72,6 +72,8 @@ public abstract class AvatarRendererMixin {
 
 		OutfitClient.Look look = OutfitClient.look(avatar.getUUID());
 
+		((net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState) state).setData(com.phiro.sabercraft.client.character.Clothes.WORN, look == null ? null : look.clothes());
+
 		// A character's cape belongs to the costume: it shows even when the player turned the
 		// game's own "Cape" skin part off (SaberCraft's "capes" option switches it off).
 		if (look != null && look.cape() != null) {
@@ -96,6 +98,13 @@ public abstract class AvatarRendererMixin {
 	private void sabercraft$straightHand(PoseStack poseStack, net.minecraft.client.renderer.SubmitNodeCollector submitNodeCollector, int lightCoords,
 			net.minecraft.resources.Identifier skinTexture, net.minecraft.client.model.geom.ModelPart arm, boolean hasSleeve, CallbackInfo info) {
 		com.phiro.sabercraft.client.voyage.climb.Bent.straighten();
+	}
+
+	/** Phase 34: the sleeve of what one wears over it. */
+	@Inject(method = "renderHand", at = @At("TAIL"))
+	private void sabercraft$sleeve(PoseStack poseStack, net.minecraft.client.renderer.SubmitNodeCollector submitNodeCollector, int lightCoords,
+			net.minecraft.resources.Identifier skinTexture, net.minecraft.client.model.geom.ModelPart arm, boolean hasSleeve, CallbackInfo info) {
+		com.phiro.sabercraft.client.character.Clothes.hand(poseStack, submitNodeCollector, lightCoords, arm == ((AvatarRenderer<?>) (Object) this).getModel().rightArm);
 	}
 
 	/** Phase 10: blasters are held with both hands and aimed, like a loaded crossbow. */

@@ -116,6 +116,7 @@ import com.phiro.sabercraft.voyage.Where;
  * strip name 12 1 / drift name x y z yaw pitch [6]   pictures of consecutive ticks;  the same with the world standing still and the camera creeping along
  * hud on|off / stage quest.stage / die / quit (the chapter) / reload (the whole world: saved, closed, read from the disk again) / air on|off (off: as with a shader pack) / cmd say hi / log text / fps / where
  * foe storm 3 [mark|x y z]             enemies of a kind (group "test"), 10 blocks ahead or there;  rouse: they come
+ * wear outfit scout                    has it and puts it on (hilt, blade, outfit, paint);  wear outfit: one's own skin again
  * guard on|off / hp [12] / skills       the guard key held; the health told or set; everything learnt
  * hunts foe1 / carry foe1 x y z        it knows where the player is and comes;  it stands there at once
  * bot 30 [cond]                        fights by itself, at most so many seconds, until the condition holds or all are beaten
@@ -1124,6 +1125,15 @@ public final class VoyagePlay {
 
 				SaberCraft.LOGGER.info("PLAY health {}", this.<Float>compute(s -> s.player().getHealth()));
 			}
+			case "wear" -> this.server(s -> {
+				String which = words.length > 2 ? words[2] : "";
+
+				if (!which.isEmpty()) {
+					s.set("own." + first + "." + which);
+				}
+
+				com.phiro.sabercraft.voyage.Wardrobe.wear(s, first, which);
+			});
 			case "skills" -> this.server(s -> {
 				for (String flag : List.of("skill.echo", "skill.push", "skill.pull", "skill.leap", "skill.lamplight", "up.wide", "up.return", "up.riposte", "up.throw", "up.air",
 						"up.focus2", "up.push2", "up.leap2")) {

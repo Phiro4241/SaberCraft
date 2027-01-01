@@ -105,6 +105,7 @@ public class SaberCraftClient implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(PlanetAmbience::tick);
 		// Phase 7: outfits and characters; since Phase 10 they replace the skin itself.
 		OutfitClient.init();
+		com.phiro.sabercraft.client.character.ClothesLayer.init();
 		// Phase 10: blasters.
 		BlasterClient.init();
 		ModelPreview.init();

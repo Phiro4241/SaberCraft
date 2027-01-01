@@ -28,6 +28,8 @@ final class HomeTrade {
 		PropModels.add("stall_spices", Kit.of(HomeTrade::stallSpices));
 		PropModels.add("stall_scrap", Kit.of(HomeTrade::stallScrap));
 		PropModels.add("stall_cloth", Kit.of(HomeTrade::stallCloth));
+		PropModels.add("mirror_tall", Kit.of(HomeTrade::mirrorTall));
+		ClothesStands.register();
 		PropModels.add("stall_fruit", Kit.of(HomeTrade::stallFruit));
 		PropModels.add("stall_curios", Kit.of(HomeTrade::stallCurios));
 	}
@@ -736,60 +738,68 @@ final class HomeTrade {
 		k.mat(CommonTiles.PIPE, 0xFF90A0A0).bar(-0.05, 0.1, 0.03, -0.12, 1.1, 0.06, 0.025, 0.025, 6).bar(0.06, 0.1, 0, 0.12, 1.2, -0.05, 0.02, 0.02, 6).mat(CommonTiles.RUST).bar(0.02, 0.1, -0.05, 0.04, 0.95, -0.12, 0.03, 0.03, 6).end();
 	}
 
-	/** Cloth and clothes: a rail of hanging lengths, bolts on the table, a tailor's figure. */
+	/**
+	 * Bexa's clothes: whoever passes sees at once what is sold here. Two figures wear it between the posts, more stand beside the stall (props of their own), a tall
+	 * mirror to look at oneself, the sign of a tunic over the awning; on the short counter folded things, a few bolts of cloth and the glasses for the lamp.
+	 */
 	private static void stallCloth(Kit k) {
-		int[] c = {k.pick(1, 0xFFE8DCC4, 0xFFD8C8E0), k.pick(2, 0xFF9C6078, 0xFF587898, 0xFFC87850)};
-		posts(k, 2.5, 1.3, 2.45, 2.3, Tech.ENAMELS[4]);
-		canopy(k, 2.5, 1.3, 2.45, 2.3, c[0], c[1]);
-		counter(k, 1.7, 0.0, 0.62, 0.85, Kit.shade(c[1], 1.1));
+		int[] c = {0xFFE8DCC4, 0xFF9C6078};
+		posts(k, 3.0, 1.3, 2.45, 2.3, Tech.ENAMELS[4]);
+		canopy(k, 3.0, 1.3, 2.45, 2.3, c[0], c[1]);
+		stallLight(k, 1.3, 2.16, 0.45);
+		counter(k, 1.0, 0.0, 0.62, 0.85, Kit.shade(c[1], 1.1));
 
-		// Bolts lying side by side, one unrolled over the front.
-		for (int i = 0; i < 5; i++) {
-			double x = -0.68 + i * 0.3;
-			k.mat(HomeModels.print(k, i), HomeModels.cloth(k, i + 5)).scale(0.5).bar(x, 0.93, 0.03, x + 0.02, 0.93, 0.58, 0.075, 0.075, 9).mat(CommonTiles.BOARD_BROWN).bar(x, 0.93, 0.0, x + 0.02, 0.93, 0.61, 0.02, 0.02, 5);
+		// On the counter: two bolts, a pile of folded shirts, two glasses for the lamp.
+		for (int i = 0; i < 2; i++) {
+			double x = -0.37 + i * 0.17;
+			k.mat(HomeModels.print(k, i), HomeModels.cloth(k, i + 5)).scale(0.5).bar(x, 0.93, 0.05, x + 0.02, 0.93, 0.56, 0.075, 0.075, 9).mat(CommonTiles.BOARD_BROWN).bar(x, 0.93, 0.02, x + 0.02, 0.93, 0.59, 0.02, 0.02, 5);
+		}
 
-			if (i < 3) {
-				k.mat(HomeModels.print(k, i + 20), HomeModels.cloth(k, i + 25)).scale(0.5).bar(x + 0.15, 1.05, 0.06, x + 0.16, 1.05, 0.56, 0.07, 0.07, 9);
+		for (int i = 0; i < 4; i++) {
+			k.mat(HomeTiles.KNIT, new int[] {0xFFB8935A, 0xFF4E8C84, 0xFF35496A, 0xFF5E3E8C}[i]).scale(0.4).at(0.06, 0.86 + i * 0.05, 0.3, k.r(i, -6, 6)).bev(-0.13, 0, -0.16, 0.13, 0.048, 0.16, 0.014, Kit.ALL).end();
+		}
+
+		for (int i = 0; i < 2; i++) {
+			k.at(0.34, 0.86, 0.16 + i * 0.3).mat(CommonTiles.STEEL).lathe(12, 0.085, 0, 0.09, 0.02, 0.085, 0.035);
+			k.mat(CommonTiles.LAMP_WARM, i == 0 ? 0xFFFFE0A0 : 0xFF9FE0D8).bright().lathe(12, 0.08, 0.035, 0.088, 0.1, 0.05, 0.17, 0, 0.19).lit().end();
+		}
+
+		price(k, -0.28, 0.85, 0.56, 3);
+		price(k, 0.33, 0.85, 0.58, 3);
+		// What she wears behind her: plain lengths, so that the figures stand out before them.
+		k.mat(CommonTiles.BOARD_BROWN).bar(-1.45, 2.1, -0.45, 1.45, 2.1, -0.45, 0.02, 0.02, 5);
+
+		for (int s = -1; s <= 1; s += 2) {
+			for (int i = 0; i < 2; i++) {
+				double x = s * (1.0 + i * 0.3) - 0.17;
+				k.mat(CommonTiles.CANVAS, i == 0 ? 0xFFE6D8BE : 0xFFC9B9A0).both(true).surface(5, 4, (a, b) -> Kit.p(x + 0.34 * a, 2.12 - 1.75 * b, -0.42 + 0.025 * Math.sin(a * 15 + b * 2))).both(false);
 			}
 		}
 
-		k.mat(HomeModels.print(k, 30), HomeModels.cloth(k, 31)).both(true).surface(4, 6, (a, b) -> Kit.p(0.45 + 0.4 * a, b < 0.17 ? 0.99 : 0.99 - (b - 0.17) * 0.95, b < 0.17 ? 0.4 + 0.24 : 0.655 + 0.02 * Math.sin(a * 11 + b * 4))).both(false);
-		// Lengths over a rail behind and at the sides.
-		k.mat(CommonTiles.BOARD_BROWN).bar(-1.2, 2.1, -0.45, 1.2, 2.1, -0.45, 0.02, 0.02, 5);
-
-		for (int i = 0; i < 6; i++) {
-			double x = -1.12 + i * 0.38;
-			double l = k.r(i + 40, 1.0, 1.7);
-			k.mat(i % 2 == 0 ? HomeModels.print(k, i + 50) : CommonTiles.CANVAS, HomeModels.cloth(k, i + 60)).both(true).surface(5, 4, (a, b) -> Kit.p(x + 0.34 * a, 2.12 - l * b, -0.42 + 0.025 * Math.sin(a * 15 + b * 2))).both(false);
-		}
-
-		for (int s = -1; s <= 1; s += 2) {
-			int g = s;
-			k.mat(s < 0 ? HomeTiles.QUILT : HomeTiles.RUG_A).scale(1).both(true).surface(5, 5, (a, b) -> Kit.p(g * 1.23 + 0.025 * Math.sin(a * 13), 2.22 - 1.35 * b, -0.45 + 0.8 * a), null, 0, 0, 1, 1).both(false);
-		}
-
-		// A figure with a dress in front of the corner.
-		k.at(1.05, 0, 0.95, -20).mat(CommonTiles.BOARD_BROWN).lathe(9, 0.17, 0, 0.16, 0.03, 0.03, 0.06, 0.025, 1.0).disc(0, 0.965, 0, 0.13, 10, false);
-		k.mat(HomeTiles.FABRIC_FLOWER, HomeModels.cloth(k, 70)).scale(0.6).both(true).surface(14, 4, (a, b) -> {
-			double t = -Math.PI * 2 * a;
-			double r = b < 0.1 ? 0.13 : 0.13 + 0.15 * Math.pow(b, 1.3) + 0.018 * Math.sin(a * 44) * b;
-			return Kit.p(Math.cos(t) * r, 0.98 - 0.72 * b, Math.sin(t) * r * 0.8);
-		}).both(false);
-		k.mat(HomeTiles.LINEN, 0xFFE8D8C0).lathe(10, 0.13, 0.96, 0.135, 1.05, 0.17, 1.25, 0.16, 1.36, 0.06, 1.43, 0.05, 1.5, 0, 1.52).mat(HomeTiles.FABRIC_FLOWER, HomeModels.cloth(k, 70)).lathe(10, 0.137, 0.95, 0.142, 1.05, 0.176, 1.22, 0.172, 1.3).end();
-		// A basket with wool, spools hanging.
-		HomeKitchen.basketBody(k.at(-0.95, 0, 0.9), 0.24, 0.2, 0.25);
-
-		for (int i = 0; i < 6; i++) {
-			double a = i * 1.26;
-			k.mat(HomeTiles.YARN, HomeModels.cloth(k, i + 80)).scale(0.3).ball(i == 5 ? 0 : Math.cos(a) * 0.125, i == 5 ? 0.3 : 0.22, i == 5 ? 0 : Math.sin(a) * 0.1, 0.075, 7, 5);
-		}
-
+		// The figures between the posts.
+		ClothesStands.figure(k.at(-0.98, 0, 0.16, 8), "twilight", 0.94F);
+		k.end();
+		ClothesStands.figure(k.at(0.98, 0, 0.16, -8), "sentinel", 0.94F);
 		k.end();
 
-		for (int i = 0; i < 6; i++) {
-			double x = -1.0 + i * 0.4;
-			k.mat(HomeTiles.CURTAIN, HomeModels.cloth(k, i + 90)).scale(0).both(true).surface(3, 2, (a, b) -> Kit.p(x + 0.16 * a - 0.03 * b * (a - 0.5), 2.2 - 0.42 * b, 0.66 + 0.02 * Math.sin(a * 12))).both(false);
-		}
+		// The sign over the awning: a tunic on a dark board, lit from above.
+		k.at(0, 2.5, 0.74, 0, -6, 0).mat(CommonTiles.BOARD_BROWN).bev(-0.56, 0, -0.03, 0.56, 0.74, 0.03, 0.02, Kit.ALL).mat(CommonTiles.PAINT, 0xFF1E3038).box(-0.51, 0.05, 0.03, 0.51, 0.69, 0.04);
+		int cloth = 0xFFE2B25A;
+		int dark = 0xFF9C6078;
+		k.mat(HomeTiles.LINEN, cloth).box(-0.16, 0.12, 0.04, 0.16, 0.6, 0.075).box(-0.2, 0.12, 0.04, 0.2, 0.26, 0.07);
+		k.at(-0.13, 0.6, 0, 0, 0, 34).box(-0.3, -0.14, 0.04, 0.02, 0.0, 0.07).mat(HomeTiles.LINEN, dark).box(-0.3, -0.14, 0.07, -0.25, 0.0, 0.078).end();
+		k.mat(HomeTiles.LINEN, cloth).at(0.13, 0.6, 0, 0, 0, -34).box(-0.02, -0.14, 0.04, 0.3, 0.0, 0.07).mat(HomeTiles.LINEN, dark).box(0.25, -0.14, 0.07, 0.3, 0.0, 0.078).end();
+		k.mat(HomeTiles.LINEN, dark).box(-0.17, 0.3, 0.075, 0.17, 0.35, 0.083).mat(CommonTiles.PAINT, 0xFF1E3038).box(-0.05, 0.53, 0.075, 0.05, 0.605, 0.08);
+		k.mat(CommonTiles.STEEL).tube(0.012, 5, false, -0.3, 0.72, 0.0, -0.3, 0.84, 0.1, -0.3, 0.82, 0.16).tube(0.012, 5, false, 0.3, 0.72, 0.0, 0.3, 0.84, 0.1, 0.3, 0.82, 0.16);
+		k.mat(CommonTiles.LAMP_WARM, 0xFFFFF0D0).bright().box(-0.34, 0.79, 0.14, -0.26, 0.81, 0.19).box(0.26, 0.79, 0.14, 0.34, 0.81, 0.19).lit().end();
+	}
+
+	/** A tall mirror on two feet, leaning back a little, to see oneself from head to toe. */
+	private static void mirrorTall(Kit k) {
+		k.at(0, 0, 0, 0, -7, 0).mat(CommonTiles.BOARD_BROWN).bev(-0.42, 0.06, -0.03, -0.34, 1.95, 0.03, 0.012, Kit.ALL).bev(0.34, 0.06, -0.03, 0.42, 1.95, 0.03, 0.012, Kit.ALL).bev(-0.42, 1.88, -0.03, 0.42, 1.98, 0.03, 0.012, Kit.ALL)
+				.bev(-0.42, 0.08, -0.03, 0.42, 0.18, 0.03, 0.012, Kit.ALL).box(-0.35, 0.15, -0.025, 0.35, 1.9, -0.01);
+		k.mat(HomeTiles.MIRROR).onSouth(-0.34, 0.18, 0.34, 1.03, 0.0, 0, 0, 1, 1).onSouth(-0.34, 1.03, 0.34, 1.88, 0.0, 0, 0, 1, 1).end();
+		k.mat(CommonTiles.BOARD_BROWN).bev(-0.44, 0, -0.3, -0.34, 0.07, 0.24, 0.012, Kit.ALL).bev(0.34, 0, -0.3, 0.44, 0.07, 0.24, 0.012, Kit.ALL).beam(-0.39, 0.05, -0.27, -0.39, 1.1, -0.13, 0.05, 0.05).beam(0.39, 0.05, -0.27, 0.39, 1.1, -0.13, 0.05, 0.05);
 	}
 
 	/** Sea fruit, roots and kelp in sloping crates, a gabled awning, garlands. */

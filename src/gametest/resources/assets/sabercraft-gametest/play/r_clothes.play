@@ -13,5 +13,5 @@ ui click wear; wait 10; expect wear.outfit.sentinel,credits=45; shot clothes_wor
 ui click ware.outfit.twilight; wait 6; ui press ware.outfit.twilight; wait 6; shot clothes_poor; expect credits=45,!own.outfit.twilight
 ui close; wait 10; view front; wait 20; shot clothes_world
 reload; wait 40; expect wear.outfit.sentinel,own.outfit.sentinel,credits=45
-ui page looks; wait 20; shot clothes_looks; ui click outfit.; wait 10; expect !wear.outfit.sentinel,own.outfit.sentinel; shot clothes_own
+ui book looks; wait 20; shot clothes_looks; ui click outfit.; wait 10; expect !wear.outfit.sentinel,own.outfit.sentinel; shot clothes_own
 ui click outfit.sentinel; wait 10; expect wear.outfit.sentinel; ui close

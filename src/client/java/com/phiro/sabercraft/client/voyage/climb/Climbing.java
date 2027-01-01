@@ -172,6 +172,15 @@ public final class Climbing {
 			part.xScale = THIN;
 			part.zScale = THIN;
 			collector.submitModelPart(part, stack, skin, light, OverlayTexture.NO_OVERLAY, null);
+			ModelPart worn = com.phiro.sabercraft.client.character.Clothes.sleeve(player, arm == 0);
+
+			if (worn != null) {
+				ModelPart cloth = new ModelPart(pose.arm(arm, ((ModelPartAccessor) (Object) worn).sabercraft$cubes()), Map.of());
+				pose.hang(cloth, arm);
+				cloth.xScale = THIN;
+				cloth.zScale = THIN;
+				collector.submitModelPart(cloth, stack, RenderTypes.entityCutout(OutfitClient.look(player.getUUID()).texture()), light, OverlayTexture.NO_OVERLAY, null);
+			}
 		}
 
 		stack.popPose();

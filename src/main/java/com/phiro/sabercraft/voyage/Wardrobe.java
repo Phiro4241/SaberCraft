@@ -112,7 +112,7 @@ public final class Wardrobe implements Feature {
 	/** The clothes chosen; without any the player's own skin, as in the first chapter. */
 	private static void dress(VoyageSession s) {
 		String outfit = worn(s, "outfit");
-		Identifier id = outfit.isEmpty() ? Outfit.PLAIN : SaberCraft.id(outfit);
+		Identifier id = outfit.isEmpty() ? Outfit.PLAIN : Outfit.clothes(outfit);
 		OutfitSync.override(s.player(), id);
 	}
 

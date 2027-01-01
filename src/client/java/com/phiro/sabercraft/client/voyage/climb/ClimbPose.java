@@ -202,6 +202,11 @@ public final class ClimbPose {
 		Bent.bend(part, limb < 2 ? UPPER : THIGH, this.limbs[limb].bend * this.shown);
 	}
 
+	/** How far the knee of that leg is bent just now (radians). */
+	public float knee(boolean left) {
+		return this.limbs[left ? 3 : 2].bend * this.shown;
+	}
+
 	/** An arm by itself (0: right, 1: left), for the view through one's own eyes. */
 	java.util.List<ModelPart.Cube> arm(int arm, java.util.List<ModelPart.Cube> straight) {
 		return Bent.cubes(straight, UPPER, this.limbs[arm].bend * this.shown);

@@ -227,8 +227,11 @@ final class MarketPlace {
 		// What Nilo has not sold yet.
 		thing(c, "scrap_heap", 1, 1, 1.6, 6.6, 0, 40, 7);
 		thing(c, "engine_nacelle", 1, 1, -2.4, 6.4, 0, 90, 1);
-		// Bexa's bales and carpets.
-		thing(c, "airer", 2, 1, 1.9, 5.6, 0, 20, 3);
+		// Bexa's figures beside the stall, in what she sells, and a mirror.
+		thing(c, "clothes_stand", 2, 1, 2.2, 4.35, 0, -14, 0);
+		thing(c, "clothes_stand", 2, 1, -2.0, 4.35, 0, 14, 1);
+		thing(c, "clothes_stand", 2, 1, 3.1, 3.5, 0, -38, 4);
+		thing(c, "mirror_tall", 2, 1, -2.7, 3.7, 0, 32, 0);
 		thing(c, "rug_long", 2, 1, 0.0, 3.4, 0, 3, 1);
 		// Fish: tubs, a scale, ice that runs over the stones.
 		thing(c, "scale_tripod", 7, 1, 1.9, 4.6, 0, 0, 2);

@@ -56,9 +56,9 @@ public final class Shops implements Feature {
 		trader("bexa",
 				outfit("wanderer", 55, null),
 				outfit("scout", 70, null),
-				outfit("sentinel", 85, "done:m2"),
-				outfit("twilight", 110, "done:m4"),
-				outfit("shadow", 120, "done:m6"),
+				outfit("sentinel", 85, null),
+				outfit("twilight", 110, null),
+				outfit("shadow", 120, null),
 				once("up.lamp", 85, "up.lamp", "lamp", null),
 				once("up.lamp2", 130, "up.lamp2", "lamp", "done:m3"),
 				again("bacta", 18, "bacta", null));

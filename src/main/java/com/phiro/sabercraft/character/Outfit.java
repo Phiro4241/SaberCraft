@@ -111,10 +111,21 @@ public record Outfit(Identifier id, SaberVariant suggested, boolean character, S
 	/** Phase 19: outfits only the server gives (the story's). */
 	public static final List<Outfit> STORY = List.of(STORMTROOPER);
 	/**
+	 * Phase 34: the clothes of the second chapter, {@code clothes_<name>}: worn over the player's own skin, bought at the market,
+	 * put on and taken off by the server (see {@code voyage.Wardrobe}).
+	 */
+	public static final List<Outfit> CLOTHES = java.util.stream.Stream.of(WANDERER, SCOUT, SENTINEL, TWILIGHT, SHADOW)
+			.map(outfit -> new Outfit(clothes(outfit.id().getPath()), outfit.suggested())).toList();
+	/**
 	 * Phase 23: what the story puts on a player who is not in disguise: their plain Minecraft
 	 * skin, whatever SaberCraft outfit they chose (it comes back when the story ends).
 	 */
 	public static final Identifier PLAIN = SaberCraft.id("plain");
+
+	/** Phase 34: the id of the clothes of that name. */
+	public static Identifier clothes(String name) {
+		return SaberCraft.id("clothes_" + name);
+	}
 
 	public static Optional<Outfit> byId(Identifier id) {
 		return ALL.stream().filter(outfit -> outfit.id().equals(id)).findFirst();
@@ -123,7 +134,7 @@ public record Outfit(Identifier id, SaberVariant suggested, boolean character, S
 	/** Phase 19: any outfit a player can be seen in: those to choose and the story's. */
 	public static Optional<Outfit> byAnyId(Identifier id) {
 		Optional<Outfit> chosen = byId(id);
-		return chosen.isPresent() ? chosen : STORY.stream().filter(outfit -> outfit.id().equals(id)).findFirst();
+		return chosen.isPresent() ? chosen : java.util.stream.Stream.concat(STORY.stream(), CLOTHES.stream()).filter(outfit -> outfit.id().equals(id)).findFirst();
 	}
 
 	/** The translation key of the name, {@code sabercraft.outfit.<path>} or {@code sabercraft.character.<path>}. */

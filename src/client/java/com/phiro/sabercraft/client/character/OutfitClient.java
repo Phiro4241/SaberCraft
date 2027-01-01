@@ -75,7 +75,16 @@ public final class OutfitClient {
 	 * The skin a player is drawn with, and how big the figure is drawn (1 = normal, Phase 9).
 	 * All characters and outfits are painted for the wide (Steve) model.
 	 */
-	public record Look(Identifier texture, float scale, @Nullable Identifier cape) {
+	public record Look(Identifier texture, float scale, @Nullable Identifier cape, @Nullable Identifier clothes) {
+		public Look(Identifier texture, float scale, @Nullable Identifier cape) {
+			this(texture, scale, cape, null);
+		}
+
+		/** Phase 34: clothes over the player's own skin. */
+		static Look dressed(Identifier clothes) {
+			return new Look(Clothes.texture(clothes), 1.0F, null, clothes);
+		}
+
 		public Look(Identifier texture) {
 			this(texture, 1.0F, null);
 		}
@@ -370,6 +379,10 @@ public final class OutfitClient {
 	}
 
 	public static Look lookOf(Outfit outfit) {
+		if (Outfit.CLOTHES.contains(outfit)) {
+			return Look.dressed(outfit.id().withPath(path -> path.substring("clothes_".length())));
+		}
+
 		Identifier own = outfit.character() ? characterSkin(outfit) : null;
 		float scale = CharacterConfig.get().characterSize ? outfit.scale() : 1.0F;
 		return new Look(own != null ? own : outfit.id().withPath(path -> "textures/outfit/" + path + ".png"), scale, capeOf(outfit));

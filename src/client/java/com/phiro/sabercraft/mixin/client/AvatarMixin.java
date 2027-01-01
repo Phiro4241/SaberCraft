@@ -22,8 +22,17 @@ import com.phiro.sabercraft.client.character.OutfitClient;
 public abstract class AvatarMixin {
 	@Inject(method = "isModelPartShown", at = @At("HEAD"), cancellable = true)
 	private void sabercraft$characterLayers(PlayerModelPart part, CallbackInfoReturnable<Boolean> info) {
-		if ((Object) this instanceof AbstractClientPlayer player && OutfitClient.look(player.getUUID()) != null) {
+		OutfitClient.Look look = (Object) this instanceof AbstractClientPlayer player ? OutfitClient.look(player.getUUID()) : null;
+
+		if (look == null) {
+			return;
+		}
+
+		if (look.clothes() == null) {
 			info.setReturnValue(part != PlayerModelPart.CAPE);
+		} else if (part != PlayerModelPart.HAT) {
+			// Phase 34: under clothes the second layer of one's own would stick out; the hair stays as it is.
+			info.setReturnValue(false);
 		}
 	}
 }

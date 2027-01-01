@@ -32,7 +32,7 @@ final class SheetFigures {
 		}
 
 		// (What it wears is written down while it is made ready to be drawn.)
-		OutfitClient.tryOn = outfit.isEmpty() ? Outfit.PLAIN : SaberCraft.id(outfit);
+		OutfitClient.tryOn = outfit.isEmpty() ? Outfit.PLAIN : Outfit.clothes(outfit);
 
 		try {
 			InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, Math.round(x0), Math.round(y0), Math.round(x1), Math.round(y1), Math.round((y1 - y0) * 0.42F), 0.0625F, mouseX,

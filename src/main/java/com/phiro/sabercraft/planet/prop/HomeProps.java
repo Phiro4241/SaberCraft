@@ -139,7 +139,9 @@ public final class HomeProps {
 		PropType.declare("stall_fish", -1.2, 0, -0.1, 1.2, 0.9, 0.7);
 		PropType.declare("stall_spices", -1.15, 0, -0.17, 1.15, 0.74, 0.5);
 		PropType.declare("stall_scrap", -1.2, 0, -0.2, 1.2, 0.9, 0.62);
-		PropType.declare("stall_cloth", -1.25, 0.1, -0.45, 1.25, 2.1, -0.35, -1.25, 0, 0, 0.85, 0.9, 0.65);
+		PropType.declare("stall_cloth", -1.5, 0.1, -0.45, 1.5, 2.1, -0.35, -1.4, 0, 0, 1.4, 0.9, 0.62);
+		PropType.declare("mirror_tall", -0.44, 0, -0.25, 0.44, 1.95, 0.12);
+		PropType.declare("clothes_stand", -0.28, 0, -0.2, 0.28, 1.8, 0.2);
 		PropType.declare("stall_fruit", -1.2, 0, -0.15, 1.2, 0.8, 0.7);
 		PropType.declare("stall_curios", -1.0, 0, -0.45, 1.0, 0.9, 0.5);
 	}
