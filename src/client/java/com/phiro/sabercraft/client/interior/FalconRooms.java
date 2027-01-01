@@ -52,6 +52,7 @@ final class FalconRooms {
 		turretSeats(b);
 		stores(b, plot);
 		FalconSigns.build(b);
+		FalconFittings.build(b);
 		b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false);
 	}
 
@@ -294,8 +295,9 @@ final class FalconRooms {
 		b.cylinder(new Vector3f(tx, Y0 + 0.55F, tz), new Vector3f(0, 0.22F, 0), 1.75F, 1.75F, 20, 3.0F, true, false);
 		b.fit(InteriorAtlas.FAL_TABLE);
 		b.ring(tx, Y0 + 0.77F, tz, 0.0F, 1.75F, 20, true);
+		FalconFittings.board(b, tx, Y0 + 0.773F, tz);
 		b.layer(Layer.GLOW).fullBright().colour(0xFF60C090).anim(InteriorScene.ANIM_SLOW).fit(InteriorAtlas.FAL_HOLO_GLOW);
-		b.ring(tx, Y0 + 0.775F, tz, 0.2F, 0.35F, 16, true);
+		b.ring(tx, Y0 + 0.777F, tz, 0.2F, 0.3F, 16, true);
 		b.anim(0).white().layer(Layer.SOLID).worldLight();
 
 		// The curved couch round the table's far side.

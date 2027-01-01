@@ -351,6 +351,7 @@ public final class ShipFolk {
 		Vec3 before = ActorScene.eye();
 		ActorScene.eye(eye);
 		Figures.level(level, origin, LEAST);
+		Figures.dimmed(false);
 		ActorScene.draw(b, view, view.distance < 22.0 ? 2 : view.distance < 52.0 ? 1 : 0);
 		ActorScene.eye(before);
 		b.layer(MeshBuilder.Layer.SOLID).worldLight().white().anim(0).twoSided(false);

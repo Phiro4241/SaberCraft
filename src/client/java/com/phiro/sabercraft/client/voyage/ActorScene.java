@@ -213,6 +213,7 @@ public final class ActorScene {
 		Vec3 eye = camera.subtract(corner);
 		eye(eye);
 		com.phiro.sabercraft.client.voyage.figure.Figures.level(level, origin);
+		com.phiro.sabercraft.client.voyage.figure.Figures.dimmed(true);
 		MeshPainter painter = new MeshPainter();
 		MeshBuilder b = painter.pen();
 		Still.begin();
@@ -294,6 +295,8 @@ public final class ActorScene {
 			b.scale(scale, scale, scale);
 		}
 
+		// (In a ship's drawn rooms they stand in those rooms' light.)
+		b.tone(com.phiro.sabercraft.client.voyage.figure.Figures.room(actor));
 		b.hurt(actor.hurt());
 
 		if (model == null) {
@@ -306,7 +309,7 @@ public final class ActorScene {
 			model.draw(b, actor, detail);
 		}
 
-		b.hurt(false);
+		b.hurt(false).tone(null);
 		b.pop();
 	}
 

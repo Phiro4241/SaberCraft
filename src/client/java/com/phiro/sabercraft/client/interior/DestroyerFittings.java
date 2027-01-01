@@ -43,6 +43,7 @@ final class DestroyerFittings {
 		cells(b);
 		lab(b);
 		works(b);
+		nest(b);
 		b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false);
 	}
 
@@ -154,6 +155,49 @@ final class DestroyerFittings {
 		b.pop();
 	}
 
+	/** A thing of the second chapter's rooms, set down here; its own middle on the floor or the back of its block at a wall. */
+	static void thing(MeshBuilder b, String id, int variant, float x, float y, float z, float yaw, float scale) {
+		com.phiro.sabercraft.client.planet.PropModels.Model model = com.phiro.sabercraft.client.planet.PropModels.of(id);
+
+		if (model == null) {
+			throw new IllegalArgumentException("No model for " + id);
+		}
+
+		b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false);
+		b.push().translate(x, y, z).rotateY(yaw).scale(scale, scale, scale);
+		model.draw(b, variant);
+		b.pop();
+		b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false);
+	}
+
+	/** The same on a wall: (at, y) the middle of its foot. */
+	static void hung(MeshBuilder b, String id, int variant, Direction wall, float plane, float at, float y, float scale) {
+		// (Such things lean their back against the edge of their block, half a block behind their middle.)
+		float off = 0.5F * scale + OFF;
+
+		switch (wall) {
+			case NORTH -> thing(b, id, variant, at, y, plane + off, 0.0F, scale);
+			case SOUTH -> thing(b, id, variant, at, y, plane - off, 180.0F, scale);
+			case WEST -> thing(b, id, variant, plane + off, y, at, 90.0F, scale);
+			default -> thing(b, id, variant, plane - off, y, at, -90.0F, scale);
+		}
+	}
+
+	/** Kestrel's nest: what somebody brings into a store room who has lived in it for weeks. */
+	private static void nest(MeshBuilder b) {
+		float south = (float) HIDDEN.maxZ;
+		float north = (float) HIDDEN.minZ;
+		float west = (float) HIDDEN.minX;
+		hung(b, "photos", 2, Direction.WEST, west, -3.4F, H + 1.2F, 0.8F);
+		hung(b, "notices", 1, Direction.SOUTH, south, 18.0F, H + 1.35F, 0.8F);
+		hung(b, "tool_rack", 0, Direction.SOUTH, south, 20.6F, H + 1.05F, 0.8F);
+		thing(b, "cups", 1, 22.5F, H + 1.0F, -4.45F, 40.0F, 0.75F);
+		thing(b, "radio", 0, 21.5F, H + 2.0F, -5.6F, -30.0F, 0.7F);
+		thing(b, "lamp_table", 0, 18.72F, H + 0.84F, -1.28F, 0.0F, 0.6F);
+		// A blanket over the foot of the cot.
+		thing(b, "found_blanket", 0, 15.6F, H + 0.455F, -5.5F, 90.0F, 1.0F);
+	}
+
 	// --- Signs ---------------------------------------------------------------------------------------------
 
 	private static void signs(MeshBuilder b) {
@@ -176,13 +220,12 @@ final class DestroyerFittings {
 	private static void corridor(MeshBuilder b) {
 		float west = CX - 3;
 		float east = CX + 4;
-		// Duty screens between the frames.
-		screen(b, Direction.WEST, west, -11.0F, H + 1.2F, 1.1F, 0.72F, ImperiumTiles.WALL_SCREEN);
-		screen(b, Direction.EAST, east, -5.0F, H + 1.2F, 1.1F, 0.72F, ImperiumTiles.WALL_SCREEN);
+		// Duty screens between the frames, clear of the tall lamps (see DestroyerLook.slots).
+		screen(b, Direction.WEST, west, -9.0F, H + 1.2F, 1.1F, 0.72F, ImperiumTiles.WALL_SCREEN);
+		screen(b, Direction.EAST, east, -3.0F, H + 1.2F, 1.1F, 0.72F, ImperiumTiles.WALL_SCREEN);
 		screen(b, Direction.EAST, east, 4.6F, H + 1.2F, 1.1F, 0.72F, InteriorAtlas.IMP_SCREEN_TACTICAL_GLOW);
 		// Stencils of the section on the wainscot.
 		stencil(b, Direction.WEST, west, -13.4F, H + 1.15F, 0.9F, 0.9F, ImperiumTiles.NUMBER, 0.0F, 0.0F, 0.5F, 0.5F, 0xFF3A4250);
-		stencil(b, Direction.EAST, east, 1.7F, H + 1.2F, 0.8F, 0.8F, ImperiumTiles.NUMBER, 0.5F, 0.5F, 1.0F, 1.0F, 0xFF3A4250);
 		// A duct under the ceiling's middle, joints every three blocks. (Beside the lamps.)
 		b.tile(ImperiumTiles.FRAME, 1.0F);
 		float y = HANGAR + 5.7F;
@@ -352,7 +395,7 @@ final class DestroyerFittings {
 			b.layer(Layer.SOLID).worldLight().white();
 		}
 
-		screen(b, Direction.NORTH, -57.0F, CONTROL_X0 + 6.0F, H + 1.1F, 2.6F, 1.5F, ImperiumTiles.WALL_SCREEN);
+		screen(b, Direction.NORTH, -57.0F, CONTROL_X0 + 5.0F, H + 1.1F, 2.6F, 1.5F, ImperiumTiles.WALL_SCREEN);
 		stencil(b, Direction.SOUTH, -36.0F, CONTROL_X0 + 6.0F, H + 1.1F, 0.9F, 0.9F, ImperiumTiles.NUMBER, 0.5F, 0.0F, 1.0F, 0.5F, 0xFF3A4250);
 	}
 
@@ -376,7 +419,7 @@ final class DestroyerFittings {
 		// The south wall: gauges of the charging plant, an issue list, a stencil.
 		screen(b, Direction.SOUTH, south, 52.5F, H + 1.1F, 1.3F, 0.85F, ImperiumTiles.WALL_SCREEN);
 		cabinet(b, Direction.SOUTH, south, 46.6F, H + 0.5F, 1.0F, 1.45F, 0.16F, ImperiumTiles.BREAKER);
-		stencil(b, Direction.SOUTH, south, 49.4F, H + 1.15F, 0.9F, 0.9F, ImperiumTiles.NUMBER, 0.0F, 0.5F, 0.5F, 1.0F, 0xFF8A3A30);
+		stencil(b, Direction.SOUTH, south, 50.9F, H + 1.15F, 0.9F, 0.9F, ImperiumTiles.NUMBER, 0.0F, 0.5F, 0.5F, 1.0F, 0xFF8A3A30);
 		// Pipes under the ceiling.
 		b.tile(InteriorAtlas.IMP_PIPE, 1.0F);
 		b.pipe(0.12F, 7, 45.4F, H + 4.0F, south - 0.5F, 55.6F, H + 4.0F, south - 0.5F);

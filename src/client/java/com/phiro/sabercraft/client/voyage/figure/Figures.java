@@ -72,6 +72,18 @@ public final class Figures {
 	}
 
 	private static int least;
+	private static boolean dimmed;
+
+	/** Whether what is drawn is dimmed with a ship's rooms later (it is part of them) or has to be dimmed here. */
+	public static void dimmed(boolean here) {
+		dimmed = here;
+	}
+
+	/** The light of the ship's drawn room somebody stands in, or null: then the blocks light them. */
+	public static float @Nullable [] room(ActorView a) {
+		return level == null ? null : com.phiro.sabercraft.client.interior.InteriorScene.roomLight(corner.getX() + a.x, corner.getY() + a.y + Math.min(1.1F, a.def.height() * 0.6F) * a.def.scale(),
+				corner.getZ() + a.z, dimmed);
+	}
 
 	/** The names of all looks (for the contact sheets). */
 	public static Iterable<String> looks() {

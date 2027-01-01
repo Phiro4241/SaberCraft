@@ -275,6 +275,31 @@ public final class MeshBuilder {
 		return this;
 	}
 
+	/** Phase 34: whatever is lit by what is round it takes on this light (0..1 each), not the blocks', until it is set to null. */
+	public MeshBuilder tone(float @Nullable [] tone) {
+		this.tone = tone;
+		return this;
+	}
+
+	private static final int ROOM = net.minecraft.util.LightCoordsUtil.pack(15, 0);
+	private float @Nullable [] tone;
+	private final int[] toned = new int[4];
+
+	/** The colours of a quad in the light of {@link #tone}. */
+	private int[] toned(Layer layer, int[] colours, boolean shines) {
+		float[] tone = this.tone;
+
+		if (tone == null || shines || layer != Layer.SOLID && layer != Layer.GLASS) {
+			return colours;
+		}
+
+		for (int i = 0; i < 4; i++) {
+			this.toned[i] = Mesh.tint(colours[i], tone[0], tone[1], tone[2]);
+		}
+
+		return this.toned;
+	}
+
 	public MeshBuilder inside(boolean inside) {
 		this.inside = inside;
 		return this;
@@ -952,7 +977,7 @@ public final class MeshBuilder {
 			}
 		}
 
-		this.sink.quad(layer, corners, nx, ny, nz, cornerColours, light == -2 ? Mesh.LIGHT_WORLD : light == -1 ? Mesh.LIGHT_FULL : Mesh.LIGHT_FIXED, light,
+		this.sink.quad(layer, corners, nx, ny, nz, this.toned(layer, cornerColours, light == -1), light == -2 && this.tone == null ? Mesh.LIGHT_WORLD : light == -1 ? Mesh.LIGHT_FULL : Mesh.LIGHT_FIXED, this.tone != null ? ROOM : light,
 				(this.inside ? anim | Mesh.INSIDE : anim) | this.hurt,
 				this.samples);
 		this.quads++;
@@ -1086,7 +1111,8 @@ public final class MeshBuilder {
 		this.samples[12] = Mth.floor(centre.x + n.x * 0.55F);
 		this.samples[13] = Mth.floor(centre.y + n.y * 0.55F);
 		this.samples[14] = Mth.floor(centre.z + n.z * 0.55F);
-		this.sink.quad(this.layer, this.xyzuv, n.x, n.y, n.z, this.colours, this.lightMode, this.fixedLight, (this.inside ? this.anim | Mesh.INSIDE : this.anim) | this.hurt, this.samples);
+		this.sink.quad(this.layer, this.xyzuv, n.x, n.y, n.z, this.toned(this.layer, this.colours, this.lightMode == Mesh.LIGHT_FULL),
+				this.tone != null && this.lightMode == Mesh.LIGHT_WORLD ? Mesh.LIGHT_FIXED : this.lightMode, this.tone != null ? ROOM : this.fixedLight, (this.inside ? this.anim | Mesh.INSIDE : this.anim) | this.hurt, this.samples);
 		this.quads++;
 	}
 }

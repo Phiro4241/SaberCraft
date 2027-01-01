@@ -485,6 +485,20 @@ public final class InteriorScene {
 
 		MeshBuilder builder = new MeshBuilder((layer, xyzuv, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> {
 			Mesh mesh = moving.computeIfAbsent(layer, unused -> new Mesh());
+
+			if (layer == Layer.SOLID && lightMode == Mesh.LIGHT_WORLD && (anim & Mesh.INSIDE) != 0) {
+				// Phase 34: what moves stands in the same light as the room round it.
+				float[] light = model.bake.near((xyzuv[0] + xyzuv[10]) * 0.5F + nx * 0.3F, (xyzuv[1] + xyzuv[11]) * 0.5F + ny * 0.3F, (xyzuv[2] + xyzuv[12]) * 0.5F + nz * 0.3F);
+				float shade = 0.84F + 0.16F * ny - 0.06F * Math.abs(nz);
+
+				for (int i = 0; i < 4; i++) {
+					COLOURS[i] = Mesh.tint(colours[i], light[0] * shade, light[1] * shade, light[2] * shade);
+				}
+
+				mesh.add(xyzuv, nx, ny, nz, COLOURS, Mesh.LIGHT_FIXED, LightCoordsUtil.pack(15, 0), anim | Mesh.BAKED, samples);
+				return;
+			}
+
 			mesh.add(xyzuv, nx, ny, nz, colours, lightMode, fixedLight, anim, samples);
 		});
 		model.visuals.animate(builder, seconds, new InteriorVisuals.PlotView(model.origin, level));
@@ -495,6 +509,35 @@ public final class InteriorScene {
 
 		return moving;
 	}
+
+	private static final int[] COLOURS = new int[4];
+
+	/**
+	 * Phase 34: the light in a ship's drawn rooms at a point of the world, for somebody who stands there (0..1 each, a
+	 * little above 1 where it is bright: a figure's own shading takes some of it away); null outside of them and where
+	 * the plain blocks are seen. {@code dimmed}: with the ship's lights as they are now (what is drawn with the rooms
+	 * themselves is dimmed with them).
+	 */
+	public static float @Nullable [] roomLight(double x, double y, double z, boolean dimmed) {
+		if (MODELS.isEmpty() || !ImmersionConfig.get().shipInteriorDetail) {
+			return null;
+		}
+
+		for (Model model : MODELS.values()) {
+			if (!model.bounds.contains(x, y, z)) {
+				continue;
+			}
+
+			float[] light = model.bake.soft((float) (x - model.origin.getX()), (float) (y - model.origin.getY()), (float) (z - model.origin.getZ()));
+			float lit = FIGURES * (dimmed ? model.brightness * model.storyDim : 1.0F);
+			return new float[] {Math.min(1.15F, light[0] * lit), Math.min(1.15F, light[1] * lit), Math.min(1.15F, light[2] * lit)};
+		}
+
+		return null;
+	}
+
+	/** What a figure's shading takes away in the middle, given back. */
+	private static final float FIGURES = 1.45F;
 
 	/** Looks up the light of the cells of a few model cells every frame, all of them when new. */
 	private static void relight(ClientLevel level, Model model) {

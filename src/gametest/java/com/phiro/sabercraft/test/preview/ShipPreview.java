@@ -85,7 +85,7 @@ final class ShipPreview {
 
 			for (Part part : parts) {
 				if (part.layer != MeshBuilder.Layer.SOLID && Math.hypot(part.middle[0] - eye.x, part.middle[2] - eye.z) < 90.0) {
-					boolean add = part.layer == MeshBuilder.Layer.LIGHT || part.layer == MeshBuilder.Layer.GLOW;
+					boolean add = part.layer == MeshBuilder.Layer.LIGHT;
 					raster.see(part.xyz, part.uv, atlas, part.tint, part.light, (part.tint >>> 24) / 255.0F, add);
 				}
 			}

@@ -860,17 +860,28 @@ def _():
 
 @tile("fal_floor_plate", "freighter floor: worn deck plate")
 def _():
-    img = solid((110, 108, 104))
-    img = grain(img, 69, 0.05)
-    for v in (0, 32):
-        line_h(img, v, 0.65)
-        line_v(img, v, 0.65)
+    # Worn plates with a fine tread, polished where one walks, dirt in the joints, a screw in each corner.
+    img = solid((112, 109, 103))
+    img = grain(img, 69, 0.07, 24)
     yy, xx = np.mgrid[0:TILE, 0:TILE]
-    tread = ((xx // 4 + yy // 4) % 2 == 0) & ((xx % 4) == 1)
-    img[tread] *= [1.15, 1.15, 1.15, 1]
-    stain(img, 70, 0.5, 3)
-    scratches(img, 71, 20, 1.2, 8)
-    return img
+    a = ((xx % 8 == 2) | (xx % 8 == 3)) & (yy % 8 > 0) & (yy % 8 < 4)
+    c = ((yy % 8 == 6) | (yy % 8 == 5)) & (xx % 8 > 4)
+    img[a | c] *= [1.13, 1.13, 1.12, 1]
+    low = np.roll(a | c, 1, axis=0) & ~(a | c)
+    img[low] *= [0.88, 0.88, 0.89, 1]
+    for v in (0, 32):
+        line_h(img, v, 0.52)
+        line_v(img, v, 0.52)
+        line_h(img, v + 1, 1.16)
+        line_v(img, v + 1, 1.12)
+    for x in (4, 27, 36, 59):
+        for y in (4, 27, 36, 59):
+            rivet(img, x, y, 1.35, 0.55)
+    worn = np.clip(fbm(270, 3, 3) * 1.6 - 0.45, 0, 1)
+    img[..., :3] *= (0.86 + 0.24 * worn)[..., None]
+    stain(img, 70, 0.55, 3)
+    scratches(img, 71, 10, 1.14, 9)
+    return np.clip(img, 0, 1)
 
 
 @tile("fal_ceiling", "freighter ceiling: ribs and conduits")
@@ -913,10 +924,17 @@ def _():
 
 @tile("fal_metal_dark", "freighter dark metal")
 def _():
-    img = solid((62, 60, 58))
-    img = grain(img, 77, 0.06)
-    scratches(img, 78, 14, 1.3)
-    return img
+    img = solid((70, 68, 66))
+    img = grain(img, 77, 0.08, 24)
+    for y in (0, 32):
+        line_h(img, y, 0.55)
+        line_h(img, y + 1, 1.3)
+    for x in (5, 58):
+        for y in (6, 26, 38, 58):
+            rivet(img, x, y, 1.5, 0.5)
+    stain(img, 177, 0.4, 3)
+    scratches(img, 78, 16, 1.25)
+    return np.clip(img, 0, 1)
 
 
 @tile("fal_console", "cockpit panel: rows of switches and gauges (base)")
@@ -971,29 +989,34 @@ def _():
 
 @tile("fal_couch", "lounge couch: worn leather-like cushions")
 def _():
-    img = solid((176, 150, 116))
-    img = grain(img, 83, 0.06)
-    for x in range(0, 64, 21):
-        line_v(img, x, 0.6)
+    # Channels of stuffed leather, worn light on their backs, dark in the seams; a seam across below the top.
+    img = solid((150, 98, 64))
+    img = grain(img, 83, 0.09, 24)
     yy, xx = np.mgrid[0:TILE, 0:TILE]
-    img[..., :3] *= (1.05 - 0.15 * ((xx % 21) / 21.0 - 0.5) ** 2)[..., None]
-    stain(img, 84, 0.5, 3, (0.7, 0.6, 0.5))
+    t = ((xx + 0.5) % 16) / 16.0
+    img[..., :3] *= (0.5 + 0.62 * np.sin(t * math.pi) ** 0.7)[..., None]
+    img[..., :3] *= (1.06 - 0.2 * (yy / 64.0))[..., None]
+    for y in (8, 9):
+        line_h(img, y, 0.66 if y == 8 else 1.12)
+    for x in range(0, 64, 16):
+        for y in range(12, 64, 4):
+            rect(img, x + 1, y, x + 2, y + 2, factor=1.25)
+    stain(img, 84, 0.45, 4, (0.62, 0.55, 0.5))
+    scratches(img, 184, 10, 1.14, 9)
     return np.clip(img, 0, 1)
 
 
 @tile("fal_table", "the round game table top: dark with a ring pattern")
 def _():
-    img = solid((48, 50, 48))
+    # The rim round the game board: dark enamel, a brass inlay.
+    img = solid((44, 47, 48))
+    img = grain(img, 85, 0.06)
     yy, xx = np.mgrid[0:TILE, 0:TILE]
     d = np.sqrt((xx + 0.5 - 32) ** 2 + (yy + 0.5 - 32) ** 2)
-    ang = np.arctan2(yy - 32, xx - 32)
-    sector = ((ang + math.pi) / (2 * math.pi) * 12).astype(int) % 2 == 0
-    ring = (d > 10) & (d < 30)
-    img[ring & sector] = [0.24, 0.30, 0.24, 1]
-    img[ring & ~sector] = [0.18, 0.2, 0.19, 1]
-    img[(np.abs(d - 10) < 0.8) | (np.abs(d - 20) < 0.6) | (np.abs(d - 30) < 0.8)] = [0.5, 0.52, 0.48, 1]
-    img[d < 10] = [0.12, 0.14, 0.13, 1]
-    return grain(img, 85, 0.04)
+    img[(np.abs(d - 30.2) < 0.9) | (np.abs(d - 25.4) < 0.6)] = [0.56, 0.45, 0.27, 1]
+    img[d < 25] = [0.13, 0.145, 0.15, 1]
+    scratches(img, 185, 10, 1.25, 8)
+    return img
 
 
 @tile("fal_holo_glow", "glow: green-blue hologram light")
@@ -2132,19 +2155,37 @@ def groups():
     return found
 
 
+# What only shines in places: between its lamps one sees what is under it. (Glowing things are blended by
+# their alpha; a screen, which is black where it does not shine, stays as it is.)
+SHINES = {"imp_hull_windows_glow", "imp_wall_strip_glow", "imp_ceiling_light_glow", "imp_console_glow", "imp_console_top_glow", "fal_engine_glow",
+          "fal_ceiling_light_glow", "fal_console_glow", "fal_holo_glow", "imperium.access_glow", "imperium.slots_glow", "imperium.strip_red"}
+
+
+def shining(img):
+    """Its brightness as alpha, its colours at their fullest."""
+    img = img.copy()
+    a = img[..., :3].max(axis=-1)
+    img[..., :3] /= np.maximum(a, 1e-4)[..., None]
+    img[..., 3] = a
+    img[a < 0.02] = 0
+    return img
+
+
 def main():
     if len(TILES) > min(first for first, _ in GROUPS.values()):
         raise SystemExit("too many tiles")
     atlas = np.zeros((GRID * TILE, GRID * TILE, 4))
     names = []
 
-    def put(i, fn):
+    def put(i, fn, name):
         img = np.clip(fn(), 0, 1)
+        if name in SHINES:
+            img = shining(img)
         tx, ty = i % GRID, i // GRID
         atlas[ty * TILE:(ty + 1) * TILE, tx * TILE:(tx + 1) * TILE] = img
 
     for i, (name, fn, comment) in enumerate(TILES):
-        put(i, fn)
+        put(i, fn, name)
         names.append((name, i, comment))
     planet = []
     for group, tiles in groups().items():
@@ -2156,7 +2197,7 @@ def main():
         ]
         for k, (name, fn, comment) in enumerate(tiles):
             i = GROUPS[group][0] + k
-            put(i, fn)
+            put(i, fn, group + "." + name)
             planet.append((group + "." + name, i, comment))
             if comment:
                 lines.append("\t/** %s */" % comment)

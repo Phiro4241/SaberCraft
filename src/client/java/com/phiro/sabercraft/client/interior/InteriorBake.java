@@ -271,9 +271,10 @@ public final class InteriorBake {
 
 			for (int i = 0; i < 16; i++) {
 				int c = paint.at(mix(p, 3, (i % 4 + 0.5F) / 4, (i / 4 + 0.5F) / 4), mix(p, 4, (i % 4 + 0.5F) / 4, (i / 4 + 0.5F) / 4));
-				r += (c >> 16 & 255) / 255.0F;
-				g += (c >> 8 & 255) / 255.0F;
-				b += (c & 255) / 255.0F;
+				float a = (c >>> 24) / 255.0F;
+				r += (c >> 16 & 255) / 255.0F * a;
+				g += (c >> 8 & 255) / 255.0F * a;
+				b += (c & 255) / 255.0F * a;
 			}
 
 			int tint = quad.colours[0];
@@ -512,6 +513,25 @@ public final class InteriorBake {
 		}
 
 		return sum;
+	}
+
+	private final Long2ObjectMap<float[]> near = new Long2ObjectOpenHashMap<>();
+
+	/** As {@link #soft}, to a quarter of a block, and kept: for parts that move, every frame. (Only for the thread that draws.) */
+	float[] near(float x, float y, float z) {
+		long key = BlockPos.asLong(Mth.floor(x * 4.0F), Mth.floor(y * 4.0F), Mth.floor(z * 4.0F));
+		float[] known = this.near.get(key);
+
+		if (known == null) {
+			if (this.near.size() > 60_000) {
+				this.near.clear();
+			}
+
+			known = this.soft((Mth.floor(x * 4.0F) + 0.5F) * 0.25F, (Mth.floor(y * 4.0F) + 0.5F) * 0.25F, (Mth.floor(z * 4.0F) + 0.5F) * 0.25F);
+			this.near.put(key, known);
+		}
+
+		return known;
 	}
 
 	// --- The quads -----------------------------------------------------------------------------------
