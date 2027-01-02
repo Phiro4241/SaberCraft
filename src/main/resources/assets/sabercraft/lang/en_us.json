@@ -247,7 +247,7 @@
   "sabercraft.menu.music.starwars.reload": "Reload",
   "sabercraft.menu.music.starwars.reload.description": "Reads the folder and mapping.json again after you added files.",
   "sabercraft.menu.music.starwars.empty": "No music files found: put .ogg or .wav files into config/sabercraft/starwars_music/ (see README.txt).",
-  "sabercraft.menu.music.starwars.missing": "%s: missing",
+  "sabercraft.menu.music.starwars.missing": "%s: none",
   "sabercraft.menu.music.starwars.count": "%s: %s",
   "sabercraft.menu.music.starwars.problems": "Problems: %s",
   "sabercraft.music.situation.victory": "Victory",

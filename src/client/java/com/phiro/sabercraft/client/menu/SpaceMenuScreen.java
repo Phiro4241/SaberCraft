@@ -68,7 +68,7 @@ public class SpaceMenuScreen extends SaberMenuScreen {
 			ImmersionConfig.save();
 		});
 		this.slider(1, 4, "sabercraft.option.planet_transition", 0.0F, 10.0F, config.planetTransitionSeconds,
-				v -> String.format(java.util.Locale.ROOT, "%.1f s", v), v -> {
+				SaberMenuScreen::seconds, v -> {
 					config.planetTransitionSeconds = v;
 					ImmersionConfig.save();
 				});

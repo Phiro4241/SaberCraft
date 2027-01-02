@@ -30,6 +30,7 @@ import net.minecraft.world.InteractionHand;
 
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.ImmersionConfig;
+import com.phiro.sabercraft.client.lang.SaberLanguage;
 import com.phiro.sabercraft.client.select.SaberCustomizeScreen;
 import com.phiro.sabercraft.client.select.SaberSelection;
 import com.phiro.sabercraft.client.voyage.ui.Chapters;
@@ -414,6 +415,12 @@ public abstract class SaberMenuScreen extends Screen {
 		slider.setTooltip(Tooltip.create(Component.translatable(key + ".description")));
 		this.ends.put(slider, Stream.of(min, max).map(end -> (Component) Component.empty().append(name).append(": ").append(format.apply(end))).toList());
 		return this.addRenderableWidget(slider);
+	}
+
+	/** With one decimal, written as in the language of the mod's words. */
+	protected static String seconds(double value) {
+		String text = String.format(java.util.Locale.ROOT, "%.1f s", value);
+		return SaberLanguage.GERMAN.equals(SaberLanguage.effective()) ? text.replace('.', ',') : text;
 	}
 
 	protected static String percent(double value) {

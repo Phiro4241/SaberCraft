@@ -6,6 +6,7 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.List;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -20,9 +21,11 @@ import com.phiro.sabercraft.client.ImmersionConfig;
 import com.phiro.sabercraft.client.music.SaberMusic;
 import com.phiro.sabercraft.character.Outfit;
 import com.phiro.sabercraft.client.character.OutfitClient;
+import com.phiro.sabercraft.client.lang.SaberLanguage;
 import com.phiro.sabercraft.client.menu.SaberMenuScreen;
 import com.phiro.sabercraft.client.music.StarWarsMusic;
 import com.phiro.sabercraft.client.music.UserMusic;
+import com.phiro.sabercraft.client.voyage.ui.Ink;
 
 /**
  * Checks the optional music in a real client (the test client writes its sound into
@@ -169,6 +172,21 @@ public class MusicGameTest implements FabricClientGameTest {
 		context.runOnClient(client -> SaberMenuScreen.open(client, SaberMenuScreen.Tab.MUSIC));
 		context.waitTicks(3);
 		context.takeScreenshot("menu_music_starwars");
+
+		// (In both languages everything in the list of the files has room.)
+		String before = context.computeOnClient(client -> SaberLanguage.setting());
+
+		for (String language : List.of(SaberLanguage.GERMAN, SaberLanguage.ENGLISH)) {
+			context.runOnClient(client -> SaberLanguage.set(language));
+			context.waitTicks(3);
+			context.runOnClient(client -> Ink.cutForTest());
+			context.waitTicks(3);
+			List<String> cut = context.computeOnClient(client -> Ink.cutForTest());
+			check(cut.isEmpty(), "words without room on the music's page in " + language + ": " + cut);
+			context.takeScreenshot("menu_music_starwars_" + language);
+		}
+
+		context.runOnClient(client -> SaberLanguage.set(before));
 		context.runOnClient(client -> client.gui.setScreen(null));
 
 		// A character appears: you pick Vader, his theme plays.

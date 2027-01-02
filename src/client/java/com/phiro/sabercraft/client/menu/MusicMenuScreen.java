@@ -70,7 +70,7 @@ public class MusicMenuScreen extends SaberMenuScreen {
 			ImmersionConfig.save();
 		});
 		this.slider(1, 1, "sabercraft.option.music_crossfade", 0.5F, 10.0F, config.musicCrossfadeSeconds,
-				v -> String.format(java.util.Locale.ROOT, "%.1f s", v), v -> {
+				SaberMenuScreen::seconds, v -> {
 					config.musicCrossfadeSeconds = v;
 					ImmersionConfig.save();
 				});
