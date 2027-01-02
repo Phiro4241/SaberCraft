@@ -21,6 +21,8 @@ public final class Tones {
 	private static final Vec3 BOARD = new Vec3(266.6, 88.9, 233.4);
 	/** Where it lands as it flees through the lane. */
 	private static final Vec3[] PERCHES = {new Vec3(316.2, 86.0, 290.4), new Vec3(318.4, 86.0, 285.6), new Vec3(308.3, 86.0, 283.9)};
+	/** Where those who heard it call come from: down the lane, or round the corner of the house if one looks that way. */
+	private static final List<Where> PATROL = List.of(Where.map(306.5, 86.0, 273.0, 0.0F), Where.map(305.4, 86.0, 270.6, 0.0F), Where.map(300.5, 86.0, 271.6, -60.0F), Where.map(298.4, 86.0, 270.6, -60.0F));
 	private static final Sight SIGHT = new Sight("s6.d.seen.")
 			.add("0", s -> hides(s, 0), 9.0, 0.7, 14, s -> found(s, 0))
 			.add("1", s -> hides(s, 1), 12.0, 0.8, 14, s -> found(s, 1))
@@ -198,10 +200,7 @@ public final class Tones {
 				Finds.say(s, "s6.d.nobody");
 			} else {
 				Finds.say(s, "s6.d.called");
-				s.after(50, () -> {
-					Fights.attack(Fights.group(Fights.foe(s, "s6.guard.1", "storm", Where.map(306.5, 86.0, 273.0, 0.0F)), "s6.guard"));
-					Fights.attack(Fights.group(Fights.foe(s, "s6.guard.2", "storm", Where.map(305.4, 86.0, 270.6, 0.0F)), "s6.guard"));
-				});
+				s.after(50, () -> Fights.wave(s, "s6.guard", "storm", 2, PATROL));
 			}
 		}
 	}

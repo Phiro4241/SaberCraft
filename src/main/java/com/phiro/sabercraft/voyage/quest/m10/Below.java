@@ -9,6 +9,7 @@ import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.Battle;
 import com.phiro.sabercraft.voyage.fight.CrabMother;
 import com.phiro.sabercraft.voyage.fight.Healing;
 import com.phiro.sabercraft.voyage.quest.m9.Dusk;
@@ -144,14 +145,26 @@ public final class Below {
 			// Somebody kept their word up there.
 			s.after(110, () -> {
 				s.radio("rebel", "m10.gate.rebels");
-				Fights.ally(s, "m10.r1", "friend", Where.map(662.0, 21.0, 303.0, -90.0F));
-				Fights.ally(s, "m10.r2", "friend", Where.map(662.6, 21.0, 306.6, -90.0F));
+				helper(s, "m10.r1", Where.map(662.0, 21.0, 303.0, -90.0F), Where.map(650.6, 21.0, 303.6, -90.0F));
+				helper(s, "m10.r2", Where.map(662.6, 19.8, 306.6, -90.0F), Where.map(650.6, 21.0, 305.8, -90.0F));
 			});
 		} else {
-			s.after(90, () -> Fights.ally(s, "rusk", "friend", Where.map(661.6, 21.0, 304.0, -90.0F)));
+			s.after(90, () -> helper(s, "rusk", Where.map(661.6, 21.0, 304.0, -90.0F), Where.map(650.6, 21.0, 304.6, -90.0F)));
 		}
 
 		s.after(60, () -> s.radio("kestrel", "m10.gate.open"));
+	}
+
+	/** Somebody who helps at the gate: there at once if the player looks elsewhere, else they come over from the lift, as soon as nobody would see them turn up. */
+	private static void helper(VoyageSession s, String key, Where post, Where lift) {
+		for (Where from : List.of(post, lift)) {
+			if (!Battle.pictured(s, from.at())) {
+				Fights.post(Fights.ally(s, key, "friend", from), post);
+				return;
+			}
+		}
+
+		s.after(4, () -> helper(s, key, post, lift));
 	}
 
 	/** The rest of the guard comes out of the gate once the first are down (the hard way: when one is left), or when it drags on. */
