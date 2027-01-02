@@ -363,7 +363,8 @@ public final class Fights implements Feature {
 			// (Already to be seen, see {@link #waiting}.)
 			where = there.where();
 		} else if (!WILD.contains(kind)) {
-			List<Where> free = covers.stream().filter(cover -> !taken(s, cover)).toList();
+			// (Not right behind somebody's back either, if there is another place.)
+			List<Where> free = covers.stream().filter(cover -> !taken(s, cover)).sorted(java.util.Comparator.comparingInt(cover -> cover.at().distanceTo(s.pos()) < 8.0 ? 1 : 0)).toList();
 			Where hidden = free.stream().filter(cover -> s.room.unseen() || !Battle.watched(s, cover.at())).findFirst().orElse(null);
 
 			if (hidden == null && patience > 0) {
