@@ -107,7 +107,8 @@ final class DuskGear {
 
 			if (i % 2 == 0) {
 				Building.span(c, "span_cable", Plans.x(a, 27.6), high, Plans.z(a, 27.6), Plans.x(a, 8.0), 168.2, Plans.z(a, 8.0), 1);
-			} else {
+			} else if (i != 7) {
+				// (Not over the deck the shuttle stands on.)
 				Building.span(c, "span_cable", Plans.x(a, 25.0), low, Plans.z(a, 25.0), Plans.x(a, 13.0), 164.6, Plans.z(a, 13.0), 1);
 			}
 		}

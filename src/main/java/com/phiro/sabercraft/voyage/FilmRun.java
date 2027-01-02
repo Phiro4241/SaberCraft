@@ -218,10 +218,23 @@ final class FilmRun {
 			}
 		}
 
+		this.cut();
 		this.age++;
 
 		if (this.age >= this.film.length()) {
 			this.finish();
+		}
+	}
+
+	/** A new picture begins, and everybody is where they belong in it: the client turns to it with this word, not before. */
+	private void cut() {
+		for (int i = 1; i < this.film.shots().size(); i++) {
+			if (this.film.shots().get(i).from == this.age) {
+				CompoundTag tag = new CompoundTag();
+				tag.putString("id", this.film.id);
+				tag.putInt("shot", i);
+				this.session.cue("film.cut", tag);
+			}
 		}
 	}
 

@@ -405,12 +405,15 @@ public final class DuskFilms {
 				.at(36, s -> Tea.shuttle(s).progress = 1.0F)
 				.at(46, s -> {
 					Actor shuttle = Tea.shuttle(s);
-					// (Its legs stay out until it is over the railing.)
-					shuttle.state = 2 | 4 | 8;
-					shuttle.ride(Track.flight(SHUTTLE.at().x, SHUTTLE.at().y, SHUTTLE.at().z).starts().heading(SHUTTLE.yaw(), 0.0).to(46, 659.6, 156.9, 51.4).to(30, 666.0, 158.6, 47.6).to(30, 684.0, 161.0, 37.6).to(34, 712.0, 166.0, 28.0)
-							.to(50, 768.0, 176.0, 24.0).to(60, 860.0, 190.0, 44.0).lift(4, 48, 6.4), null);
+					// (Its legs stay out until it is over the railing, and its wings up until it is past the masts.)
+					shuttle.state = 2 | 4 | 8 | 16;
+					// It rises beside the round room, turns on the spot and goes out through the nearest gap between two masts:
+					// over their lower ring, under the upper one, and no wire crosses its way.
+					shuttle.ride(Track.flight(SHUTTLE.at().x, SHUTTLE.at().y, SHUTTLE.at().z).starts().heading(150.0, 0.0).swing(-2, -1, 99.0).swing(2, 58, -99.0)
+							.to(46, 657.0, 156.2, 50.6).to(30, 655.5, 156.6, 44.3).to(26, 656.5, 158.4, 33.0).to(26, 664.0, 161.0, 18.0).to(28, 684.0, 165.0, 2.0).to(34, 724.0, 172.0, -12.0)
+							.to(50, 800.0, 184.0, -30.0).to(60, 920.0, 200.0, -40.0).lift(4, 48, 6.6), null);
 				})
-				.at(84, s -> Tea.shuttle(s).state = 2 | 8)
+				.at(84, s -> Tea.shuttle(s).state = 2 | 8 | 16)
 				.show(28, s -> blown(s, 0.3))
 				.show(34, s -> blown(s, 0.5))
 				.show(40, s -> blown(s, 0.8))
@@ -420,9 +423,10 @@ public final class DuskFilms {
 				.show(60, s -> blown(s, 0.6))
 				.show(66, s -> blown(s, 0.3))
 				.show(60, s -> s.sound("ship.flyby_heavy", SHUTTLE.at(), 1.5F, 0.8F))
-				// From beside the round room one sees it go: past its windows, out over the ice and away.
-				.shot(122, Point.at(649.8, 160.6, 60.2), Point.at(666.0, 160.6, 50.4), Point.at(649.6, 160.9, 60.6), Point.at(704.0, 167.0, 31.0))
+				// From beside the round room one sees it go: between the masts, out over the ice and away.
+				.shot(122, Point.at(649.8, 160.6, 60.2), Point.near("m9.shuttle", 0.0, 2.6, 0.0), Point.at(649.6, 160.9, 60.6), Point.near("m9.shuttle", 0.0, 1.0, 0.0))
 				.ease(Film.Ease.SMOOTH).without().free().fov(0.86, 0.8)
+				.at(40, s -> Tea.shuttle(s).state = 2 | 8)
 				.show(0, s -> s.effect("furnace", SHAFT, 1.6))
 				.show(26, s -> s.effect("furnace", SHAFT, 1.7))
 				.show(52, s -> s.effect("furnace", SHAFT, 1.8))

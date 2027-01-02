@@ -64,6 +64,10 @@ public final class FilmPlayer {
 	private static boolean letGo;
 	private static final int ASKS = 70;
 	private static int lastShot = -1;
+	/** The last picture whose people are in their places (the server says so), and how long the one before is held at most until the next one's are (ticks). */
+	private static int cut;
+	private static int told;
+	private static final int HELD = 12;
 
 	private FilmPlayer() {
 	}
@@ -72,6 +76,11 @@ public final class FilmPlayer {
 		VoyageClient.on("film", tag -> begin(tag.getStringOr("id", ""), tag.getIntOr("dip", 9), tag.getBooleanOr("skips", true)));
 		VoyageClient.on("film.placed", tag -> placed = true);
 		VoyageClient.on("film.go", tag -> go());
+		VoyageClient.on("film.cut", tag -> {
+			if (film != null && film.id.equals(tag.getStringOr("id", ""))) {
+				told = Math.max(told, tag.getIntOr("shot", 0));
+			}
+		});
 		VoyageClient.on("film.pace", tag -> {
 			paceX = tag.getDoubleOr("x", 0.0);
 			paceZ = tag.getDoubleOr("z", 0.0);
@@ -111,6 +120,8 @@ public final class FilmPlayer {
 		age = 0;
 		waited = 0;
 		lastShot = -1;
+		cut = 0;
+		told = 0;
 		FilmCamera.reset();
 		LAST.clear();
 
@@ -201,6 +212,8 @@ public final class FilmPlayer {
 		}
 
 		age++;
+		// (With the tick, not with the word itself: by then everything that came with it is here.)
+		cut = told;
 
 		for (Film.Line line : film.lines()) {
 			if (line.from() == age - 1 && !skipped) {
@@ -239,7 +252,19 @@ public final class FilmPlayer {
 	}
 
 	private static float time(float partial) {
-		return running ? Math.min(film.length() - 0.01F, age + partial) : 0.0F;
+		if (!running) {
+			return 0.0F;
+		}
+
+		float now = Math.min(film.length() - 0.01F, age + partial);
+
+		// (One looked where nobody stood yet for a moment: what the server moves for a new picture comes a moment after the client's clock.)
+		if (cut + 1 < film.shots().size()) {
+			float next = film.shots().get(cut + 1).from;
+			return now >= next && now < next + HELD ? next - 0.01F : now;
+		}
+
+		return now;
 	}
 
 	public static Film.@Nullable Shot shot(float partial) {
