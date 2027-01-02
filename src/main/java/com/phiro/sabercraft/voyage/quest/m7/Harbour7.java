@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.Battle;
 
 /** Phase 34: three old boats at the quay that no water has come to for twenty-two years, and those who go aboard. */
 public final class Harbour7 {
@@ -20,6 +20,9 @@ public final class Harbour7 {
 	public static final Where SEFA = Where.map(348.8, 86.0, 267.3, 70.0F);
 	/** The way of the row, from the plank back along the quay, round the bollard that stands there. */
 	private static final double[][] ROW = {{349.7, 265.5}, {347.0, 265.6}, {346.7, 262.2}, {345.2, 261.5}, {340.4, 261.5}, {338.5, 262.45}, {336.4, 261.5}, {328.0, 261.6}};
+	/** So far from the plank somebody joins the row, and what is noted for those who are on their way to it or aboard. */
+	private static final double LAST = 19.0;
+	private static final double AWAY = 99.0;
 	private static final Where TILDE = Where.of("town.quay.bench.seat");
 	private static final String[] FOLK = {"old:3", "woman:7", "child:4", "man:5", "old:1", "woman:2", "child:9", "man:11", "old:6", "woman:12"};
 
@@ -85,13 +88,48 @@ public final class Harbour7 {
 	private static void next(VoyageSession s, int number, boolean there) {
 		String key = "m7.folk." + number;
 		int look = Math.floorMod(number * 3 + s.add("tmp.folk", 1), FOLK.length);
-		double along = there ? number * 1.9 : 19.0;
+		double along = there ? number * 1.9 : LAST;
 		Vec3 from = row(along);
 		Actor one = s.cast(key, FOLK[look], new Where(Where.PLANET, from, ahead(along)));
 		one.name = "";
 		one.attentive = false;
 		one.act("").hold(look % 3 == 0 ? "sack" : look % 3 == 1 ? "basket" : "");
 		one.remember("along", along);
+	}
+
+	/**
+	 * One more joins the row, and nobody sees where they come from: from the corner of the quay, or out of the
+	 * harbour office. As long as the player has all of that before them nobody comes, see {@link #moves}.
+	 */
+	private static void joins(VoyageSession s, int number) {
+		double[] corners = {LAST, 25.4};
+
+		for (double along : corners) {
+			if (!Battle.pictured(s, row(along))) {
+				next(s, number, false);
+				Actor one = s.actor("m7.folk." + number);
+
+				if (one != null && along > LAST) {
+					one.at(new Where(Where.PLANET, row(along), ahead(along)));
+					one.walk(List.of(row(along), row((along + LAST) * 0.5), row(LAST)), 1.3F, ahead(LAST), null);
+				}
+
+				return;
+			}
+		}
+
+		Where office = Where.of("town.harbour.guest");
+
+		if (!Battle.pictured(s, office.at())) {
+			next(s, number, false);
+			Actor one = s.actor("m7.folk." + number);
+
+			if (one != null) {
+				one.at(office);
+				one.remember("along", AWAY);
+				s.walk(one, new Where(Where.PLANET, row(LAST), ahead(LAST)), 1.4, () -> one.remember("along", LAST));
+			}
+		}
 	}
 
 	/** So far along the row, from the plank back. */
@@ -161,13 +199,17 @@ public final class Harbour7 {
 			Actor one = s.actor("m7.folk." + i);
 
 			if (one == null) {
+				joins(s, i);
 				continue;
 			}
 
-			int number = i;
+			if (one.memory("along") >= AWAY) {
+				continue;
+			}
 
 			if (i == first && least < 0.6) {
-				aboard(s, one, () -> next(s, number, false));
+				// (Somebody new takes the place the next time: at once it would be the same one in two places.)
+				aboard(s, one);
 			} else {
 				double was = one.memory("along");
 				double along = Math.max(0.0, was - 1.9);
@@ -185,15 +227,9 @@ public final class Harbour7 {
 	}
 
 	/** Up the plank and in at the hatch. */
-	static void aboard(VoyageSession s, Actor one, @Nullable Runnable then) {
-		one.remember("along", 99.0);
-		one.walk(List.of(one.pos(), PLANK.add(-2.0, 0.0, 0.0), PLANK.add(1.4, 1.5, 0.0), PLANK.add(2.8, 1.7, 0.0)), 1.2F, -90.0F, () -> {
-			s.remove(one);
-
-			if (then != null) {
-				then.run();
-			}
-		});
+	static void aboard(VoyageSession s, Actor one) {
+		one.remember("along", AWAY);
+		one.walk(List.of(one.pos(), PLANK.add(-2.0, 0.0, 0.0), PLANK.add(1.4, 1.5, 0.0), PLANK.add(2.8, 1.7, 0.0)), 1.2F, -90.0F, () -> s.remove(one));
 	}
 
 	/** She has made up her mind. */
@@ -212,6 +248,6 @@ public final class Harbour7 {
 
 		tilde.at(TILDE.step(0.0, 0.0, 0.7));
 		tilde.pose(Actor.Pose.STAND).act("").hold("suitcase");
-		s.walk(tilde, new Where(Where.PLANET, PLANK.add(-2.6, 0.0, 0.0), -90.0F), 1.0, () -> aboard(s, tilde, null));
+		s.walk(tilde, new Where(Where.PLANET, PLANK.add(-2.6, 0.0, 0.0), -90.0F), 1.0, () -> aboard(s, tilde));
 	}
 }
