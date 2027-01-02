@@ -171,6 +171,11 @@ public final class StoryCinema {
 		double z = Math.floor(client.player.getZ() / 1024.0) * 1024.0 + 512.0;
 		anchor = new Vec3(x, 140.0, z);
 		if (!running) {
+			// Phase 34: a talk or the menu that is still open has put the HUD away itself, and gives it back as it closes: first that.
+			if (client.gui.screen() != null) {
+				client.gui.setScreen(null);
+			}
+
 			hudWasHidden = client.gui.hud.isHidden();
 		}
 

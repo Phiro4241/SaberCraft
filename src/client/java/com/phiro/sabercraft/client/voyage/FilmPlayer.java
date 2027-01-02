@@ -102,6 +102,11 @@ public final class FilmPlayer {
 		VoyageVoices.stop();
 
 		if (film == null) {
+			// (The menu has put the HUD away too, and gives it back as it closes: first that.)
+			if (client.gui.screen() != null && !(client.gui.screen() instanceof FilmScreen)) {
+				client.gui.setScreen(null);
+			}
+
 			hudHidden = client.gui.hud.isHidden();
 		}
 
