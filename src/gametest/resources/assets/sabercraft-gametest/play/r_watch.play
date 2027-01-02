@@ -1,0 +1,17 @@
+# The guard of the station before anybody has called: they stand there, go round, speak; whoever only clicks is beaten or wakes the house; then the way with some care.
+lang de
+enter m9.ward c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills
+wait 60; shot watch_lobby; route 661.5 140 83 20; wait 40; shot watch_ring; route 649 140 73 20; look at 640 141.4 65; shot watch_door1; draw; mash 60 tmp.cleared.house; wait 20; shot watch_mash
+enter m9.ward c2.mate.tamsin,c2.hale.saved,c2.tamsin,c2.taken.elin,c2.fleet.wait,skills
+wait 40; shot watch_tamsin; at 649 140 73 130 5; wait 20; draw; fresh; fight 90 tmp.cleared.house; wait 10; shot watch_won; tally; wait 100
+route 639 140 66 20; route dusk.ward.nurse 20; shot watch_nurse; audit
+# The way to the archive, woken and asleep.
+enter m9.archive c2.mate.rorrak,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,m9.corin
+wait 40; route 654 140 51 20; look at 662 141.4 42; shot watch_north; route 660 140 40 20; look at 656.4 141.4 28; shot watch_north2; draw; mash 60 tmp.cleared.north; tally
+enter m9.archive c2.mate.hale,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,m9.corin,m9.woken
+wait 40; draw; fresh; fight 120 tmp.cleared.north; tally; route dusk.post.8 30; until tmp.m9.archive 20; route dusk.archive 20; shot watch_archive; audit
+# Down, asleep before and woken before.
+enter m9.down c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,m9.corin
+draw; mash 60 tmp.cleared.ring; shot watch_down; fight 120 tmp.cleared.ring; tally
+enter m9.down c2.mate.hale,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,m9.corin,m9.woken
+draw; fresh; fight 120 tmp.cleared.ring; tally; audit

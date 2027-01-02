@@ -1,0 +1,11 @@
+# The way home after the ring, the morning, the supper and what plays on it, the last pages: what music plays, and whether anybody walks on the spot.
+lang de
+enter m10.dawn c2.taken.elin,c2.lamp.lit,c2.jorin.home,c2.hale.saved,c2.tamsin,c2.corin,skills,falcon.landed
+audit; reel dawn 24
+until at:m10.morning 60
+at 338 86 260 -90 5; wait 60; shot mo_1; look @dax; wait 20; shot mo_2; wait 100; shot mo_3
+audit
+enter m10.night c2.taken.elin,c2.lamp.lit,c2.jorin.home,c2.hale.saved,c2.tamsin,c2.corin,m10.book,m10.frame,skills,falcon.landed
+wait 30; tp falcon.outside 1 0 0; look @m31; use m10.supper; wait 20; through 1
+wait 6; reel supper 12
+audit

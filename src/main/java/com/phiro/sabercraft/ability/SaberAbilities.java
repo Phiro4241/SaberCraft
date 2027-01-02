@@ -299,7 +299,7 @@ public final class SaberAbilities {
 		}
 
 		// Phase 21: in the story only the guard and the dash (the people there are no entities).
-		if (pressed && !com.phiro.sabercraft.story.Story.allows(player, ability.key())) {
+		if (pressed && !com.phiro.sabercraft.story.Stories.allows(player, ability.key())) {
 			sendCooldown(player, state, ability, now);
 			return;
 		}
@@ -802,6 +802,13 @@ public final class SaberAbilities {
 		}
 	}
 
+	/** Whether a swing alone sends projectiles back just now (else only the stance and the staff whirl do). */
+	private static java.util.function.Predicate<ServerPlayer> swingTurns = player -> true;
+
+	public static void swingTurns(java.util.function.Predicate<ServerPlayer> when) {
+		swingTurns = when;
+	}
+
 	/**
 	 * Called when a projectile hits a player: returns how the saber sends it back, or {@code null}
 	 * if it does not. Needs a lit stance, a swing or the staff whirl, and the projectile coming
@@ -819,7 +826,7 @@ public final class SaberAbilities {
 		long now = player.level().getGameTime();
 		boolean guarding = state != null && state.guarding();
 		boolean whirl = state != null && state.whirl && state.spinStart >= 0;
-		boolean swinging = player.swinging && player.swingTime <= 5;
+		boolean swinging = player.swinging && player.swingTime <= 5 && swingTurns.test(player);
 		Vec3 motion = projectile.getDeltaMovement();
 
 		if (!(guarding || whirl || swinging) || !inFront(player, projectile.position(), FRONT_COS)
@@ -1261,6 +1268,36 @@ public final class SaberAbilities {
 
 		if (state != null && AbilityConfig.get().staminaEnabled) {
 			state.staminaUsedAt = player.level().getGameTime();
+		}
+	}
+
+	/**
+	 * Phase 34: the second chapter's Force costs stamina as the saber's own abilities do: takes it if
+	 * enough is left. Returns whether it was.
+	 */
+	public static boolean draw(ServerPlayer player, float cost) {
+		AbilityConfig config = AbilityConfig.get();
+
+		if (!config.staminaEnabled) {
+			return true;
+		}
+
+		State state = STATES.computeIfAbsent(player.getUUID(), id -> new State());
+
+		if (state.stamina < cost) {
+			sendStamina(player, state);
+			return false;
+		}
+
+		spend(state, config, cost, player.level().getGameTime());
+		sendStamina(player, state);
+		return true;
+	}
+
+	/** Phase 34: shows a pause of the second chapter's Force at the key it is on (its own rules count it). */
+	public static void showCooldown(ServerPlayer player, SaberAbility ability, int left, int total) {
+		if (ServerPlayNetworking.canSend(player, AbilityCooldownPayload.TYPE)) {
+			ServerPlayNetworking.send(player, new AbilityCooldownPayload(ability, left, Math.max(total, left)));
 		}
 	}
 

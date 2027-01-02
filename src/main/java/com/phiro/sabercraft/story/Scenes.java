@@ -3,7 +3,6 @@ package com.phiro.sabercraft.story;
 import java.util.ArrayList;
 import java.util.List;
 
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -554,8 +553,8 @@ final class Scenes {
 		if (level != null && t > SABER_SURGE && t < SABER_CORE + 30 && t % 9 == 0) {
 			// The lab's panels spark as the power surges through them.
 			Vec3 at = LAB_SPARKS.get((t / 9) % LAB_SPARKS.size()).add(corner);
-			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 14, 0.25, 0.2, 0.25, 0.3);
-			level.sendParticles(ParticleTypes.SMOKE, at.x, at.y, at.z, 3, 0.15, 0.1, 0.15, 0.01);
+			Effects.electric(level, at.x, at.y, at.z, 14);
+			Effects.smoke(level, at.x, at.y, at.z, 0.4);
 
 			if (t % 27 == 0) {
 				level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("story.reactor_arc"), SoundSource.BLOCKS, 0.7F, 1.2F);
@@ -565,8 +564,8 @@ final class Scenes {
 		if (t == SABER_CORE && level != null) {
 			// The core flares (seen from the door), the first tremor.
 			Vec3 core = new Vec3(DestroyerInterior.REACTOR_X, R + 3.0, DestroyerInterior.REACTOR_Z).add(corner);
-			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, core.x, core.y, core.z, 60, 1.6, 2.5, 1.6, 0.6);
-			level.sendParticles(net.minecraft.core.particles.ColorParticleOption.create(ParticleTypes.FLASH, 0xFFFFE6C8), core.x, core.y, core.z, 1, 0.0, 0.0, 0.0, 0.0);
+			Effects.electric(level, core.x, core.y, core.z, 60);
+			Effects.show(level, "lampflare", core.x, core.y, core.z, 2.4);
 			level.playSound(null, core.x, core.y, core.z, ShipInteriors.sound("story.reactor_arc"), SoundSource.BLOCKS, 2.0F, 0.6F);
 			Story.cue(s, Story.CUE_DUEL, "quake", "", 26);
 		}

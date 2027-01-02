@@ -1,0 +1,11 @@
+# The places before the stones: where one will be, how it comes, when it holds, what it has to do with the stone, how it goes again.
+lang de
+enter m10.tide c2.taken.elin,m10.awake,skills
+wait 30; tough; hud off; cam 687.5 18.6 357.0 -139 14
+stone 680.31 18.05 367.91 676.67 19.3 370.55 m10.notes>=1
+strip pc 16 4
+cam 688.2 18.6 363.0 58 14; wait 1; strip pd 8 6
+at 694.39 18.05 348.52; cam 699.5 18.8 352.5 128 12; wait 10; shot pe_on; wait 16; shot pe_link
+cam 688.2 18.6 363.0 58 14
+stone 694.39 18.05 348.52 695.78 19.3 344.24 m10.notes>=2
+cam 699.5 18.8 352.5 128 12; strip pf 16 4

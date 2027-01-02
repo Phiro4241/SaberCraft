@@ -1,0 +1,18 @@
+# The hints that belong in a fight: how to guard, how to heal, how to slow it all down; with the keys as they are set, each once, and none to those who do it anyway.
+normal; ui lang de
+enter - falcon.landed
+at 298.5 86 236.5 90; draw; bacta 2; fresh
+bind guard k
+foe storm 1 288 86 236.5; hunts foe1
+lesson guard 20 [K]; wait 12; shot hint_guard
+until hinted.guard 25
+hp 7
+lesson heal 20; wait 12; shot hint_heal
+until hinted.heal 25
+hp 20; tough; lesson focus 40; wait 12; shot hint_focus
+until hinted.focus 25
+bind guard default
+# (Whoever guards by themselves knows it.)
+run unset hinted.guard
+hold r; wait 30; release
+expect hinted.guard

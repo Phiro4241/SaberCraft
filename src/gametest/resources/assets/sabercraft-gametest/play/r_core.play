@@ -1,0 +1,11 @@
+# She holds the core over the open floor: the threat, the answer to it, the way she goes; then the same skipped.
+lang de
+enter m9.core c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,m9.corin
+reel m9.core 14
+until at:m9.choice 60
+wait 20; shot core_after; audit
+enter m9.core c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,m9.corin
+wait 40; skip; wait 3; shot skip_a; wait 6; shot skip_b; wait 6; shot skip_c; wait 6; shot skip_d; until at:m9.choice 10; wait 20; shot skip_e; audit
+# Left and come back to: the stand without its core, the hatch open, no ship on the deck.
+quit; wait 20; again; wait 40; expect at:m9.choice; shot again_a; audit
+cam 669.6 158.6 41.4 47 5; wait 5; shot again_b; cam off; at 674 158 72; look 668 156.5 66; wait 10; shot again_c

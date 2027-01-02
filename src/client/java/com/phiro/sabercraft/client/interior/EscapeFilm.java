@@ -1,25 +1,23 @@
 package com.phiro.sabercraft.client.interior;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
-import com.phiro.sabercraft.client.ship.ShipModels;
+import com.phiro.sabercraft.client.interior.tiles.EffectsTiles;
+import com.phiro.sabercraft.client.voyage.flight.Blaze;
 import com.phiro.sabercraft.interior.DestroyerInterior;
-import com.phiro.sabercraft.ship.ShipType;
 
 /**
  * Phase 24: the end of the Tenebris, seen from outside (played by
@@ -35,14 +33,14 @@ import com.phiro.sabercraft.ship.ShipType;
  * a white flash, a fireball as large as the ship, a ring of fire racing out, the wreck torn
  * apart.</li>
  * <li>The jump: beside the Falcon as the ring comes; it stretches into a line of light and is
- * gone a moment before the ring sweeps through where it was.</li>
+ * gone a moment before the ring sweeps through where it was. The camera turns to what is left of the
+ * Tenebris: two halves that burn and drift apart.</li>
  * </ol>
  *
  * <p>Also the short look from outside in the film of her flight ({@link #tieCamera}): her TIE drops
  * out of the hangar and screams off into space, a blast on the hull behind it.
  *
- * <p>Everything is in scene space as in the arrival: the Tenebris at its origin, drawn
- * {@value ArrivalFilm#SD_SCALE} times as large, its bow to -z.
+ * <p>Everything is in scene space as in the arrival: the Tenebris at its origin ({@link FilmShips}), its bow to -z.
  */
 public final class EscapeFilm {
 	/** How long the film is (ticks). */
@@ -53,84 +51,92 @@ public final class EscapeFilm {
 	public static final int CORE = 262;
 	static final int WRECK = 266;
 	public static final int JUMP = 360;
-	static final float RING_SPEED = 6.0F;
+	/** When the ring sweeps through where the Falcon was. */
+	static final int SWEEP = 371;
 	/** How long the look at her TIE leaving is (ticks, the part of her film drawn out here). */
 	public static final int TIE_SHOT = 60;
 
 	/** The Falcon's way (time, x, y, z) and roll. */
 	private static final float[][] FALCON = {
-			{0, 0, 6, -26}, {14, 0, 1.5F, -27}, {34, 2, -7, -36}, {70, 14, -19, -90}, {100, 30, -25, -160}, {150, 60, -29, -260},
-			{200, 95, -31, -360}, {260, 130, -30, -470}, {320, 165, -28, -580}, {360, 185, -27, -640}};
+			{0, 0, -2, 7}, {14, 0, -10, 5}, {34, 2, -19, -6}, {70, 12, -27, -62}, {100, 28, -30, -128}, {150, 44, -31, -192},
+			{200, 64, -31, -250}, {260, 98, -28, -326}, {320, 140, -25, -412}, {360, 170, -23, -470}};
 	private static final float[][] ROLL = {{0, 0}, {30, 0}, {50, -18}, {80, 10}, {110, -6}, {170, 14}, {230, -8}, {300, 0}, {360, 0}};
 
 	/** The cameras: where (null: relative to the Falcon), and what they look at. */
-	private static final float[][] CAMERA_FIRST = {{0, -18, -11, 10}, {100, -11, -16, -24}};
-	private static final float[][] CAMERA_WIDE = {{200, 150, -18, -660}, {320, 158, -21, -672}};
+	private static final float[][] CAMERA_FIRST = {{0, -19, -24, 40}, {38, -10, -28, 15}, {60, 0, -30, -23}, {80, 9, -33, -58}, {100, 20, -35, -106}};
+	private static final float[][] CAMERA_WIDE = {{200, 142, 2, -326}, {262, 116, 5, -246}, {320, 110, 9, -232}};
 
 	/** Her TIE in the look from outside: its way (time, x, y, z) and the camera's. */
-	private static final float[][] TIE = {{0, 0, 3, -30}, {10, 0.5F, -4, -32}, {25, 6, -14, -44}, {40, 20, -22, -72}, {60, 64, -36, -160}};
+	private static final float[][] TIE = {{0, 0, -4, 5}, {10, 0.5F, -12, 3}, {25, 6, -21, -10}, {40, 17, -27, -32}, {60, 38, -33, -72}};
 
-	/** The blasts on the hull before the core: (time, x, y, z, size), scene space. */
-	private static final float[][] BLASTS;
+	/** A blast on the hull before the core: when, where, which way it bursts, how large. */
+	private record Blast(float time, Vector3f at, Vector3f out, float size, long seed) {
+	}
+
+	private static final List<Blast> BLASTS = new ArrayList<>();
+	/** Fires that burn on in the two halves: in which one, where (scene space as she lay whole), which way, how large. */
+	private static final List<Blast> EMBERS = new ArrayList<>();
 	/** The pieces of the wreck: start (x, y, z), way per tick (x, y, z), size, turn per tick. */
-	private static final float[][] WRECKAGE;
+	private static final float[][] WRECKAGE = new float[110][];
 
 	static {
 		Random random = new Random(1977L);
-		List<float[]> blasts = new java.util.ArrayList<>();
-		// A few on the belly as the Falcon leaves (seen from below), then more and more along the back.
-		float[] early = {16, 30, 46, 62, 80, 94};
 
-		for (float t : early) {
-			float z = -60.0F + random.nextFloat() * 120.0F;
-			float half = hullHalf(z) * 0.7F;
-			blasts.add(new float[] {t, (random.nextFloat() * 2.0F - 1.0F) * half, 2.0F + random.nextFloat() * 2.0F, z, 5.0F + random.nextFloat() * 4.0F});
+		// A few on the belly as the Falcon leaves (seen from below).
+		for (float t : new float[] {16, 30, 46, 62, 80, 94}) {
+			float z = -66.0F + random.nextFloat() * 110.0F;
+			float x = (random.nextBoolean() ? 1.0F : -1.0F) * (16.0F + random.nextFloat() * Math.max(2.0F, FilmShips.half(z) * 0.75F - 16.0F));
+			blast(t, x, z, false, 5.0F + random.nextFloat() * 4.0F, random);
 		}
 
+		// Then more and more along the back.
 		for (int i = 0; i < 34; i++) {
 			float t = 104.0F + i * 4.6F + random.nextFloat() * 3.0F;
-			float z = -130.0F + random.nextFloat() * 240.0F;
-			float half = hullHalf(z) * 0.8F;
-			float size = 6.0F + random.nextFloat() * 8.0F + i * 0.45F;
-			blasts.add(new float[] {t, (random.nextFloat() * 2.0F - 1.0F) * half, 13.0F + random.nextFloat() * 8.0F, z, size});
+			float z = -130.0F + random.nextFloat() * 236.0F;
+			blast(t, (random.nextFloat() * 2.0F - 1.0F) * FilmShips.half(z) * 0.85F, z, true, 6.0F + random.nextFloat() * 7.0F + i * 0.35F, random);
 		}
 
-		// The chain before the core: amidships, out towards bow and stern.
-		for (int i = 0; i < 8; i++) {
-			float t = 238.0F + i * 3.0F;
-			float z = (i % 2 == 0 ? -1.0F : 1.0F) * (10.0F + i * 14.0F);
-			blasts.add(new float[] {t, (random.nextFloat() - 0.5F) * 30.0F, 18.0F, z, 22.0F + i * 2.0F});
+		// The chain before the core: along the line where she breaks.
+		for (int i = 0; i < 9; i++) {
+			float side = i % 2 == 0 ? 1.0F : -1.0F;
+			float z = FilmShips.BREAK.z + (random.nextFloat() - 0.5F) * 18.0F;
+			blast(236.0F + i * 2.8F, side * i / 9.0F * FilmShips.half(z), z, true, 15.0F + i * 1.2F, random);
 		}
 
-		BLASTS = blasts.toArray(new float[0][]);
-		WRECKAGE = new float[48][];
+		for (int i = 0; i < 15; i++) {
+			// (Most of them where she broke, on both sides of the gap.)
+			boolean bow = i % 3 == 0;
+			float z = i < 9 ? FilmShips.BREAK.z + (bow ? -14.0F : 4.0F) + (random.nextFloat() - 0.5F) * 8.0F : bow ? -75.0F - random.nextFloat() * 50.0F : -20.0F + random.nextFloat() * 120.0F;
+			float x = (random.nextFloat() * 2.0F - 1.0F) * FilmShips.half(z) * 0.8F;
+			Vector3f at = FilmShips.hull(x, z, true);
+			Vector3f out = new Vector3f(0.0F, 1.0F, 0.0F);
+
+			if (i < 9) {
+				at.y = Mth.lerp(random.nextFloat(), FilmShips.hull(x, z, false).y, at.y);
+				out = new Vector3f(0.0F, 0.35F, bow ? 1.0F : -1.0F).normalize();
+			}
+
+			EMBERS.add(new Blast(bow ? 1.0F : 0.0F, at, out, 7.0F + random.nextFloat() * 8.0F, 300L + i));
+		}
 
 		for (int i = 0; i < WRECKAGE.length; i++) {
-			float z = -140.0F + random.nextFloat() * 260.0F;
-			float half = hullHalf(z) * 0.9F;
+			float z = FilmShips.BREAK.z + (float) random.nextGaussian() * 34.0F;
+			float half = FilmShips.half(Math.max(-150.0F, z));
 			float x = (random.nextFloat() * 2.0F - 1.0F) * half;
-			float y = random.nextFloat() * 18.0F;
-			Vector3f out = new Vector3f(x, y - 6.0F, z * 0.6F).normalize().mul(1.6F + random.nextFloat() * 2.8F);
-			WRECKAGE[i] = new float[] {x, y, z, out.x, out.y, out.z, 6.0F + random.nextFloat() * 22.0F, (random.nextFloat() - 0.5F) * 6.0F};
+			float y = FilmShips.LIFT + (float) random.nextGaussian() * 8.0F;
+			Vector3f out = new Vector3f(x * 0.8F, (y - FilmShips.LIFT) * 1.6F, (z - FilmShips.BREAK.z) * 0.9F).normalize().mul(0.25F + random.nextFloat() * random.nextFloat() * 2.4F);
+			float s = random.nextFloat();
+			WRECKAGE[i] = new float[] {x, y, z, out.x, out.y, out.z, 0.7F + s * s * s * 3.6F, (random.nextFloat() - 0.5F) * 7.0F};
 		}
 	}
 
-	private static final Mesh MOVING = new Mesh();
-	private static final Mesh MOVING_SOLID = new Mesh();
-	private static final Mesh MOVING_HOLO = new Mesh();
-	private static final Mesh ENGINES = new Mesh();
-	private static @Nullable List<ItemStackRenderState> destroyer;
-	private static @Nullable List<ItemStackRenderState> falcon;
-	private static @Nullable List<ItemStackRenderState> tie;
 	private static int drawn;
 
-	private EscapeFilm() {
+	private static void blast(float time, float x, float z, boolean top, float size, Random random) {
+		BLASTS.add(new Blast(time, FilmShips.hull(x, z, top), new Vector3f((random.nextFloat() - 0.5F) * 0.5F, top ? 1.0F : -1.0F, (random.nextFloat() - 0.5F) * 0.5F).normalize(), size, BLASTS.size() + 1L));
 	}
 
-	/** The Tenebris' half width at that z (scene space), as its wedge narrows to the bow. */
-	private static float hullHalf(float z) {
-		float model = Mth.clamp(z / ArrivalFilm.SD_SCALE, -40.0F, 32.0F);
-		return 21.0F * (model + 40.0F) / 72.0F * ArrivalFilm.SD_SCALE;
+	private EscapeFilm() {
 	}
 
 	// --- The camera ------------------------------------------------------------------------------
@@ -148,7 +154,7 @@ public final class EscapeFilm {
 				cam = new Vec3(at[0], at[1], at[2]);
 				// At the opening first, then on the Falcon as it comes out.
 				float k = Mth.clamp((t - 6.0F) / 20.0F, 0.0F, 1.0F);
-				look = new Vec3(0.0, 4.0, -27.0).lerp(f.add(0.0, 1.0, 0.0), k * k * (3.0F - 2.0F * k));
+				look = new Vec3(0.0, -4.0, 6.0).lerp(f.add(0.0, 1.0, 0.0), k * k * (3.0F - 2.0F * k));
 			}
 			case 1 -> {
 				// Ahead of it, looking back past it at the burning ship.
@@ -159,13 +165,21 @@ public final class EscapeFilm {
 			case 2 -> {
 				float[] at = ArrivalFilm.track(CAMERA_WIDE, t, new float[3]);
 				cam = new Vec3(at[0], at[1], at[2]);
-				look = new Vec3(20.0, 6.0, -60.0);
+				look = new Vec3(16.0, 10.0, -40.0);
 			}
 			default -> {
-				// Beside it as the ring comes; it holds where it was once the Falcon is gone.
+				// Ahead of it, looking back past it at the fire and the ring that comes; it jumps past the camera,
+				// which then nears what is left of her a little.
 				Vec3 still = falcon(Math.min(t, JUMP - 2));
-				cam = still.add(-10.0, 2.6, 7.5);
-				look = still.add(0.0, 1.2, -5.0);
+				Vec3 d = heading(FALCON, JUMP);
+				Vec3 side = new Vec3(-d.z, 0.0, d.x).normalize();
+				float k = smooth((t - TURN) / 40.0F);
+				Vec3 wreck = new Vec3(4.0, 14.0, -30.0);
+				cam = still.add(d.scale(14.0)).add(side.scale(10.0)).add(0.0, 3.2, 0.0);
+				Vec3 back = wreck.subtract(cam).normalize();
+				Vec3 near = still.add(0.0, 1.0, 0.0).subtract(cam).normalize();
+				cam = cam.add(back.scale(70.0 * smooth((t - TURN) / 110.0F)));
+				look = cam.add(near.lerp(back, Mth.lerp(k, 0.45F, 0.96F)));
 			}
 		}
 
@@ -178,6 +192,9 @@ public final class EscapeFilm {
 		return look(cam, look);
 	}
 
+	/** When the camera starts to turn back to her after the jump. */
+	private static final float TURN = 366.0F;
+
 	/** How hard the camera shakes then (the core's blast, the ring sweeping past). */
 	private static float shake(float t) {
 		float s = 0.0F;
@@ -186,8 +203,8 @@ public final class EscapeFilm {
 			s = Math.max(s, 1.2F * (1.0F - (t - CORE) / 30.0F));
 		}
 
-		if (t >= 372 && t < 400) {
-			s = Math.max(s, 0.9F * (1.0F - (t - 372.0F) / 28.0F));
+		if (t >= SWEEP && t < SWEEP + 20) {
+			s = Math.max(s, 0.45F * (1.0F - (t - SWEEP) / 20.0F));
 		}
 
 		if (t < 30.0F) {
@@ -251,10 +268,10 @@ public final class EscapeFilm {
 
 	/** Her TIE leaving, from outside: the camera under the hull as it drops out and screams past. */
 	public static ArrivalFilm.Shot tieCamera(float t) {
-		Vec3 cam = new Vec3(11.0 - t * 0.04, -12.0, -37.0 - t * 0.05);
+		Vec3 cam = new Vec3(11.0 - t * 0.04, -22.0, -6.0 - t * 0.05);
 		Vec3 at = tie(t);
 		float k = Mth.clamp((t - 2.0F) / 10.0F, 0.0F, 1.0F);
-		Vec3 look = new Vec3(0.0, 3.0, -30.0).lerp(at, k);
+		Vec3 look = new Vec3(0.0, -5.0, 6.0).lerp(at, k);
 		return look(cam, look);
 	}
 
@@ -340,297 +357,191 @@ public final class EscapeFilm {
 
 	/** Draws the film's scene at that time ({@code scene}: its origin relative to the camera). */
 	public static void submit(PoseStack poseStack, SubmitNodeCollector collector, Vec3 scene, float t) {
-		ArrivalFilm.build();
-		Minecraft client = Minecraft.getInstance();
-		ShipType sd = ShipType.byId("star_destroyer").orElse(null);
-		ShipType freighter = ShipType.byId("falcon").orElse(null);
+		FilmStage.Level stage = new FilmStage.Level(poseStack, collector, scene, camera(t), t / 20.0F);
+		paint(stage, t);
+		stage.end();
+		drawn++;
+	}
 
-		if (sd == null || freighter == null) {
-			return;
-		}
+	/** Her TIE leaving, from outside: the Tenebris, the TIE dropping out of the hangar, a blast behind it. */
+	public static void submitTie(PoseStack poseStack, SubmitNodeCollector collector, Vec3 scene, float t) {
+		FilmStage.Level stage = new FilmStage.Level(poseStack, collector, scene, tieCamera(t), t / 20.0F);
+		paintTie(stage, t);
+		stage.end();
+		drawn++;
+	}
 
-		destroyer = ShipModels.resolve(sd, destroyer, client.level, null, 1313);
-		falcon = ShipModels.resolve(freighter, falcon, client.level, null, 1977);
-		int light = LightCoordsUtil.pack(13, 15);
-		ArrivalFilm.submit(collector, poseStack, Layer.GLOW, ArrivalFilm.STARS);
+	private static Blaze blaze(FilmStage stage, MeshBuilder b) {
+		ArrivalFilm.Shot eye = stage.eye();
+		return new Blaze(b, eye.position().toVector3f(), eye.yaw(), eye.pitch());
+	}
 
-		poseStack.pushPose();
-		poseStack.translate(scene.x, scene.y, scene.z);
+	/** Phase 34: the end of the Tenebris at that time. */
+	public static void paint(FilmStage stage, float t) {
+		FilmShips.sky(stage);
+		// (Her halves are made while the picture is still black.)
+		FilmShips.halves(stage);
 
 		if (t < WRECK) {
-			poseStack.pushPose();
-			poseStack.scale(ArrivalFilm.SD_SCALE, ArrivalFilm.SD_SCALE, ArrivalFilm.SD_SCALE);
-			ShipModels.submit(poseStack, collector, sd, ShipModels.Pose.FLYING, destroyer, light, 0);
-			poseStack.popPose();
-
-			// Its lights go out as it burns.
-			if (t < 200.0F || (int) (t * 0.7F) % 5 != 0) {
-				ArrivalFilm.submit(collector, poseStack, Layer.GLOW, ArrivalFilm.HULL_LIGHTS);
-			}
+			FilmShips.tenebris(stage);
+		} else {
+			FilmShips.broken(stage, t - WRECK);
 		}
 
-		// The Falcon, its engines glowing (until it is a line of light).
+		MeshBuilder b = stage.pen();
+		b.space(com.phiro.sabercraft.client.voyage.flight.SpaceSky.SUN, 0.34F);
+		Blaze blaze = blaze(stage, b);
+
+		// The Falcon (until it is a line of light).
 		if (t < JUMP + 6) {
 			Vec3 at = falcon(t);
 			Vec3 d = heading(FALCON, Math.min(t, JUMP));
 			float heading = (float) Math.toDegrees(Math.atan2(-d.x, -d.z));
 			float pitch = (float) Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
 			float roll = ArrivalFilm.track(ROLL, Math.min(t, JUMP), new float[1])[0];
-			poseStack.pushPose();
-			poseStack.translate(at.x, at.y, at.z);
-			poseStack.mulPose(Axis.YP.rotationDegrees(heading));
-			poseStack.mulPose(Axis.XP.rotationDegrees(pitch));
-			poseStack.translate(0.0F, ArrivalFilm.FALCON_MIDDLE, 0.0F);
-			poseStack.mulPose(Axis.ZP.rotationDegrees(roll));
-			poseStack.translate(0.0F, -ArrivalFilm.FALCON_MIDDLE, 0.0F);
+			float k = Mth.clamp((t - JUMP) / 6.0F, 0.0F, 1.0F);
+			FilmShips.falcon(b, at, heading, pitch, roll, 1.0F + 40.0F * k, 1.0F - 0.6F * k, t < 10.0F ? 0.5F + t / 20.0F : 1.0F, t / 20.0F);
 
-			if (t > JUMP) {
-				// Stretched into a line of light as it goes.
-				float k = Math.min(1.0F, (t - JUMP) / 6.0F);
-				poseStack.translate(0.0F, 0.0F, -5.9F);
-				poseStack.scale(1.0F - 0.6F * k, 1.0F - 0.6F * k, 1.0F + 40.0F * k);
-				poseStack.translate(0.0F, 0.0F, 5.9F);
+			if (t > 10.0F && t < 40.0F) {
+				// Its engines flare as it races off.
+				float flare = 1.0F - Math.abs(t - 25.0F) / 15.0F;
+				Vector3f tail = new Vector3f((float) (at.x - d.x * 5.4), (float) (at.y - d.y * 5.4) + ArrivalFilm.FALCON_MIDDLE, (float) (at.z - d.z * 5.4));
+				blaze.shine(tail, 7.0F, 0x78B4FF, 0.8F * flare);
 			}
-
-			ShipModels.submit(poseStack, collector, freighter, ShipModels.Pose.FLYING, falcon, light, 0);
-			ENGINES.clear();
-			MeshBuilder glow = ArrivalFilm.builder(ENGINES);
-			glow.layer(Layer.GLOW).fullBright().twoSided(true).fit(InteriorAtlas.WHITE);
-			engines(glow, t);
-			ArrivalFilm.submit(collector, poseStack, Layer.GLOW, ENGINES);
-			poseStack.popPose();
 		}
 
-		MOVING.clear();
-		MOVING_SOLID.clear();
-		MOVING_HOLO.clear();
-		MeshBuilder fire = ArrivalFilm.builder(MOVING);
-		fire.layer(Layer.GLOW).fullBright().twoSided(true).fit(InteriorAtlas.WHITE);
-		MeshBuilder solid = ArrivalFilm.builder(MOVING_SOLID);
-		solid.layer(Layer.SOLID).fixedLight(9, 15).fit(InteriorAtlas.WHITE);
-		MeshBuilder smoke = ArrivalFilm.builder(MOVING_HOLO);
-		smoke.layer(Layer.HOLO).fullBright().twoSided(true).fit(InteriorAtlas.WHITE);
-		blasts(fire, smoke, t);
-		core(fire, smoke, solid, t);
-		jumpFlash(fire, t);
-		ArrivalFilm.submit(collector, poseStack, Layer.SOLID, MOVING_SOLID);
-		ArrivalFilm.submit(collector, poseStack, Layer.GLOW, MOVING);
-		ArrivalFilm.submit(collector, poseStack, Layer.HOLO, MOVING_HOLO);
-		poseStack.popPose();
-		drawn++;
+		blasts(blaze, t);
+		core(b, blaze, t);
+		jumpFlash(b, blaze, t);
+		blaze.end();
 	}
 
-	/** Her TIE leaving, from outside: the Tenebris, the TIE dropping out of the hangar, a blast behind it. */
-	public static void submitTie(PoseStack poseStack, SubmitNodeCollector collector, Vec3 scene, float t) {
-		ArrivalFilm.build();
-		Minecraft client = Minecraft.getInstance();
-		ShipType sd = ShipType.byId("star_destroyer").orElse(null);
-		ShipType fighter = ShipType.byId("tie_fighter").orElse(null);
-
-		if (sd == null || fighter == null) {
-			return;
-		}
-
-		destroyer = ShipModels.resolve(sd, destroyer, client.level, null, 1313);
-		tie = ShipModels.resolve(fighter, tie, client.level, null, 66);
-		int light = LightCoordsUtil.pack(13, 15);
-		ArrivalFilm.submit(collector, poseStack, Layer.GLOW, ArrivalFilm.STARS);
-		poseStack.pushPose();
-		poseStack.translate(scene.x, scene.y, scene.z);
-		poseStack.pushPose();
-		poseStack.scale(ArrivalFilm.SD_SCALE, ArrivalFilm.SD_SCALE, ArrivalFilm.SD_SCALE);
-		ShipModels.submit(poseStack, collector, sd, ShipModels.Pose.FLYING, destroyer, light, 0);
-		poseStack.popPose();
-		ArrivalFilm.submit(collector, poseStack, Layer.GLOW, ArrivalFilm.HULL_LIGHTS);
-
+	/** Phase 34: her TIE at that time. */
+	public static void paintTie(FilmStage stage, float t) {
+		FilmShips.sky(stage);
+		FilmShips.tenebris(stage);
+		MeshBuilder b = stage.pen();
+		Blaze blaze = blaze(stage, b);
 		Vec3 at = tie(t);
 		Vec3 d = heading(TIE, Mth.clamp(t, 0.0F, TIE_SHOT));
 		float heading = (float) Math.toDegrees(Math.atan2(-d.x, -d.z));
 		float pitch = (float) Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
-		poseStack.pushPose();
-		poseStack.translate(at.x, at.y, at.z);
-		poseStack.mulPose(Axis.YP.rotationDegrees(heading));
-		poseStack.mulPose(Axis.XP.rotationDegrees(pitch));
-		poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.sin(t * 0.12F) * 25.0F));
-		ShipModels.submit(poseStack, collector, fighter, ShipModels.Pose.FLYING, tie, light, 0);
-		poseStack.popPose();
+		FilmShips.tie(b, at, heading, pitch, Mth.sin(t * 0.12F) * 25.0F, 0.72F, 1.0F, t / 20.0F);
 
 		// A blast breaks out of the hull behind it (the reactor's fire has reached the hangar deck).
-		MOVING.clear();
-		MOVING_HOLO.clear();
-		MeshBuilder fire = ArrivalFilm.builder(MOVING);
-		fire.layer(Layer.GLOW).fullBright().twoSided(true).fit(InteriorAtlas.WHITE);
-		MeshBuilder smoke = ArrivalFilm.builder(MOVING_HOLO);
-		smoke.layer(Layer.HOLO).fullBright().twoSided(true).fit(InteriorAtlas.WHITE);
-		blast(fire, smoke, new Vector3f(-14.0F, 2.5F, -52.0F), 7.0F, t - 30.0F);
-		blast(fire, smoke, new Vector3f(9.0F, 2.0F, -10.0F), 5.0F, t - 44.0F);
-		ArrivalFilm.submit(collector, poseStack, Layer.GLOW, MOVING);
-		ArrivalFilm.submit(collector, poseStack, Layer.HOLO, MOVING_HOLO);
-		poseStack.popPose();
-		drawn++;
+		Vector3f down = new Vector3f(0.0F, -1.0F, 0.0F);
+		blaze.burst(FilmShips.hull(-3.0F, -116.0F, false), down, 9.0F, t - 29.0F, 5L);
+		blaze.burst(FilmShips.hull(9.0F, -96.0F, false), down, 7.0F, t - 42.0F, 6L);
+		blaze.end();
 	}
 
-	/** The Falcon's engines along the back of its saucer: full power all the way. */
-	private static void engines(MeshBuilder b, float t) {
-		float power = t < 10.0F ? 0.5F + t / 20.0F : 1.0F;
-		float flare = t > 14.0F && t < 34.0F ? 1.0F - Math.abs(t - 24.0F) / 10.0F : 0.0F;
-		int colour = ArrivalFilm.argb(1.0F, 0.55F * power + 0.4F * flare, 0.78F * power + 0.2F * flare, 1.0F);
-		float y = ArrivalFilm.FALCON_MIDDLE;
-
-		for (float angle = -54.0F; angle <= 54.0F; angle += 9.0F) {
-			float a0 = (angle - 4.5F) * Mth.DEG_TO_RAD;
-			float a1 = (angle + 4.5F) * Mth.DEG_TO_RAD;
-			float r = 5.06F;
-			Vector3f p0 = new Vector3f(r * Mth.sin(a0), y - 0.2F, 0.75F + r * Mth.cos(a0));
-			Vector3f p1 = new Vector3f(r * Mth.sin(a1), y - 0.2F, 0.75F + r * Mth.cos(a1));
-			b.colour(colour).rect(p0, new Vector3f(p1).sub(p0), new Vector3f(0.0F, 0.42F, 0.0F));
-		}
-	}
-
-	/** The blasts along the hull so far: each a fireball growing and fading, a smoke cloud, a fire left burning. */
-	private static void blasts(MeshBuilder fire, MeshBuilder smoke, float t) {
+	/** The blasts along the hull so far: each leaves a fire burning. Amidships the reactor's fire breaks through. */
+	private static void blasts(Blaze blaze, float t) {
 		if (t >= WRECK) {
 			return;
 		}
 
-		for (float[] blast : BLASTS) {
-			float age = t - blast[0];
+		for (Blast blast : BLASTS) {
+			float age = t - blast.time;
 
-			if (age < 0.0F) {
-				continue;
-			}
+			if (age >= 0.0F) {
+				blaze.burst(blast.at, blast.out, blast.size, age, blast.seed);
 
-			Vector3f at = new Vector3f(blast[1], blast[2], blast[3]);
-			blast(fire, smoke, at, blast[4], age);
-
-			if (age > 24.0F) {
-				// Burning on where it broke out, flickering.
-				float flicker = 0.55F + 0.45F * Mth.sin(t * 1.3F + blast[3]);
-				fire.colour(ArrivalFilm.argb(1.0F, 0.9F * flicker, 0.42F * flicker, 0.12F * flicker)).sphere(at, blast[4] * 0.32F, 8, 5);
+				if (age > 10.0F) {
+					blaze.burn(blast.at, blast.out, blast.size * 0.55F, t, Math.min(1.0F, (age - 10.0F) / 14.0F), blast.seed);
+				}
 			}
 		}
 
-		// Amidships the reactor's fire breaks through the back and grows.
 		if (t > 140.0F) {
-			float k = Math.min(1.0F, (t - 140.0F) / 120.0F);
-			float flicker = 0.8F + 0.2F * Mth.sin(t * 0.9F);
-			fire.colour(ArrivalFilm.argb(1.0F, 1.0F * flicker, 0.55F * k * flicker, 0.2F * k)).sphere(new Vector3f(0.0F, 16.0F, 10.0F), 6.0F + 22.0F * k, 14, 8);
-		}
-	}
+			float k = Math.min(1.0F, (t - 140.0F) / 110.0F);
+			float flicker = 0.86F + 0.14F * Mth.sin(t * 0.9F);
+			Vector3f up = new Vector3f(0.0F, 1.0F, 0.0F);
 
-	/** One blast: a white-hot core, then orange, then dark smoke rising; {@code age} in ticks (negative: not yet). */
-	static void blast(MeshBuilder fire, MeshBuilder smoke, Vector3f at, float size, float age) {
-		if (age < 0.0F || age > 60.0F) {
-			return;
-		}
-
-		if (age < 22.0F) {
-			float k = age / 22.0F;
-			float r = size * (1.0F - (1.0F - k) * (1.0F - k) * (1.0F - k));
-			float heat = 1.0F - k;
-			fire.colour(ArrivalFilm.argb(1.0F, 1.0F * (0.4F + 0.6F * heat), (0.35F + 0.6F * heat * heat) * (0.4F + 0.6F * heat), 0.15F + 0.75F * heat * heat * heat))
-					.sphere(at, r, 12, 7);
-
-			if (age < 5.0F) {
-				fire.colour(ArrivalFilm.argb(1.0F, 1.0F, 1.0F, 0.95F)).sphere(at, size * 0.35F * (1.0F - age / 5.0F) + 0.5F, 8, 5);
+			// Along the line where she will break the fire eats its way outwards.
+			for (int i = -6; i <= 6; i++) {
+				float far = Math.abs(i) / 6.0F;
+				float here = Mth.clamp((k - far * 0.75F) * 4.0F, 0.0F, 1.0F);
+				float z = FilmShips.BREAK.z + Mth.sin(i * 2.4F) * 6.0F;
+				Vector3f at = FilmShips.hull(i / 6.5F * FilmShips.half(z), z, true);
+				blaze.burn(at, up, (9.0F + 9.0F * k) * (1.0F - 0.45F * far), t + i * 5.0F, here, 100L + i);
+				blaze.shine(at, (18.0F + 24.0F * k) * here, 0xFFB060, 0.55F * here * flicker);
 			}
-		}
 
-		if (age > 8.0F) {
-			float k = (age - 8.0F) / 52.0F;
-			int alpha = Math.round((1.0F - k) * 110.0F);
-			smoke.colourAlpha(alpha << 24 | 0x2A2624).sphere(new Vector3f(at).add(0.0F, size * 0.5F * k, 0.0F), size * (0.7F + 0.6F * k), 10, 6);
+			blaze.shine(new Vector3f(FilmShips.BREAK), 30.0F + 70.0F * k, 0xFF9A48, 0.5F * k * flicker);
 		}
 	}
 
-	/** The core: the flash, the fireball as large as the ship, the ring racing out, the wreck. */
-	private static void core(MeshBuilder fire, MeshBuilder smoke, MeshBuilder solid, float t) {
+	/** The core: the flash, the fireball as large as the ship, the ring racing out, the halves of her and their wreckage. */
+	private static void core(MeshBuilder b, Blaze blaze, float t) {
 		float age = t - CORE;
 
 		if (age < 0.0F) {
 			return;
 		}
 
-		Vector3f middle = new Vector3f(0.0F, 10.0F, 0.0F);
+		Vector3f middle = new Vector3f(FilmShips.BREAK);
+		blaze.core(middle, 118.0F, age, 128.0F, 9L);
 
-		if (age < 90.0F) {
-			float k = age / 90.0F;
-			float r = 30.0F + 190.0F * (1.0F - (1.0F - k) * (1.0F - k));
-			float heat = 1.0F - k;
-			fire.colour(ArrivalFilm.argb(1.0F, heat * 1.0F + 0.1F, heat * heat * 0.85F + 0.05F, heat * heat * heat * 0.7F)).sphere(middle, r, 20, 12);
+		// The ring: tilted a little, so that it sweeps through where the Falcon flew.
+		Vec3 away = falcon(JUMP).subtract(middle.x, middle.y, middle.z);
+		float far = (float) away.length();
+		float radius = 20.0F + (far - 20.0F) * age / (SWEEP - CORE);
+		float fade = Mth.clamp(1.0F - (age - 90.0F) / 70.0F, 0.0F, 1.0F);
+		Vector3f to = away.normalize().toVector3f();
+		Vector3f normal = new Vector3f(to).cross(new Vector3f(0.0F, 1.0F, 0.0F).cross(to)).normalize().rotateAxis(0.55F, to.x, to.y, to.z);
+		blaze.ring(middle, normal, radius, 14.0F + radius * 0.07F, fade * (0.55F + 0.45F * Math.max(0.0F, 1.0F - age / 60.0F)), 0xA8CCFF, 3L);
+		blaze.ring(middle, normal, radius * 0.86F, 10.0F + radius * 0.06F, fade * 0.55F, 0xFF9A50, 4L);
 
-			if (age < 10.0F) {
-				fire.colour(ArrivalFilm.argb(1.0F, 1.0F, 1.0F, 1.0F)).sphere(middle, 40.0F + age * 9.0F, 16, 10);
-			}
+		if (t < WRECK) {
+			return;
 		}
 
-		// The ring racing out and fading: tilted a little, so that it sweeps through where the Falcon
-		// flies (seen nearly edge-on from beside it: a band of light, not a ceiling overhead).
-		float radius = 40.0F + age * RING_SPEED * 2.0F;
+		float w = t - WRECK;
 
-		if (age < 150.0F) {
-			float k = age / 150.0F;
-			float fade = 1.0F - k;
-			Vec3 away = falcon(JUMP).subtract(middle.x, middle.y, middle.z);
-			float heading = (float) Math.toDegrees(Math.atan2(away.x, away.z));
-			float tilt = (float) Math.toDegrees(Math.atan2(-away.y, Math.sqrt(away.x * away.x + away.z * away.z)));
-			fire.push().translate(middle.x, middle.y, middle.z).rotateY(heading).rotateX(tilt);
-			fire.colour(ArrivalFilm.argb(1.0F, 0.75F * fade, 0.85F * fade, 1.0F * fade)).ring(0.0F, 0.0F, 0.0F, radius * 0.94F, radius, 96, true);
-			fire.colour(ArrivalFilm.argb(1.0F, 0.75F * fade, 0.85F * fade, 1.0F * fade)).ring(0.0F, 0.0F, 0.0F, radius * 0.94F, radius, 96, false);
-			fire.colour(ArrivalFilm.argb(1.0F, 0.55F * fade, 0.3F * fade, 0.12F * fade)).ring(0.0F, 0.3F, 0.0F, radius * 0.8F, radius * 0.93F, 96, true);
-			fire.colour(ArrivalFilm.argb(1.0F, 0.55F * fade, 0.3F * fade, 0.12F * fade)).ring(0.0F, 0.3F, 0.0F, radius * 0.8F, radius * 0.93F, 96, false);
-			fire.pop();
+		for (Blast ember : EMBERS) {
+			Matrix4f place = ember.time > 0.5F ? FilmShips.bow(w) : FilmShips.stern(w);
+			Vector3f at = place.transformPosition(new Vector3f(ember.at));
+			Vector3f out = place.transformDirection(new Vector3f(ember.out));
+			blaze.burn(at, out, ember.size, t, Mth.clamp(1.1F - w / 260.0F, 0.0F, 1.0F), ember.seed);
 		}
 
-		// The wreck torn apart, the pieces tumbling away, glowing at their edges a while.
-		if (t >= WRECK) {
-			float w = t - WRECK;
+		// More of her goes up after it.
+		for (int i = 0; i < 9; i++) {
+			Blast ember = EMBERS.get((i * 4 + 1) % EMBERS.size());
+			Matrix4f place = ember.time > 0.5F ? FilmShips.bow(w) : FilmShips.stern(w);
+			blaze.burst(place.transformPosition(new Vector3f(ember.at)), place.transformDirection(new Vector3f(ember.out)), 12.0F + i % 3 * 5.0F, w - 34.0F - i * 15.0F, 60L + i);
+		}
 
-			for (float[] piece : WRECKAGE) {
-				float s = piece[6];
-				solid.push().translate(piece[0] + piece[3] * w, piece[1] + piece[4] * w, piece[2] + piece[5] * w).rotateX(piece[7] * w).rotateY(piece[7] * w * 0.7F);
-				solid.colour(0xFF5E636C).box(-s * 0.5F, -s * 0.12F, -s * 0.35F, s * 0.5F, s * 0.12F, s * 0.35F);
-				solid.pop();
-
-				if (w < 70.0F) {
-					float glow = 1.0F - w / 70.0F;
-					fire.push().translate(piece[0] + piece[3] * w, piece[1] + piece[4] * w, piece[2] + piece[5] * w).rotateX(piece[7] * w).rotateY(piece[7] * w * 0.7F);
-					fire.colour(ArrivalFilm.argb(1.0F, glow, 0.45F * glow, 0.1F * glow)).box(-s * 0.52F, -s * 0.13F, -s * 0.37F, s * 0.52F, -s * 0.11F, s * 0.37F);
-					fire.pop();
-				}
-			}
-
-			if (w < 120.0F) {
-				float k = w / 120.0F;
-				int alpha = Math.round((1.0F - k) * 90.0F);
-				smoke.colourAlpha(alpha << 24 | 0x3A302C).sphere(middle, 150.0F + 120.0F * k, 18, 10);
-			}
+		for (float[] piece : WRECKAGE) {
+			blaze.chip(new Vector3f(piece[0] + piece[3] * w, piece[1] + piece[4] * w, piece[2] + piece[5] * w), piece[6], piece[7] * w, 0.7F * Math.max(0.0F, 1.0F - w / 60.0F));
 		}
 	}
 
 	/** The jump: a flash where the Falcon went, a line of light fading ahead of it. */
-	private static void jumpFlash(MeshBuilder fire, float t) {
+	private static void jumpFlash(MeshBuilder b, Blaze blaze, float t) {
 		float age = t - JUMP;
 
-		if (age < 0.0F || age > 24.0F) {
+		if (age < 0.0F || age > 26.0F) {
 			return;
 		}
 
 		Vec3 at = falcon(JUMP);
 		Vec3 d = heading(FALCON, JUMP);
 		Vector3f middle = new Vector3f((float) at.x, (float) at.y + ArrivalFilm.FALCON_MIDDLE, (float) at.z);
-		float k = 1.0F - age / 24.0F;
+		float k = 1.0F - age / 26.0F;
+		blaze.flare(middle, 2.0F + age * 0.25F, 0xDCEBFF, k * k * k, 15.0F);
+		blaze.shine(middle, 7.0F, 0x6FA8FF, k * k * 0.8F);
+		Vector3f along = d.toVector3f().mul(500.0F * Math.min(1.0F, age / 4.0F));
+		b.layer(Layer.LIGHT).fullBright().twoSided(true).fit(EffectsTiles.STREAK).colour(Blaze.shade(0x8CC0FF, k));
 
-		// A short white flash (small: it is seen from close beside the Falcon).
-		if (age < 3.0F) {
-			float f = 1.0F - age / 3.0F;
-			fire.colour(ArrivalFilm.argb(1.0F, 0.85F * f + 0.15F, 0.92F * f + 0.08F, f)).sphere(middle, 0.9F + 1.4F * (1.0F - f), 10, 6);
+		for (int i = 0; i < 2; i++) {
+			Vector3f side = i == 0 ? new Vector3f(0.0F, 0.9F, 0.0F) : new Vector3f(along).cross(new Vector3f(0.0F, 1.0F, 0.0F)).normalize(0.9F);
+			Vector3f end = new Vector3f(middle).add(along);
+			b.quad(new Vector3f(middle).add(side), new Vector3f(end).add(side), new Vector3f(end).sub(side), new Vector3f(middle).sub(side), 0.0F, 0.0F, 1.0F, 1.0F, i == 0 ? new Vector3f(1.0F, 0.0F, 0.0F) : new Vector3f(0.0F, 1.0F, 0.0F));
 		}
 
-		Vector3f along = new Vector3f((float) d.x, (float) d.y, (float) d.z).mul(500.0F * Math.min(1.0F, age / 4.0F));
-		fire.colour(ArrivalFilm.argb(1.0F, 0.55F * k, 0.75F * k, k));
-		fire.rect(new Vector3f(middle).add(-0.4F, 0.0F, 0.0F), new Vector3f(0.8F, 0.0F, 0.0F), along);
-		fire.rect(new Vector3f(middle).add(0.0F, -0.4F, 0.0F), new Vector3f(0.0F, 0.8F, 0.0F), along);
+		b.twoSided(false);
 	}
 
 	/** Only for tests: where the camera and the Falcon are at that time. */

@@ -1,0 +1,376 @@
+# Mission 1, last part: an evening in the Last Anchor. (Phase 34)
+
+$goal.m1.cantina = Sprich in der Bar mit drei Leuten. | Talk to three people in the bar.
+$goal.m1.cantina.table1 = Erstes Gespräch | First conversation
+$goal.m1.cantina.table2 = Zweites Gespräch | Second conversation
+$goal.m1.cantina.table3 = Drittes Gespräch | Third conversation
+$goal.m1.after = Sprich mit Marl, er hat ein Zimmer für dich. | Talk to Marl, he has a room for you.
+$goal.m1.after.key = Hol dir den Zimmerschlüssel | Get the key to your room
+$goal.m1.room = Geh nach oben in dein Zimmer und leg dich schlafen. | Go upstairs to your room and get some sleep.
+
+$use.m1.dice = Mitwürfeln | Join the dice
+$use.m1.window = Aus dem Fenster sehen | Look out of the window
+$use.m1.pillow = Unters Kissen sehen | Look under the pillow
+$use.m1.bed = Schlafen | Sleep
+
+$m1.eve.pip.tells = Und dann waren es NEUN! Und einer hatte zwei Köpfe! | And then there were NINE of them! And one had two heads!
+$m1.eve.caro.calls = He, du da, mit dem Matsch an den Stiefeln! Kennst du ein Lied? | Hey, you with the mud on your boots! Do you know a song?
+
+== m1.eve.bar
+[m1.eve.bar] -> again
+~: Marl stellt dir einen großen Teller Eintopf hin, noch bevor du etwas sagen kannst. | Marl puts a big plate of stew in front of you before you can say a word. <<does marl putdown:plate>>
+marl: Du hast mir den Jungen zurückgebracht. Solange du in der Stadt bist, isst du hier umsonst. | You brought my boy back. As long as you're in town, you eat here for free.
+dax: Gilt das für die ganze Mannsch... | Does that go for the whole cr...
+marl: Du schuldest mir vierhundert Credits, Orren. | You owe me four hundred credits, Orren.
+dax: Er hat mich erkannt. | He recognised me.
+* Vierhundert Credits wofür? | Four hundred credits for what?
+* Und eine Entschuldigung, habe ich gehört. | And an apology, I heard. -> sorry
+marl: Für mein Schiff. Er hat es verkauft. | For my ship. He sold it.
+dax: Es war ein sehr schlechtes Schiff. | It was a very bad ship.
+marl: Aber es war MEINS. | But it was MINE.
+-> end
+@sorry
+~: Die beiden sehen sich an. Keiner lacht mehr. | The two of them look at each other. Nobody's laughing any more. <<does marl wipe:rag>>
+marl: Wir haben früher zusammen geschmuggelt. Einmal kam eine Patrouille, und er ist gestartet, als ich noch auf der Rampe stand. Seitdem hinke ich. | We used to smuggle together. One day a patrol turned up, and he took off while I was still on the ramp. That's how I got this limp.
+dax: Ich dachte, du bist schon drin. | I thought you were already aboard.
+marl: Das glaube ich dir sogar. Aber du hast dich nie gemeldet. In zwölf Jahren nicht ein Mal. <<set m1.eve.sorry>> | I even believe you. But you never got in touch. Not once in twelve years.
+~: Dax will etwas sagen. Dann nimmt er lieber einen Schluck. | Dax is about to say something. Then he takes a drink instead. <<does dax almost*1.4, sip:mug>>
+@end
+marl: Schmeckt es dir nicht? | Don't you like it?
+* Die Glocke hat heute achtmal geschlagen. Nicht siebenmal. | The bell struck eight times tonight. Not seven. -> eight
+* Doch, es ist sehr gut. Danke. | I do, it's very good. Thank you.
+marl: Dann iss. Der Junge erzählt schon jedem, wie du ihn gerettet hast. <<set m1.eve.bar>> | Eat up, then. The boy's already telling everybody how you saved him.
+-> END
+@eight
+marl: Das ist dir aufgefallen? Die meisten merken das nie. | You noticed that? Most people never do.
+~: Er nickt zu dem alten Mann am Fenster hinüber. | He nods over at the old man by the window. <<does marl look@down>>
+marl: Oswin läutet die Glocke. Sieben Schläge sind die Warnung. Den achten schlägt er für seinen Sohn. Der ist damals nicht zurückgekommen. <<set m1.eve.bar; set m1.eighth>> | Oswin rings the bell. Seven strokes are the warning. The eighth is for his son. He never came home that night.
+-> END
+@again
+marl: Iss auf, solange es warm ist. | Eat up while it's hot.
+
+== m1.eve.mira
+[m1.eve.mira] -> again
+~: Vor Mira steht ein volles Glas, daneben ein leeres, umgedreht. | There's a full glass in front of Mira, and an empty one beside it, upside down. <<does mira look@down>>
+* Kommt noch jemand? | Is somebody else coming?
+* (Hinsetzen.) | (Sit down.)
+mira: Nein. Das ist ein alter Brauch bei der Flotte. Man stellt ein Glas für die hin, die nicht mehr da sind. | No. It's an old custom in the fleet. You put out a glass for those who are gone. <<mood mira low>>
+* An wen denkst du? | Who are you thinking of?
+* Sind es viele? | Are there many? -> table
+mira: An meine letzte Mannschaft. Heute muss ich zum Glück niemanden dazuzählen. | My last crew. At least there's nobody to add to them today.
+-> kid
+@table
+mira: Früher hatte ich ein Glas für jeden. Irgendwann waren es zu viele. | I used to have a glass for each of them. At some point there were too many.
+@kid
+mira: Du bist vorhin einfach da runtergegangen. Ohne Funkgerät, nur mit einer Laterne. | You just went down there earlier. No comlink, nothing but a lantern.
+* War das falsch? | Was that wrong?
+* Du hättest es auch getan. | You'd have done the same. -> too
+mira: Als Offizierin muss ich sagen: ja, das war leichtsinnig. | As an officer I have to say: yes, that was reckless.
+~: Sie schiebt dir das volle Glas hin. | She pushes the full glass over to you. <<does mira slide:mug>>
+mira: Und unter uns: Das war sehr mutig. <<set m1.eve.mira>> | And between you and me: it was very brave.
+-> END
+@too
+mira: Früher vielleicht. Heute hätte ich erst um Erlaubnis gefragt. Und dann wäre es zu spät gewesen. | Once, maybe. These days I'd have asked for permission first. And by then it would have been too late.
+~: Sie dreht das leere Glas in der Hand. | She turns the empty glass in her hand. <<does mira twist:mug>>
+mira: Es war richtig, dass du nicht gewartet hast. <<set m1.eve.mira>> | You were right not to wait.
+-> END
+@again
+mira: Geh bald schlafen, {player}. Morgen haben wir viel vor. | Get some sleep soon, {player}. We've got a lot to do tomorrow.
+
+== m1.eve.kestrel
+[m1.eve.kestrel] -> again
+kestrel: Setz dich. Aber so, dass du die Tür im Blick hast. | Sit down. But so that you can see the door.
+~: Neben ihrem Teller liegt ein kleiner Empfänger. In die Tischkante hat jemand gerade erst einen Vogel geritzt. | A small receiver lies beside her plate. Somebody has just scratched a bird into the edge of the table. <<does kestrel present@down>>
+* Hast du den Ton schon gefunden? | Have you found the note yet?
+* War der Vogel schon da? | Was that bird there before? -> bird
+kestrel: Nicht genau. Er kommt von draußen, aus dem Becken. Aber sobald der Nebel da ist, stört er alles. Hör mal. | Not exactly. It's coming from out there, from the basin. But as soon as the fog comes in, it jams everything. Listen.
+~: Sie hält dir den Empfänger hin. Das Rauschen wird langsam lauter und wieder leiser, fast wie Atmen. | She holds out the receiver. The static slowly gets louder and softer again, almost like breathing. <<does kestrel offer:comlink>>
+-> end
+@bird
+kestrel: Der ist von mir. | That's mine.
+~: Sie wischt die Holzspäne vom Tisch. | She brushes the wood shavings off the table. <<does kestrel brush>>
+kestrel: Mein altes Zeichen als Spionin. Wenn du so einen Vogel siehst, war ich schon da. | My old sign from when I was a spy. If you see a bird like that, I've been there before you.
+@end
+kestrel: Ich hab hier alle gefragt, ob sie nachts etwas hören. Und alle haben sofort gesagt: „Was für ein Ton?“ | I've asked everybody here if they hear anything at night. And they all said straight away: "What note?"
+* Vielleicht hören sie ihn wirklich nicht. | Maybe they really can't hear it.
+* Sie haben Angst. | They're afraid. -> afraid
+kestrel: Ich hatte aber gar nichts von einem Ton gesagt. Die wissen etwas und wollen nicht darüber reden. <<set m1.eve.kestrel>> | Only I'd never said anything about a note. They know something and don't want to talk about it.
+-> END
+@afraid
+kestrel: Ja. Oder ein schlechtes Gewissen. Ich hatte nämlich gar nichts von einem Ton gesagt. Die wissen etwas. <<set m1.eve.kestrel>> | Yes. Or a guilty conscience. Because I'd never said anything about a note. They know something.
+-> END
+@again
+kestrel: Ich höre noch ein bisschen weiter. Falls sich etwas tut, sage ich dir Bescheid. | I'll keep listening for a bit. If anything happens, I'll let you know.
+
+== m1.eve.bo
+[m1.eve.bo] -> again
+~: Ein breiter Mann knüpft ein Netz mit ungewöhnlich feinen Maschen. | A broad man is knotting a net with an unusually fine mesh. <<does bo work>>
+* Was fängt man damit? | What do you catch with that?
+* Für Fische ist das zu fein, oder? | Isn't that too fine for fish?
+bo: Nebel. Man spannt es nachts auf, und morgens tropft Trinkwasser heraus. Zwölf Liter pro Netz. Das ist auch in deinem Becher. | Fog. You hang it up at night, and in the morning drinking water drips out of it. Twelve litres a net. That's what's in your mug, too.
+~: Du siehst in deinen Becher. Das Wasser ist klar. | You look into your mug. The water's clear.
+bo: Ich fahre nachts mit dem Boot raus und stelle die Netze auf. Als Letzter hier, die anderen trauen sich nicht mehr. | I take the boat out at night and set the nets. I'm the last one who does, the others don't dare any more.
+* Wegen der Nebelhunde? | Because of the fogjaws?
+* Gibt es da draußen noch andere Tiere? | Are there other animals out there?
+bo: Die Nebelhunde hast du ja heute gesehen. Es gibt aber noch viel größere: die Tiefsänger. Die sind friedlich. Und sie singen. | You saw the fogjaws tonight. But there's something much bigger out there: the deepsingers. They're peaceful. And they sing.
+~: Er zeigt mit der Hand, wie einer unter seinem Boot hindurchgeschwommen ist. | He shows you with his hand how one of them swam under his boat. <<does bo skim>>
+bo: Einer war so lang, dass es eine halbe Stunde gedauert hat, bis er vorbei war. <<set m1.eve.bo; set met.bo>> | One of them was so long that it took him half an hour to get past.
+-> END
+@again
+bo: Wenn du mal mitfahren willst, sag Bescheid. Zwei zusätzliche Hände kann ich immer brauchen. | If you'd like to come along some time, just say so. I can always use an extra pair of hands.
+
+== m1.eve.pip
+[m1.eve.pip] -> again
+pip: Ich erzähl gerade, wie wir gegen die Nebelhunde gekämpft haben! | I'm just telling them how we fought the fogjaws!
+* Es waren fünf. Und jeder hatte einen Kopf. | There were five. And they had one head each.
+* Stimmt alles. Ich war dabei. | It's all true. I was there. -> yes
+~: Seine Zuhörer sehen erst dich an, dann ihn. | His audience looks at you, then at him. <<does pip look@you>>
+pip: Im Dunkeln kann man sich ja mal verzählen. | Anybody can miscount in the dark.
+-> shell
+@yes
+~: Er strahlt über das ganze Gesicht. | He's beaming all over his face. <<does pip smile*1.2, leanin>>
+pip: Danke! Morgen sag ich, es waren zwölf! <<set m1.pip.backed>> | Thanks! Tomorrow I'll say there were twelve!
+@shell
+[m1.pip.owed] pip: Und du schuldest mir noch was. Ich überleg mir was Gutes. | And you still owe me something. I'll think of something good.
+[m1.pip.sorry] pip: Ich hab Marl gesagt, dass es meine Idee war. War's ja auch. Fast. | I told Marl it was my idea. And it was. Nearly.
+~: Er zeigt dir stolz die singende Muschel. | He proudly shows you the singing shell. <<does pip offer:shell>>
+* Hast du sie dir noch mal angehört? | Have you listened to it again?
+* Hast du sie Marl gezeigt? | Have you shown it to Marl? -> marl
+pip: Schon dreimal. Die Frau darin klingt traurig, oder? <<set m1.eve.pip>> | Three times already. The woman in it sounds sad, doesn't she?
+-> END
+@marl
+pip: Ja. Er hat sie sich ans Ohr gehalten und gesagt, da ist nichts drin. | Yes. He held it to his ear and said there's nothing in it.
+~: Er sieht zu Marl an der Theke hinüber. | He looks over at Marl behind the bar. <<does pip look@town.cantina.marl>>
+pip: Aber das stimmt nicht! Er hat es genau gehört. Warum lügt er? <<set m1.eve.pip; set m1.marl.lied>> | But that's not true! He heard it all right. Why would he lie?
+-> END
+@again
+pip: Psst! Jetzt kommt die Stelle, wo ich dich rette! | Shh! This is the bit where I save you!
+
+== m1.eve.hesk
+[m1.eve.hesk] -> again
+~: Der Mann hat vier Augen. Drei davon lesen Akten, das vierte mustert dich. | The man has four eyes. Three of them are reading files, the fourth is studying you. <<does hesk work>>
+hesk: Setz dich. Ich bin Hesk. Ich vermittle Aufträge. | Have a seat. I'm Hesk. I'm a broker. People come to me with jobs.
+hesk: Kopfgelder, Botengänge, verlorene Dinge. Ich nehme zehn Prozent, und du stellst keine Fragen. | Bounties, errands, lost property. I take ten per cent, and you don't ask questions.
+* Gibt es auch auf mich ein Kopfgeld? | Is there a bounty on me? -> list
+* Klingt nach ehrlicher Arbeit. | Sounds like honest work.
+hesk: Die Arbeit schon. Die Kundschaft weniger. | The work is. The customers less so.
+-> end
+@list
+~: Er sieht seine Papiere durch. | He goes through his papers. <<does hesk look@you*2, work>>
+hesk: Bei mir nicht. Aber ich habe von einer Liste gehört, siebenundzwanzig Namen. Das Imperium sucht diese Leute selbst. | Not with me. But I've heard of a list, twenty-seven names. The Empire is looking for those people itself.
+hesk: Es gibt keine Belohnung dafür, und Fragen dazu beantwortet niemand. So etwas macht sogar mich nervös. <<set m1.hesk.list>> | There's no reward on them, and nobody will answer questions about it. That sort of thing makes even me nervous.
+@end
+hesk: Komm wieder, wenn du Geld brauchst. <<set m1.eve.hesk; set met.hesk>> | Come back when you need money.
+-> END
+@again
+hesk: Die Aufträge hängen morgen am Brett. | The jobs will be up on the board tomorrow.
+
+== m1.eve.tamsin
+[m1.eve.tamsin] -> again
+tamsin: Heiße Suppe. Auf einem richtigen Teller. Weißt du, wie lange ich das nicht hatte? | Hot soup. In a proper bowl. Do you know how long it's been since I had that?
+* Schmeckt sie? | Is it any good?
+* Du hast sie noch gar nicht probiert. | You haven't even tried it. -> not
+tamsin: Schrecklich. Ich bestelle mir gleich noch eine. | It's awful. I'm ordering another one.
+-> end
+@not
+tamsin: Ich weiß. Ich freue mich gerade noch. | I know. I'm still enjoying the view.
+@end
+~: Sie nickt zum Fenster. Draußen ist alles weiß vom Nebel. | She nods at the window. Outside, everything's white with fog. <<does tamsin nod@297.5/87.5/274>>
+tamsin: Ich hab mir Sorgen gemacht, als du da unten warst. Beim nächsten Mal nimmst du mich mit. | I was worried when you were down there. Next time you're taking me with you.
+* Du hast dir Sorgen gemacht? | You were worried?
+* Abgemacht. | Deal. -> deal
+tamsin: Ein bisschen. Erzähl das nicht weiter. <<set m1.eve.tamsin>> | A little. Don't tell anyone.
+-> END
+@deal
+tamsin: Gut. Und jetzt bestell dir auch was. <<set m1.eve.tamsin; set m1.tamsin.deal>> | Good. And now order something for yourself.
+-> END
+@again
+tamsin: Das ist meine dritte Suppe. Dax zahlt. Er weiß es nur noch nicht. | This is my third soup. Dax is paying. He just doesn't know it yet.
+
+== m1.eve.rorrak
+[m1.eve.rorrak] -> again
+~: Vor Rorrak stehen sieben leere Teller. Er isst gerade den achten leer. | There are seven empty plates in front of Rorrak. He's just finishing the eighth. <<does rorrak eat>>
+rorrak: Hrrm? | Hrrm?
+* Schmeckt es dir? | Do you like it?
+* Tut mir leid, dass es kein Meer gibt. | I'm sorry there's no sea. -> sea
+~: Er hält dir begeistert einen vollen Löffel hin. | He eagerly holds out a full spoon to you. <<does rorrak offer:spoon>>
+-> end
+@sea
+~: Er hört auf zu kauen und legt dir tröstend die Pranke auf die Schulter. Dein Stuhl knarrt. | He stops chewing and puts a comforting paw on your shoulder. Your chair creaks. <<does rorrak still*1, pat>>
+rorrak: Wrrruaah. | Wrrruaah.
+~: Dann zeigt er auf den Nebel vor dem Fenster und zuckt mit den Schultern. Nass ist es ja trotzdem. | Then he points at the fog outside the window and shrugs. At least it's wet. <<does rorrak point@297.5/87.5/274*1.8, shrug>>
+@end
+~: In der Schüssel schwimmt etwas mit Augen. Rorrak isst es auf, bevor du fragen kannst. <<set m1.eve.rorrak; does rorrak eat>> | There's something with eyes floating in the bowl. Rorrak eats it before you can ask.
+-> END
+@again
+rorrak: Mrrf. | Mrrf.
+~: Inzwischen sind es neun Teller. | It's nine plates by now. <<does rorrak eat>>
+
+== m1.eve.oswin
+[m1.eve.oswin] -> again
+~: Ein alter Mann sitzt am Fenster. Seine Hände sind rau vom Glockenseil. | An old man sits by the window. His hands are rough from the bell rope. <<does oswin cradle:mug>>
+* Darf ich mich setzen? | May I sit down?
+* Guten Abend. | Good evening.
+oswin: Drei nach neun. | Three minutes past nine.
+* Ich habe nicht nach der Uhrzeit gefragt. | I didn't ask for the time. -> loud
+* (Trotzdem setzen.) | (Sit down anyway.)
+~: Er hört offenbar schlecht. Eine Weile seht ihr beide in den Nebel hinaus. Er bewegt die Lippen, als würde er etwas zählen. <<set m1.eve.oswin; does oswin mumble:mug@286.5/87.5/277.5>> | He doesn't seem to hear very well. For a while you both look out into the fog. His lips are moving as if he were counting something.
+-> END
+@loud
+oswin: Was? | What?
+* ICH HABE NICHT NACH DER UHRZEIT GEFRAGT! | I DIDN'T ASK FOR THE TIME!
+* Schon gut. | Never mind.
+oswin: Du musst lauter reden. Ich läute seit vierzig Jahren die Glocke, da werden die Ohren nicht besser. <<set m1.eve.oswin>> | You'll have to speak up. I've been ringing that bell for forty years, and it doesn't do your ears any good.
+-> END
+@again
+~: Er zählt noch immer. Du störst ihn lieber nicht. | He's still counting. You'd better not disturb him. <<does oswin mumble:mug@286.5/87.5/277.5>>
+
+== m1.eve.r2v7
+r2v7: Dwiiit? | Dweet?
+~: Er schaut immer wieder zur Bühne. Offenbar möchte er auch Musik machen. | He keeps looking over at the stage. He seems to want to make music, too. <<does r2v7 look@town.cantina.stage*1.6, look@you*1.2, look@town.cantina.stage>>
+* Benimm dich. | Behave yourself.
+* Lieber nicht. | Better not.
+r2v7: Bwup. | Bwup.
+
+== m1.eve.caro
+~: Die Musikerin spielt ein schnelles Stück und beobachtet dabei die Gäste. | The musician is playing something quick and watching the guests while she does it. <<does caro work>>
+caro: Gleich, ja? Ich spiele nur noch das Stück zu Ende. | In a minute, all right? Let me just finish this tune.
+
+== m1.eve.song
+caro: Hier wollen alle immer dieselben sechs Lieder hören. Kennst du ein neues? Irgendeins von da, wo du herkommst? | Everybody here always wants the same six songs. Do you know a new one? Anything from where you come from?
+* (Die Melodie aus deinem Traum summen.) | (Hum the tune from your dream.) -> hum
+* Ich kann nicht singen. | I can't sing. -> droid
+* Ich kenne nur eins. Und nicht mal ganz. | I only know one. And not even all of it. -> hum
+@hum
+caro: Das reicht mir. Summ es einfach vor, ich spiele mit. <<set m1.hummed; set met.caro; set m1.song>> | That'll do. Just hum it, and I'll join in.
+-> END
+@droid
+caro: Ach komm. Jeder kann singen. | Oh, come on. Anybody can sing.
+~: Hinter dir surrt es. R2-V7 rollt an dir vorbei zur Bühne. | Something whirrs behind you. R2-V7 rolls past you to the stage. <<does r2v7 go@291.1/84/280; does caro look@r2v7>>
+* R2. Nein. | R2. No.
+* (Ihn lassen.) | (Let him.)
+r2v7: Bwiip. <<set met.caro; set m1.song>> | Bweep.
+
+$m1.tone.1 = Dieses Lied singt hier niemand mehr. | Nobody sings that song here any more.
+
+# When everybody has gone.
+== m1.after.marl
+[m1.key] -> again
+~: Die Bar ist auf einmal leer. Marl wischt die Tische ab und sagt lange nichts. | The bar is suddenly empty. Marl wipes the tables and says nothing for a long while. <<does marl wipe:rag>>
+marl: Mach dir keine Gedanken. Die kommen morgen alle wieder. | Don't worry about it. They'll all be back tomorrow.
+* Was war das für ein Lied? | What was that song?
+* Habe ich etwas falsch gemacht? | Did I do something wrong? -> wrong
+marl: Ein Schlaflied. Das haben hier früher alle ihren Kindern vorgesungen. Seit der Nacht, in der das Meer verschwand, singt es keiner mehr. | A lullaby. Everybody here used to sing it to their children. Since the night the sea disappeared, nobody has.
+-> key
+@wrong
+marl: Nein. Du konntest das ja nicht wissen. Es ist ein altes Schlaflied. Seit der Nacht, in der das Meer verschwand, singt es keiner mehr. | No. You weren't to know. It's an old lullaby. Since the night the sea disappeared, nobody's sung it.
+~: Mehr will er dazu offenbar nicht sagen. | That's clearly all he wants to say about it. <<does marl look@down>>
+@key
+marl: Du kannst Pips Zimmer haben, er schläft heute bei mir. Die Treppe hoch, die Tür neben der Lampe. | You can have Pip's room, he's sleeping in mine tonight. Up the stairs, the door next to the lamp.
+~: Er legt dir den Schlüssel hin. | He puts the key down for you. <<does marl lay:key>>
+marl: Wenn du mehr über das Lied wissen willst, frag morgen in der Stadt herum. Am besten die Älteren. Aber erwarte nicht, dass sie gern darüber reden. <<set m1.key>> | If you want to know more about that song, ask around town tomorrow. The older people, ideally. But don't expect them to enjoy talking about it.
+-> END
+@again
+marl: Die Treppe hoch, die Tür neben der Lampe. Schlaf gut. | Up the stairs, the door next to the lamp. Sleep well.
+
+== m1.after.dax
+dax: Hast du ihre Gesichter gesehen? Ein paar Töne, und alle stehen auf und gehen. | Did you see their faces? A few notes, and everybody gets up and leaves.
+* Kennst du das Lied? | Do you know that song?
+* Hast du dich bei Marl entschuldigt? | Did you apologise to Marl? -> sorry
+dax: Nein. Als ich früher hier war, hat es nie jemand gesungen. Und ich war oft in dieser Bar. | No. Nobody ever sang it when I used to come here. And I was in this bar a lot.
+-> END
+@sorry
+dax: Ich war kurz davor. Wirklich. Morgen mache ich es. | I was about to. Really. I'll do it tomorrow.
+
+== m1.after.kestrel
+kestrel: Einundzwanzig Gäste, und alle haben im selben Moment aufgehört zu reden. Die kennen das Lied. Jeder Einzelne. | Twenty-one guests, and they all stopped talking at the same moment. They know that song. Every single one of them.
+kestrel: Es ist dieselbe Tonfolge wie bei unserem Signal. Morgen fragen wir nach. Fang am besten bei dem alten Glöckner an, der wohnt im Turm. | It's the same notes as in our signal. We'll ask around tomorrow. You should start with the old bell-ringer, he lives in the tower.
+
+== m1.after.mira
+mira: Ich schreibe gerade den Tagesbericht für die Flotte. | I'm writing the daily report for the fleet.
+* Steht das Lied drin? | Is the song in it?
+* Schreib das mit dem Lied hinein. | Put that thing with the song in. -> song
+mira: Noch nicht. Ich möchte erst verstehen, was wir hier gefunden haben. | Not yet. I'd like to understand what we've found here first.
+-> END
+@song
+~: Sie tippt einen Satz und löscht ihn wieder. | She types a sentence and deletes it again. <<does mira write:datapad*2.2, still:datapad*1.2, write:datapad>>
+mira: Lieber noch nicht. Die Flotte reagiert manchmal zu schnell. <<set m1.mira.hid>> | Better not yet. The fleet is sometimes too quick to act.
+
+== m1.after.caro
+~: Ihr ist beim Spielen eine Saite gerissen. Sie hält sie noch in der Hand. | One of her strings snapped while she was playing. She's still holding it. <<does caro peer:string>>
+caro: Elf Jahre spiele ich schon hier. So etwas habe ich noch nie erlebt. | I've been playing here for eleven years. I've never seen anything like that. <<mood caro sad>>
+* Kennst du das Lied? | Do you know that song?
+* Tut mir leid wegen der Saite. | Sorry about your string. -> string
+caro: Nein. Ich komme nicht von hier, und mir erzählt keiner etwas. | No. I'm not from round here, and nobody tells me anything.
+~: Sie summt die Melodie leise nach. Sie will sie sich merken. <<set m1.caro.knows; does caro hum*3.5, still>> | She softly hums the tune again. She wants to remember it.
+-> END
+@string
+caro: Ach, das ist nur eine Saite. Aber das Lied geht mir nicht aus dem Kopf. | Oh, it's only a string. But I can't get that song out of my head.
+
+== m1.after.tamsin
+tamsin: Das war unheimlich. Im Zellentrakt war es auch immer so still, wenn die Schattenklinge kam. | That was creepy. It always went quiet like that in the cell block, too, when the Shadowblade came.
+* Kam er oft? | Did he come often?
+* Schlaf gut, Tamsin. | Sleep well, Tamsin. -> sleep
+tamsin: Oft genug. Er hat jeden Gefangenen gefragt, ob er ein bestimmtes Lied kennt. Ich hab nie verstanden, warum. | Often enough. He asked every prisoner whether they knew a certain song. I never understood why.
+-> END
+@sleep
+tamsin: Lass deine Tür einen Spalt offen, ja? Geschlossene Türen kann ich gerade nicht gut haben. <<set m1.tamsin.door>> | Leave your door open a crack, will you? I'm not good with closed doors at the moment.
+
+# The room.
+$m1.thought.window = Von der Stadt ist nichts mehr zu sehen, alles ist voller Nebel. Darin zieht langsam ein riesiger Schatten vorbei. | You can't see the town any more, there's nothing but fog. A huge shadow is moving slowly through it.
+$m1.thought.pillow = Pip hat dir seine Muschel unters Kissen gelegt. Auf einem Zettel steht: „NUR GELIEHEN!“ | Pip has put his shell under your pillow. There's a note: "ONLY BORROWED!"
+
+# The game with one die. Ebb or flood: will the next one be lower or higher?
+== m1.dice
+fisher: Lust auf ein Spiel? Ein Würfel, und du sagst, ob der nächste Wurf höher oder niedriger wird. Dreimal hintereinander richtig, und du bekommst fünfzehn Credits. | Fancy a game? One die, and you tell me whether the next throw will be higher or lower. Three in a row and you get fifteen credits.
+* Ich bin dabei. | I'm in.
+* Ich sehe nur zu. | I'm just watching. -> no
+<<do m1.dice.begin>>
+@round
+[tmp.die.1] ~: Der Würfel zeigt eine Eins. | The die shows a one. <<does fisher dice>>
+[tmp.die.2] ~: Der Würfel zeigt eine Zwei. | The die shows a two. <<does fisher dice>>
+[tmp.die.3] ~: Der Würfel zeigt eine Drei. | The die shows a three. <<does fisher dice>>
+[tmp.die.4] ~: Der Würfel zeigt eine Vier. | The die shows a four. <<does fisher dice>>
+[tmp.die.5] ~: Der Würfel zeigt eine Fünf. | The die shows a five. <<does fisher dice>>
+[tmp.die.6] ~: Der Würfel zeigt eine Sechs. | The die shows a six. <<does fisher dice>>
+fisher: Und? Höher oder niedriger? | Well? Higher or lower?
+* Höher. | Higher. -> high
+* Niedriger. | Lower. -> low
+@high
+<<do m1.dice.high>>
+-> check
+@low
+<<do m1.dice.low>>
+@check
+[!tmp.die.won] -> lost
+[tmp.die.run>=3] -> won
+-> round
+@lost
+[tmp.die.1] ~: Eine Eins. | A one. <<does fisher dice>>
+[tmp.die.2] ~: Eine Zwei. | A two. <<does fisher dice>>
+[tmp.die.3] ~: Eine Drei. | A three. <<does fisher dice>>
+[tmp.die.4] ~: Eine Vier. | A four. <<does fisher dice>>
+[tmp.die.5] ~: Eine Fünf. | A five. <<does fisher dice>>
+[tmp.die.6] ~: Eine Sechs. | A six. <<does fisher dice>>
+fisher: Daneben! Noch eine Runde? | Missed! Another round?
+* Noch einmal. | Again. -> again
+* Nein, danke. | No, thanks.
+-> END
+@again
+<<do m1.dice.begin>>
+-> round
+@won
+[m1.dice.won] -> wonagain
+fisher: Dreimal richtig! Hier, fünfzehn Credits. Davon wollte ich eigentlich die Miete bezahlen. <<give 15; set m1.dice.won>> | Three in a row! Here, fifteen credits. That was going to be my rent.
+* Dann behalt sie. | Then keep it. -> keep
+* Danke für das Spiel. | Thanks for the game.
+fisher: Komm gern wieder. Irgendwann hab ich auch mal Glück. | Come back any time. I'm bound to get lucky some day.
+-> END
+@keep
+~: Er schüttelt den Kopf und schiebt dir die Münzen trotzdem hin. Verloren ist verloren. | He shakes his head and pushes the coins over anyway. A bet's a bet. <<does fisher slide:coins>>
+-> END
+@wonagain
+fisher: Schon wieder! So ein Glück möchte ich auch mal haben. | Again! I wish I had your luck.
+-> END
+@no
+fisher: Klar. Setz dich dazu. | Sure. Pull up a chair.

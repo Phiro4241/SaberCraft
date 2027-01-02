@@ -1,6 +1,5 @@
 package com.phiro.sabercraft.story;
 
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
@@ -123,7 +122,7 @@ final class Hits {
 
 		if (!heavy && now - f.hurtAt < Finale.HURT_TICKS) {
 			// Glancing off the armour: sparks, a clank, nothing more.
-			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 5, 0.06, 0.08, 0.06, 0.15);
+			Effects.sparks(level, at.x, at.y, at.z, 5);
 			level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("saber.clash"), SoundSource.HOSTILE, 0.35F, 1.4F);
 			return false;
 		}
@@ -155,11 +154,11 @@ final class Hits {
 		}
 
 		// The burn of the blade on the armour: sparks and smoke; a heavy one with a flash and a deeper sound.
-		level.sendParticles(ParticleTypes.SMOKE, at.x, at.y, at.z, heavy ? 10 : 5, 0.1, 0.2, 0.1, 0.02);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, heavy ? 22 : 10, 0.1, 0.12, 0.1, heavy ? 0.4 : 0.25);
+		Effects.smoke(level, at.x, at.y, at.z, heavy ? 0.4 : 0.28);
+		Effects.sparks(level, at.x, at.y, at.z, heavy ? 22 : 10);
 
 		if (heavy) {
-			level.sendParticles(net.minecraft.core.particles.ColorParticleOption.create(ParticleTypes.FLASH, 0xFFFFE0C0), at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
+			Effects.show(level, "clash", at.x, at.y, at.z, 1.0);
 		}
 
 		level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("saber.hit"), SoundSource.HOSTILE, heavy ? 1.1F : 0.85F, heavy ? 0.8F : 1.05F);
@@ -186,8 +185,8 @@ final class Hits {
 			f.cooldown = Math.max(f.cooldown, HEAVY_TICKS + 6);
 		}
 
-		level.sendParticles(ParticleTypes.SMOKE, at.x, at.y, at.z, 8, 0.1, 0.2, 0.1, 0.02);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 12, 0.08, 0.1, 0.08, 0.3);
+		Effects.smoke(level, at.x, at.y, at.z, 0.35);
+		Effects.sparks(level, at.x, at.y, at.z, 12);
 		level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("blaster.impact"), SoundSource.HOSTILE, 1.0F, 0.9F);
 		level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("story.armour_hit"), SoundSource.HOSTILE, 0.8F, 1.0F);
 		Story.cue(s, Story.CUE_DUEL, "hit_heavy", "", f.id);

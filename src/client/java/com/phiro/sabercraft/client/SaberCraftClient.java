@@ -78,7 +78,7 @@ public class SaberCraftClient implements ClientModInitializer {
 		ItemModels.ID_MAPPER.put(SaberCraft.id("saber_blade"), SaberBladeItemModel.Unbaked.MAP_CODEC);
 		SpecialModelRenderers.ID_MAPPER.put(SaberCraft.id("saber_blade"), SaberBladeSpecialRenderer.Unbaked.MAP_CODEC);
 
-		SaberTracker.INSTANCE.setHolsterCheck(HolsterController.INSTANCE::isHolstering);
+		SaberTracker.INSTANCE.setHolsterCheck((entity, hand) -> HolsterController.INSTANCE.isHolstering(entity, hand) || com.phiro.sabercraft.client.voyage.VoyageSilence.quenches(entity, hand));
 		// Before Minecraft sends the selected hotbar slot to the server.
 		ClientTickEvents.START_CLIENT_TICK.register(HolsterController.INSTANCE::tick);
 		// After all entities ticked, so held items and swings are up to date.
@@ -105,6 +105,7 @@ public class SaberCraftClient implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(PlanetAmbience::tick);
 		// Phase 7: outfits and characters; since Phase 10 they replace the skin itself.
 		OutfitClient.init();
+		com.phiro.sabercraft.client.character.ClothesLayer.init();
 		// Phase 10: blasters.
 		BlasterClient.init();
 		ModelPreview.init();
@@ -123,6 +124,9 @@ public class SaberCraftClient implements ClientModInitializer {
 		com.phiro.sabercraft.client.interior.CollisionDebug.init();
 		// Phase 19: the story mode (its HUD, dialogs, people and keys).
 		com.phiro.sabercraft.client.story.StoryClient.init();
+		// Phase 34: the planet of chapter 2.
+		com.phiro.sabercraft.client.planet.OsmaraClient.init();
+		com.phiro.sabercraft.client.voyage.VoyageClient.init();
 		ClientTickEvents.END_CLIENT_TICK.register(SaberCraftClient::handleKeys);
 
 		SaberCraft.LOGGER.info(
@@ -139,11 +143,8 @@ public class SaberCraftClient implements ClientModInitializer {
 				continue;
 			}
 
-			// The SaberCraft menu: the saber area with a sword in hand, the blasters with a bow,
-			// the character otherwise.
-			boolean bow = client.player.getMainHandItem().is(net.minecraft.world.item.Items.BOW)
-					|| client.player.getOffhandItem().is(net.minecraft.world.item.Items.BOW);
-			SaberMenuScreen.open(client, bow ? SaberMenuScreen.Tab.BLASTER : SaberMenuScreen.Tab.SABER);
+			// SaberCraft's menu: the saber or the blaster in the hand, without one the chapters.
+			SaberMenuScreen.open(client, SaberMenuScreen.first(client));
 		}
 	}
 }

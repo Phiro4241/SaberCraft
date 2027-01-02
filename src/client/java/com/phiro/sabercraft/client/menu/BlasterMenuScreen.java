@@ -36,12 +36,13 @@ import com.phiro.sabercraft.network.SelectBlasterPayload;
  * browsed without a bow.
  */
 public class BlasterMenuScreen extends SaberMenuScreen {
-	private static final int CARD_WIDTH = 50;
-	private static final int CARD_HEIGHT = 40;
 	private static final int CARDS_PER_ROW = 3;
-	private static final int PREVIEW_LEFT = 170;
-	private static final int PREVIEW_WIDTH = 150;
-	private static final int PREVIEW_HEIGHT = 74;
+	/** How large the cards and the turning model are: as the page has room. */
+	private int cardWide;
+	private int cardHigh;
+	private int previewLeft;
+	private int previewWide;
+	private int previewHigh;
 
 	private BlasterType chosen;
 	private final List<Card> cards = new ArrayList<>();
@@ -65,6 +66,12 @@ public class BlasterMenuScreen extends SaberMenuScreen {
 	@Override
 	protected void initPanel() {
 		this.cards.clear();
+		int gallery = Math.clamp(Math.round(this.wide * 0.46F), 156, 246);
+		this.cardWide = (gallery - 6) / CARDS_PER_ROW;
+		this.cardHigh = Math.clamp(40 + (this.high - 236) / 7, 40, 56);
+		this.previewLeft = 10 + gallery + 8;
+		this.previewWide = this.wide - 10 - this.previewLeft;
+		this.previewHigh = 74 + Math.max(0, this.high - 236) * 3 / 4;
 		// Start with the blaster in hand, if there is one.
 		InteractionHand hand = this.bowHand();
 		BlasterType held = hand != null ? BlasterType.of(this.minecraft.player.getItemInHand(hand)) : null;
@@ -76,20 +83,20 @@ public class BlasterMenuScreen extends SaberMenuScreen {
 		int index = 0;
 
 		for (BlasterType type : BlasterType.ALL) {
-			int x = this.left + 10 + index % CARDS_PER_ROW * (CARD_WIDTH + 3);
-			int y = this.top + 22 + index / CARDS_PER_ROW * (CARD_HEIGHT + 3);
-			Button card = new CardButton(x, y, name(type), b -> this.choose(type));
+			int x = this.left + 10 + index % CARDS_PER_ROW * (this.cardWide + 3);
+			int y = this.top + 22 + index / CARDS_PER_ROW * (this.cardHigh + 3);
+			Button card = new CardButton(x, y, this.cardWide, this.cardHigh, name(type), b -> this.choose(type));
 			card.setTooltip(Tooltip.create(name(type).copy().append("\n").append(description(type))));
 			this.cards.add(new Card(type, this.addRenderableWidget(card)));
 			index++;
 		}
 
-		int buttonsY = this.top + PANEL_HEIGHT - 50;
-		this.equip = this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.blaster.menu.equip"), b -> this.equip())
-				.bounds(this.left + PREVIEW_LEFT, buttonsY, PREVIEW_WIDTH, 20)
-				.build());
+		int buttonsY = this.top + this.high - 50;
+		this.equip = this.look.warm(this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.blaster.menu.equip"), b -> this.equip())
+				.bounds(this.left + this.previewLeft, buttonsY, this.previewWide, 20)
+				.build()));
 		this.revert = this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.blaster.menu.revert"), b -> this.revert())
-				.bounds(this.left + PREVIEW_LEFT, buttonsY + 22, PREVIEW_WIDTH, 20)
+				.bounds(this.left + this.previewLeft, buttonsY + 22, this.previewWide, 20)
 				.build());
 		this.updateButtons();
 	}
@@ -101,6 +108,16 @@ public class BlasterMenuScreen extends SaberMenuScreen {
 		}
 
 		this.updateButtons();
+	}
+
+	@Override
+	public boolean chooseForTest(int number) {
+		if (number >= this.cards.size()) {
+			return false;
+		}
+
+		this.choose(this.cards.get(number).type());
+		return true;
 	}
 
 	/** The hand with a bow (converted or not): the main hand first. */
@@ -158,36 +175,36 @@ public class BlasterMenuScreen extends SaberMenuScreen {
 	}
 
 	@Override
-	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+	protected boolean pressed(MouseButtonEvent event, boolean twice) {
 		if (this.inPreview(event.x(), event.y())) {
 			this.dragging = true;
 			return true;
 		}
 
-		return super.mouseClicked(event, doubleClick);
+		return super.pressed(event, twice);
 	}
 
 	@Override
-	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+	protected boolean dragged(MouseButtonEvent event, double dx, double dy) {
 		if (this.dragging) {
 			this.yaw += (float) dx * 2.0F;
 			this.pitch = Math.clamp(this.pitch + (float) dy, -60.0F, 60.0F);
 			return true;
 		}
 
-		return super.mouseDragged(event, dx, dy);
+		return super.dragged(event, dx, dy);
 	}
 
 	@Override
-	public boolean mouseReleased(MouseButtonEvent event) {
+	protected boolean released(MouseButtonEvent event) {
 		this.dragging = false;
-		return super.mouseReleased(event);
+		return super.released(event);
 	}
 
 	private boolean inPreview(double x, double y) {
-		int x0 = this.left + PREVIEW_LEFT;
+		int x0 = this.left + this.previewLeft;
 		int y0 = this.top + 22;
-		return x >= x0 && x < x0 + PREVIEW_WIDTH && y >= y0 && y < y0 + PREVIEW_HEIGHT;
+		return x >= x0 && x < x0 + this.previewWide && y >= y0 && y < y0 + this.previewHigh;
 	}
 
 	@Override
@@ -203,31 +220,30 @@ public class BlasterMenuScreen extends SaberMenuScreen {
 		// Gallery: icon and short name on each card, a frame around the chosen one.
 		for (Card card : this.cards) {
 			Button button = card.button();
-			int iconX = button.getX() + (CARD_WIDTH - 24) / 2;
-			int iconY = button.getY() + 3;
+			int iconX = button.getX() + (this.cardWide - 24) / 2;
+			int iconY = button.getY() + Math.max(3, (this.cardHigh - 34) / 2 - 1);
 			graphics.pose().pushMatrix();
 			graphics.pose().translate(iconX, iconY);
 			graphics.pose().scale(1.5F, 1.5F);
 			graphics.fakeItem(stack(card.type()), 0, 0);
 			graphics.pose().popMatrix();
 			Component shortName = Component.translatable(card.type().translationKey() + ".short");
-			graphics.centeredText(this.font, shortName, button.getX() + CARD_WIDTH / 2, button.getY() + CARD_HEIGHT - 11, 0xFFE8E8F0);
+			graphics.centeredText(this.font, shortName, button.getX() + this.cardWide / 2, button.getY() + this.cardHigh - 11, TEXT);
 
 			if (card.type() == this.chosen) {
-				graphics.outline(button.getX() - 1, button.getY() - 1, CARD_WIDTH + 2, CARD_HEIGHT + 2, 0xFF000000 | Blasters.boltRgb(card.type()));
+				this.look.round(button);
 			}
 		}
 
 		// The big turning model.
-		int x0 = this.left + PREVIEW_LEFT;
+		int x0 = this.left + this.previewLeft;
 		int y0 = this.top + 22;
-		graphics.fill(x0, y0, x0 + PREVIEW_WIDTH, y0 + PREVIEW_HEIGHT, 0xFF15161C);
-		graphics.outline(x0, y0, PREVIEW_WIDTH, PREVIEW_HEIGHT, 0xFF3A3B46);
-		ModelPreview.draw(graphics, stack(this.chosen), this.yaw, this.pitch, x0 + 2, y0 + 2, x0 + PREVIEW_WIDTH - 2, y0 + PREVIEW_HEIGHT - 2);
+		this.look.well(x0, y0, x0 + this.previewWide, y0 + this.previewHigh);
+		ModelPreview.draw(graphics, stack(this.chosen), this.yaw, this.pitch, this.real(x0 + 2), this.real(y0 + 2), this.real(x0 + this.previewWide - 2), this.real(y0 + this.previewHigh - 2));
 
 		// Name, values and description.
-		int y = y0 + PREVIEW_HEIGHT + 4;
-		graphics.text(this.font, name(this.chosen), x0, y, 0xFFFFFFFF);
+		int y = y0 + this.previewHigh + 4;
+		this.look.words(name(this.chosen), x0, y, this.previewWide, TITLE);
 		y += 11;
 		float maxDamage = 0.0F;
 		float maxRate = 0.0F;
@@ -245,18 +261,18 @@ public class BlasterMenuScreen extends SaberMenuScreen {
 		y = this.bar(graphics, "precision", 1.0F - Math.min(1.0F, this.chosen.spread() / 2.5F) * 0.9F, x0, y);
 
 		// Under the gallery: what is in the hand, the arrows, or why the buttons are off.
-		int noteY = this.top + 22 + 3 * (CARD_HEIGHT + 3) + 2;
-		graphics.textWithWordWrap(this.font, description(this.chosen), this.left + 10, noteY, PREVIEW_LEFT - 16, 0xFFB0B0B8);
+		int noteY = this.top + 22 + 3 * (this.cardHigh + 3) + 2;
+		this.look.block(description(this.chosen), this.left + 10, noteY, this.previewLeft - 20, this.top + this.high - 32 - noteY, QUIET);
 		Component status = this.status();
-		graphics.textWithWordWrap(this.font, status, this.left + 10, this.top + PANEL_HEIGHT - 30, PREVIEW_LEFT - 16, 0xFFD8C890);
+		this.look.block(status, this.left + 10, this.top + this.high - 30, this.previewLeft - 20, 25, WARM);
 	}
 
 	/** One labelled bar: 0..1. Returns the y of the next line. */
 	private int bar(GuiGraphicsExtractor graphics, String key, float value, int x, int y) {
-		graphics.text(this.font, Component.translatable("sabercraft.blaster.menu.stat." + key), x, y, 0xFFA0A0A8);
+		graphics.text(this.font, Component.translatable("sabercraft.blaster.menu.stat." + key), x, y, QUIET);
 		int barX = x + 62;
-		int width = PREVIEW_WIDTH - 62;
-		graphics.fill(barX, y + 2, barX + width, y + 6, 0xFF2A2B33);
+		int width = this.previewWide - 62;
+		graphics.fill(barX, y + 2, barX + width, y + 6, 0x28DCE9E4);
 		graphics.fill(barX, y + 2, barX + Math.round(width * Math.clamp(value, 0.05F, 1.0F)), y + 6, 0xFF000000 | Blasters.boltRgb(this.chosen));
 		return y + 10;
 	}
@@ -306,8 +322,8 @@ public class BlasterMenuScreen extends SaberMenuScreen {
 
 	/** A card of the gallery: only its frame is drawn by the button, icon and name come on top. */
 	private static final class CardButton extends Button {
-		private CardButton(int x, int y, Component message, OnPress onPress) {
-			super(x, y, CARD_WIDTH, CARD_HEIGHT, message, onPress, DEFAULT_NARRATION);
+		private CardButton(int x, int y, int wide, int high, Component message, OnPress onPress) {
+			super(x, y, wide, high, message, onPress, DEFAULT_NARRATION);
 		}
 
 		@Override

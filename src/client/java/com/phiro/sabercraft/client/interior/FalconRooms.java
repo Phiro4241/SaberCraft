@@ -14,6 +14,8 @@ import net.minecraft.world.level.block.Blocks;
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
 import com.phiro.sabercraft.client.interior.Skin.Kind;
 import com.phiro.sabercraft.client.interior.Skin.Surface;
+import com.phiro.sabercraft.client.voyage.ActorScene;
+import com.phiro.sabercraft.client.voyage.ActorView;
 import com.phiro.sabercraft.interior.InteriorPlan;
 
 /**
@@ -49,6 +51,8 @@ final class FalconRooms {
 		ramp(b);
 		turretSeats(b);
 		stores(b, plot);
+		FalconSigns.build(b);
+		FalconFittings.build(b);
 		b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false);
 	}
 
@@ -291,8 +295,9 @@ final class FalconRooms {
 		b.cylinder(new Vector3f(tx, Y0 + 0.55F, tz), new Vector3f(0, 0.22F, 0), 1.75F, 1.75F, 20, 3.0F, true, false);
 		b.fit(InteriorAtlas.FAL_TABLE);
 		b.ring(tx, Y0 + 0.77F, tz, 0.0F, 1.75F, 20, true);
+		FalconFittings.board(b, tx, Y0 + 0.773F, tz);
 		b.layer(Layer.GLOW).fullBright().colour(0xFF60C090).anim(InteriorScene.ANIM_SLOW).fit(InteriorAtlas.FAL_HOLO_GLOW);
-		b.ring(tx, Y0 + 0.775F, tz, 0.2F, 0.35F, 16, true);
+		b.ring(tx, Y0 + 0.777F, tz, 0.2F, 0.3F, 16, true);
 		b.anim(0).white().layer(Layer.SOLID).worldLight();
 
 		// The curved couch round the table's far side.
@@ -319,26 +324,7 @@ final class FalconRooms {
 			}
 		}
 
-		// The engineering station: a desk facing the hold, the tall bank of instruments behind it.
-		Props.at(b, 26.5, Y0, 31.5, Props.west());
-		falconDesk(b, 5.0F, 0.8F, 3);
-		b.pop();
-		b.tile(InteriorAtlas.FAL_METAL_DARK, 1.0F);
-		b.box(27.02F, Y0, 28.02F, 27.98F, Y0 + 3.0F, 34.98F, MeshBuilder.ALL & ~MeshBuilder.WEST & ~MeshBuilder.DOWN);
-
-		for (int z = 28; z <= 34; z++) {
-			b.fit(z % 2 == 0 ? InteriorAtlas.FAL_MACHINE : InteriorAtlas.FAL_CONSOLE);
-			b.rect(27.02F, Y0 + 3.0F, z, 0, 0, 1, 0, -1.4F, 0);
-			b.fit(InteriorAtlas.FAL_WALL_TECH);
-			b.rect(27.02F, Y0 + 1.6F, z, 0, 0, 1, 0, -1.6F, 0);
-			b.layer(Layer.GLOW).fullBright().anim(InteriorScene.ANIM_SCREEN).fit(z % 2 == 0 ? InteriorAtlas.FAL_SCREEN_GLOW : InteriorAtlas.FAL_CONSOLE_GLOW);
-			b.rect(26.99F, Y0 + 2.9F, z + 0.1F, 0, 0, 0.8F, 0, -1.2F, 0);
-			b.layer(Layer.SOLID).worldLight().anim(0);
-		}
-
-		Props.at(b, 25.5, Y0, 31.5, Props.west());
-		Props.chair(b, InteriorAtlas.FAL_COUCH);
-		b.pop();
+		station(b);
 
 		// The locker by the corridor door.
 		b.tile(InteriorAtlas.FAL_METAL_DARK, 1.0F);
@@ -382,8 +368,9 @@ final class FalconRooms {
 		Vector3f i1 = new Vector3f(tx + Mth.cos(a1 * Mth.DEG_TO_RAD) * rIn, 0, tz + Mth.sin(a1 * Mth.DEG_TO_RAD) * rIn);
 		Vector3f o0 = new Vector3f(tx + Mth.cos(a0 * Mth.DEG_TO_RAD) * rOut, 0, tz + Mth.sin(a0 * Mth.DEG_TO_RAD) * rOut);
 		Vector3f o1 = new Vector3f(tx + Mth.cos(a1 * Mth.DEG_TO_RAD) * rOut, 0, tz + Mth.sin(a1 * Mth.DEG_TO_RAD) * rOut);
-		Vector3f m0 = new Vector3f(i0).lerp(o0, 0.72F);
-		Vector3f m1 = new Vector3f(i1).lerp(o1, 0.72F);
+		// (A thick back: whoever sits there with their legs before the seat leans on it.)
+		Vector3f m0 = new Vector3f(i0).lerp(o0, (float) COUCH_LEAN);
+		Vector3f m1 = new Vector3f(i1).lerp(o1, (float) COUCH_LEAN);
 		// The seat.
 		b.polyFacing(java.util.List.of(y(i0, seat), y(i1, seat), y(m1, seat), y(m0, seat)), new Vector3f(0, 1, 0));
 		b.polyFacing(java.util.List.of(y(i0, seat), y(i1, seat), y(i1, Y0), y(i0, Y0)), new Vector3f(i0.x + i1.x - 2 * tx, 0, i0.z + i1.z - 2 * tz).negate());
@@ -398,7 +385,7 @@ final class FalconRooms {
 		float s = Mth.sin(a * Mth.DEG_TO_RAD);
 		Vector3f i = new Vector3f(tx + c * 2.4F, 0, tz + s * 2.4F);
 		Vector3f o = new Vector3f(tx + c * 3.25F, 0, tz + s * 3.25F);
-		Vector3f m = new Vector3f(i).lerp(o, 0.72F);
+		Vector3f m = new Vector3f(i).lerp(o, (float) COUCH_LEAN);
 		float seat = Y0 + 0.45F;
 		float back = Y0 + 1.15F;
 		// The tangent round the table: the way the angle grows.
@@ -413,6 +400,81 @@ final class FalconRooms {
 	}
 
 	/** A desk in the Falcon's style (worn panels, rows of switches). */
+	/** A point on a circle round the hold's middle. */
+	private static Vector3f round(float angle, float r, float y) {
+		return new Vector3f(CXF + Mth.cos(angle * Mth.DEG_TO_RAD) * r, y, CZF + Mth.sin(angle * Mth.DEG_TO_RAD) * r);
+	}
+
+	/** A piece of a round front between two angles, from the height {@code top} down, seen from the hold's middle. */
+	private static void front(MeshBuilder b, float a0, float a1, float r, float top, float down) {
+		Vector3f from = round(a0, r, top);
+		b.rect(from, round(a1, r, top).sub(from), new Vector3f(0.0F, -down, 0.0F));
+	}
+
+	/**
+	 * The engineering station: a desk facing the hold, the tall bank of instruments behind it. Phase 34: both follow the
+	 * round wall beside the doorway to the ramp (they stood before that doorway).
+	 */
+	private static void station(MeshBuilder b) {
+		float a0 = (float) STATION_A0;
+		float a1 = (float) STATION_A1;
+		float r0 = (float) STATION_BANK_R;
+		float r1 = (float) HOLD_WALL;
+		float top = Y0 + 3.0F;
+		int parts = 5;
+
+		for (int i = 0; i < parts; i++) {
+			float s0 = Mth.lerp(i / (float) parts, a0, a1);
+			float s1 = Mth.lerp((i + 1.0F) / parts, a0, a1);
+			b.fit(i % 2 == 0 ? InteriorAtlas.FAL_MACHINE : InteriorAtlas.FAL_CONSOLE);
+			front(b, s0, s1, r0, top, 1.4F);
+			b.fit(InteriorAtlas.FAL_WALL_TECH);
+			front(b, s0, s1, r0, top - 1.4F, 1.6F);
+			b.layer(Layer.GLOW).fullBright().anim(InteriorScene.ANIM_SCREEN).fit(i % 2 == 0 ? InteriorAtlas.FAL_SCREEN_GLOW : InteriorAtlas.FAL_CONSOLE_GLOW);
+			front(b, s0 + 0.9F, s1 - 0.9F, r0 - 0.03F, top - 0.1F, 1.2F);
+			b.layer(Layer.SOLID).worldLight().anim(0).tile(InteriorAtlas.FAL_METAL_DARK, 1.0F);
+			b.polyFacing(java.util.List.of(round(s0, r0, top), round(s1, r0, top), round(s1, r1, top), round(s0, r1, top)), new Vector3f(0, 1, 0));
+		}
+
+		// Its two ends.
+		for (float a : new float[] {a0, a1}) {
+			Vector3f out = round(a + 90.0F, a == a0 ? -1.0F : 1.0F, 0.0F).sub(CXF, 0.0F, CZF);
+			b.polyFacing(java.util.List.of(round(a, r0, Y0), round(a, r1, Y0), round(a, r1, top), round(a, r0, top)), out);
+		}
+
+		// The desk: an upright front, the top rising towards the bank.
+		float d0 = (float) STATION_DESK_A0;
+		float d1 = (float) STATION_DESK_A1;
+		float r = (float) STATION_DESK_R;
+		float low = Y0 + 0.72F;
+		float high = Y0 + 0.95F;
+
+		for (int i = 0; i < parts; i++) {
+			float s0 = Mth.lerp(i / (float) parts, d0, d1);
+			float s1 = Mth.lerp((i + 1.0F) / parts, d0, d1);
+			b.fit(InteriorAtlas.FAL_CONSOLE);
+			front(b, s0, s1, r, low, low - Y0);
+			Vector3f from = round(s0, r0, high);
+			Vector3f along = round(s1, r0, high).sub(from);
+			Vector3f down = round(s0, r, low).sub(from);
+			b.polyFacing(java.util.List.of(from, round(s1, r0, high), round(s1, r, low), round(s0, r, low)), new Vector3f(0, 1, 0));
+			b.layer(Layer.GLOW).fullBright().anim(InteriorScene.ANIM_SCREEN).fit(InteriorAtlas.FAL_CONSOLE_GLOW);
+			b.rect(new Vector3f(from).add(0.0F, 0.006F, 0.0F).add(new Vector3f(along).mul(0.08F)).add(new Vector3f(down).mul(0.08F)), along.mul(0.8F), down.mul(0.84F));
+			b.layer(Layer.SOLID).worldLight().anim(0);
+		}
+
+		b.tile(InteriorAtlas.FAL_METAL_DARK, 1.0F);
+
+		for (float a : new float[] {d0, d1}) {
+			Vector3f out = round(a + 90.0F, a == d0 ? -1.0F : 1.0F, 0.0F).sub(CXF, 0.0F, CZF);
+			b.polyFacing(java.util.List.of(round(a, r, Y0), round(a, r0, Y0), round(a, r0, high), round(a, r, low)), out);
+		}
+
+		Props.at(b, STATION_X, Y0, STATION_Z, Props.west() - STATION_YAW - 90.0F);
+		Props.chair(b, InteriorAtlas.FAL_COUCH);
+		b.pop();
+	}
+
 	static void falconDesk(MeshBuilder b, float width, float height, int seed) {
 		Props.desk(b, width, height, InteriorAtlas.FAL_CONSOLE, InteriorAtlas.FAL_CONSOLE, InteriorAtlas.FAL_CONSOLE_GLOW, InteriorAtlas.FAL_SCREEN_GLOW,
 				false, seed);
@@ -638,6 +700,11 @@ final class FalconRooms {
 		b.fit(InteriorAtlas.FAL_BUNK);
 		b.box(x0 + 0.1F, y + 0.45F, z + 0.1F, x1 - 0.15F, y + 0.62F, z + 0.9F, MeshBuilder.ALL & ~MeshBuilder.DOWN);
 
+		// The pillow, at the wall.
+		b.push().translate(x0 + 0.38F, y + 0.655F, z + 0.5F).rotateZ(5.0F);
+		b.box(-0.22F, -0.05F, -0.3F, 0.22F, 0.035F, 0.3F, MeshBuilder.ALL & ~MeshBuilder.DOWN).box(-0.17F, 0.035F, -0.25F, 0.17F, 0.06F, 0.25F, MeshBuilder.ALL & ~MeshBuilder.DOWN);
+		b.pop();
+
 		if (!lower) {
 			// Posts holding the upper bunk.
 			b.tile(InteriorAtlas.FAL_METAL, 1.0F);
@@ -856,9 +923,15 @@ final class FalconRooms {
 		// The game's hologram: four little original creatures standing on the board, bobbing.
 		float tx = (float) TABLE_X;
 		float tz = (float) TABLE_Z;
+		boolean laid = laid();
 		b.layer(Layer.HOLO).fullBright().colourAlpha(0x7060E0A0).fit(InteriorAtlas.FAL_HOLO_GLOW).twoSided(true).anim(0);
 
 		for (int i = 0; i < 4; i++) {
+			// (Switched off for supper. One of them does not quite believe it.)
+			if (laid && (i != 1 || Mth.sin(seconds * 41.0F) < 0.2F || seconds % 9.0F > 0.5F)) {
+				continue;
+			}
+
 			float a = i * 90.0F + 45.0F;
 			float px = tx + Mth.cos(a * Mth.DEG_TO_RAD) * 0.85F;
 			float pz = tz + Mth.sin(a * Mth.DEG_TO_RAD) * 0.85F;
@@ -888,8 +961,22 @@ final class FalconRooms {
 		}
 
 		// The beam up from the board.
-		b.colourAlpha(0x3060E0A0);
-		b.cylinder(new Vector3f(tx, Y0 + 0.78F, tz), new Vector3f(0, 0.5F, 0), 0.3F, 1.2F, 12, 1.0F, false, false);
+		if (!laid) {
+			b.colourAlpha(0x3060E0A0);
+			b.cylinder(new Vector3f(tx, Y0 + 0.78F, tz), new Vector3f(0, 0.5F, 0), 0.3F, 1.2F, 12, 1.0F, false, false);
+		}
+
 		b.twoSided(false).white().layer(Layer.SOLID).worldLight();
+	}
+
+	/** Phase 34: whether plates stand on the game table (in the second chapter): then nobody plays on it. */
+	private static boolean laid() {
+		for (ActorView actor : ActorScene.actors()) {
+			if (actor.model.equals("prop") && Math.abs(actor.x - TABLE_X) < 1.7 && Math.abs(actor.z - TABLE_Z) < 1.7 && Math.abs(actor.y - Y0 - 0.77) < 0.3) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 }

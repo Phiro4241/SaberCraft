@@ -52,7 +52,7 @@ public final class CockpitView {
 		float yaw = ship.getYRot(partialTicks);
 		float pitch = ship.getXRot(partialTicks);
 		float roll = ImmersionConfig.get().shipCockpitRoll ? ShipClient.visual(ship).roll(partialTicks) : 0.0F;
-		double pivot = ShipModels.parts(type).isEmpty() ? 1.0 : ShipModels.parts(type).getFirst().y();
+		double pivot = ShipHulls.pivot(type);
 		Vec3 position = place(features.cockpit(), ship.getPosition(partialTicks), yaw, pitch, roll, pivot);
 		float viewPitch = Mth.clamp(viewer.getViewXRot(partialTicks) + pitch, -90.0F, 90.0F);
 		return new Pose(position, viewer.getViewYRot(partialTicks), viewPitch, roll);
@@ -110,12 +110,9 @@ public final class CockpitView {
 			}
 		}
 
-		/** The X-Wing: the canopy struts rising from the corners and the dashboard with its lights. */
+		/** The X-Wing: the dashboard with its lights (the canopy's frame is the ship's own, seen from inside). */
 		private static void xwing(GuiGraphicsExtractor g, int w, int h, long blink) {
 			int dash = (int) (h * 0.84);
-			strut(g, (int) (w * 0.12), dash, (int) (w * 0.33), 0, 7);
-			strut(g, (int) (w * 0.88), dash, (int) (w * 0.67), 0, 7);
-			g.fill(0, 0, w, 6, HULL);
 			g.fill(0, dash, w, h, HULL);
 			g.fill(0, dash, w, dash + 1, EDGE);
 			// Targeting display in the middle, lights left and right.

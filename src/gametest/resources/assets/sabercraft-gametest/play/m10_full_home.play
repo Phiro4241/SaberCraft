@@ -1,0 +1,62 @@
+# The tenth mission from the quay to the last page: home (the lamp lit, everybody there)
+normal
+enter m10.farewell c2.lamp.lit,c2.hale.saved,c2.tamsin,c2.taken.elin,c2.corin,c2.stroud.free,c2.mother.spared,c2.thorne.open,c2.town=6,c2.fleet.wait,c2.ilyra.forgive,skills
+lang en
+wait 60
+tp town.quay.lamp -5 0 -1; look @sefa; talk sefa; wait 20; through 1 1 1 1
+expect m10.out
+look @dax; talk dax; through 1 1 1
+tp town.slip.top; wait 20; at 340 66 289 -100 5; look town.slip.middle; speaks 20; wait 20; through 1 1 1
+expect m10.shell
+quit; wait 40; again; wait 60
+expect at:m10.farewell
+at 345.6 66 292 -90 10; wait 10; use m10.boat; through 1 1 1
+until at:m10.over 20
+wait 40; hold w; wait 500; shot mFh_1; until at:m10.down 90; release
+wait 10; shots mFh_down 1
+until at:m10.way 20
+wait 20; tp choir.gate 0 0 -5; wait 20; tp choir.gate 0 0 -2; wait 4
+shots mFh_mother 1
+# through what broke open, on foot
+wait 30; shot mFh_hole; at 657.3 21 317.5 -10 5; hold w; wait 44; look -30 5; wait 40; look -38 5; until at:m10.ring 20; release
+wait 6; shots mFh_awake 1
+at 690.5 16 357 0 0; speaks 30
+wait 20; through 1 1 1 1 1 1
+until at:m10.hunter 20
+wait 60; die; wait 60
+expect at:m10.hunter
+win 300 at:m10.hush; tally
+win 300 at:m10.tide; tally
+wait 60; tough
+stone 680.31 18.05 367.91 676.67 19.3 370.55 m10.notes>=1
+stone 694.39 18.05 348.52 695.78 19.3 344.24 m10.notes>=2
+stone 680.31 18.05 353.09 676.67 19.3 350.45 m10.notes>=3
+stone 680.31 18.05 367.91 676.67 19.3 370.55 m10.notes>=4
+stone 694.39 18.05 372.48 695.78 19.3 376.76 m10.notes>=5
+stone 703.1 18.05 360.5 707.6 19.3 360.5 m10.notes>=6
+stone 694.39 18.05 372.48 695.78 19.3 376.76 m10.notes>=7
+stone 680.31 18.05 367.91 676.67 19.3 370.55 m10.notes>=8
+until at:m10.last 90; tough off
+win 300 at:m10.edge; tally
+until at:m10.edge 90
+wait 60; quit; wait 40; again; wait 40
+expect at:m10.edge
+speaks 20; through 1 1 1
+shots mFh_end 2
+shots mFh_dawn 2
+until at:m10.morning 20
+wait 60; shot mFh_2
+at 336.5 86 263.6 -90 5; wait 20; talk sefa; wait 20; through 1 1 1; expect m10.book
+tp house.door; wait 40; tp house.frame 3 0 0; look house.frame; wait 20; use m10.frame; wait 20; through 1 1 1
+expect m10.frame
+until at:m10.late 20
+tp falcon.outside; until at:m10.night 20
+wait 20; tp falcon.outside 1 0 0; look @m31; use m10.supper; wait 10; through 1
+wait 6; shots mFh_hook 1
+wait 6; shots mFh_pages 2
+wait 60
+shot mFh_3
+expect chapter2.done
+expect done:m10
+tp town.square; wait 60
+shot mFh_4; log

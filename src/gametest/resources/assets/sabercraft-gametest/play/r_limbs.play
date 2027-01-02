@@ -1,0 +1,17 @@
+# Phase 34, fourth round, point 5: one's own arms and legs while climbing and with the Force, with a loud skin (the head is red all over): no red on a limb.
+# Also to be played with Sodium (GT_MODS): there the bent limbs had the head's picture on them.
+normal
+enter m2.foot has.lamp,falcon.landed,pip.saved,skill.push,skill.pull,skill.leap,skill.lamplight,skill.echo,up.throw
+wait 30; skip; wait 30; skin wide
+at 456.0 67 249.5 -90 0; wait 10
+hold w; wait 26; shot limbs_own_up; look -90 -40; wait 8; shot limbs_own_up2; look -90 40; wait 6; shot limbs_own_down
+release w; wait 12; look -60 10; shot limbs_own_still; view back; look -90 0; wait 6; shot limbs_out_still
+hold w; wait 8; shot limbs_out_up; wait 5; shot limbs_out_up2; release w; hold shift; wait 6; shot limbs_out_hold; release shift; wait 9; shot limbs_out_down; wait 6; shot limbs_out_down2
+view first
+skin slim; hold w; wait 14; shot limbs_slim_up; view back; wait 6; shot limbs_slim_out; release w; view first
+at 282.5 86 262.5 0 5; draw; wait 40
+prop crate a 0 0 6; wait 10; look @prop.a; wait 6
+hold j; wait 12; shot limbs_force_slim; view back; wait 4; shot limbs_force_slim_out; view first; skin wide; wait 6; shot limbs_force_wide; view back; wait 6; shot limbs_force_wide_out; view front; wait 6; shot limbs_force_wide_front; view first
+let j; wait 20
+look @prop.a; key b 2; wait 3; shot limbs_push; wait 3; view back; shot limbs_push_out
+view first

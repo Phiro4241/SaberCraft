@@ -1,0 +1,107 @@
+# Riding, races, chases, flying. (Phase 34)
+
+$use.ride.speeder = Aufsteigen | Get on
+$hint.speeder.call = Mit {speeder} rufst du deinen Speeder, mit {use} steigst du auf. | Press {speeder} to call your speeder and {use} to get on.
+$hint.speeder.inside = Hier drin kann dein Speeder dich nicht erreichen. Geh nach draußen und ruf ihn noch einmal. | Your speeder can't reach you in here. Go outside and call it again.
+$hint.speeder.room = In der Nähe gibt es keinen Weg, auf dem dein Speeder fahren kann. Geh näher an eine Straße. | There's no way for your speeder to drive anywhere near here. Get closer to a road.
+$hint.speeder.waits = Bis zu dir kommt dein Speeder nicht. Er wartet an der blauen Markierung. | Your speeder can't get right up to you. It's waiting at the blue marker.
+$hint.chase.far = Der Abstand wird zu groß. Bleib dran. | The gap is getting too wide. Stay close.
+$fail.lost = Du hast die Spur verloren. | You have lost the trail.
+
+# The keys.
+$ride.key.go = Gas geben | Speed up
+$ride.key.brake = Bremsen, zurück | Brake, back up
+$ride.key.steer = Lenken | Steer
+$ride.key.boost = Schub | Boost
+$ride.key.hop = Hüpfen | Hop
+$ride.key.off = Absteigen | Get off
+$ride.close = Haarscharf | That was close
+
+# Races.
+$race.go = Los | Go
+$race.place = Platz %s/%s | Place %s/%s
+$race.lap = Runde %s/%s | Lap %s/%s
+$race.missed = Tor verpasst. Gleich geht es davor weiter. | You missed a gate. You'll be put back just before it.
+$race.astray = Du bist neben der Strecke. Gleich geht es darauf weiter. | You have left the course. You'll be put back on it.
+$race.wrong = Falsche Richtung. Dreh um. | Wrong way. Turn around.
+$race.early = Zu früh. Warte auf Grün. | Too early. Wait for green.
+$race.won = Gewonnen | You win
+$race.finished = Platz %s | Place %s
+$race.home = Im Ziel | Finished
+$race.best = Neue Bestzeit | New best time
+
+# Before a race, and its menu.
+$race.title = Rennen | Race
+$race.title.m2.test = Testfahrt | Test ride
+$race.title.a = Hafenrunde | Harbour Round
+$race.title.b = Riffkante | Reef Edge
+$race.title.c = Nachtfahrt | Night Run
+$race.laps = %s Runden | %s laps
+$race.rival = ein Gegner | one opponent
+$race.rivals = %s Gegner | %s opponents
+$race.about = Fahr durch alle Tore, immer der Straße nach. Rote Pfähle stehen links, grüne rechts. Pfeile zeigen dir die Kurven. | Ride through every gate and stay on the road. Red stakes stand on the left, green ones on the right. Arrows show you the bends.
+$race.about.m2.test = Die erste Runde ist zum Üben, die zweite geht auf Zeit. | The first lap is for practice, the second one is timed.
+$race.about.c = Es ist dunkel. Halte dich an die Lampen am Rand. | It is dark. Go by the lamps along the edge.
+$race.ready = Ich bin bereit | I'm ready
+$race.key.menu = Rennmenü | Race menu
+$race.menu.on = Weiterfahren | Keep riding
+$race.menu.back = Zurück auf die Strecke | Back onto the course
+$race.menu.again = Neu starten | Start again
+$race.menu.quit = Rennen aufgeben | Give up the race
+
+# At the guns and in the fighter.
+$flight.mouse = Maus | Mouse
+$flight.key.aim = Zielen | Aim
+$flight.key.steer = Lenken | Steer
+$flight.key.fire = Schießen | Fire
+$flight.key.speed = Schneller, langsamer | Faster, slower
+$flight.key.slide = Zur Seite gleiten | Slide sideways
+$flight.key.boost = Schub | Boost
+$flight.key.roll = Rolle: schüttelt Schüsse und Verfolger ab | Roll: shakes off shots and anything clinging to you
+$flight.key.torpedo = Rakete, wenn das Ziel erfasst ist | Rocket, once the target is locked
+$flight.key.view = Ansicht wechseln | Change the view
+$flight.hull = Hülle | Hull
+$flight.shield = Schild | Shield
+$flight.wave = Angriff %s von %s | Attack %s of %s
+$flight.task.cave = Folge den Lampen | Follow the lamps
+$flight.task.convoy = Beschütze die Boote bis zum Tor | Protect the boats until they reach the gate
+$flight.task.locks = Schieß auf die Schlösser am Tor | Shoot the locks on the gate
+$flight.task.wait = Bleib in der Nähe der Boote | Stay close to the boats
+$flight.task.gate = Halte den Booten das Tor frei | Keep the gate clear for the boats
+$flight.task.hook = Schieß auf die Winde, damit das Seil reißt | Shoot the winch to break the cable
+$flight.task.wreck.go = Flieg in das große Wrack | Fly into the big wreck
+$flight.task.wreck = Folge Keshs Licht durch das Wrack | Follow Kesh's light through the wreck
+$flight.task.mate = Flieg nah an Kesh heran und bleib dort | Fly close to Kesh and stay there
+$flight.task.tow = Schlepp Kesh zum Boot „Geduld“ | Tow Kesh to the boat "Patience"
+$flight.task.relay.go = Flieg in die Station „Das Ohr“ | Fly into the station "the Ear"
+$flight.task.relay = Flieg im Schacht nach oben | Fly up the shaft
+$flight.task.reeds = Schieß auf die Sendeplatten, sobald sie offen sind | Shoot the transmitter plates as soon as they open
+$flight.task.clung = Etwas klebt an dir: Mach eine Rolle | Something is clinging to you: do a roll
+$flight.task.trapped = Halte durch, bis Hilfe kommt | Hold on until help arrives
+$flight.task.nothing = Warte einen Moment | Wait a moment
+$flight.task.out = Flieg durch den Ausgang hinaus | Fly out through the exit
+$flight.task.clear = Schieß die restlichen Jäger ab, erst dann fahren die Boote weiter | Shoot down the remaining fighters so the boats can move on
+$flight.stray = Falsche Richtung! | Wrong way!
+$flight.stray.count = Der Autopilot bringt dich in %s zurück | The autopilot will take you back in %s
+$flight.stray.turn.boats = Folge dem Pfeil zurück zu den Booten | Follow the arrow back to the boats
+$flight.stray.turn.gate = Folge dem Pfeil zurück zum Tor | Follow the arrow back to the gate
+$flight.stray.turn.cave = Folge dem Pfeil in den Tunnel | Follow the arrow into the tunnel
+$flight.stray.turn.wreck = Folge dem Pfeil zum Eingang des Wracks | Follow the arrow to the way into the wreck
+$flight.stray.turn.mate = Folge dem Pfeil zu Kesh | Follow the arrow to Kesh
+$flight.stray.turn.lee = Folge dem Pfeil zum Boot „Geduld“ | Follow the arrow to the boat "Patience"
+$flight.stray.turn.relay = Folge dem Pfeil zum Ohr | Follow the arrow to the Ear
+$flight.stray.turn.out = Folge dem Pfeil zum Ausgang | Follow the arrow to the exit
+$flight.mark.boats = Unsere Boote | Our boats
+$flight.mark.gate = Tor | Gate
+$flight.mark.cave = Tunnel | Tunnel
+$flight.mark.lock = Schloss | Lock
+$flight.mark.winch = Winde | Winch
+$flight.mark.wreck = Wrack | Wreck
+$flight.mark.relay = Das Ohr | The Ear
+$flight.mark.out = Ausgang | Way out
+$flight.mark.mate = Kesh | Kesh
+$flight.mark.lee = Boot „Geduld“ | Boat "Patience"
+$flight.mark.signal = Notruf | Distress call
+$flight.boat.0 = Geduld | Patience
+$flight.boat.1 = Trotzdem | Nevertheless
+$flight.boat.2 = Tante Ilse | Auntie Ilse

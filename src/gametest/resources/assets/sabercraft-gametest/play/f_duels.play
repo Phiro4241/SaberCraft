@@ -1,0 +1,31 @@
+# Great opponents: the test's fighter against both, on the way most will play; how long, what it costs; again after losing.
+enter -
+at 282.5 86 262.5 0 5
+wait 40
+normal; skill 5 0.15
+draw; bacta 3; fresh
+duel hammer
+snap strike.slam strike.spin windup.throw strike.charge
+# (The test's fighter is no master: it may take more than one try.)
+bot 200 tmp.won
+tally
+if !tmp.won | die; draw; bacta 4; fresh; duel hammer; bot 200 tmp.won; tally
+if !tmp.won | die; draw; bacta 4; fresh; duel hammer; bot 200 tmp.won; tally
+if !tmp.won | die; draw; bacta 4; fresh; duel hammer; bot 200 tmp.won; tally
+if !tmp.won | die; draw; bacta 4; fresh; duel hammer; bot 200 tmp.won; tally
+if !tmp.won | die; draw; bacta 4; fresh; duel hammer; bot 200 tmp.won; tally
+until tmp.won 10
+# failing puts everything back: a new fight begins from nothing
+die
+expect !tmp.won
+draw; bacta 4; fresh
+duel ring 1
+snap strike.spin strike.throw windup.palm windup.lowsweep strike.slam
+bot 90 tmp.won
+tally
+die
+draw; bacta 4; fresh
+duel ring 1
+bot 300 tmp.won
+tally
+jumps

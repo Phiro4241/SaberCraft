@@ -1,0 +1,34 @@
+# Phase 34: the same inside the station, the choir and the wreck
+enter -
+hud off
+wait 40
+tp dusk.lab
+wait 80
+lamps off
+shot light_lab_0
+lamps on
+shot light_lab_1
+tp dusk.reactor
+wait 60
+lamps off
+shot light_reactor_0
+lamps on
+shot light_reactor_1
+tp choir.way
+wait 80
+lamps off
+shot light_choir_0
+lamps on
+shot light_choir_1
+tp mist.tavern
+wait 80
+lamps off
+shot light_tavern_0
+lamps on
+shot light_tavern_1
+at 398.2 57 566 180 0
+wait 80
+lamps off
+shot light_wreck_0
+lamps on
+shot light_wreck_1

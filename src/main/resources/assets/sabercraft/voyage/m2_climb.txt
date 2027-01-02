@@ -1,0 +1,78 @@
+# Mission 2, third part: across the dry sea and up the rock. (Phase 34)
+
+$who.hanne = Hanne Rook | Hanne Rook
+
+$goal.m2.out = Fahr mit dem Speeder zum blinden Leuchtturm. | Take the speeder to the blind lighthouse.
+$goal.m2.foot = Der Damm ist eingestürzt. Steig am Felsen hinauf, den roten Wimpeln nach. | The causeway has collapsed. Climb the rock and follow the red pennants.
+$goal.m2.ledge = Steig weiter hinauf zum Leuchtturm. | Keep climbing towards the lighthouse.
+$goal.m2.ledge.way = Über das Boot zum Holzturm, die Leitern hinauf und an der Wand entlang zur Höhle. | Cross the boat to the timber tower, climb the ladders and follow the wall to the cave.
+$goal.m2.last = Steig weiter hinauf zum Leuchtturm. Es ist nicht mehr weit. | Keep climbing towards the lighthouse. It's not far now.
+$goal.m2.last.way = Hinter der Höhle das Netz hinauf, dann die letzte Treppe. | Climb the net beyond the cave, then take the last stairs.
+$goal.m2.top = Sprich mit der Frau, die da oben fegt. | Talk to the woman sweeping up there.
+
+$use.m2.wheel = Rad aus dem Schlick heben | Lift the wheel out of the mud
+$use.m2.gifts = Die Geschenke ansehen | Look at the gifts
+$use.m2.basket = Den Korb ansehen | Look at the basket
+
+$m2.out.dax = Der neue Stabilisator ist drin! Er passt nicht ganz, aber er hält. Bis heute Abend können wir wieder fliegen. | The new stabiliser's in! It doesn't quite fit, but it holds. We'll be able to fly again by tonight.
+$m2.out.kestrel = Komisch. Je näher du dem Leuchtturm kommst, desto klarer wird unser Signal. Irgendwas ist da draußen. | Strange. The closer you get to that lighthouse, the clearer our signal gets. There's something out there.
+
+# The woman with the salt cart.
+$m2.cart.hey = He! Du mit dem Speeder! Kannst du mir helfen? | Hey! You with the speeder! Can you help me?
+$m2.cart.done = Na also! Danke dir! | There we go! Thank you!
+
+== m2.cart
+hanne: Mein Karren steckt im Schlamm fest. Packst du mal mit an? | My cart's stuck in the mud. Will you give me a hand?
+* Klar. | Sure. -> help
+* Ich habe es leider eilig. | I'm afraid I'm in a hurry.
+hanne: Es dauert nur eine Minute. Allein kriege ich ihn nicht raus. | It'll only take a minute. I can't get it out by myself.
+* Na gut. | All right, then.
+* Tut mir leid. | Sorry. -> no
+@help
+hanne: Du schiebst hinten, ich ziehe vorn. | You push from behind, I'll pull at the front.
+<<set tmp.cart>>
+-> END
+@no
+hanne: Na schön. Vielleicht kommt ja noch jemand vorbei. <<set m2.cart.no>> | Oh well. Maybe somebody else will come along.
+
+== m2.cart.after
+hanne: Vielen Dank! Ich bin Hanne. Willst du etwa zum Leuchtturm hinauf? | Thank you so much! I'm Hanne. You're not going up to the lighthouse, are you?
+* Ja. Ich will Wenna etwas fragen. | Yes. I want to ask Wenna something.
+* Kennst du die Frau da oben? | Do you know the woman up there? -> know
+hanne: Dann nimm ihr das hier mit. Sie trinkt so gern Tee. | Then take her this. She does love her tea.
+-> tea
+@know
+hanne: Nicht richtig. Sie will mit niemandem reden. Aber jemand muss sich ja um sie kümmern. Also stellen wir ihr Öl und Essen unten an den Felsen. | Not really. She won't talk to anyone. But somebody has to look after her. So we leave oil and food for her down by the rock.
+@tea
+~: Sie gibt dir ein Päckchen guten Tee. | She gives you a packet of good tea. <<does hanne give:packet>>
+hanne: Aber sag ihr nicht, dass er von mir ist. <<set m2.tea; set met.hanne>> | But don't tell her it's from me.
+* Warum nicht? | Why not?
+* Versprochen. | I promise.
+hanne: Sie würde ihn nicht annehmen. Sie ist stolz. | She wouldn't take it. She's proud.
+
+$m2.thought.gifts = Lampenöl, sechs Äpfel und ein Paar gestrickte Handschuhe. Die Leute aus der Stadt versorgen die Frau im Leuchtturm, aber heimlich. | Lamp oil, six apples and a pair of knitted gloves. The townspeople are looking after the woman in the lighthouse, but in secret.
+$m2.thought.basket = Ein Lastkorb. Er hängt an einem Kran ganz oben am Leuchtturm. Aber von hier unten kannst du ihn nicht bedienen. | A cargo basket. It hangs from a crane right at the top, by the lighthouse. But you can't work it from down here.
+
+# On the rock.
+$m2.hint.wind = Es pfeift: Gleich kommt eine Böe. {sneak} halten oder hinter eine Mauer stellen, danach springen. | A whistle means a gust is coming. Hold {sneak} or stand behind a wall, then jump once it has passed.
+$m2.hint.gap = Hier fehlen Stufen. Renn mit {sprint} los und spring erst an der Kante mit {jump}. | Some steps are missing here. Run with {sprint} and press {jump} right at the edge.
+$m2.hint.net = Netze und Leitern: Lauf einfach dagegen, dann kletterst du. | Nets and ladders: just walk into them to climb.
+$m2.climb.dax = Ich sehe dich durchs Fernglas! Von hier sieht das verdammt hoch aus. | I can see you through the binoculars! That looks awfully high from here.
+$m2.climb.dax2 = Sieh lieber nicht nach unten! | Better not look down!
+$m2.climb.dax3 = Rorrak und ich haben zwanzig Credits gewettet. Ich hab auf dich gesetzt, also streng dich an! | Rorrak and I have got twenty credits on this. I bet on you, so give it your best!
+$m2.climb.kestrel = Da oben ist jemand. Sie fegt den Hof. Bei diesem Wind! | There's somebody up there. She's sweeping the yard. In this wind!
+$m2.climb.calm = Der Wind lässt nach. Jetzt geht es leichter! | The wind's dropping. It'll be easier now!
+
+# Dax, when one has been looking for the way for a while: what the next piece looks like (by the number of the place).
+$m2.climb.way.1 = Siehst du die Holztreppe am Vorplatz? Hoch, und oben rechts weiter. Zwei Stufen fehlen, da musst du springen. | See the wooden stairs on the forecourt? Up those, then right at the top. Two steps are missing, so you'll have to jump.
+$m2.climb.way.2 = Am Ende der Treppe hängt ein großes Netz an der Mauer. Da musst du hinauf. | There's a big net on the wall where the stairs end. That's your way up.
+$m2.climb.way.3 = Das Netz an der Mauer, neben dem roten Wimpel. Klettere bis ganz oben und steig über die Kante. | The net on the wall, next to the red pennant. Climb right to the top and step over the edge.
+$m2.climb.way.4 = Da hängt ein Ruderboot an zwei Seilen, mitten in der Lücke. Spring erst hinein und von dort auf den Kai. | There's a rowing boat hanging on two ropes, right in the gap. Jump into it first, then on to the quay.
+$m2.climb.way.5 = Auf dem Kai steht ein Holzturm. Drinnen sind Leitern. | There's a timber tower on the quay. The ladders are inside.
+$m2.climb.way.6 = Der Holzturm hat drei Leitern übereinander. Von der obersten geht es rechts an die Felswand. | The timber tower has three ladders, one above the other. From the top one, go right to the rock wall.
+$m2.climb.way.7 = Folge der Felswand. Sie hat drei Lücken. Warte, bis die Böe vorbei ist, und spring dann. | Follow the rock wall. It has three gaps. Wait for the gust to pass, then jump.
+$m2.climb.way.8 = Raus aus der Höhle und links die Felskante entlang. Da hängt noch ein Netz. | Out of the cave and left along the ledge. There's another net.
+$m2.climb.way.9 = Das Netz an der Felskante hinauf. Oben steht eine Bank, da kannst du verschnaufen. | Up the net at the end of the ledge. There's a bench at the top where you can catch your breath.
+$m2.climb.way.10 = Neben der Bank fängt die letzte Treppe an. | The last stairs start right by the bench.
+$m2.climb.way.top = Nur noch die Treppe. An zwei Stellen fehlen Stufen. Wenn du fällst, landest du auf dem Absatz darunter. | Just the stairs now. Steps are missing in two places. If you fall, you'll land on the shelf below.
+$m2.climb.stairs = Du bist geklettert? Es gibt doch eine Treppe! ... Ach so, die ist eingestürzt. | You climbed? But there are stairs! ... Oh, right, they've collapsed.

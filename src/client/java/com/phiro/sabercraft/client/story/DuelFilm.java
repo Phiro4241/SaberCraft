@@ -132,8 +132,8 @@ final class DuelFilm {
 
 		// Over his shoulder onto the player.
 		float u = ease((t - 178.0F) / 42.0F);
-		Vec3 cam = shadow.add(axis.scale(1.6 - u * 0.3)).add(side.scale(0.75)).add(up.scale(2.0));
-		return look(cam, player.add(up.scale(1.35)));
+		Vec3 cam = shadow.add(axis.scale(2.5 - u * 0.4)).add(side.scale(1.25 - u * 0.1)).add(up.scale(2.05));
+		return look(cam, player.add(up.scale(1.45)));
 	}
 
 	/**
@@ -202,11 +202,11 @@ final class DuelFilm {
 		}
 
 		if (t < DuelFilm.BOSS_LOCK) {
-			// Close on her, over the player's shoulder (Phase 29: a little further back: the player's
-			// head is in the picture, the camera not in it).
+			// Close on her, past the player's shoulder (Phase 34: from further out to the side: her
+			// face and the crossed blades in the picture, the player's head only at its edge).
 			float u = ease((t - 58.0F) / (BOSS_LOCK - 58.0F));
-			Vec3 cam = player.add(up.scale(1.82)).subtract(axis.scale(0.95 - 0.25 * u)).add(side.scale(0.62));
-			return look(cam, shadow.add(up.scale(1.55)));
+			Vec3 cam = player.add(up.scale(1.9)).subtract(axis.scale(0.7 - 0.25 * u)).add(side.scale(1.5 - 0.1 * u));
+			return look(cam, shadow.add(up.scale(1.5)).subtract(axis.scale(0.15)).add(side.scale(0.12)));
 		}
 
 		if (t < BOSS_REVEAL) {

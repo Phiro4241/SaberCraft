@@ -67,6 +67,8 @@ Kapitel 1 ist eine vollständige Geschichte in sechs Missionen, von der Einsatzb
 
 Kontrollpunkte, drei Schwierigkeitsgrade (Leicht, Normal, Schwer), überspringbare Filmszenen, eigene Musik für jede Lage und Texte auf Deutsch und Englisch. Am Ende des Kapitels behältst du ein Lichtschwert.
 
+**Kapitel 2** geht dort weiter, wo das erste endet, und weiß noch, wie du dich dort entschieden hast. Diesmal bist du nicht in Gängen unterwegs, sondern auf einem eigenen, offenen Planeten: eine Hafenstadt, deren Bewohner ihren eigenen Tag leben, offenes Land unter wechselndem Himmel und wechselnden Gezeiten, Ruinen, Höhlen und Wracks und ein Speeder, um das alles zu durchqueren. Zehn Hauptmissionen, sechs Nebengeschichten, neue Machtfähigkeiten, Händler, Spiele und vieles, von dem dir niemand erzählt. Was dort geschieht, solltest du selbst herausfinden. Das Kapitel wählst du auf dem Titelbildschirm oder im Menü; **M** öffnet deine Karte.
+
 <table>
   <tr>
     <td width="50%"><img src="docs/media/screenshots/story-briefing.jpg" alt="Die Besprechung an Bord des Falken: Mira spricht den Spieler mit Namen an"><br><sub>Die Besprechung: Alle kennen deinen Namen (hier den des Testkontos, „Player0“).</sub></td>
@@ -79,6 +81,10 @@ Kontrollpunkte, drei Schwierigkeitsgrade (Leicht, Normal, Schwer), überspringba
   <tr>
     <td width="50%"><img src="docs/media/screenshots/story-finale.jpg" alt="Der Spieler in Truppen-Rüstung lenkt Blasterschüsse mit einer blauen Klinge ab"><br><sub>Der Kampf bis zum Hangar.</sub></td>
     <td width="50%"><img src="docs/media/screenshots/story-escape.jpg" alt="Der Sternzerstörer zerbricht hinter dem fliehenden Falken"><br><sub>Die Flucht.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/media/screenshots/ch2-harbour.jpg" alt="Eine Hafenstadt unter weitem Abendhimmel, Dächer, Treppen und Kräne"><br><sub>Kapitel 2: eine Stadt zum Herumlaufen.</sub></td>
+    <td width="50%"><img src="docs/media/screenshots/ch2-night.jpg" alt="Häuser auf Pfählen über leuchtendem Nebel bei Nacht, darüber zwei Monde und Polarlicht"><br><sub>Kapitel 2: derselbe Planet bei Nacht.</sub></td>
   </tr>
 </table>
 
@@ -207,6 +213,8 @@ Alle Tasten lassen sich unter **Optionen → Steuerung → Tastenbelegung → Sa
 | **Eingabe** / **Leertaste** / Klick, **1**–**4**, Pfeiltasten | Dialoge: weiter, Antwort wählen, zurückblättern |
 | **Leertaste** / **Esc** | Filmszene überspringen |
 | **G** | Der Fokus: verlangsamt deine Gegner einen Moment (sobald du das Lichtschwert hast) |
+| **M** | Kapitel 2: die Karte mit Tagebuch, Reisen und Funden |
+| **C** · **X** | Kapitel 2: Handlampe · Speeder rufen (sobald du sie hast) |
 | **W / S**, **A / D** | Schiff: Schub und Bremse, Kurve |
 | **Springen / Sprinten** | Schiff: Nase hoch und runter |
 | **Angriff** · **Schleichen** | Schiff: Laser · aussteigen |
@@ -239,7 +247,7 @@ Fast alles lässt sich im Menü (**I**) einstellen; es speichert JSON-Dateien in
 ## Gut zu wissen
 
 - SaberCraft läuft nur mit **Minecraft 26.2 und Fabric**; eine Version für Forge, NeoForge oder Quilt gibt es nicht.
-- **Kapitel 1** der Story ist vollständig; weitere Kapitel gibt es noch nicht. Die Texte sind auf Deutsch und Englisch.
+- Die Story hat bisher **zwei vollständige Kapitel**. Die Texte sind auf Deutsch und Englisch.
 - **Raumschiffe, Droiden und Blaster** sind die neuesten Teile der Mod und noch nicht mit vielen Spielern abgestimmt. Schiffe haben eine Hülle, aber keine Schilde; Hyperraumsprünge gibt es nur in der Story.
 - Ein Server mit vielen echten Spielern gleichzeitig wurde noch nicht ausprobiert. Wenn dort etwas schiefgeht, sag uns bitte Bescheid.
 - Mit Shaderpacks funktionieren die Klingen; mit manchen Packs wirken die Planetenhimmel blasser (bei BSL `SKYBOX_OPACITY` erhöhen und `SKY_DESATURATION` ausschalten).
@@ -266,6 +274,7 @@ Die JAR liegt dann in `build/libs/`. Ideen, Fehlerberichte und Pull Requests sin
 ## Lizenz und Rechtliches
 
 - Der Code von SaberCraft und seine eigenen Inhalte (Modelle, Texturen, Geräusche, Musik, Icon und Banner, alle von den Skripten in [`tools/`](tools/) erzeugt) stehen unter der [MIT-Lizenz](LICENSE), © 2026 Phiro4241.
+- Die gesprochenen Zeilen des zweiten Story-Kapitels (`sounds/voice/`) sind mit ElevenLabs ([elevenlabs.io](https://elevenlabs.io)) entstanden, die meisten in einem bezahlten Tarif, die ersten im kostenlosen. Sie stehen **nicht** unter der MIT-Lizenz. Die aus dem kostenlosen Tarif dürfen nur nicht kommerziell und mit dieser Nennung genutzt und geteilt werden. Welche das sind: [docs/development/voices.md](docs/development/voices.md) (Englisch).
 - Die Lizenz gewährt **keine Rechte an Star Wars** oder anderen Marken, Namen, Figuren oder Designs von Lucasfilm Ltd. oder The Walt Disney Company. Namen wie Star Wars, Darth Vader, R2-D2 oder X-Wing und Figuren nach dem Vorbild der Filme werden nur verwendet, um zu beschreiben, worum es in der Mod geht, und unterliegen weiter diesen Rechten. Die Geschichte *Nachtschatten*, ihre Figuren und Dialoge sind eigene Werke.
 - SaberCraft enthält keine Filmaufnahmen, Samples, Filmmusik oder Filmbilder. Der Musikmodus spielt nur Dateien, die Spieler selbst auf ihrem Rechner hinzufügen.
 - Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden. Screenshots zeigen Minecrafts eigene Texturen, die die MIT-Lizenz nicht abdeckt.

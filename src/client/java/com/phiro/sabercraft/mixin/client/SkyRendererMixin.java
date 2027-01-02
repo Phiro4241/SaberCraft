@@ -23,9 +23,11 @@ import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
 import net.minecraft.world.level.MoonPhase;
 
+import com.phiro.sabercraft.client.planet.Outside;
 import com.phiro.sabercraft.client.sky.PlanetCelestials;
 import com.phiro.sabercraft.client.sky.PlanetSky;
 import com.phiro.sabercraft.client.sky.SpaceSky;
+import com.phiro.sabercraft.client.voyage.flight.SpaceWindows;
 
 /**
  * Draws the optional space sky ({@link SpaceSky}) in the vanilla sky pass: in place of the
@@ -57,7 +59,8 @@ public abstract class SkyRendererMixin {
 
 	@Inject(method = "renderEndSky", at = @At("TAIL"))
 	private void sabercraft$drawSpaceSkyInEnd(CallbackInfo info) {
-		if (SpaceSky.active()) {
+		// Phase 34: a ship that stands on the ground has no space round it, and in the second chapter it is that chapter's space.
+		if (!Outside.draw(this.renderTarget) && !SpaceWindows.draw(this.renderTarget) && SpaceSky.active()) {
 			SpaceSky.renderEnd(this.renderTarget);
 		}
 	}

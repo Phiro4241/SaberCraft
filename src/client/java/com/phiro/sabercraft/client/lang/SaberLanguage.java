@@ -84,7 +84,10 @@ public final class SaberLanguage {
 			}
 		}
 
+		// Phase 34: the words of the second chapter stand in its script, German and English together.
+		own.putAll(com.phiro.sabercraft.voyage.Script.texts(effective().startsWith("de")));
 		Language.inject(new Layer(base, Map.copyOf(own)));
+		com.phiro.sabercraft.client.voyage.VoyageVoices.turned();
 	}
 
 	/** Sets and saves the language ({@link #AUTO}, {@link #GERMAN} or {@link #ENGLISH}). */
@@ -173,6 +176,24 @@ public final class SaberLanguage {
 		return text.indexOf('{') >= 0 && text.contains(PLAYER) ? text.replace(PLAYER, name) : text;
 	}
 
+	/** Keys asked for that no language has (each told in the log once). */
+	private static final java.util.Set<String> MISSING = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+	/** Phase 34: what stands on the screen where a text is missing: never its key. Somebody without a name is called by the word they go by, everything else stays empty. */
+	static String missing(String key) {
+		if (MISSING.add(key)) {
+			SaberCraft.LOGGER.warn("No text for {}", key);
+		}
+
+		String word = key.substring(key.lastIndexOf('.') + 1);
+		return key.contains(".who.") && !word.isEmpty() && word.chars().allMatch(Character::isLetter) ? word.substring(0, 1).toUpperCase(Locale.ROOT) + word.substring(1) : "";
+	}
+
+	/** The keys asked for so far that no language has (for tests). */
+	public static java.util.Set<String> askedInVainForTest() {
+		return java.util.Set.copyOf(MISSING);
+	}
+
 	/** Minecraft's language with the mod's texts answered in the chosen language. */
 	static final class Layer extends Language {
 		final Language base;
@@ -191,8 +212,12 @@ public final class SaberLanguage {
 				text = this.base.getOrDefault(key, fallback);
 			}
 
+			if (text == null || !key.startsWith(SaberCraft.MOD_ID + ".")) {
+				return text;
+			}
+
 			// (Also with the language on automatic: the mod's texts come from Minecraft's language then.)
-			return text != null && key.startsWith(SaberCraft.MOD_ID + ".") ? named(text, playerName()) : text;
+			return text.equals(key) ? missing(key) : named(text, playerName());
 		}
 
 		@Override

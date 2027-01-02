@@ -1,0 +1,26 @@
+# The boat on the fog against what floats there: a buoy dead ahead, fast, from the side, with its side; the other boats on the crossing. Never through anything.
+lang de
+soft
+enter - skills
+done m1 m2 m3
+run start s1
+wait 10
+stage s1.out
+wait 80
+ride into s1.buoy -90 14 110 0
+shot bump_ahead
+ride into s1.buoy -90 22 110 0.3 fast
+shot bump_fast
+ride into s1.buoy 0 12 100 0.9
+shot bump_edge
+ride into s1.buoy 45 12 100 1.7
+ride into s1.buoy 180 12 100 2.6
+strip bump_look 6 4
+audit
+enter m10.over skills,c2.taken.elin,c2.tamsin,c2.hale.saved,c2.town=6
+wait 100
+ride into m10.other 90 12 200 0 slow after
+shot bump_boat
+ride into sail.1 0 12 200 0 fast after
+shot bump_boat2
+ride where

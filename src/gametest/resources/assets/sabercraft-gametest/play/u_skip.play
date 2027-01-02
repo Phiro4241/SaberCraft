@@ -1,0 +1,11 @@
+# Films end with Space or Escape and with nothing else. The great ones ask once more the first time, then never again.
+enter m8.falls c2.lamps,c2.bell,c2.town=8
+until film 20; wait 40; skip; until at:m8.silence 10; shot skip_after
+film m8.both; until film 10; wait 40
+key enter; key e; key w; click; wait 10; expect film
+key space; wait 12; shot skip_again; expect film
+# One long press is one press.
+wait 80; key space 50; wait 4; expect film
+wait 80; key space; wait 10; key space; wait 40; expect !film
+film m8.both; until film 10; wait 40
+key esc; wait 40; expect !film

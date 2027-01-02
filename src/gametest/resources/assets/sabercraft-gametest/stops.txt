@@ -1,0 +1,43 @@
+# Where lifts, ships and crates stand still, for PlanetPreview --planes (map coordinates; what: see CraftPlanes).
+# name look x y z yaw state overlay,-prop that is away
+quay.lift.top lift 335 86 288 0 1527
+quay.lift.foot lift 335 67.36 288 0 1527
+light.lift.top lift 449.5 112 230.5 90 1895
+light.lift.foot lift 449.5 56.36 230.5 90 1895
+trench.cageA.foot lift 652 21 302 0 890
+trench.cageA.leap lift 652 28 302 0 890
+trench.cageA.top lift 652 47 302 0 890
+trench.cageA.halt lift 652 35 302 0 890
+trench.cageA.halt2 lift 652 34.4 302 0 890
+trench.cageB.foot lift 652 21 308 0 890
+trench.cageB.low lift 652 27.4 308 0 890
+trench.cageB.high lift 652 34.4 308 0 890
+trench.cageC.low lift 652 31.4 314 0 890
+trench.cageC.high lift 652 42.4 314 0 890
+trench.cageC.mid lift 652 35 314 0 890
+trench.ring.top lift 652 44 308 90 890
+trench.ring.foot lift 652 21 308 90 890
+fort.tray.low lift:1 376.5 105 91.5 0 1952 -fort_lift
+fort.tray.high lift:1 395 106.02 91.5 0 1952 -fort_lift
+falcon.pad falcon 324.5 80 224.5 -90 0
+falcon.pad.ramp falcon 324.5 80 224.5 -90 1
+falcon.station falcon 712 140 99 -90 1
+petrel.cove petrel:0 86.5 77 456 0 0
+petrel.pad2 petrel:0 314.5 104 202 -60 0
+shuttle.pad2 shuttle 314.5 104.6 202 -90 0
+freighter.pad2 freighter:2 314.5 104 202 -90 0
+freighter.pad2.a freighter:5 314.5 104 202 -90 0
+skiff.pad2 skiff:5 314.5 104 202 -90 0
+freighter.fort freighter:2 432.5 110 136.6 180 0
+shuttle.fort shuttle 432.5 110 136.6 180 0
+speeder.workshop speeder:3 311.5 86 252.6 180 0
+speeder.quay speeder:0 314.9 86 273.5 90 0
+speeder.m8 speeder:0 318.8 86 268.8 8 0
+speeder.bridge speeder:7 646 51.6 477.9 -90 0
+speeder.bridge2 speeder:4 681.8 51.45 477.9 -90 0
+crate.m8.1 crate:2 296.6 86 258.2 10 0
+crate.m8.2 crate:2 301.4 86 262 0 0
+speeder.own speeder:0 342 87.5 267.1 223 0
+skiff.pad2 skiff:9 314.5 104 202 -90 0
+freighter.pad2.b freighter:20 314.5 104 202 -90 0
+freighter.pad2.c freighter:23 314.5 104 202 -90 0

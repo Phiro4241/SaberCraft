@@ -1,0 +1,19 @@
+# Doors and floors on their way when a film is skipped or when the file is closed and opened again: nobody is caught, all is where it belongs.
+lang de
+enter m9.warden c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills
+wait 30; tough; truce 4000; hud off
+at 658.0 140.0 26.5 90 5
+# The file is closed while doors are half shut and half open: read again all is as it was when this part began (4 shut, 9 open), at once.
+full? 667 141 49 yes; full? 654 141 26 no
+slide dusk.door.4 on; slide dusk.door.9 off; wait 9; reload; wait 2; full? 667 141 49 yes; full? 654 141 26 no; wait 60; full? 667 141 49 yes; full? 654 141 26 no
+# ... and while they turn round on their way.
+at 658.0 140.0 26.5 90 5
+slide dusk.door.4 on; slide dusk.door.9 off; wait 60; full? 667 141 49 no; full? 654 141 26 yes
+slide dusk.door.4 off; slide dusk.door.9 on; wait 8; slide dusk.door.4 on; slide dusk.door.9 off; wait 2; reload; wait 2; full? 667 141 49 yes; full? 654 141 26 no
+# Somebody stands in the doorway that shuts: nobody is caught in it when the file is read meanwhile.
+enter m9.hall c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills
+wait 30; tough; slide dusk.door.4 on; wait 60; at 667.5 140.0 49.5 0 5; slide dusk.door.4 off; wait 10; full? 667 141 49 no; reload; rides 60 caught
+# A film in which the door behind one shuts is skipped on its way: it is shut at once.
+enter m9.hall c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills
+wait 30; tough; slide dusk.door.4 on; wait 60; full? 667 141 49 no
+film m9.keeper; wait 24; full? 667 141 49 no; skip; wait 6; full? 667 141 49 yes

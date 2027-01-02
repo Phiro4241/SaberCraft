@@ -42,9 +42,36 @@ public abstract class ItemInHandRendererMixin {
 	@Inject(method = "submitHandsWithItems", at = @At("HEAD"), cancellable = true)
 	private void sabercraft$noHandsInCockpit(float frameInterp, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, LocalPlayer player,
 			int lightCoords, CallbackInfo ci) {
-		if (ShipClient.hidesPilot(player)) {
+		if (ShipClient.hidesPilot(player) || com.phiro.sabercraft.client.voyage.vehicle.Seat.bare() || com.phiro.sabercraft.client.voyage.quest.DroidEye.on()) {
 			ci.cancel();
+			return;
 		}
+
+		// Phase 34: whoever climbs needs both hands; what they held goes down out of view, and comes back up.
+		float away = com.phiro.sabercraft.client.voyage.climb.Climbing.away(frameInterp);
+
+		if (away > 0.95F) {
+			ci.cancel();
+		} else if (away > 0.0F) {
+			poseStack.pushPose();
+			poseStack.translate(0.0F, -0.9F * away, 0.0F);
+			this.sabercraft$lowered = true;
+		}
+	}
+
+	@org.spongepowered.asm.mixin.Unique
+	private boolean sabercraft$lowered;
+
+	@Inject(method = "submitHandsWithItems", at = @At("RETURN"))
+	private void sabercraft$handsUp(float frameInterp, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, LocalPlayer player, int lightCoords, CallbackInfo ci) {
+		if (this.sabercraft$lowered) {
+			this.sabercraft$lowered = false;
+			poseStack.popPose();
+			return;
+		}
+
+		// Phase 34: the free hand, stretched out to what the Force holds.
+		com.phiro.sabercraft.client.voyage.fight.ForceHand.submit(poseStack, submitNodeCollector, player, lightCoords, frameInterp);
 	}
 
 	@Inject(method = "submitArmWithItem", at = @At("HEAD"), cancellable = true)

@@ -2,8 +2,6 @@ package com.phiro.sabercraft.story;
 
 import org.jspecify.annotations.Nullable;
 
-import net.minecraft.core.particles.ColorParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -984,7 +982,7 @@ final class Finale {
 
 					if (figure.saber) {
 						// He turns it aside.
-						level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 8, 0.05, 0.05, 0.05, 0.3);
+						Effects.sparks(level, at.x, at.y, at.z, 8);
 						level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("saber.parry"), SoundSource.HOSTILE, 0.8F, 1.0F);
 					} else {
 						Hits.bolt(s, figure, RETURNED_BOLT, level, corner, from);
@@ -1108,7 +1106,7 @@ final class Finale {
 				f.timer = Math.max(Math.max(1, 30 - elapsed), f.timer - LOCK_PRESS);
 				s.counters.merge("lock_presses", 1, Integer::sum);
 				Vec3 contact = contact(f, me).add(corner);
-				level.sendParticles(ParticleTypes.ELECTRIC_SPARK, contact.x, contact.y, contact.z, 10, 0.06, 0.06, 0.06, 0.4);
+				Effects.sparks(level, contact.x, contact.y, contact.z, 10);
 				level.playSound(null, contact.x, contact.y, contact.z, ShipInteriors.sound("saber.clash"), SoundSource.HOSTILE, 0.7F, 0.8F + player.getRandom().nextFloat() * 0.2F);
 				Story.cue(s, Story.CUE_DUEL, "lock_push", "", f.id);
 				return;
@@ -1326,7 +1324,7 @@ final class Finale {
 	/** Phase 29: she turns a stroke from behind aside, whirling round (a good part of the way at once), and strikes back. */
 	private static void rearParry(StorySession s, Figure f, ServerPlayer player, Vec3 me, ServerLevel level, Vec3 corner) {
 		Vec3 contact = contact(f, me).add(corner);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, contact.x, contact.y, contact.z, 14, 0.08, 0.08, 0.08, 0.4);
+		Effects.sparks(level, contact.x, contact.y, contact.z, 14);
 		level.playSound(null, contact.x, contact.y, contact.z, ShipInteriors.sound("saber.clash"), SoundSource.HOSTILE, 1.05F, 0.8F + player.getRandom().nextFloat() * 0.15F);
 		Story.cue(s, Story.CUE_DUEL, "parried", "", f.id, java.util.List.of(contact));
 		s.counters.merge("rear_parried", 1, Integer::sum);
@@ -1363,7 +1361,7 @@ final class Finale {
 	/** Phase 29: a stroke into her slam's wind-up: turned aside, blade on blade; she goes on with it. */
 	private static void turnedAside(StorySession s, Figure f, ServerPlayer player, Vec3 me, ServerLevel level, Vec3 corner) {
 		Vec3 contact = contact(f, me).add(corner);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, contact.x, contact.y, contact.z, 8, 0.08, 0.08, 0.08, 0.3);
+		Effects.sparks(level, contact.x, contact.y, contact.z, 8);
 		level.playSound(null, contact.x, contact.y, contact.z, ShipInteriors.sound("saber.clash"), SoundSource.HOSTILE, 0.9F, 0.7F);
 		Story.cue(s, Story.CUE_DUEL, "parried", "", f.id, java.util.List.of(contact));
 		s.counters.merge("parried", 1, Integer::sum);
@@ -1375,7 +1373,7 @@ final class Finale {
 	 */
 	private static void beatenAside(StorySession s, Figure f, ServerPlayer player, Vec3 me, ServerLevel level, Vec3 corner) {
 		Vec3 contact = contact(f, me).add(corner);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, contact.x, contact.y, contact.z, 10, 0.08, 0.08, 0.08, 0.35);
+		Effects.sparks(level, contact.x, contact.y, contact.z, 10);
 		level.playSound(null, contact.x, contact.y, contact.z, ShipInteriors.sound("saber.clash"), SoundSource.HOSTILE, 1.0F, 0.62F + player.getRandom().nextFloat() * 0.08F);
 		Story.cue(s, Story.CUE_DUEL, "parried", "", f.id, java.util.List.of(contact));
 		f.windup = Math.min(f.windup, BEATEN_WINDUP);
@@ -1421,11 +1419,11 @@ final class Finale {
 		}
 
 		Hits.push(f, me, heavy ? 0.32 : 0.15);
-		level.sendParticles(ParticleTypes.SMOKE, at.x, at.y, at.z, heavy ? 10 : 6, 0.1, 0.2, 0.1, 0.02);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, heavy ? 24 : 12, 0.1, 0.12, 0.1, heavy ? 0.4 : 0.25);
+		Effects.smoke(level, at.x, at.y, at.z, heavy ? 0.4 : 0.28);
+		Effects.sparks(level, at.x, at.y, at.z, heavy ? 24 : 12);
 
 		if (heavy) {
-			level.sendParticles(ColorParticleOption.create(ParticleTypes.FLASH, 0xFFFFD0C0), at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
+			Effects.show(level, "clash", at.x, at.y, at.z, 1.0);
 		}
 
 		level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("saber.hit"), SoundSource.HOSTILE, heavy ? 1.15F : 0.9F, heavy ? 0.8F : 1.0F);
@@ -1462,7 +1460,7 @@ final class Finale {
 			Vec3 ring = f.position().add(corner).add(0.0, 1.3, 0.0);
 			// (Phase 32: the ring's whirr is heard on the client, with the ring as it turns: no sound
 			// of its own here that went on whatever the ring did.)
-			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, ring.x, ring.y, ring.z, 24, 0.3, 0.3, 0.3, 0.4);
+			Effects.sparks(level, ring.x, ring.y, ring.z, 24);
 			Story.cue(s, Story.CUE_DUEL, "fierce", "", f.id);
 			s.timer("rush", Math.min(s.timers.getOrDefault("rush", 0), 60));
 			// Phase 28: her second throw (if any is left) comes soon. Phase 32: and the ring's mode
@@ -1510,7 +1508,7 @@ final class Finale {
 	private static void parried(StorySession s, Figure f, ServerPlayer player, Vec3 me, ServerLevel level, Vec3 corner, boolean full) {
 		Vec3 contact = contact(f, me).add(corner);
 		boolean worn = f.poise < 0.45F;
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, contact.x, contact.y, contact.z, worn ? 16 : 10, 0.08, 0.08, 0.08, 0.35);
+		Effects.sparks(level, contact.x, contact.y, contact.z, worn ? 16 : 10);
 		level.playSound(null, contact.x, contact.y, contact.z, ShipInteriors.sound("saber.clash"), SoundSource.HOSTILE, 1.0F,
 				worn ? 0.72F + player.getRandom().nextFloat() * 0.08F : 0.9F + player.getRandom().nextFloat() * 0.2F);
 		Story.cue(s, Story.CUE_DUEL, "parried", "", f.id, java.util.List.of(contact));
@@ -1591,7 +1589,7 @@ final class Finale {
 		poiseBreaks++;
 		s.counters.merge("boss_guard_broken", 1, Integer::sum);
 		Vec3 at = contact(f, me).add(corner);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 30, 0.14, 0.14, 0.14, 0.5);
+		Effects.sparks(level, at.x, at.y, at.z, 30);
 		level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("story.clash_big"), SoundSource.HOSTILE, 1.2F, 0.7F);
 		Story.cue(s, Story.CUE_DUEL, "guard_down", "", f.id, java.util.List.of(at));
 		f.react(Figure.STUMBLE, 14);
@@ -1715,7 +1713,7 @@ final class Finale {
 			}
 
 			discBlocks++;
-			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 12, 0.1, 0.1, 0.1, 0.4);
+			Effects.sparks(level, at.x, at.y, at.z, 12);
 			level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("saber.clash"), SoundSource.HOSTILE, 0.9F, 1.25F);
 			player.push(out.x * 0.45, 0.05, out.z * 0.45);
 			player.hurtMarked = true;
@@ -1729,7 +1727,7 @@ final class Finale {
 		player.push(out.x * 0.55, 0.2, out.z * 0.55);
 		player.hurtMarked = true;
 		level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("saber.hit"), SoundSource.HOSTILE, 0.9F, 1.1F);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.1, player.getZ(), 10, 0.15, 0.2, 0.15, 0.3);
+		Effects.sparks(level, player.getX(), player.getY() + 1.1, player.getZ(), 10);
 		Story.cue(s, Story.CUE_DUEL, "hurt", "", Math.round(DISC_DAMAGE * f.power), java.util.List.of(f.position().add(corner)));
 	}
 
@@ -1742,7 +1740,7 @@ final class Finale {
 		spinTurned++;
 		s.counters.merge("spin_turned", 1, Integer::sum);
 		Vec3 contact = contact(f, me).add(corner);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, contact.x, contact.y, contact.z, 16, 0.1, 0.1, 0.1, 0.45);
+		Effects.sparks(level, contact.x, contact.y, contact.z, 16);
 		level.playSound(null, contact.x, contact.y, contact.z, ShipInteriors.sound("saber.clash"), SoundSource.HOSTILE, 1.0F, 1.15F + player.getRandom().nextFloat() * 0.1F);
 		Vec3 back = new Vec3(me.x - f.x, 0.0, me.z - f.z);
 		back = back.lengthSqr() < 1.0E-4 ? f.look().scale(-1.0) : back.normalize();
@@ -1775,8 +1773,8 @@ final class Finale {
 	 */
 	private static void clash(StorySession s, Figure f, ServerPlayer player, Vec3 me, ServerLevel level, Vec3 corner) {
 		Vec3 contact = contact(f, me).add(corner);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, contact.x, contact.y, contact.z, 26, 0.1, 0.1, 0.1, 0.5);
-		level.sendParticles(ColorParticleOption.create(ParticleTypes.FLASH, 0xFFFFF0E0), contact.x, contact.y, contact.z, 1, 0.0, 0.0, 0.0, 0.0);
+		Effects.sparks(level, contact.x, contact.y, contact.z, 26);
+		Effects.show(level, "clash", contact.x, contact.y, contact.z, 1.0);
 		level.playSound(null, contact.x, contact.y, contact.z, ShipInteriors.sound("story.clash_big"), SoundSource.HOSTILE, 1.2F, 0.95F + player.getRandom().nextFloat() * 0.1F);
 		Vec3 away = new Vec3(me.x - f.x, 0.0, me.z - f.z);
 		away = away.lengthSqr() < 1.0E-4 ? f.look() : away.normalize();
@@ -2843,7 +2841,7 @@ final class Finale {
 			}
 
 			boolean strained = held == SaberAbilities.GUARD_STRAINED;
-			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, perfect ? 28 : strained ? 22 : 16, 0.1, 0.1, 0.1, 0.45);
+			Effects.sparks(level, at.x, at.y, at.z, perfect ? 28 : strained ? 22 : 16);
 			level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound(perfect ? "story.clash_big" : "saber.clash"), SoundSource.HOSTILE, 1.1F,
 					perfect ? 1.1F : strained ? 0.68F + random.nextFloat() * 0.08F : 0.85F + random.nextFloat() * 0.15F);
 			s.counters.merge(perfect ? "perfect" : "blocked", 1, Integer::sum);
@@ -2888,7 +2886,7 @@ final class Finale {
 		player.push(push.x, 0.25, push.z);
 		player.hurtMarked = true;
 		level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("saber.hit"), SoundSource.HOSTILE, 1.0F, 0.9F);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.1, player.getZ(), 12, 0.15, 0.2, 0.15, 0.3);
+		Effects.sparks(level, player.getX(), player.getY() + 1.1, player.getZ(), 12);
 		Story.cue(s, Story.CUE_DUEL, "hurt", "", Math.round(BLOWS[phase] * f.power), java.util.List.of(f.position().add(corner)));
 		f.combo = 0;
 		f.burst = 0;
@@ -2990,7 +2988,7 @@ final class Finale {
 			}
 
 			boolean strained = held == SaberAbilities.GUARD_STRAINED;
-			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, perfect ? 28 : strained ? 22 : 16, 0.1, 0.1, 0.1, 0.45);
+			Effects.sparks(level, at.x, at.y, at.z, perfect ? 28 : strained ? 22 : 16);
 			level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound(perfect ? "story.clash_big" : "saber.clash"), SoundSource.HOSTILE, 1.1F,
 					perfect ? 1.1F : strained ? 0.7F : 0.85F + player.getRandom().nextFloat() * 0.15F);
 			s.counters.merge(perfect ? "perfect" : "blocked", 1, Integer::sum);
@@ -3025,7 +3023,7 @@ final class Finale {
 		player.push(out.x * 0.6, 0.25, out.z * 0.6);
 		player.hurtMarked = true;
 		level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("saber.hit"), SoundSource.HOSTILE, 1.0F, 0.9F);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.1, player.getZ(), 12, 0.15, 0.2, 0.15, 0.3);
+		Effects.sparks(level, player.getX(), player.getY() + 1.1, player.getZ(), 12);
 		Story.cue(s, Story.CUE_DUEL, "hurt", "", Math.round(damage), java.util.List.of(f.position().add(corner)));
 		f.spinHurt = true;
 	}
@@ -3117,7 +3115,7 @@ final class Finale {
 			s.counters.merge("guard_broken", 1, Integer::sum);
 			s.timer("guard_broken", difficulty.guardBreak);
 			level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("story.clash_big"), SoundSource.HOSTILE, 1.25F, 0.62F);
-			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 34, 0.15, 0.15, 0.15, 0.55);
+			Effects.sparks(level, at.x, at.y, at.z, 34);
 			Story.cue(s, Story.CUE_DUEL, "guard_break", "", f.id, java.util.List.of(at));
 
 			if (!s.has("tmp.hint_guard_break")) {
@@ -3375,7 +3373,7 @@ final class Finale {
 			throwBlocks++;
 			s.counters.merge("throw_blocked", 1, Integer::sum);
 			s.focus = Math.min(1.0F, s.focus + (strained ? FOCUS_BLOCK * 0.5F : FOCUS_BLOCK));
-			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 20, 0.12, 0.12, 0.12, 0.45);
+			Effects.sparks(level, at.x, at.y, at.z, 20);
 			level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("saber.clash"), SoundSource.HOSTILE, 1.1F, strained ? 0.75F : 1.05F);
 			Story.cue(s, Story.CUE_DUEL, strained ? "strained" : "blocked", "", f.id, java.util.List.of(at));
 			return;
@@ -3389,7 +3387,7 @@ final class Finale {
 		player.push(push.x, 0.2, push.z);
 		player.hurtMarked = true;
 		level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("saber.hit"), SoundSource.HOSTILE, 1.0F, 1.0F);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 14, 0.15, 0.2, 0.15, 0.3);
+		Effects.sparks(level, at.x, at.y, at.z, 14);
 		Story.cue(s, Story.CUE_DUEL, "hurt", "", Math.round(THROW_DAMAGE * f.power), java.util.List.of(at));
 	}
 
@@ -3472,7 +3470,7 @@ final class Finale {
 			}
 
 			rushBlocks++;
-			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, perfect ? 34 : 22, 0.15, 0.15, 0.15, 0.5);
+			Effects.sparks(level, at.x, at.y, at.z, perfect ? 34 : 22);
 			level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("story.clash_big"), SoundSource.HOSTILE, 1.1F, perfect ? 1.15F : 0.9F);
 			s.counters.merge(perfect ? "perfect" : "blocked", 1, Integer::sum);
 			s.focus = Math.min(1.0F, s.focus + (perfect ? 0.5F : FOCUS_BLOCK));
@@ -3498,7 +3496,7 @@ final class Finale {
 		player.push(back.x * 0.7, 0.25, back.z * 0.7);
 		player.hurtMarked = true;
 		level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("saber.hit"), SoundSource.HOSTILE, 1.0F, 0.85F);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.1, player.getZ(), 14, 0.15, 0.2, 0.15, 0.3);
+		Effects.sparks(level, player.getX(), player.getY() + 1.1, player.getZ(), 14);
 		Story.cue(s, Story.CUE_DUEL, "hurt", "", Math.round(BLOWS[2] * f.power), java.util.List.of(f.position().add(corner)));
 		// (Still an opening after it, a shorter one.)
 		rushEnds(f, level, corner, -RUSH_OPENING);
@@ -3523,7 +3521,7 @@ final class Finale {
 	/** A stroke into the spinning disc from the front: turned aside, the player thrown back a little. */
 	private static void discTurns(StorySession s, Figure f, ServerPlayer player, Vec3 me, ServerLevel level, Vec3 corner) {
 		Vec3 contact = contact(f, me).add(corner);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, contact.x, contact.y, contact.z, 14, 0.1, 0.1, 0.1, 0.45);
+		Effects.sparks(level, contact.x, contact.y, contact.z, 14);
 		level.playSound(null, contact.x, contact.y, contact.z, ShipInteriors.sound("saber.clash"), SoundSource.HOSTILE, 1.0F, 1.2F);
 		Vec3 back = new Vec3(me.x - f.x, 0.0, me.z - f.z);
 		back = back.lengthSqr() < 1.0E-4 ? f.look() : back.normalize();
@@ -3620,13 +3618,12 @@ final class Finale {
 		if (f.windup % 2 == 0) {
 			// The warning on the floor: the arc it will strike, drawn out as the wind-up goes on.
 			double reach = 1.0 + (SLAM_REACH - 1.0) * Math.min(1.0, progress * 1.3);
-			net.minecraft.core.particles.DustParticleOptions glow = new net.minecraft.core.particles.DustParticleOptions(0xFF3A1E, 1.1F);
 
 			for (int k = -3; k <= 3; k++) {
 				double a = Math.toRadians(SLAM_ARC * k / 3.0);
 				Vec3 ray = new Vec3(dir.x * Math.cos(a) - dir.z * Math.sin(a), 0.0, dir.x * Math.sin(a) + dir.z * Math.cos(a));
 				Vec3 p = f.position().add(ray.scale(reach)).add(corner).add(0.0, 0.08, 0.0);
-				level.sendParticles(glow, p.x, p.y, p.z, 1, 0.05, 0.0, 0.05, 0.0);
+				Effects.show(level, "warn", p.x, p.y, p.z, 0.2);
 			}
 		}
 
@@ -3655,8 +3652,10 @@ final class Finale {
 
 			for (double r = 1.0; r <= SLAM_REACH; r += 0.9) {
 				Vec3 p = f.position().add(ray.scale(r)).add(corner).add(0.0, 0.15, 0.0);
-				level.sendParticles(ParticleTypes.CLOUD, p.x, p.y, p.z, 1, 0.1, 0.05, 0.1, 0.02);
-				level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y, p.z, 2, 0.15, 0.1, 0.15, 0.25);
+
+				if (k % 2 == 0 ? r < 1.5 || r > 2.7 && r < 3.5 || r > 4.5 : r > 1.5 && r < 2.7 || r > 3.5 && r < 4.5) {
+					Effects.show(level, "dust", p.x, p.y, p.z, 0.55 + 0.1 * r);
+				}
 			}
 		}
 
@@ -3719,7 +3718,7 @@ final class Finale {
 		hurt(player, level, damage);
 		player.push(back.x * 0.9, 0.35, back.z * 0.9);
 		player.hurtMarked = true;
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 0.6, player.getZ(), 16, 0.2, 0.2, 0.2, 0.35);
+		Effects.sparks(level, player.getX(), player.getY() + 0.6, player.getZ(), 16);
 		Story.cue(s, Story.CUE_DUEL, "hurt", "", Math.round(damage), java.util.List.of(f.position().add(corner)));
 		act(f, RECOIL, 0, 12);
 	}
@@ -3776,7 +3775,7 @@ final class Finale {
 		}
 
 		level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("saber.push"), SoundSource.HOSTILE, 1.0F, 0.8F);
-		level.sendParticles(ParticleTypes.CLOUD, at.x + away.x, at.y, at.z + away.z, 12, 0.3, 0.3, 0.3, 0.05);
+		Effects.show(level, "push", at.x + away.x, at.y, at.z + away.z, 1.0);
 	}
 
 	/**
@@ -4025,7 +4024,7 @@ final class Finale {
 		Story.cue(s, Story.CUE_DUEL, "phase", "", 2);
 		Vec3 at = f.position().add(corner).add(0.0, 1.0, 0.0);
 		level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("saber.ignite"), SoundSource.HOSTILE, 1.1F, 0.8F);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 12, 0.2, 0.3, 0.2, 0.2);
+		Effects.sparks(level, at.x, at.y, at.z, 12);
 	}
 
 	/** Phase 24: the player turned towards her (where the camera comes back to). */
@@ -4117,7 +4116,7 @@ final class Finale {
 		Vec3 contact = contact(f, me).add(corner);
 
 		if (t % 3 == 0) {
-			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, contact.x, contact.y, contact.z, 6, 0.06, 0.06, 0.06, 0.3);
+			Effects.sparks(level, contact.x, contact.y, contact.z, 6);
 		}
 
 		if (t > 0 && t % 14 == 0) {
@@ -4135,8 +4134,8 @@ final class Finale {
 	/** The burst at the end of the lock: both thrown apart; the second phase. */
 	private static void lockEnds(StorySession s, Figure f, ServerPlayer player, Vec3 me, ServerLevel level, Vec3 corner, Vec3 dir) {
 		Vec3 contact = contact(f, me).add(corner);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, contact.x, contact.y, contact.z, 40, 0.15, 0.15, 0.15, 0.6);
-		level.sendParticles(ColorParticleOption.create(ParticleTypes.FLASH, 0xFFFFF4E8), contact.x, contact.y, contact.z, 1, 0.0, 0.0, 0.0, 0.0);
+		Effects.sparks(level, contact.x, contact.y, contact.z, 40);
+		Effects.show(level, "clash", contact.x, contact.y, contact.z, 1.0);
 		level.playSound(null, contact.x, contact.y, contact.z, ShipInteriors.sound("story.clash_big"), SoundSource.HOSTILE, 1.4F, 0.7F);
 		level.playSound(null, contact.x, contact.y, contact.z, ShipInteriors.sound("saber.push"), SoundSource.HOSTILE, 1.0F, 1.1F);
 		player.removeEffect(net.minecraft.world.effect.MobEffects.SLOWNESS);
@@ -4199,7 +4198,7 @@ final class Finale {
 		Vec3 at = hand.add(corner);
 		level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("story.clash_big"), SoundSource.HOSTILE, 1.3F, 0.75F);
 		level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("saber.retract"), SoundSource.HOSTILE, 0.8F, 1.3F);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 30, 0.1, 0.1, 0.1, 0.5);
+		Effects.sparks(level, at.x, at.y, at.z, 30);
 		s.timer("saber_lands", SABER_FLIGHT);
 		s.fighting = false;
 		s.focusTicks = 0;

@@ -1,0 +1,27 @@
+# What comes after the flight, stage by stage.
+enter m7.tall c2.hale.saved,c2.codes,c2.wreck.log,m7.boats=3,m7.tilde.stayed
+lang de
+wait 6; shots m7l_tall 1
+until at:m7.vane 20
+wait 60; shot m7l_v1
+look 0 40; wait 20; shot m7l_v2
+look 90 10; wait 15; shot m7l_v3
+look @vane; wait 10
+talking 20; wait 40; shot m7l_v4; next; wait 40; shot m7l_v5; answer 1; wait 40; shot m7l_v6
+through 2 1 2 1 3 1 1
+until at:m7.voice 30
+wait 6; watch
+until at:m7.hour 20
+talking 20; wait 30; shot m7l_h1; through 1
+wait 40; shot m7l_h2
+tp town.quay -1 0 1; look 356 88 270; wait 30; shot m7l_h3
+at 341.5 86 262 -30 5; wait 40; shot m7l_h4
+at 338 86 275 -120 5; wait 40; shot m7l_h5
+at 336.5 86 268.2 -90 10; wait 40; shot m7l_h6
+tp town.market.mid 0 0 0; wait 40; shot m7l_h7
+folk
+tp town.quay.bench.seat 1.4 0 0; wait 20; shot m7l_h8; use m7.sit; talking 20; wait 60; shot m7l_h9; through 1 1 1
+until at:m7.noon 60
+wait 6; watch
+until done:m7 40
+wait 100; shot m7l_end; where

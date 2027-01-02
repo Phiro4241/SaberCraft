@@ -1,0 +1,7 @@
+# Those who run from the quay to the shelter, all at once, with the barricade in the way: the last of them has to arrive as well.
+enter m8.slip c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,c2.infirmary,c2.town=7,done:s3
+skills; hp 60; bot 0 tmp.m8.up
+at 303.6 86 268.4 -120 5; until there:m8.fam.0 10; wait 50
+cam 317 91.5 270 60 38; shot flee_0; wait 30; shot flee_1; wait 30; shot flee_2; wait 30; shot flee_3
+cam 303 91 283 150 38; wait 20; shot flee_4; wait 30; shot flee_5; wait 30; shot flee_6; wait 30; shot flee_7; wait 30; shot flee_8
+cam off; until !there:m8.fam.0 20; until !there:m8.fam.3 20; until !there:m8.fam.7 20; until !there:m8.fam.9 20; shot flee_9; audit

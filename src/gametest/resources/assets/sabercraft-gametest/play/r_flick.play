@@ -1,0 +1,6 @@
+# What flickers in the streets when the fog comes up: the same looks with the fog low, at the ground, and higher.
+enter m8.slip c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,c2.infirmary,c2.town=7,done:s3
+skills; hp 60; hud off
+at 303.6 86 268.4 -120 8; wait 40; strip f1 12 1; at 308.6 86 262.6 -60 14; wait 10; strip f2 12 1; at 316 86 268.6 90 10; wait 10; strip f3 12 1; at 297 86 256 -150 8; wait 10; strip f4 12 1
+enter m8.landing c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,c2.infirmary,c2.town=7,done:s3,m8.gate.turned
+skills; hp 60; wait 30; at 283 87 239.8 -90 12; wait 10; strip g1 12 1; at 290 86 239 90 10; wait 10; strip g2 12 1; at 303 86 242 160 15; wait 10; strip g3 12 1

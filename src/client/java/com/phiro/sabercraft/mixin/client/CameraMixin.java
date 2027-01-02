@@ -38,6 +38,10 @@ public abstract class CameraMixin {
 	@Shadow
 	private boolean detached;
 	@Shadow
+	private float xRot;
+	@Shadow
+	private float yRot;
+	@Shadow
 	@Final
 	private Quaternionf rotation;
 	@Shadow
@@ -56,9 +60,24 @@ public abstract class CameraMixin {
 	@Shadow
 	protected abstract void setPosition(Vec3 position);
 
+	/** Phase 34: in space one sees ships that are thousands of blocks long, or off. */
+	@com.llamalad7.mixinextras.injector.ModifyExpressionValue(method = "update", at = @At(value = "INVOKE", target = "Ljava/lang/Math;max(FF)F"))
+	private float sabercraft$farInSpace(float far) {
+		return com.phiro.sabercraft.client.planet.OsmaraClient.space() ? Math.max(far, 7000.0F) : far;
+	}
+
 	@Inject(method = "calculateFov", at = @At("RETURN"), cancellable = true)
 	private void sabercraft$storyZoom(float partialTicks, CallbackInfoReturnable<Float> cir) {
-		float scale = com.phiro.sabercraft.client.story.StoryClient.fovScale(partialTicks);
+		// Phase 34: a film of the second chapter closes in or opens as it was written, whatever the setting.
+		float film = com.phiro.sabercraft.client.voyage.FilmPlayer.fov(partialTicks);
+
+		if (film != 1.0F) {
+			cir.setReturnValue(cir.getReturnValueF() * film);
+			return;
+		}
+
+		float scale = com.phiro.sabercraft.client.story.StoryClient.fovScale(partialTicks) * com.phiro.sabercraft.client.voyage.TalkScreen.fov(partialTicks)
+				* com.phiro.sabercraft.client.voyage.vehicle.Seat.fov(partialTicks);
 
 		if (scale != 1.0F) {
 			float effect = net.minecraft.client.Minecraft.getInstance().options.fovEffectScale().get().floatValue();
@@ -91,25 +110,87 @@ public abstract class CameraMixin {
 			return;
 		}
 
+		// Phase 34: a film of the second chapter.
+		com.phiro.sabercraft.client.interior.ArrivalFilm.Shot shot = com.phiro.sabercraft.client.voyage.FilmPlayer.camera(partialTicks);
+
+		if (shot != null) {
+			this.setRotation(shot.yaw(), shot.pitch());
+			this.setPosition(shot.position());
+			this.detached = com.phiro.sabercraft.client.voyage.FilmPlayer.outside(partialTicks) && !com.phiro.sabercraft.client.voyage.FilmPlayer.withoutPlayer();
+			return;
+		}
+
+		// Phase 34: whoever sits in something (a speeder, a fighter) sees as that has it.
+		com.phiro.sabercraft.client.voyage.vehicle.Seat.View seat = com.phiro.sabercraft.client.voyage.vehicle.Seat.view(partialTicks);
+
+		if (seat != null) {
+			float[] thrown = com.phiro.sabercraft.client.voyage.VoyageEffects.shaking(partialTicks);
+			this.setRotation(seat.yaw() + thrown[0], Math.clamp(seat.pitch() + thrown[1], -90.0F, 90.0F));
+			this.sabercraft$lean(seat.roll() + thrown[2]);
+			this.setPosition(seat.at());
+			this.detached = seat.outside();
+			return;
+		}
+
+		float[] shaking = com.phiro.sabercraft.client.voyage.VoyageEffects.shaking(partialTicks);
+
+		if (shaking[0] != 0.0F || shaking[1] != 0.0F) {
+			this.setRotation(this.yRot + shaking[0], this.xRot + shaking[1]);
+		}
+
 		if (this.detached) {
+			return;
+		}
+
+		// Phase 34: who sits on an edge has their eyes lower.
+		if (com.phiro.sabercraft.client.voyage.vehicle.Seat.sits() && this.entity == net.minecraft.client.Minecraft.getInstance().player) {
+			this.setPosition(this.entity.getEyePosition(partialTicks).subtract(0.0, com.phiro.sabercraft.client.voyage.vehicle.RiderPose.LOW, 0.0));
 			return;
 		}
 
 		CockpitView.Pose pose = CockpitView.pose(this.entity, partialTicks);
 
 		if (pose == null) {
+			// Phase 34: whoever climbs hangs at arm's length before the rungs, and moves with every pull.
+			com.phiro.sabercraft.client.voyage.climb.ClimbPose climb = com.phiro.sabercraft.client.voyage.climb.Climbing.pose(this.entity, partialTicks);
+
+			if (climb != null) {
+				boolean moves = net.minecraft.client.Minecraft.getInstance().options.bobView().get();
+				Vec3 at = ((net.minecraft.client.Camera) (Object) this).position();
+
+				if (moves) {
+					this.sabercraft$lean(climb.viewLean);
+				}
+
+				this.setPosition(at.add(moves ? new Vec3(climb.view.x, climb.viewUp, climb.view.z) : climb.calm));
+				return;
+			}
+
+			// Phase 34: from somebody who stands right before one's eyes the view draws back a little while they talk, and sinks a little before who threatens.
+			float back = com.phiro.sabercraft.client.voyage.TalkScreen.back(partialTicks);
+			double under = com.phiro.sabercraft.client.voyage.TalkScreen.under(partialTicks);
+
+			if ((back > 0.01F || under > 0.005) && this.entity == net.minecraft.client.Minecraft.getInstance().player) {
+				this.setPosition(((net.minecraft.client.Camera) (Object) this).position().subtract(new Vec3(this.forwards).scale(back)).subtract(0.0, under, 0.0));
+			}
+
 			return;
 		}
 
 		this.setRotation(pose.yaw(), pose.pitch());
 
-		if (pose.roll() != 0.0F) {
-			this.rotation.rotateZ((float) Math.toRadians(-pose.roll()));
+		this.sabercraft$lean(pose.roll());
+		this.setPosition(pose.position());
+	}
+
+	/** Leans the view to its right by so many degrees. */
+	@org.spongepowered.asm.mixin.Unique
+	private void sabercraft$lean(float roll) {
+		if (roll != 0.0F) {
+			this.rotation.rotateZ((float) Math.toRadians(-roll));
 			this.forwards.set(0.0F, 0.0F, -1.0F).rotate(this.rotation);
 			this.up.set(0.0F, 1.0F, 0.0F).rotate(this.rotation);
 			this.left.set(-1.0F, 0.0F, 0.0F).rotate(this.rotation);
 		}
-
-		this.setPosition(pose.position());
 	}
 }

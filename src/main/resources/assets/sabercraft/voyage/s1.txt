@@ -1,0 +1,254 @@
+# Side quest 1: a night out. (Phase 34)
+
+$quest.s1 = Der letzte Fang | The Last Catch
+$quest.s1.about = Draußen im Nebel hat sich etwas Großes in einem von Bos alten Netzen verfangen. Bo will nachsehen, aber mit seinen verletzten Händen schafft er es nicht allein. Fahr in der Nacht mit ihm hinaus. | Out in the fog something big has got caught in one of Bo's old nets. Bo wants to go and look, but with his injured hands he can't manage on his own. Go out with him at night.
+
+$goal.s1.jetty = Triff Bo in Nebelsteg, unten bei den Booten. | Meet Bo at Mistwharf, down by the boats.
+$goal.s1.mend = Hilf Bo, das Boot fertig zu machen, bis es dunkel wird. | Help Bo get the boat ready until it gets dark.
+$goal.s1.mend.knot = Lerne Bos Knoten am Netz | Learn Bo's knot at the net
+$goal.s1.mend.lamp = Decke die Lampe am Boot ab | Cover the lamp on the boat
+$goal.s1.mend.board = Steig ins Boot | Get into the boat
+$goal.s1.out = Fahr hinaus zur ersten Boje. Bo zeigt dir den Weg. Fahr langsam, der Motor verscheucht die Tiere. | Head out to the first buoy. Bo will show you the way. Go slowly, the engine scares the animals off.
+$goal.s1.first = Halte das Boot dicht an der Boje, bis Bo das Netz heraufgezogen hat. | Keep the boat close to the buoy until Bo has hauled the net up.
+$goal.s1.second = Fahr zur zweiten Boje. Wenn Bo die Hand hebt, mach den Motor aus. | Go to the second buoy. When Bo raises his hand, switch off the engine.
+$goal.s1.bell = Die dritte Boje ist verschwunden. Folge dem Klang ihrer Glocke. | The third buoy has disappeared. Follow the sound of its bell.
+$goal.s1.tow = Das Tier zieht euer Boot. Bleib dran: nicht zu nah, sonst trifft dich die Flosse, und nicht zu weit, sonst reißt die Leine. | The animal is pulling your boat. Stay with it: not too close, or its fin will hit you, and not too far, or the line will snap.
+$goal.s1.bank = Ein junger Tiefsänger ist gestrandet und hängt im Netz. Entscheide, was mit ihm geschieht, bevor der Nebel weg ist. | A young deepsinger is stranded and caught in the net. Decide what happens to it before the fog is gone.
+$goal.s1.home = Fahr mit Bo nach Hause. | Head home with Bo.
+$goal.s1.end = Setz dich zu Bo. | Sit down with Bo.
+$goal.s1.end.landed = Bo steht mit dem ganzen Dorf auf dem Steg. Geh zu ihm. | Bo is standing on the jetty with the whole village. Go to him.
+
+$s1.over = Kurz vor der Flut | Just before the tide
+$s1.boards = Vierzig Bretter später | Forty boards later
+$fail.s1.lost = Ihr seid zu weit hinausgefahren und habt euch verirrt. | You went out too far and got lost.
+
+$use.s1.knot.1 = Das Seil links herum legen | Lay the rope over to the left
+$use.s1.knot.2 = Zweimal durchziehen | Pull it through twice
+$use.s1.knot.3 = Eine Schlaufe stehen lassen | Leave a loop
+$use.s1.knot.4 = An der Schlaufe ziehen | Pull the loop
+$use.s1.lamp = Die Bootslampe abdecken | Cover the boat's lamp
+$use.s1.board = Einsteigen | Get in
+$use.s1.untie = Den Knoten lösen | Undo the knot
+$use.s1.fin = Den Knoten unter der Flosse lösen | Undo the knot under the fin
+$use.s1.calm = Das Tier streicheln | Stroke the animal
+$use.s1.sing = Das Lied mitsingen | Sing the song too
+$use.s1.harpoon = Die Harpune nehmen | Take the harpoon
+$use.s1.back = Die Harpune zurückstecken | Put the harpoon back
+$use.s1.strike = Das Tier töten | Kill the animal
+$use.s1.sit = Dich zu Bo setzen | Sit down with Bo
+
+$hint.s1.slow = Lass das Gas los: Das Boot gleitet leise weiter, und die Tiere kommen näher | Let go of the throttle: the boat glides on quietly and the animals come closer
+$hint.s1.stay = Bleib mit kurzen Gasstößen beim Netz | Use short bursts to stay by the net
+$hint.s1.hands = Drück nichts, bis das Tier vorbei ist | Don't press anything until the animal has passed
+$hint.s1.listen = Fahr dorthin, wo die Glocke lauter wird | Steer to where the bell gets louder
+$hint.s1.tow = Zieht das Tier, fahr hinterher. Ruht es sich aus, fahr näher heran. | When the animal pulls, follow it. When it rests, move closer.
+
+$item.s1.lamp = Bos Bootslampe | Bo's boat lamp
+
+# --- On the jetty -------------------------------------------------------------------------------------------------------------------------
+
+== s1.jetty
+[night] -> dark
+[!w.mist.burnt] ~: Bo flickt ein uraltes Netz. Seine Hände sind verbunden. | Bo is mending a very old net. His hands are bandaged. <<does bo mend:net@down>>
+[w.mist.burnt, w.mist.mended] ~: Bo flickt ein uraltes Netz. Seine Hände sind verbunden. | Bo is mending a very old net. His hands are bandaged. <<does bo mend:net@down>>
+[w.mist.burnt, !w.mist.mended] ~: Der Steg ist verbrannt. Bo hat neue Bretter unter dem Arm. | The jetty has burnt down. Bo has new boards under his arm. <<does bo look@down>>
+[w.mist.burnt, w.mist.mended] bo: Bleib auf den hellen Brettern. Die sind neu. Die schwarzen halten vielleicht nicht. | Keep to the pale boards. They're new. The black ones might not hold.
+[w.mist.burnt, !w.mist.mended] bo: Erst muss der Steg repariert werden. Dann fahren wir raus. | The jetty has to be fixed first. Then we go out.
+[!w.mist.burnt] bo: Zu hell. Wir fahren, wenn es dunkel ist. | Too light. We go when it's dark.
+* Ich helfe dir, bis es dunkel ist. | I'll help you until it's dark. -> help
+* Ich komme in der Nacht wieder. | I'll come back at night.
+bo: Hrm. | Hrm.
+-> END
+@dark
+bo: Du bist gekommen. Gut. | You came. Good.
+[w.mist.burnt, w.mist.mended] bo: Bleib auf den hellen Brettern. Die sind neu. | Keep to the pale boards. They're new.
+* Was hängt da draußen in deinem Netz? | What's caught in your net out there?
+* Was ist noch zu tun? | What's left to do?
+[w.mist.burnt, !w.mist.mended] bo: Etwas Großes. Seit drei Nächten. Aber erst reparieren wir den Steg. | Something big. For three nights now. But first we fix the jetty.
+[w.mist.burnt, !w.mist.mended] -> nails
+bo: Etwas Großes. Seit drei Nächten. Zwei Handgriffe noch, dann fahren wir raus und sehen nach. | Something big. For three nights now. Two more jobs, then we go out and look.
+-> go
+@help
+[w.mist.burnt, !w.mist.mended] -> nails
+bo: Gut. Deck die Lampe am Boot ab. Und lern meinen Knoten. Den wirst du brauchen. | Good. Cover the lamp on the boat. And learn my knot. You'll need it.
+@go
+~: Er rückt zur Seite und hält dir ein Stück Netz hin. | He shifts over and holds out a piece of net to you. <<do s1.help; does bo offer:net>>
+-> END
+@nails
+~: Er gibt dir seinen Hammer und nimmt selbst einen Stein. | He gives you his hammer and picks up a stone for himself. <<do s1.help; does bo give:hammer>>
+
+$s1.mend.lamp = Deck die Lampe ab. Licht verscheucht, was wir suchen. | Cover the lamp. Light scares off what we're looking for.
+$s1.mend.1 = Erst links herum. | First over to the left.
+$s1.mend.2 = Zweimal durch. | Twice through.
+$s1.mend.3 = Und eine Schlaufe stehen lassen. Daran zieht man, dann geht er auf. | And leave a loop. Pull on that and it comes undone.
+$s1.mend.wait = Noch nicht. Wir warten, bis es dunkel ist. | Not yet. We wait until it's dark.
+$s1.mend.now = Jetzt. Los. | Now. Let's go.
+
+== s1.knot
+~: Du ziehst an der Schlaufe, und das ganze Netz fällt dir auf die Füße. | You pull the loop, and the whole net drops on your feet. <<does bo yank>>
+bo: Der Knoten hält ein Schiff fest. Und ein Kind kriegt ihn auf. | That knot will hold a ship. And a child can undo it.
+* Warum soll ein Kind ihn aufkriegen? | Why should a child be able to undo it?
+* Wer hat dir den beigebracht? | Who taught you that? -> who
+bo: Falls mal eins im Netz hängt. | In case one ever gets caught in the net.
+-> END
+@who
+bo: Keiner. Ich habe mal einen Knoten nicht aufgekriegt, als es darauf ankam. Danach habe ich den hier erfunden. | Nobody. Once there was a knot I couldn't undo when it mattered. After that I invented this one.
+~: Er sieht auf seine verbundenen Hände. | He looks at his bandaged hands. <<does bo look@hands*1.4, look@belt>>
+
+# --- Out ----------------------------------------------------------------------------------------------------------------------------------
+
+$s1.out.1 = Langsam. Der Motor ist zu laut für die Tiere. | Slowly. The engine's too loud for the animals.
+$s1.out.2 = So. Gleich gewöhnen sich deine Augen ans Dunkle. | There. Your eyes will soon get used to the dark.
+$s1.out.3 = Nebelschleier. Harmlos. Die sind nur neugierig. | Fog veils. Harmless. They're only curious.
+$s1.out.slow = Gut so. Jetzt kommen sie näher. | That's it. Now they're coming closer.
+$s1.out.fast = Zu laut. Jetzt sind sie weg. | Too loud. Now they've gone.
+$s1.out.4 = Da vorne. Die erste Boje. | Up ahead. The first buoy.
+
+$s1.fathom.4 = Noch acht Meter. | Eight metres to go.
+$s1.fathom.3 = Sechs. | Six.
+$s1.fathom.2 = Vier. | Four.
+$s1.fathom.1 = Zwei. | Two.
+$s1.haul.off = Zu weit weg! Das Netz rutscht zurück! | Too far off! The net's slipping back!
+$s1.haul.back = Gut. Bleib genau hier. | Good. Stay right here.
+
+$s1.first.1 = Bleib dicht an der Boje. Der Nebel treibt uns nach Osten. | Stay close to the buoy. The fog's drifting us east.
+$s1.first.2 = Elf Fische. Und ein Stiefel. | Eleven fish. And a boot.
+$s1.first.3 = Das ist meiner. | That's mine.
+$s1.first.4 = Den suche ich seit Herbst. | I've been looking for that since autumn.
+
+$s1.second.1 = Da drüben ist die zweite. | The second one's over there.
+$s1.second.2 = Motor aus. Und nichts anfassen. | Engine off. And don't touch anything.
+$s1.second.quiet = Ein Tiefsänger. Der schwimmt hier seit drei Nächten im Kreis. Er sucht etwas. | A deepsinger. She's been swimming in circles out here for three nights. She's looking for something.
+$s1.second.loud = Das hat sie gehört. Motor aus! | She heard that. Engine off!
+$s1.second.again = Da kommt sie wieder. Motor aus. | Here she comes again. Engine off.
+$s1.second.3 = Im Netz ist nur Holz. | There's only wood in the net.
+$s1.second.4 = Auf dem Brett steht etwas. T ... E ... | There's something written on that plank. T ... E ...
+$s1.second.5 = Nur Holz, habe ich gesagt. | Only wood, I said.
+$s1.second.6 = Er steckt das Brett schnell unter seine Jacke. | He quickly tucks the plank inside his jacket.
+
+$s1.bell.1 = Hier müsste die dritte sein. Seit zweiundzwanzig Jahren liegt sie hier. | The third one should be here. It's been here for twenty-two years.
+$s1.bell.2 = Sie hat eine Glocke. Hör genau hin und fahr ihr nach. | It has a bell. Listen carefully and follow it.
+$s1.bell.loud = Der Motor ist zu laut. Fahr langsamer, dann hörst du die Glocke. | The engine's too loud. Go slower and you'll hear the bell.
+$s1.bell.3 = Sie bewegt sich. Bojen bewegen sich nicht von allein. | It's moving. Buoys don't move by themselves.
+$s1.bell.4 = Etwas zieht sie. Halt dich fest! | Something's pulling it. Hold on!
+
+$s1.tow.1 = Da hängt es im Netz! Ich habe die Leine. Bleib dran! | There it is, in the net! I've got the line. Stay with it!
+$s1.tow.run.1 = Es zieht! Fahr hinterher! | It's pulling! Go after it!
+$s1.tow.run.2 = Mitfahren, sonst reißt die Leine! | Go with it, or the line will snap!
+$s1.tow.run.3 = Noch einmal! Hinterher! | Again! After it!
+$s1.tow.rest.1 = Es ruht sich aus. Fahr näher ran. | It's resting. Get closer.
+$s1.tow.rest.2 = Gut so. Ich hole die Leine ein. | That's it. I'm taking in the line.
+$s1.tow.rest.3 = Es wird müde. Ich auch. | It's getting tired. So am I.
+$s1.tow.close = Nicht so nah! Pass auf die Flosse auf! | Not so close! Watch out for the fin!
+$s1.tow.taut = Die Leine ist zu straff! Hinterher! | The line's too tight! After it!
+$s1.tow.snap = Gerissen. | It's snapped.
+$s1.tow.snap.2 = Fahr wieder ran. Ich habe noch eine Leine. | Get close again. I've got another line.
+$s1.tow.behind = Der große ist hinter uns. Dreh dich nicht um. | The big one's behind us. Don't turn round.
+$s1.tow.bank = Es schwimmt auf die Sandbank! | It's swimming onto the sandbank!
+
+$s1.strand.1 = Die Sandbank liegt nur eine Stunde am Tag frei. Es ist gestrandet. | This sandbank's only above the fog for an hour a day. It's stranded.
+$s1.strand.2 = Das ist ja noch ganz klein. | But it's still so small.
+
+# --- On the bank --------------------------------------------------------------------------------------------------------------------------
+
+== s1.bank
+bo: Das ist ein Junges. Der große da draußen ist die Mutter. | It's a young one. The big one out there is its mother.
+~: Das Netz hat sich überall um das Tier gewickelt. Wo es drückt, leuchtet die Haut nicht mehr. | The net is wrapped all around the animal. Where it presses, the skin has stopped glowing. <<does bo look@down>>
+bo: Es braucht den Nebel wie ein Fisch das Wasser. In einer Stunde ist er weg. Dann stirbt es. | It needs the fog the way a fish needs water. In an hour it'll be gone. Then it dies.
+* Ist es etwas wert? | Is it worth anything? -> worth
+* Was willst du tun? | What do you want to do? -> want
+* Ich schneide es los. | I'll get it loose. -> hands
+@worth
+bo: Das Fett brennt gut. Damit hätte das ganze Dorf fünf Winter lang Licht. | The fat burns well. It'd give the whole village light for five winters.
+~: Hinter euch im tiefen Nebel schwimmt die Mutter auf und ab. | Behind you in the deep fog the mother is swimming back and forth. <<does bo hark>>
+* Was willst du tun? | What do you want to do? -> want
+* Dann weiß ich, was ich tue. | Then I know what I'll do. -> hands
+@want
+~: Er setzt zum Sprechen an und schüttelt dann den Kopf. | He starts to speak and then shakes his head. <<does bo almost*1.8, still>>
+bo: Das hat mich noch keiner gefragt. Entscheide du. | Nobody's ever asked me that. You decide.
+@hands
+bo: Ich kriege die Knoten nicht auf. Nicht mit diesen Händen. | I can't undo the knots. Not with these hands.
+~: Seine Verbände sind blutig. | His bandages are bloody. <<does bo showhand>>
+bo: Du kennst den Knoten. Du kannst es befreien. Oder du nimmst die Harpune da. Ich kann beides nicht mehr. | You know the knot. You can set it free. Or you take that harpoon. I can't do either any more.
+
+$s1.bank.knot.1 = Einfach an der Schlaufe ziehen. | Just pull the loop.
+$s1.bank.knot.2 = Alles meine Knoten. Mein altes Netz. | All my knots. My old net.
+$s1.bank.knot.3 = Da. Die Haut leuchtet wieder. | There. Its skin's glowing again.
+$s1.bank.thrash = Weg da, es schlägt um sich! | Get back, it's thrashing!
+$s1.bank.thrash.2 = Achtung! | Look out!
+$s1.bank.calm = Hrm. Das beruhigt es. | Hrm. That's calming it down.
+$s1.bank.mother = Die Mutter kann nicht her. Hier ist es zu flach für sie. | The mother can't get here. It's too shallow for her.
+$s1.bank.fin = Der letzte Knoten sitzt unter der Flosse. | The last knot's under the fin.
+$s1.bank.fin.2 = Es presst die Flosse an den Körper. Es hat Angst. | It's pressing its fin against its body. It's scared.
+$s1.bank.fin.3 = Beruhig es irgendwie. Sonst kommst du nicht dran. | Calm it down somehow. Or you'll never reach it.
+$s1.bank.sing = Was machst du da? Singst du? | What are you doing? Are you singing?
+$s1.bank.sing.2 = ... | ...
+$s1.bank.lifts = Es hebt die Flosse. Schnell, der Knoten! | It's lifting the fin. Quick, the knot!
+$s1.bank.harpoon = Hinter dem Auge. Dann geht es schnell. | Behind the eye. Then it's quick.
+$s1.bank.back = Hrm. Gut. | Hrm. Good.
+$s1.bank.wait.1 = Der Nebel wird dünner. Beeil dich. | The fog's getting thinner. Hurry.
+$s1.bank.wait.2 = Viel Zeit hat es nicht mehr. | It hasn't got much time left.
+$s1.bank.wait.3 = Es bewegt sich kaum noch. | It's hardly moving any more.
+
+$s1.free.1 = Es ist frei. Aber es liegt zu hoch, es kommt nicht vom Sand. | It's free. But it's too far up, it can't get off the sand.
+$s1.free.2 = Die Mutter! Halt dich fest! | The mother! Hold on!
+$s1.free.3 = Sie hat es geholt. Es lebt. | She's got it. It's alive.
+
+$s1.black.1 = Es ist vorbei. Komm, bevor der Nebel ganz weg ist. | It's over. Come on, before the fog's all gone.
+
+# --- Home ---------------------------------------------------------------------------------------------------------------------------------
+
+$s1.home.1 = Der Motor springt nicht an. | The engine won't start.
+$s1.home.2 = Aber wir fahren trotzdem. | But we're moving anyway.
+$s1.home.3 = Die Mutter schiebt uns. Lass sie machen. | The mother's pushing us. Let her.
+$s1.home.4 = Seit zweiundzwanzig Jahren knüpfe ich diesen Knoten. Heute war er zum ersten Mal zu etwas gut. | I've been tying that knot for twenty-two years. Today was the first time it did any good.
+$s1.home.5 = Bo, du singst ja. | Bo, you're singing.
+$s1.home.6 = Ich brumme. | I'm humming.
+$s1.home.7 = Da ist Licht in den Fenstern. Die denken bestimmt, wir sind ertrunken. | There's light in the windows. They must think we've drowned.
+
+$s1.dark.1 = Fahr nach Hause. | Take us home.
+$s1.dark.2 = Fünf Winter lang Licht. | Light for five winters.
+$s1.dark.waited = Wir haben nur gewartet. Das ist auch eine Entscheidung. | All we did was wait. That's a decision, too.
+$s1.dark.3 = Hörst du? Die Mutter ruft immer noch. | Do you hear? The mother's still calling.
+
+# --- On the jetty, in the morning ---------------------------------------------------------------------------------------------------------
+
+== s1.end.free
+~: Bo hat zwei Fische gebraten. Es sind die größten von den elf. | Bo has fried two fish. They're the biggest of the eleven. <<does bo present@down>>
+bo: Ich fahre da raus, seit ich zwölf bin. | I've been going out there since I was twelve.
+bo: Ich habe viel gefangen. Aber freigelassen habe ich noch nie etwas. | I've caught plenty. But I'd never let anything go before.
+bo: War gut. Morgen um vier fahre ich wieder raus. Komm mit, wenn du magst. | It was good. I'm going out again tomorrow at four. Come along if you like.
+* So viel hast du noch nie geredet. | I've never heard you talk so much. -> three
+* Gern. | I'd like that. -> glad
+* Was stand auf dem Brett? | What did it say on the plank? -> plank
+@three
+bo: Hrm. | Hrm. <<does bo still>>
+-> lamp
+@glad
+bo: Zieh dir was Warmes an. | Wear something warm.
+-> lamp
+@plank
+~: Er isst schweigend auf und sieht in den Nebel hinaus. | He finishes his fish in silence and looks out into the fog. <<set s1.asked; does bo brush*1.8, look@past>>
+[s2.bo] bo: Du weißt doch längst, was da stand. | You already know what it said.
+[s2.bo] -> lamp
+bo: Ein Name. Das Schiff hieß so. Frag mich ein andermal danach. | A name. A ship was called that. Ask me about it some other time.
+* Versprochen? | Promise?
+bo: Hrm. | Hrm.
+@lamp
+bo: Nimm meine Bootslampe mit. Die leuchtet weiter als deine. <<do s1.lamp>> | Take my boat lamp. It shines further than yours.
+
+== s1.end.landed
+~: Das ganze Dorf ist mit Messern und Eimern zum Steg gekommen. Keiner sagt etwas. | The whole village has come to the jetty with knives and buckets. Nobody says a word.
+bo: Das reicht für fünf Winter Licht. | That's enough light for five winters.
+s1.kid: War das das Tier, das nachts gesungen hat? | Was that the animal that used to sing at night?
+bo: Geh ins Bett. | Go to bed.
+* Bo ... | Bo ...
+* (Nichts sagen.) | (Say nothing.)
+bo: Gib mir deine Lampe. | Give me your lamp.
+~: Er füllt sie mit dem Fett. Sie brennt jetzt heller, mit einer bläulichen Flamme. | He fills it with the fat. It burns brighter now, with a bluish flame. <<do s1.lamp; does bo pour:can>>
+bo: Die geht dir nicht mehr aus. | That won't go out on you again.
+~: Draußen im Nebel ruft die Mutter. Bo wendet sich ab. | Out in the fog the mother is calling. Bo turns away. <<does bo hark>>
+
+$who.s1.kid = Ein Kind | A child
+
+$side.busy = Beende zuerst die Nebenmission, die du angefangen hast. | Finish the side quest you've started first.

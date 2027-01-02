@@ -238,8 +238,10 @@ static final int CHECKPOINT_TICKS = 60;
 		ClientTickEvents.END_CLIENT_TICK.register(StoryClient::tick);
 		net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.registerKeyMapping(FOCUS_KEY);
 		StoryCinema.init();
+		StoryEffects.init();
 		// Phase 31: the keys of the story's screens do nothing else while held.
 		StoryKeys.init();
+		StoryClicks.init();
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> reset());
 		HudElementRegistry.addLast(SaberCraft.id("story"), new StoryHud());
 		// Phase 28: Minecraft's status effects (top right) under the mission panel while it shows.
@@ -266,7 +268,7 @@ static final int CHECKPOINT_TICKS = 60;
 	 * {@code width} when none is shown: hints and toasts keep left of it.
 	 */
 	public static int objectivesLeftEdge(int width) {
-		return width - StoryHud.objectivesWidth(shownState());
+		return width - StoryHud.objectivesWidth(shownState(), width);
 	}
 
 	/** Phase 28: where the comlink line's box at the top left ends now (GUI y), 0 when none shows. */
@@ -281,7 +283,7 @@ static final int CHECKPOINT_TICKS = 60;
 	 */
 	public static int topRightReserved() {
 		StoryStatePayload shown = shownState();
-		int bottom = shown == null ? 0 : StoryHud.objectivesBottom(Minecraft.getInstance().font, shown);
+		int bottom = shown == null ? 0 : StoryHud.objectivesBottom(shown);
 		return bottom <= 0 ? 0 : bottom + 4;
 	}
 
@@ -409,7 +411,6 @@ static final int CHECKPOINT_TICKS = 60;
 			}
 		}
 
-		StoryMenus.refresh();
 	}
 
 	/** Phase 30: the objective of the reactor's escape (Mission 5's first step), and the start of the ones it shows on the way. */
@@ -566,6 +567,14 @@ static final int CHECKPOINT_TICKS = 60;
 			case CUE_CINEMA -> StoryCinema.start(client, payload.who(), payload.value(), payload.points());
 			case CUE_INTERRUPT -> interrupt(client);
 			case CUE_EFFECT -> {
+				if ("fx".equals(payload.who())) {
+					for (Vec3 at : payload.points()) {
+						com.phiro.sabercraft.client.voyage.VoyageEffects.show(payload.text(), at, payload.value() / 100.0);
+					}
+
+					return;
+				}
+
 				EFFECTS.put(payload.who(), new Effect(clientTicks, Math.max(1, payload.value()), List.copyOf(payload.points())));
 				effectsSeen++;
 
@@ -577,6 +586,7 @@ static final int CHECKPOINT_TICKS = 60;
 			case CUE_END -> {
 				ended = true;
 				endAge = 0;
+				com.phiro.sabercraft.client.voyage.VoyageClient.send("state", "");
 			}
 			default -> {
 			}
@@ -1289,6 +1299,9 @@ static final int CHECKPOINT_TICKS = 60;
 		while (FOCUS_KEY.consumeClick()) {
 			if (active() && client.gui.screen() == null) {
 				send(StoryActionPayload.FOCUS, "", 0);
+			} else if (com.phiro.sabercraft.client.voyage.VoyageInput.free(client)) {
+				// Phase 34: the second chapter's fights know it too.
+				com.phiro.sabercraft.client.voyage.fight.FightClient.focus();
 			}
 		}
 
@@ -1374,8 +1387,10 @@ static final int CHECKPOINT_TICKS = 60;
 			checkpointAge = -1;
 		}
 
-		if (ended) {
-			endAge++;
+		if (ended && ++endAge > StoryHud.END_TICKS) {
+			// Phase 34: and on to the second chapter, for whoever wants to.
+			ended = false;
+			com.phiro.sabercraft.client.voyage.ui.Chapters.onward();
 		}
 
 		StoryInput.tick(client);
@@ -1411,6 +1426,12 @@ static final int CHECKPOINT_TICKS = 60;
 		return s != null && s.active() && origin.equals(s.destroyer());
 	}
 
+	/** Whether the story's ship runs on its emergency lights now (from the copy until the saber). */
+	public static boolean emergency() {
+		StoryStatePayload s = state;
+		return s != null && s.active() && s.mission() >= 4 && s.known().contains("know.download") && !s.known().contains("saber.taken");
+	}
+
 	/** Phase 20: whether the crew of the mission now is wary (after an alarm, until the mission ends). */
 	static boolean wary() {
 		StoryStatePayload s = state;
@@ -1431,7 +1452,7 @@ static final int CHECKPOINT_TICKS = 60;
 			return null;
 		}
 
-		boolean emergency = s.mission() >= 4 && s.known().contains("know.download") && !s.known().contains("saber.taken");
+		boolean emergency = emergency();
 		int alarm = s.alarm();
 
 		if (!emergency && alarm < 2) {
@@ -1447,7 +1468,7 @@ static final int CHECKPOINT_TICKS = 60;
 			light[3] = 1.0F;
 			light[4] = 0.34F;
 			light[5] = 0.28F;
-			light[6] = 0.5F;
+			light[6] = 0.78F;
 		}
 
 		// Phase 27: the setting that brightens the story's darkening (less dark, the colours kept).
@@ -1528,6 +1549,33 @@ static final int CHECKPOINT_TICKS = 60;
 		}
 
 		return false;
+	}
+
+	/**
+	 * Phase 34: what somebody of the story does just now as far as talking goes: 2: says the line in the box,
+	 * of the film or over the comlink; 1: is being talked with and listens; 0: neither.
+	 */
+	public static int talking(String speaker) {
+		if (speaker.isEmpty()) {
+			return 0;
+		}
+
+		if (speaker.equals(StoryCinema.says())) {
+			return 2;
+		}
+
+		StoryDialogPayload line = dialog;
+
+		if (line != null && !line.radio()) {
+			if (line.speaker().equals(speaker) && Minecraft.getInstance().gui.screen() instanceof DialogScreen screen && screen.says()) {
+				return 2;
+			}
+
+			return 1;
+		}
+
+		Line radio = radioNow;
+		return radio != null && radio.heard() && radio.who().equals(speaker) ? 2 : 0;
 	}
 
 	/** One person, between the last two snapshots (plot space): where, which way, how far their legs walked. */
@@ -1728,7 +1776,8 @@ static final int CHECKPOINT_TICKS = 60;
 		return most;
 	}
 
-	static boolean ended() {
+	/** Whether the chapter's last card is shown. */
+	public static boolean ended() {
 		return ended;
 	}
 

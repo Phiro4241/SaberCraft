@@ -1,0 +1,18 @@
+# Doors that move: shut behind one's back, with somebody in the doorway, opened again on their way, a film skipped while one shuts, and back into the file.
+lang de
+enter m9.warden c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills
+wait 30; tough; truce 4000; hud off
+# In the doorway while it shuts: it waits, one is led out, then it shuts.
+at 668.0 140.0 49.5 0 0; slide dusk.door.4 on; wait 50
+at 668.0 140.0 49.5 0 0; slide dusk.door.4 off; rides 90 way
+slide dusk.door.4 on; wait 50
+# It turns round on its way.
+at 668.0 140.0 55.0 180 5; slide dusk.door.4 off; rides 12 half 4; slide dusk.door.4 on; rides 50 back 8
+slide dusk.door.4 off; rides 44 shut 4
+# One bumps into it and does not get through.
+hold w; rides 50 bump; release w
+at 668.0 140.0 52.0 180 5
+slide dusk.door.3 on; at 668.0 140.0 76.0 0 5; wait 50; slide dusk.door.3 off; rides 44 three 6
+slide dusk.door.6 on; at 648.0 130.0 65.5 90 5; wait 40; slide dusk.door.6 off; rides 40 six 6
+slide dusk.sealed on; rides 40 sealed 6
+slide dusk.sealed off; wait 50

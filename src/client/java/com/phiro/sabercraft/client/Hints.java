@@ -8,6 +8,8 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
+import com.phiro.sabercraft.client.lang.KeyNames;
+
 /**
  * Phase 27: hints shown once (kept in the immersion settings, {@link ImmersionConfig#hintsShown}),
  * with the keys as they are bound now: how to open the SaberCraft menu, at the first start in a
@@ -71,7 +73,8 @@ public final class Hints {
 			return;
 		}
 
-		if (client.gui.screen() != null) {
+		// (Not over the second chapter: it can begin right from the title screen, with a film.)
+		if (client.gui.screen() != null || com.phiro.sabercraft.client.voyage.VoyageClient.active()) {
 			return;
 		}
 
@@ -163,7 +166,7 @@ public final class Hints {
 
 	/** The key's name in brackets, as the hint shows it ("[I]"). */
 	public static Component keyName(KeyMapping key) {
-		return Component.literal("[").append(key.getTranslatedKeyMessage()).append("]");
+		return Component.literal("[").append(KeyNames.of(key)).append("]");
 	}
 
 	/**

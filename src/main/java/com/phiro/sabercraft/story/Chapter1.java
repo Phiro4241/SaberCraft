@@ -1767,7 +1767,8 @@ public final class Chapter1 implements Chapter {
 		InteriorPlan plan = ShipInteriors.planAt(s.destroyer.getX() + 1.0, s.destroyer.getZ() + 1.0);
 
 		if (plan != null) {
-			int wanted = s.mission == 4 ? 3 : 0;
+			// Mission 5: one step down; the emergency lights (the client, after the copy) dim it further.
+			int wanted = s.mission == 4 ? 1 : 0;
 
 			if (InteriorSystems.lightStep(level, s.destroyer, plan) != wanted) {
 				InteriorSystems.setLightStep(level, s.destroyer, plan, wanted);
@@ -1829,7 +1830,7 @@ public final class Chapter1 implements Chapter {
 
 			for (Vec3 at : List.of(new Vec3(33.0, R - 0.4, 29.0), new Vec3(37.0, R - 0.4, 33.0), new Vec3(35.0, R - 0.4, 33.0))) {
 				Vec3 w = corner.add(at);
-				level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, w.x, w.y, w.z, 16, 0.3, 0.05, 0.3, 0.25);
+				Effects.electric(level, w.x, w.y, w.z, 16);
 			}
 
 			Story.cue(s, Story.CUE_DUEL, "creak", "", 40);
@@ -1855,16 +1856,16 @@ public final class Chapter1 implements Chapter {
 			for (int x = g.x0(); x <= g.x1(); x++) {
 				for (int z = g.z0(); z <= g.z1(); z++) {
 					Vec3 w = corner.add(x + 0.5, g.y() - 0.4, z + 0.5);
-					level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, w.x, w.y, w.z, 10, 0.4, 0.1, 0.4, 0.35);
-					level.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, w.x, w.y - 0.3, w.z, 3, 0.3, 0.1, 0.3, 0.02);
+					Effects.electric(level, w.x, w.y, w.z, 10);
+					Effects.show(level, "dust", w.x, w.y - 0.3, w.z, 0.7);
 				}
 			}
 		}
 
 		for (Vec3 at : List.of(new Vec3(34.0, R - 0.5, 29.0), new Vec3(37.0, R - 0.5, 34.0))) {
 			Vec3 w = corner.add(at);
-			level.sendParticles(net.minecraft.core.particles.ParticleTypes.LAVA, w.x, w.y, w.z, 12, 0.4, 0.1, 0.4, 0.2);
-			level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION, w.x, w.y, w.z, 1, 0.0, 0.0, 0.0, 0.0);
+			Effects.show(level, "debris", w.x, w.y, w.z, 1.2);
+			Effects.show(level, "blast", w.x, w.y, w.z, 0.9);
 		}
 
 		Story.cue(s, Story.CUE_DUEL, "quake", "", 18);
@@ -2836,12 +2837,12 @@ public final class Chapter1 implements Chapter {
 			// Phase 23: her saber lands, sputters and dies (it is broken: it stays where it fell).
 			if (fired(s, "saber_lands") && level != null && s.dropped != null) {
 				Vec3 at = s.dropped.add(Vec3.atLowerCornerOf(s.destroyer));
-				level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, at.x, at.y + 0.1, at.z, 24, 0.15, 0.05, 0.15, 0.4);
-				level.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, at.x, at.y + 0.1, at.z, 8, 0.1, 0.05, 0.1, 0.01);
+				Effects.electric(level, at.x, at.y + 0.1, at.z, 24);
+				Effects.smoke(level, at.x, at.y + 0.1, at.z, 0.3);
 				level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound("story.saber_drop"), net.minecraft.sounds.SoundSource.HOSTILE, 1.0F, 1.0F);
 			} else if (level != null && s.dropped != null && t > Finale.SABER_FLIGHT && t < 90 && t % 9 == 0) {
 				Vec3 at = s.dropped.add(Vec3.atLowerCornerOf(s.destroyer));
-				level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, at.x, at.y + 0.1, at.z, 3, 0.06, 0.02, 0.06, 0.2);
+				Effects.electric(level, at.x, at.y + 0.1, at.z, 3);
 			}
 
 			if (shadow != null) {
@@ -3866,9 +3867,9 @@ public final class Chapter1 implements Chapter {
 
 		if (level != null) {
 			Vec3 field = Vec3.atCenterOf(DestroyerInterior.SABER_FIELD).add(Vec3.atLowerCornerOf(s.destroyer));
-			level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION, field.x, field.y + 0.6, field.z, 1, 0.0, 0.0, 0.0, 0.0);
-			level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, field.x, field.y + 0.8, field.z, 50, 0.4, 0.5, 0.4, 0.5);
-			level.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, field.x, field.y + 1.0, field.z, 10, 0.3, 0.4, 0.3, 0.03);
+			Effects.show(level, "lampflare", field.x, field.y + 0.6, field.z, 1.0);
+			Effects.electric(level, field.x, field.y + 0.8, field.z, 50);
+			Effects.smoke(level, field.x, field.y + 1.0, field.z, 0.8);
 			level.playSound(null, field.x, field.y, field.z, ShipInteriors.sound("story.reactor_arc"), SoundSource.BLOCKS, 1.4F, 0.8F);
 			level.playSound(null, field.x, field.y, field.z, ShipInteriors.sound("ship.small_blast"), SoundSource.BLOCKS, 1.1F, 0.9F);
 		}
@@ -3951,8 +3952,8 @@ public final class Chapter1 implements Chapter {
 				Vec3 at = spot.add(corner);
 
 				if (at.distanceToSqr(player.position()) < 24.0 * 24.0) {
-					level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 3 + stage, 0.25, 0.1, 0.25, 0.2);
-					level.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, at.x, at.y, at.z, 2, 0.2, 0.1, 0.2, 0.01);
+					Effects.electric(level, at.x, at.y, at.z, 3 + stage);
+					Effects.show(level, s.stepTicks % 16 == 0 ? "smoke" : "flame", at.x, at.y, at.z, 0.45);
 				}
 			}
 		}
@@ -3988,10 +3989,7 @@ public final class Chapter1 implements Chapter {
 				continue;
 			}
 
-			level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION, at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
-			level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 16 + stage * 6, 0.3, 0.3, 0.3, 0.35);
-			level.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 4 + stage, 0.4, 0.3, 0.4, 0.02);
-			level.sendParticles(net.minecraft.core.particles.ParticleTypes.LAVA, at.x, at.y, at.z, 2 + stage, 0.2, 0.2, 0.2, 0.0);
+			Effects.show(level, "blast", at.x, at.y, at.z, 0.45 + 0.15 * stage);
 			level.playSound(null, at.x, at.y, at.z, ShipInteriors.sound(stage >= 3 ? "ship.explode" : "ship.small_blast"), SoundSource.BLOCKS,
 					0.45F + 0.12F * stage, 0.8F + random.nextFloat() * 0.3F);
 			break;

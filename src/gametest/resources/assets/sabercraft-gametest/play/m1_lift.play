@@ -1,0 +1,32 @@
+# The way back out of the fog and up with the lift of the quay, on foot: the stops, the rope and who pulls at it.
+quick window
+enter m1.back has.lamp
+tough; wait 40; shot m1l_start
+# (Beside the pole of the race. Twice: a machine that is still building the world may answer the first one late.)
+at 353.8 ~62 266 0 0; wait 60; at 353.8 ~62 266 0 0; wait 40
+walk 352.5 62.2 270.5 14
+walk 350.5 63 272.5 14
+walk 348.5 65 272.5 14
+walk 346.0 67 272.6 14
+walk 345.1 68.5 274.8 14
+walk 343.6 70 275.8 14
+walk 341.7 71 276.2 14
+walk 341.5 70.5 282.5 14
+walk 340.6 68.5 284.6 14
+walk 337.5 67.5 284.6 14
+until at:m1.lift 30
+wait 20; look 90 -70; shot m1l_rope_below
+bot 90 tmp.there; tally; wait 60; bot 90 tmp.there; wait 60; bot 90 tmp.there
+wait 60; look 90 25; shot m1l_foot
+# (The fight has led away from the lift: back beside it, and in on foot.)
+at 338.4 ~67 286.6 90 0; wait 20
+walk 338.4 67 288.0 8
+walk 335.0 67.36 288.0 8
+tough off
+until at:m1.up 30
+wait 20; look -90 40; shot m1l_floor
+wait 60; look 90 -60; shot m1l_ride
+wait 80; look 90 -45; shot m1l_marl
+until at:m1.home 40
+wait 20; shot m1l_film; skip; wait 10
+until at:m1.cantina 30

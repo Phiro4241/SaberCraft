@@ -54,7 +54,7 @@ SABERCRAFT_MEDIA=/tmp/sabercraft-media xvfb-run -a -s "-screen 0 1920x1080x24" .
 | `gallery-reactor.jpg` | The Star Destroyer's reactor shaft | `interiors` |
 | `gallery-vader.jpg` | Darth Vader on guard, Mustafar | `hero` |
 | `gallery-hangar-menu.jpg` | Hangar menu with all five ships | `menus` |
-| `gallery-story-menu.jpg` | Story menu: start, missions, difficulty, language | `menus` |
+| `gallery-story-menu.jpg` | Both chapters in the menu: begin or go on, missions, difficulty, language | `menus` |
 
 ## Adding your own screenshots
 

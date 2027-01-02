@@ -32,6 +32,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.ImmersionConfig;
+import com.phiro.sabercraft.client.menu.TitlePanorama;
 import com.phiro.sabercraft.client.menu.TitleStyle;
 import com.phiro.sabercraft.client.story.StoryCinema;
 import com.phiro.sabercraft.client.story.StoryClient;
@@ -146,7 +147,25 @@ public class Phase24GameTest implements FabricClientGameTest {
 		this.context.takeScreenshot("phase24_title");
 		int saying = this.context.computeOnClient(client -> TitleStyle.lastSayingForTest());
 		check(saying >= 0 && saying < TitleStyle.SAYINGS, "no SaberCraft saying is shown (" + saying + ")");
-		check(this.context.computeOnClient(client -> TitleStyle.twinkleCountForTest()) >= 20, "too few twinkling stars");
+		// Behind it the mod's own panorama turns round.
+		float[] before = this.context.computeOnClient(client -> TitlePanorama.toldForTest());
+		this.context.waitTicks(20);
+		float[] after = this.context.computeOnClient(client -> TitlePanorama.toldForTest());
+		check(after[0] > before[0] && after[1] != before[1], "the panorama behind the title screen is not there or stands still");
+
+		// All round (to look at: whether the pictures fit together, and whether the menu can be read everywhere).
+		this.context.getInput().resizeWindow(1920, 1080);
+
+		for (int side = 0; side < 6; side++) {
+			float turned = side * 60.0F;
+			this.context.runOnClient(client -> TitlePanorama.aheadForTest(turned));
+			this.context.waitTicks(4);
+			this.context.takeScreenshot("phase24_title_" + side * 60);
+		}
+
+		this.context.runOnClient(client -> TitlePanorama.aheadForTest(0.0F));
+		this.context.getInput().resizeWindow(854, 480);
+		this.context.waitTicks(4);
 		// Every saying is translated in both languages.
 		List<String> missing = this.context.computeOnClient(client -> {
 			List<String> list = new ArrayList<>();

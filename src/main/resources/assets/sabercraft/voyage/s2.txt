@@ -1,0 +1,344 @@
+# Side quest 2: a stone that says nothing. (Phase 34)
+
+$quest.s2 = Das namenlose Grab | The Nameless Grave
+$quest.s2.about = Auf dem Hang über der Stadt steht ein Grabstein ohne Namen. Trotzdem bringt jemand Blumen, und jemand füllt die Lampe. Schwester Oda schnitzt die Namen aller Toten und will wissen, wer dort liegt. Finde es heraus. | On the slope above the town there's a gravestone without a name. And yet somebody brings flowers, and somebody fills the lamp. Sister Oda carves the names of all the dead, and she wants to know who is lying there. Find out.
+
+$goal.s2.grave = Untersuche das Grab ohne Namen auf dem Hang. | Examine the grave without a name on the slope.
+$goal.s2.grave.stone = Den Grabstein | The gravestone
+$goal.s2.grave.lamp = Die Lampe | The lamp
+$goal.s2.grave.flowers = Die Blumen | The flowers
+$goal.s2.grave.ground = Die Erde vor dem Stein | The ground in front of the stone
+$goal.s2.oda = Erzähl Oda im Haus der Namen, was du gesehen hast. | Tell Oda in the House of Names what you've seen.
+$goal.s2.three = Geh den drei Spuren nach. | Follow the three clues.
+$goal.s2.three.flowers = Blumen: Sie wachsen nur beim Walskelett vor Nebelsteg. Wer pflückt sie? | Flowers: they only grow by the whale skeleton near Mistwharf. Who picks them?
+$goal.s2.three.lamp = Lampe: Wer füllt sie? Such in Wennas Haus auf dem Kap. | Lamp: who fills it? Look in Wenna's house on the cape.
+$goal.s2.three.lamp.late = Lampe: Wer füllt sie? Frag Wenna oder such in ihrer Küche. | Lamp: who fills it? Ask Wenna or look in her kitchen.
+$goal.s2.three.length = Länge: Hier liegt ein Erwachsener. Frag Oswin, wer nie heimkam. | Length: a grown person is buried here. Ask Oswin who never came home.
+$goal.s2.three.length.late = Länge: Hier liegt ein Erwachsener. In Oswins Heft neben der Glocke steht, wer nie heimkam. | Length: a grown person is buried here. Oswin's notebook by the bell says who never came home.
+$goal.s2.echo = Geh zurück zum Grab. Mit der Macht kannst du sehen, was dort geschehen ist. | Go back to the grave. With the Force you can see what happened there.
+$goal.s2.bo = Bo kommt den Hang herauf. Sprich mit ihm. | Bo is coming up the slope. Talk to him.
+$goal.s2.tell = Erzähl Oda, was du herausgefunden hast. | Tell Oda what you've found out.
+$goal.s2.carve = Schnitz den ersten Strich und entscheide, welcher Name auf das Brett kommt. | Carve the first stroke and decide which name goes on the board.
+$goal.s2.after = Es ist jemand ins Haus der Namen gekommen. Geh nachsehen. | Somebody has come to the House of Names. Go and see.
+$goal.s2.after.lamp = Zünde die Lampe am Grab an. | Light the lamp at the grave.
+
+$use.s2.stone = Den Grabstein ansehen | Look at the gravestone
+$use.s2.lamp = Die Lampe ansehen | Look at the lamp
+$use.s2.flowers = Die Blumen ansehen | Look at the flowers
+$use.s2.ground = Die Erde ansehen | Look at the ground
+$use.s2.can = Den Kanister ansehen | Look at the canister
+$use.s2.prints = Die Spuren ansehen | Look at the prints
+$use.s2.wicks = Die Blechdose ansehen | Look at the tin
+$use.s2.letter = Den Zettel lesen | Read the note
+$use.s2.notch = Die Kerbe ansehen | Look at the notch
+$use.s2.book = Im Heft lesen | Read the notebook
+$use.s2.stroke = Einen Strich schnitzen | Carve a stroke
+$use.s2.cross = Querstrich oben: Der Name wird TAM | Bar across the top: the name becomes TAM
+$use.s2.hook = Haken nach links: Der Name wird JORIN | Hook to the left: the name becomes JORIN
+$use.s2.lay = Aufhören: Das Brett bleibt ohne Namen | Stop: the board stays without a name
+$use.s2.light = Die Lampe anzünden | Light the lamp
+
+$s2.evening = Am Abend | That evening
+$who.s2.woman = Eine Frau | A woman
+$who.s2.man = Ein Mann | A man
+
+$item.s2.board = Ein kleines, leeres Namensbrett | A small, blank name board
+
+# --- The grave ----------------------------------------------------------------------------------------------------------------------------
+
+$s2.see.stone.1 = Das ist gar kein Stein. Es ist der Bug von einem kleinen Boot, sauber abgesägt. | It isn't a stone at all. It's the bow of a small boat, neatly sawn off.
+$s2.see.stone.2 = Innen hat ein Kind etwas eingeritzt: NUR FÜR KAPITÄNE. | A child has scratched something on the inside: CAPTAINS ONLY.
+$s2.see.lamp.1 = Voller Öl, und der Docht ist neu. Jemand kümmert sich darum. | Full of oil, and the wick is new. Somebody's looking after it.
+$s2.see.lamp.2 = Aber am Glas ist kein Ruß. Die Lampe hat noch nie gebrannt. | But there's no soot on the glass. This lamp has never been lit.
+$s2.see.flowers.1 = Die sind von heute. Blau, fast violett. Hier oben wachsen solche Blumen nicht. | They're from today. Blue, almost violet. Flowers like these don't grow up here.
+$s2.see.flowers.2 = Sie sind mit Garn zusammengebunden, mit einem seltsamen Knoten. | They're tied together with twine, with a strange knot.
+$s2.see.flowers.knot = Den Knoten kenne ich: links herum, zweimal durch, und die Schlaufe steht. Das ist Bos Knoten! | I know that knot: over to the left, twice through, and a loop left. That's Bo's knot!
+$s2.see.ground.1 = Der Stein ist für ein Kind. Aber das Grab ist fast zwei Meter lang. | The stone is for a child. But the grave is nearly two metres long.
+$s2.see.ground.2 = Da sind zwei Reihen Randsteine. Die zweite ist schief, wie im Dunkeln gelegt. | There are two rows of edging stones. The second one's crooked, as if it had been laid in the dark.
+$s2.see.all = Ein Kindergrab, in dem ein Erwachsener liegt. Das muss Oda erfahren. | A child's grave with a grown person in it. Oda has to hear about this.
+
+$note.s2.grave.title = Das Grab ohne Namen | The grave without a name
+$note.s2.grave = Der Grabstein ist der abgesägte Bug eines kleinen Boots. Innen steht in Kinderschrift: NUR FÜR KAPITÄNE.\n\nJemand füllt die Lampe, zündet sie aber nie an.\n\nJemand bringt jeden Tag blaue Blumen, mit Garn zusammengebunden.\n\nDer Stein ist für ein Kind. Aber das Grab ist so lang, dass ein Erwachsener darin liegen muss. | The gravestone is the sawn-off bow of a small boat. Inside, in a child's handwriting: CAPTAINS ONLY.\n\nSomebody fills the lamp but never lights it.\n\nSomebody brings blue flowers every day, tied together with twine.\n\nThe stone is for a child. But the grave is so long that there must be a grown person in it.
+
+== s2.oda
+oda: Und? Was hast du gefunden? | Well? What did you find?
+~: Du erzählst ihr von der Lampe, den Blumen und dem langen Grab. Sie hört genau zu und schnitzt dabei weiter. | You tell her about the lamp, the flowers and the long grave. She listens closely and goes on carving. <<does oda work>>
+oda: Blaue Blumen? Die wachsen nur beim Walskelett vor Nebelsteg. Wer sie pflückt, weiß, wer in dem Grab liegt. | Blue flowers? They only grow by the whale skeleton near Mistwharf. Whoever picks them knows who's in that grave.
+[!done:m6] oda: Und die Lampe erinnert mich an Wenna auf dem Kap. Die hat auch eine Lampe, die sie füllt und nie anzündet. Sieh dich dort um. | And that lamp reminds me of Wenna out on the cape. She has a lamp too that she fills and never lights. Have a look round there.
+[done:m6] oda: Und die Lampe erinnert mich an Wenna. Die hat auch immer eine gefüllt und nie angezündet. Frag sie. | And that lamp reminds me of Wenna. She always used to fill one too and never light it. Ask her.
+* Und wer liegt in dem Grab? | And who's in the grave?
+* Warum hast du nicht selbst nachgesehen? | Why didn't you go and look yourself? -> self
+oda: Ein Erwachsener, so lang wie es ist. Also jemand, der damals nicht heimgekommen ist. | A grown person, judging by the length. So it's somebody who never came home back then.
+-> who
+@self
+oda: Hier hängen vierhundertelf Namen. Jedes Mal musste ich es als Erste wissen und es den Familien sagen. Dieses Mal wollte ich nicht allein sein damit. | There are four hundred and eleven names hanging here. Every time I had to be the first to know, and tell the families. This time I didn't want to be alone with it.
+@who
+[!c2.oswin.dead] oda: Frag Oswin. Er weiß genau, wer in der Nacht nicht heimgekommen ist, als das Meer verschwand. <<set tmp.s2.sent>> | Ask Oswin. He knows exactly who didn't come home the night the sea disappeared.
+[c2.oswin.dead] oda: Oswin hat aufgeschrieben, wer in der Nacht nicht heimgekommen ist, als das Meer verschwand. Sein Heft liegt unten auf dem Platz neben der Glocke. <<set tmp.s2.sent>> | Oswin wrote down who didn't come home the night the sea disappeared. His notebook is down in the square, next to the bell.
+
+# --- By the whale -------------------------------------------------------------------------------------------------------------------------
+
+$s2.whale.can = Ein Wasserkanister. Mit Kreide steht darauf: 12 Liter. | A water canister. It says in chalk: 12 litres.
+$s2.whale.can.2 = So viel Wasser bekommt in Nebelsteg eine ganze Familie. Und jemand gießt damit Blumen? | That's how much water a whole family gets at Mistwharf. And somebody's watering flowers with it?
+$s2.whale.prints = Stiefelspuren, immer auf demselben Weg. Hier geht jemand jeden Tag hin. | Boot prints, always along the same path. Somebody comes here every day.
+$s2.whale.comes = Da kommt jemand. Das ist doch Bo! | Somebody's coming. But that's Bo!
+
+== s2.whale
+~: Bo gießt die neun blauen Blumen. Erst als er fertig ist, sieht er dich an. | Bo waters the nine blue flowers. Only when he has finished does he look at you. <<does bo look@you>>
+bo: Hrm. | Hrm.
+* Du gibst den Blumen dein ganzes Trinkwasser? | You give the flowers all your drinking water?
+* Du bringst die Blumen zu dem Grab auf dem Hang. | You're the one who takes flowers to the grave on the slope. -> yours
+bo: Ich trinke eben Tee. | I just drink tea.
+~: Dann fällt ihm auf, woraus man Tee macht. | Then it occurs to him what tea is made of. <<does bo think>>
+* Du bringst die Blumen zu dem Grab auf dem Hang. | You're the one who takes flowers to the grave on the slope.
+@yours
+bo: Ja. | Yes.
+* Wer liegt dort, Bo? | Who's buried there, Bo?
+bo: Einer, bei dem ich etwas gutzumachen habe. | Somebody I have to make something up to.
+* Was hast du getan? | What did you do?
+~: Er hebt den leeren Kanister auf und stellt ihn wieder hin. | He picks up the empty canister and puts it down again. <<does bo pickup:can*1.6, putdown:can>>
+bo: Nichts habe ich getan. Das ist es ja. Ich hätte es jemandem sagen müssen. | I didn't do anything. That's just it. I should have told somebody.
+
+# --- The lamp -----------------------------------------------------------------------------------------------------------------------------
+
+$s2.light.wicks = Selbst geflochtene Dochte. In den Deckel sind zweiundzwanzig Kerben geritzt, eine für jedes Jahr. | Hand-plaited wicks. There are twenty-two notches in the lid, one for every year.
+$note.s2.letter.title = Ein Zettel am Herd | A note by the stove
+$note.s2.letter = Falls mir etwas zustößt:\n\nBitte füllt an jedem Ersten im Monat die Lampe auf dem Hang. Das Öl steht unter der Spüle. Nur füllen, nicht anzünden.\n\nDort ist niemand begraben. Ich habe nur einen Stein aufgestellt, für ein Kind, auf das ich noch warte.\n\nWenna | If anything happens to me:\n\nPlease fill the lamp on the slope on the first of every month. The oil is under the sink. Just fill it, don't light it.\n\nNobody is buried there. I only put up a stone, for a child I'm still waiting for.\n\nWenna
+$s2.light.letter = Wenna schreibt, dass dort niemand begraben ist. Aber da ist ein Grab. | Wenna writes that nobody's buried there. But there is a grave.
+
+== s2.wenna.before
+wenna: Du warst an der Dose mit den Dochten. Ich habe sie klappern hören. | You've been at the tin with the wicks. I heard it rattle.
+* Du füllst die Lampe an dem Grab auf dem Hang. | You fill the lamp at the grave on the slope.
+wenna: Ja. An jedem Ersten im Monat. | Yes. On the first of every month.
+* Wer liegt dort? | Who's buried there?
+wenna: Niemand. Den Stein habe ich nur aufgestellt, damit ich einen Ort habe. | Nobody. I only put up the stone so that I'd have a place to go.
+wenna: Er ist für ein Kind, das ich verloren habe. Ich weiß nicht, ob es noch lebt. Deshalb steht kein Name darauf. | It's for a child I lost. I don't know whether he's still alive. That's why there's no name on it.
+* Wie heißt das Kind? | What's the child's name?
+* Aber da ist ein Grab, Wenna. Fast zwei Meter lang. | But there's a grave, Wenna. Nearly two metres long. -> long
+wenna: Das sage ich dir ein andermal. Noch kann ich es nicht. | I'll tell you some other time. I can't yet.
+* Da ist ein Grab. Fast zwei Meter lang. | There's a grave. Nearly two metres long.
+@long
+~: Sie stellt ihre Tasse ab und verfehlt die Untertasse. | She puts down her cup and misses the saucer. <<does wenna putdown:cup>>
+wenna: Ich habe dort nichts gegraben. | I never dug anything there.
+wenna: Dann liegt bei meinem Stein ein Fremder. Seit wer weiß wie vielen Jahren. | Then there's a stranger lying beside my stone. For who knows how many years.
+wenna: Finde bitte heraus, wer das ist. Er soll nicht ohne Namen dort liegen. <<set s2.lamp>> | Please find out who it is. Nobody should lie there without a name.
+
+== s2.wenna.after
+wenna: Du stehst schon eine Weile in der Tür. Was willst du mich fragen? | You've been standing in the doorway for a while. What do you want to ask me?
+* Der Stein auf dem Hang ist für Jorin, oder? | The stone on the slope is for Jorin, isn't it?
+wenna: Ja. Es ist der Bug von unserem kleinen Boot. „Nur für Kapitäne“ hat er hineingeritzt. Zur Strafe musste er abwaschen. | Yes. It's the bow of our little boat. He scratched "Captains only" into it. I made him do the washing-up for that.
+[!done:m8] wenna: Den Namen habe ich nie daraufgeschrieben. Sonst hätte ich aufgegeben, auf ihn zu warten. | I never put his name on it. That would have meant giving up waiting for him.
+[done:m8, !done:m10] wenna: Er lebt, das weiß ich jetzt. Aber den Jungen von damals habe ich verloren. Für den ist der Stein. | He's alive, I know that now. But I lost the boy he was. The stone is for that boy.
+[done:m10, c2.jorin.home] wenna: Er hat sich den Stein angesehen. Danach hat er bis zum Abend kein Wort gesagt. | He went to look at the stone. Afterwards he didn't say a word until evening.
+[done:m10, !c2.jorin.home] wenna: Jetzt könnte ich seinen Namen daraufschreiben. Jeden Tag gehe ich hin, und jeden Tag bringe ich es nicht fertig. | Now I could put his name on it. I go there every day, and every day I can't bring myself to do it.
+* Da ist auch ein Grab, Wenna. Fast zwei Meter lang. | There's also a grave, Wenna. Nearly two metres long.
+~: Sie stellt ihre Tasse ab und verfehlt die Untertasse. | She puts down her cup and misses the saucer. <<does wenna putdown:cup>>
+wenna: Ich habe dort nichts gegraben. | I never dug anything there.
+wenna: Dann liegt bei Jorins Stein ein Fremder. Seit wer weiß wie vielen Jahren. | Then there's a stranger lying beside Jorin's stone. For who knows how many years.
+wenna: Finde bitte heraus, wer das ist. Er soll nicht ohne Namen dort liegen. <<set s2.lamp>> | Please find out who it is. Nobody should lie there without a name.
+
+# --- In the tower -------------------------------------------------------------------------------------------------------------------------
+
+$s2.tower.notch = Eine Kerbe im Holz: „Tam, 1,78 Meter. Er behauptet 1,80.“ Oswins Sohn. | A notch in the wood: "Tam, 1.78 metres. He claims 1.80." Oswin's son.
+$note.s2.book.title = Oswins Heft | Oswin's notebook
+$note.s2.book = Die Boote, die in jener Nacht draußen waren: Alle sind gefunden worden, bis auf eines.\n\nVermisst wird mein Sohn Tam Teel, siebzehn Jahre alt, 1,78 Meter groß. Er selbst sagt 1,80. Er trägt meine grüne Jacke.\n\nIch läute jeden Abend einmal mehr, damit er nach Hause findet.\n\nAbend 8036. Sieben Schläge und einer für Tam.\n\nAbend 8037. Sieben Schläge und einer für Tam.\n\nAbend 8038. Sieben Schläge und einer für Tam. | The boats that were out that night: all of them have been found, except for one.\n\nStill missing is my son Tam Teel, seventeen years old, 1.78 metres tall. He himself says 1.80. He is wearing my green jacket.\n\nEvery evening I ring one extra stroke so that he can find his way home.\n\nEvening 8036. Seven strokes and one for Tam.\n\nEvening 8037. Seven strokes and one for Tam.\n\nEvening 8038. Seven strokes and one for Tam.
+
+== s2.oswin
+oswin: Was? | What?
+* (Lauter.) Wer ist in jener Nacht nicht heimgekommen? | (Louder.) Who didn't come home that night?
+oswin: Von den Booten? Der alte Hobb, die Schwestern Lindqvist und ein Musiker, den keiner kannte. | Off the boats? Old Hobb, the Lindqvist sisters and a musician nobody knew.
+oswin: Sie sind alle gefunden worden. Ihre Namen hängen bei Oda. | They were all found. Their names are up at Oda's.
+* Wirklich alle? | Really all of them?
+~: Er sieht an dir vorbei zur Tür. | He looks past you at the door. <<does oswin look@past>>
+oswin: Alle, die tot sind. | All the ones who are dead.
+* Und dein Sohn Tam? | And your son Tam?
+* Wie groß ist Tam? | How tall is Tam? -> tall
+oswin: Tam ist nicht tot. Er ist nur spät dran. Er hat meine grüne Jacke an, die bringt er mir bestimmt zurück. <<set s2.length>> | Tam isn't dead. He's just late. He's got my green jacket on, and he's sure to bring it back.
+-> plank
+@tall
+oswin: Eins achtundsiebzig. Er behauptet immer, eins achtzig. Er hat meine grüne Jacke an, die ist ihm an den Ärmeln zu kurz. <<set s2.length>> | One metre seventy-eight. He always claims one eighty. He's got my green jacket on, and the sleeves are too short for him.
+@plank
+[!s1.plate] -> END
+~: Er wischt mit dem Ärmel über den Tisch, immer über dieselbe Stelle. | He wipes the table with his sleeve, always the same spot. <<does oswin wipe>>
+* Bo hat ein Brett gefunden. Darauf stand T, E, E ... | Bo found a plank. It said T, E, E ... -> found
+* (Nichts weiter sagen.) | (Say no more.)
+-> END
+@found
+oswin: Teel. So hieß unser Boot. Es war nie ganz dicht. | Teel. That was our boat. It was never quite watertight.
+~: Er nickt lange. | He nods for a long time. <<does oswin nod>>
+oswin: Gut, dass Tam schwimmen kann. | It's a good thing Tam can swim.
+
+$s2.three.all = Wennas Stein für das Kind. Und davor ein Toter, den Bo kennt. Ist das Tam? Am Grab finde ich es heraus. | Wenna's stone for the child. And in front of it a dead man whom Bo knows. Is it Tam? I'll find out at the grave.
+
+# --- What the stone has kept --------------------------------------------------------------------------------------------------------------
+
+$s2.echo.1 = So. | There.
+$s2.echo.2 = Hier liegt niemand. Aber wenn du je zurückkommst, sollst du sehen, dass ich dich nicht vergessen habe. | Nobody's lying here. But if you ever come back, you'll see that I didn't forget you.
+$s2.echo.3 = Da steht schon ein Stein. Ohne Namen. | There's already a stone there. No name on it.
+$s2.echo.4 = Hier fällt es keinem auf, mein Junge. | Nobody will notice it here, my boy.
+$s2.echo.5 = Sieben Schläge ... | Seven strokes ...
+$s2.echo.6 = Hör auf, Oswin. Bitte hör auf. | Stop, Oswin. Please stop.
+$s2.echo.sleeve = Aus dem Segeltuch hängt ein grüner Ärmel. Oswins Jacke! Der Tote ist Tam. | A green sleeve is hanging out of the sailcloth. Oswin's jacket! The dead man is Tam.
+
+== s2.bo
+~: Bo bringt neun blaue Blumen. Er sieht dich an, dann das Grab. | Bo has brought nine blue flowers. He looks at you, then at the grave. <<does bo look@you*1.4, look@down>>
+bo: Du weißt es. | You know.
+* Das ist Tam, Oswins Sohn. | It's Tam, Oswin's son.
+* Warum hast du es Oswin nie gesagt? | Why did you never tell Oswin? -> why
+bo: Er hing in meinem Netz. In der Nacht, als das Meer verschwand. | He was caught in my net. The night the sea disappeared.
+[s1.knot] bo: Ich habe die Knoten nicht schnell genug aufgekriegt. Danach habe ich mir den mit der Schlaufe ausgedacht. | I couldn't undo the knots fast enough. After that I thought up the one with the loop.
+[!s1.knot] bo: Ich habe die Knoten nicht schnell genug aufgekriegt. | I couldn't undo the knots fast enough.
+* Warum hast du es Oswin nie gesagt? | Why did you never tell Oswin?
+@why
+bo: Ich bin zu ihm auf den Turm gestiegen. Hundertelf Stufen. Da hat er gerade geläutet. | I went up the tower to see him. A hundred and eleven steps. He was just ringing the bell.
+bo: Sieben Schläge, und dann noch einen. Der ist für Tam, hat er gesagt. Damit er nach Hause findet. | Seven strokes, and then one more. That one's for Tam, he said. So that he can find his way home.
+~: Er steckt die Blumen ins Glas, eine nach der anderen. | He puts the flowers in the jar, one after another. <<does bo arrange>>
+bo: Da habe ich es nicht mehr über mich gebracht. Ich habe Tam nachts hier begraben, neben dem Stein. | After that I couldn't bring myself to do it. I buried Tam here at night, next to the stone.
+* Das ist zweiundzwanzig Jahre her, Bo. | That was twenty-two years ago, Bo.
+* Und keiner hat dich je gefragt? | And nobody ever asked you? -> asked
+bo: Morgen sage ich es ihm. Das habe ich jeden Tag gedacht. | Tomorrow I'll tell him. That's what I've thought every single day.
+-> END
+@asked
+bo: Nein. | No.
+[!done:m8] ~: Er sieht zum Glockenturm hinüber. | He looks across at the bell tower. <<does bo look@left>>
+[done:m8] ~: Er sieht dorthin, wo der Glockenturm stand. | He looks across to where the bell tower stood. <<does bo look@left>>
+bo: Ich habe immer gehofft, dass mal einer fragt. | I always hoped that somebody would.
+
+# --- The wall -----------------------------------------------------------------------------------------------------------------------------
+
+== s2.tell
+oda: Erzähl. | Tell me.
+~: Du erzählst ihr alles: von Bo und Tam, von Wenna und ihrem Stein. Sie hört auf zu schnitzen. | You tell her everything: about Bo and Tam, about Wenna and her stone. She stops carving. <<does oda still>>
+oda: Dort liegt also Tam, und keiner weiß es. Und der Stein gehört einem Kind, das gar nicht dort liegt. | So Tam is lying there, and nobody knows. And the stone belongs to a child who isn't there at all.
+[!done:m6] oda: Von dem Kind haben wir nicht einmal den Namen. | We don't even know that child's name.
+[done:m6, !done:m8] oda: Tam ist tot. Was aus Jorin geworden ist, weiß niemand sicher. | Tam is dead. What became of Jorin nobody knows for certain.
+[done:m8, !done:m10] oda: Tam ist tot. Und Jorin lebt, aber er ist nicht mehr der Junge, für den der Stein gedacht war. | Tam is dead. And Jorin's alive, but he's no longer the boy that stone was meant for.
+[done:m10, c2.jorin.home] oda: Tam ist tot. Und Jorin ist zurück, aber er ist nicht mehr der Junge, für den der Stein gedacht war. | Tam is dead. And Jorin is back, but he's no longer the boy that stone was meant for.
+[done:m10, !c2.jorin.home] oda: Tam und Jorin. Beide kommen nicht zurück. Aber für dieses Grab habe ich nur ein Brett. | Tam and Jorin. Neither of them is coming back. But for this grave I've only got one board.
+* Schnitz du den Namen. | You carve the name.
+* Welcher Name soll auf das Brett? | Which name should go on the board? -> what
+oda: Nein. Du hast es herausgefunden, also entscheidest du. | No. You found out, so you decide.
+-> knife
+@what
+oda: Das entscheidest du. Du hast mit allen gesprochen, ich nicht. | You decide that. You've talked to all of them, I haven't.
+@knife
+~: Sie hält dir ihr Messer hin, mit dem Griff voran. | She holds out her knife to you, handle first. <<does oda offer:knife>>
+oda: Der erste Strich ist bei T und J derselbe: senkrecht nach unten. Danach musst du dich entscheiden. Oder du hörst auf, und das Brett bleibt leer. <<set tmp.s2.told>> | The first stroke is the same for T and J: straight down. After that you'll have to choose. Or you stop, and the board stays blank.
+
+$s2.carve.1 = Etwas tiefer. Es soll ja halten. | A little deeper. It has to last.
+$s2.carve.2 = Halt. Jetzt musst du dich entscheiden: Tam, Jorin oder gar kein Name? | Stop. Now you have to choose: Tam, Jorin or no name at all?
+$s2.carve.2.before = Halt. Jetzt musst du dich entscheiden: Tam oder gar kein Name? | Stop. Now you have to choose: Tam or no name at all?
+$s2.carve.tam = Ein T. Tam also. Den Rest schnitze ich. | A T. Tam, then. I'll carve the rest.
+$s2.carve.jorin = Ein J. Jorin also. Den Rest schnitze ich. | A J. Jorin, then. I'll carve the rest.
+$s2.carve.none = Kein Name. Gut. Dann steht das Brett für beide. | No name. All right. Then the board stands for both of them.
+
+# --- Tam ----------------------------------------------------------------------------------------------------------------------------------
+
+== s2.end.tam
+[done:m8] ~: Oswin ist den ganzen Berg heraufgekommen. Er fährt mit dem Finger über Tams Namen. | Oswin has come all the way up the hill. He's running his finger over Tam's name. <<does oswin feel>>
+[!done:m8] ~: Oswin ist von seinem Turm herunter und den ganzen Berg heraufgekommen. Er fährt mit dem Finger über Tams Namen. | Oswin has come down from his tower and all the way up the hill. He's running his finger over Tam's name. <<does oswin feel>>
+oswin: Du hast es die ganze Zeit gewusst? | You knew all this time?
+bo: Ja. | Yes.
+oswin: Und er liegt oben auf dem Hang? Da, wo man die Glocke hört? | And he's lying up on the slope? Where you can hear the bell?
+bo: Ja. | Yes.
+~: Bo sieht ihn nicht an. | Bo doesn't look at him. <<does bo carve:knife>>
+oswin: Dann hat er mich jeden Abend gehört. Zweiundzwanzig Jahre lang. | Then he heard me every evening. For twenty-two years.
+* Es tut mir leid. | I'm sorry.
+* (Dich neben ihn stellen.) | (Go and stand beside him.)
+oswin: Hast du ihm die Jacke gelassen, Bo? | Did you leave him the jacket, Bo?
+bo: Ja. | Yes.
+oswin: Das ist gut. Er friert so leicht. | That's good. He gets cold so easily.
+~: Oswin rückt auf der Bank zur Seite, damit Bo sich neben ihn setzen kann. | Oswin moves over on the bench so that Bo can sit down next to him. <<does bo twiddle:cap; does oswin shift>>
+oswin: Den achten Schlag läute ich weiter. Jetzt weiß ich wenigstens, wo er mich hört. | I'll go on ringing the eighth stroke. At least now I know where he hears me.
+
+== s2.end.tam.late
+~: Oda hat Tams Brett neben das seines Vaters gehängt. | Oda has hung Tam's board next to his father's.
+oda: Jetzt sind Oswin und Tam wieder zusammen. | Now Oswin and Tam are together again.
+~: Bo steht hinten bei den Bänken und traut sich nicht näher. | Bo is standing at the back by the benches and doesn't dare to come any closer. <<does bo still>>
+bo: Zweiundzwanzig Jahre lang hätte ich es ihm sagen können. | For twenty-two years I could have told him.
+* Komm her, Bo. | Come here, Bo.
+* Sag es ihm jetzt. | Tell him now. -> said
+~: Er kommt nach vorn und sagt leise etwas zu den beiden Brettern. <<do s2.comes; does bo mumble>> | He comes to the front and says something quietly to the two boards.
+-> END
+@said
+bo: Es tut mir leid. | I'm sorry.
+~: Er geht nach vorn und sagt es noch einmal, zu Oswins Brett. <<do s2.comes; does bo mumble>> | He goes to the front and says it once more, to Oswin's board.
+
+# --- Jorin --------------------------------------------------------------------------------------------------------------------------------
+
+== s2.end.jorin.wenna
+~: Wenna fährt mit den Fingern über die Buchstaben. J, O, R ... Dann weiß sie es. | Wenna runs her fingers over the letters. J, O, R ... Then she knows. <<does wenna feel*2.4, still>>
+wenna: Du hast das geschnitzt. | You carved this.
+* Nur den ersten Buchstaben. | Only the first letter.
+* War es falsch? | Was it wrong? -> wrong
+wenna: Das merkt man. Er ist ganz schief. | I can tell. It's all crooked.
+@wrong
+[!done:m8] wenna: Ich habe zweiundzwanzig Jahre lang gehofft, dass er wiederkommt. Vielleicht ist es Zeit, um ihn zu trauern. | For twenty-two years I've hoped he'd come back. Perhaps it's time to mourn him.
+[!done:m8] wenna: Und wenn er doch noch kommt, darf er sich gern beschweren. | And if he does come after all, he's welcome to complain.
+[done:m8, !done:m10] wenna: Der Junge von damals kommt nicht wieder. Jetzt kann ich endlich um ihn trauern. | The boy he was isn't coming back. Now I can finally mourn him.
+[done:m10] wenna: Danke. Das hätte ich schon vor langer Zeit tun sollen. | Thank you. I should have done this a long time ago.
+~: Hinten bei den Bänken steht Bo. Wenna hört ihn atmen. | Bo is standing at the back by the benches. Wenna can hear him breathing. <<does wenna look@bo>>
+wenna: Und wer liegt neben meinem Stein? | And who's lying next to my stone?
+bo: Tam. Oswins Sohn. | Tam. Oswin's son.
+wenna: Am Ersten sage ich ihm guten Tag. Diesmal mit seinem Namen. | On the first I'll say hello to him. By his name this time.
+
+== s2.end.jorin.alone
+~: Oda hat das Brett mit Jorins Namen aufgehängt. Bo steht davor. | Oda has hung up the board with Jorin's name. Bo is standing in front of it. <<does bo mumble>>
+bo: Dann steht hier einer, der nicht im Grab liegt. | So this is somebody who isn't in the grave.
+oda: Und im Grab liegt Tam, und er hat kein Brett. Um ihn musst du dich weiter kümmern. | And Tam's in the grave, and he hasn't got a board. You'll have to go on looking after him.
+bo: Hrm. Mache ich. | Hrm. I will.
+~: Er legt eine der neun Blumen auf die Bank. Die anderen acht nimmt er mit zum Grab. | He lays one of the nine flowers on the bench. The other eight he takes with him to the grave. <<does bo putdown>>
+
+== s2.end.jorin.self
+~: Jorin steht vor dem Brett mit seinem eigenen Namen. | Jorin is standing in front of the board with his own name on it. <<does jorin look@names.wall>>
+jorin: Das J ist schief. | The J's crooked.
+* Es war mein erstes. | It was my first.
+* Soll Oda es wieder abhängen? | Shall Oda take it down again? -> away
+jorin: Das sieht man. | It shows.
+@away
+jorin: Nein, lass es hängen. | No, leave it up.
+~: Er berührt das Brett kurz mit dem Finger. | He briefly touches the board with one finger. <<does jorin feel>>
+jorin: Den Jungen, der ich damals war, gibt es nicht mehr. Schön, dass jemand an ihn denkt. | The boy I was then doesn't exist any more. It's nice that somebody remembers him.
+
+# --- One stroke ---------------------------------------------------------------------------------------------------------------------------
+
+== s2.end.none
+~: Wenna und Bo stehen am Grab. Bisher hat keiner vom anderen gewusst. | Wenna and Bo are standing at the grave. Until now neither knew about the other. <<does wenna look@away>>
+wenna: Hier riecht es nach Fisch. | It smells of fish here.
+bo: Hrm. | Hrm.
+wenna: Und nach Blumen. Dann bringen Sie also die Blumen. | And of flowers. So you're the one who brings the flowers.
+bo: Und Sie füllen die Lampe. | And you're the one who fills the lamp.
+~: Eine Weile sagt keiner etwas. | For a while nobody says anything. <<does bo still>>
+wenna: Wer liegt hier? | Who's lying here?
+bo: Tam. Oswins Sohn. | Tam. Oswin's son.
+[c2.jorin.home] wenna: Der Stein ist für meinen Jungen. Aber der ist inzwischen wieder zu Hause. | The stone's for my boy. But he's back home by now.
+[!c2.jorin.home] wenna: Der Stein ist für meinen Jungen. Ich warte noch auf ihn. | The stone's for my boy. I'm still waiting for him.
+bo: Dann sollte die Lampe endlich brennen. | Then it's about time that lamp was lit.
+wenna: Ja. Das finde ich auch. | Yes. I think so, too.
+~: Bo sucht nach Feuer und findet keins. Dann drehen sich beide zu dir um. | Bo searches for a light and can't find one. Then they both turn to you. <<does bo search*2.0, look@you; does wenna look@you>>
+
+== s2.end.none.alone
+~: Bo steht mit seinen neun Blumen am Grab. Oda ist mitgekommen. | Bo is standing at the grave with his nine flowers. Oda has come with him. <<does oda look@down>>
+oda: Eine Frau füllt jeden Monat diese Lampe. Sie weiß nichts von dir. | A woman fills this lamp every month. She doesn't know about you.
+bo: Hrm. | Hrm.
+oda: Dann soll die Lampe brennen, wenn sie das nächste Mal kommt. | Then the lamp should be burning the next time she comes.
+bo: Aber sie ist doch blind. | But she's blind.
+oda: Sie wird es merken, Bo. | She'll notice, Bo.
+~: Bo sucht nach Feuer und findet keins. Dann sieht er dich an. | Bo searches for a light and can't find one. Then he looks at you. <<does bo search*2.0, look@you>>
+
+$s2.none.1 = Ich höre, dass sie brennt. Das ist schön. | I can hear it burning. That's nice.
+$s2.none.2 = Da läutet Oswin. Acht Schläge. | That's Oswin ringing. Eight strokes.
+$s2.none.3 = Für wen ist der achte? | Who's the eighth one for?
+$s2.none.4 = Für alle, die noch nicht zu Hause sind. | For everybody who isn't home yet.
+
+== s2.none.board
+oda: Das Brett ohne Namen hängt jetzt bei den anderen. Es steht für alle, von denen wir nichts wissen. | The board without a name is hanging with the others now. It stands for everybody we know nothing about.
+~: Sie sucht etwas unter der Bank. | She looks for something under the bench. <<does oda blow*1.4, search>>
+oda: Hier. Das ist für dich. | Here. This is for you.
+~: Ein kleines Namensbrett, glatt gehobelt und leer. | A small name board, planed smooth and blank. <<does oda look@down>>
+oda: Das ist dein Brett. Sorg dafür, dass ich es nie beschriften muss. | This is your board. Make sure I never have to write on it.
+
+== s2.board
+oda: Hier. Das ist für dich. | Here. This is for you.
+~: Ein kleines Namensbrett, glatt gehobelt und leer. | A small name board, planed smooth and blank. <<does oda look@down>>
+oda: Das ist dein Brett. Sorg dafür, dass ich es nie beschriften muss. | This is your board. Make sure I never have to write on it.

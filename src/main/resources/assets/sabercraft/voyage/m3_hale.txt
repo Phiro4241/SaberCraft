@@ -1,0 +1,134 @@
+# Mission 3: a man on a bridge. (Phase 34)
+
+$m3.bridge.1 = Hier geht es wohl nicht weiter. Du hast gewonnen. | It seems this is as far as it goes. You win.
+
+== m3.hale
+~: Er dreht sich nicht um. Er legt beide Hände so hin, dass du sie sehen kannst. | He doesn't turn round. He puts both hands where you can see them. <<does hale palmsdown>>
+hale: Guten Tag, {player}. Ich hatte mir unser Wiedersehen etwas anders vorgestellt. | Hello, {player}. I'd imagined our reunion rather differently.
+* Lieutenant Hale. | Lieutenant Hale. -> name
+* Steh auf. | Get up. -> up
+* (Das Schwert ziehen.) | (Draw your blade.) <<set m3.hale.drawn; sound saber.ignite; do m3.draw>>
+~: Er hört das Lichtschwert hinter sich, aber er rührt sich nicht. | He hears the lightsaber behind him, but he doesn't move. <<does hale hark>>
+hale: Ich bin unbewaffnet. Ich möchte nur mit dir reden. | I'm unarmed. I only want to talk to you.
+-> who
+@name
+hale: Nur noch Corvan Hale. Ich bin nicht mehr beim Imperium. | Just Corvan Hale now. I'm no longer with the Empire.
+-> who
+@up
+hale: Lass mich bitte sitzen. Ich laufe nicht mehr weg. | Please let me stay seated. I'm not going to run away again.
+@who
+kestrel^: Ist er das? | Is it him?
+* Ja, das ist Hale. | Yes, it's Hale.
+kestrel^: Hat er eine Waffe? | Is he armed?
+~: Hale schiebt seinen Blaster mit zwei Fingern über die Kante. Er fällt lange. | Hale pushes his blaster over the edge with two fingers. It falls for a long time. <<does hale nudge>>
+* Jetzt nicht mehr. | Not any more.
+kestrel^: Er hat mich an das Imperium verraten, {player}. Wegen ihm haben sie mich verhört. Von mir aus kannst du ihn gleich hinterherwerfen. | He betrayed me to the Empire, {player}. It's because of him that they interrogated me. As far as I'm concerned you can throw him after it.
+~: Hale hat jedes Wort gehört. | Hale has heard every word.
+hale: Sie hat jedes Recht, das zu sagen. | She has every right to say that.
+[ch1.trust.hale] hale: Du hast mir auf dem Zerstörer vertraut, und ich habe dich in eine Falle geschickt. Das weiß ich. Hör mich trotzdem an. Bitte. | You trusted me on that destroyer, and I sent you into a trap. I know that. Hear me out anyway. Please.
+[!ch1.trust.hale] hale: Du hast mir auf dem Zerstörer nicht vertraut, und du hattest recht. Es war eine Falle. Hör mich trotzdem an. Bitte. | You didn't trust me on that destroyer, and you were right. It was a trap. Hear me out anyway. Please.
+* Warum hast du uns beobachtet? | Why were you watching us?
+* Rede. | Talk.
+* (Warten.) | (Wait.)
+hale: Ich musste wissen, ob ihr dasselbe herausfindet wie ich: Das Imperium jagt die Kinder von diesem Schiff. | I had to know whether you'd find out what I did: the Empire is hunting the children from that ship.
+hale: Und auf der Liste steht ein Mädchen, das nicht dazugehört. | And there's a girl on that list who doesn't belong with them. <<does hale clear>>
+* Elin. Was hast du mit ihr zu tun? | Elin. What's she got to do with you? -> line
+* Du stehst jedenfalls nicht drauf. | You're not on it, anyway.
+hale: Nein. Ich nicht. | No. I'm not.
+@line
+~: Er braucht einen Moment, bis er weiterreden kann. | He needs a moment before he can go on. <<mood hale sad>>
+hale: Sie heißt Elin Hale. Sie ist meine Tochter. Ihren Nachnamen habe ich selbst geschwärzt, als ich noch Zugriff auf die Akten hatte. | Her name's Elin Hale. She's my daughter. I blacked out the surname myself, while I still had access to the files.
+~: Der Wind pfeift durch die alte Brücke. <<do m3.music>> | The wind whistles through the old bridge.
+hale: Sie ist sechs. Sie zählt alles, was sie sieht. Treppenstufen, Vögel, Leute in der Bahn. | She's six. She counts everything she sees. Steps, birds, people on the train.
+* Was will das Imperium von ihr? | What does the Empire want with her?
+* (Zuhören.) | (Listen.)
+hale: Vor einem Jahr kam eine Frau zu uns nach Hause, Direktorin Maelis Thorne. Sie war sehr freundlich. Sie hat Elin gefragt, ob sie manchmal einen Ton hört, den sonst niemand hört. | A year ago a woman came to our home, Director Maelis Thorne. She was very kind. She asked Elin whether she sometimes hears a note that nobody else can hear. <<does hale look@you>>
+hale: Und Elin hat Ja gesagt. | And Elin said yes. <<does hale look@away>>
+* Und dann stand sie auf der Liste. | And then she was on the list.
+* Was hast du getan? | What did you do?
+hale: Ich habe Thorne ein Geschäft angeboten. Ich liefere ihr das Netz der Rebellen, und sie streicht Elin von der Liste. | I offered Thorne a deal. I'd hand her the rebel network, and she'd strike Elin off the list. <<does hale look@away>>
+hale: Deshalb habe ich Kestrel verraten. Und dich. | That's why I betrayed Kestrel. And you.
+kestrel^: Elf Stunden haben sie mich verhört, Hale. | They interrogated me for eleven hours, Hale.
+~: Er sieht zum ersten Mal auf. | He looks up for the first time. <<does hale look@you>>
+kestrel^: Du hast gesagt: „Bleib, wo du bist, ich hole dich da raus.“ Und dann kamen die Sturmtruppen. | You said: "Stay where you are, I'll get you out." And then the stormtroopers came.
+hale: Ich weiß. Es gibt dafür keine Entschuldigung. | I know. There's no excuse for it.
+~: Eine Weile sagt niemand etwas. | For a while nobody says anything.
+* Hat Thorne ihr Wort gehalten? | Did Thorne keep her word?
+* Und Elin? | And Elin?
+hale: Nein. Letzte Woche haben sie Elin aus der Schule geholt. Ich kam zehn Minuten zu spät. | No. Last week they took Elin from her school. I got there ten minutes too late.
+hale: Da habe ich meine Uniform ausgezogen und bin hierhergekommen. | That's when I took off my uniform and came here.
+~: Er greift langsam in seine Jackentasche und legt etwas neben sich: einen Kieselstein. Jemand hat eine blaue Neun daraufgemalt. | He slowly reaches into his jacket and puts something down beside him: a pebble. Somebody has painted a blue nine on it. <<does hale lay:pebble>>
+* Wo ist sie jetzt? | Where is she now?
+* Warum kommst du damit zu mir? | Why are you coming to me with this? -> me
+hale: Hier auf Osmara, in der Zollfeste. Das ist die imperiale Festung oben an der Küste. Sie sitzt dort in einer Zelle. | Here on Osmara, in the Customs Fort. That's the Imperial fortress up on the coast. She's in a cell there.
+-> badge
+@me
+hale: Weil du schon einmal in einen imperialen Arrestblock eingedrungen und wieder herausgekommen bist. Ich kenne sonst niemanden, der das geschafft hat. | Because you've broken into an Imperial cell block before and got out again. I don't know anybody else who's managed that.
+hale: Sie ist hier auf Osmara, in der Zollfeste. Das ist die imperiale Festung oben an der Küste. | She's here on Osmara, in the Customs Fort. That's the Imperial fortress up on the coast.
+@badge
+hale: Morgen früh bringt ein Transport sie auf Thornes Station. Von dort ist noch nie jemand zurückgekommen. <<do m3.turns>> | Tomorrow morning a transport is taking her to Thorne's station. Nobody has ever come back from there.
+hale: Ich habe einen Grundriss der Festung und einen Ausweis, der noch gilt. Aber allein schaffe ich es nicht. | I have a floor plan of the fortress and a pass that's still valid. But I can't do it alone. <<does hale present@down>>
+* Warum sollte ich dir glauben? | Why should I believe you?
+* Und wenn das wieder eine Falle ist? | And if this is another trap? -> two
+hale: Das kann ich dir nicht beweisen. Aber sieh dir den Stein an. | I can't prove it to you. But look at that pebble. <<does hale look@you>>
+-> stone
+@two
+hale: Dann hätte ich dich nicht erst eine halbe Stunde lang vor mir herjagen lassen. Sieh dir den Stein an. | Then I wouldn't have let you chase me for half an hour first. Look at that pebble.
+@stone
+~: Es ist ein glatter grauer Kieselstein, von einem Kind bemalt. | It's a smooth grey pebble, painted by a child.
+hale: Elin hat für jede Stufe unserer Treppe einen bemalt. Die neunte Stufe ist kaputt, und ich habe ihr versprochen, sie zu reparieren. Ich kam nie dazu. | Elin painted one for every step of our stairs. The ninth step's broken, and I promised her I'd fix it. I never got round to it.
+* (Den Stein ansehen.) | (Look at the pebble.)
+* (Den Stein in seine Richtung schieben.) | (Push the pebble back towards him.) <<set m3.stone>>
+~: Die blaue Neun ist ein bisschen schief geraten. | The blue nine has come out a little crooked.
+hale: Du musst mir nicht verzeihen. Ich bitte dich nur, mir zu helfen, sie da herauszuholen. | You don't have to forgive me. I'm only asking you to help me get her out. <<does hale look@you>>
+* Ich hole sie da raus. Und danach will ich dich nie wieder sehen. | I'll get her out of there. And after that I never want to see you again. -> cold
+* Wir holen sie da raus. Zusammen. | We'll get her out. Together. -> heard
+* Ich mache das für Elin. Nicht für dich. | I'm doing this for Elin. Not for you. -> cold
+@heard
+~: Er sieht dich an. Damit hat er nicht gerechnet. <<set c2.hale.heard>> | He looks at you. He wasn't expecting that.
+hale: Danke. Das habe ich nicht verdient. | Thank you. I don't deserve that.
+-> end
+@cold
+hale: Das ist mehr, als ich erwarten durfte. <<set c2.hale.cold>> | That's more than I had any right to expect.
+@end
+kestrel^: Ich komme auch mit. | I'm coming, too.
+* Bist du sicher? | Are you sure?
+* Wegen Elin? | For Elin?
+kestrel^: Das Kind kann nichts dafür. Und einer muss Hale im Auge behalten. | None of this is the child's fault. And somebody has to keep an eye on Hale.
+~: Hale steckt den Kieselstein wieder ein. <<set m3.hale.done>> | Hale puts the pebble back in his pocket. <<does hale pocket:pebble>>
+
+# --- Afterwards, on the edge ---
+
+== m3.legs.heard
+~: Ihr sitzt nebeneinander an der Kante. Unter euch geht es sehr tief hinunter. | You sit side by side on the edge. It's a very long way down.
+hale: Elin würde jetzt fragen, wie tief das ist. | Elin would be asking how deep it is.
+* Sehr tief. | Very deep.
+* Wirf etwas runter und zähl mit. | Drop something and count.
+~: Er hebt ein Stück Beton auf und wirft es hinunter. | He picks up a piece of concrete and tosses it over the edge. <<does hale toss:stone@away>>
+hale: Eins. Zwei. Drei. Vier. Fünf. | One. Two. Three. Four. Five.
+~: Dann hört ihr es unten aufschlagen. <<sound voyage.salt_crunch>> | Then you hear it hit the bottom.
+hale: Sie hätte sechs gesagt. Sie zählt immer zu schnell, wenn sie sich freut. | She'd have said six. She always counts too fast when she's happy.
+kestrel^: {player}? Kann er mich hören? | {player}? Can he hear me?
+* Ja. | Yes.
+kestrel^: Dann stell mich leiser. Das ist nur für dich. | Then turn me down. This is just for you.
+~: Du hältst dir das Komlink ans Ohr. | You hold the comlink to your ear.
+kestrel^: Es waren neun Stunden, nicht elf. Das mit dem Verhör. Ich wollte, dass er sich schlecht fühlt. | It was nine hours, not eleven. The interrogation. I wanted him to feel bad.
+* Neun sind schlimm genug. | Nine's bad enough.
+* Ich sage es ihm nicht. | I won't tell him.
+kestrel^: Er weiß es. Er war dabei. Und er hat mich nicht verbessert. | He knows. He was there. And he didn't correct me.
+kestrel^: Vielleicht tut es ihm ja wirklich leid. Komm nach Hause. <<set m3.legs>> | Maybe he really is sorry. Come home.
+
+== m3.legs.cold
+~: Hale ist zu Fuß gegangen, die Gleise entlang. Er wartet an der Zollfeste auf dich. | Hale has left on foot, along the tracks. He'll be waiting for you at the Customs Fort.
+~: Du setzt dich an die Kante, wo er eben noch gesessen hat. | You sit down on the edge, where he was sitting a moment ago.
+kestrel^: {player}? Ist er weg? | {player}? Has he gone?
+* Ja. | Yes.
+* Er wartet an der Feste auf uns. | He'll be waiting for us at the fort.
+kestrel^: Ich muss dir etwas sagen. Es waren neun Stunden, nicht elf. | There's something I have to tell you. It was nine hours, not eleven.
+* Das Verhör? | The interrogation?
+* (Warten.) | (Wait.)
+kestrel^: Ja. Ich wollte, dass er sich schlecht fühlt. Er war dabei, er weiß genau, dass es neun waren. Und er hat mich nicht verbessert. | Yes. I wanted him to feel bad. He was there, he knows perfectly well it was nine. And he didn't correct me.
+~: Die Sonne steht schon tief. | The sun is already low.
+* Das macht nicht gut, was er getan hat. | That doesn't make up for what he did.
+* Vielleicht tut es ihm wirklich leid. | Maybe he really is sorry.
+kestrel^: Ich weiß es nicht. Komm nach Hause. Wir holen das Mädchen da raus. <<set m3.legs>> | I don't know. Come home. We're getting that girl out of there.

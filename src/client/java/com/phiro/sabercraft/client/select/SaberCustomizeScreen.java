@@ -35,17 +35,20 @@ import com.phiro.sabercraft.saber.SaberVariant;
  * {@link SaberSelection}.
  */
 public class SaberCustomizeScreen extends SaberMenuScreen {
-	private static final int COLOR_BUTTON_WIDTH = 60;
 	private static final int ROW = 22;
-	private static final int PREVIEW_SIZE = 32;
 	/** Since Phase 9 the hilts are a grid of icons (13 hilts no longer fit as named buttons). */
-	private static final int HILT_ICON = 22;
 	private static final int HILTS_PER_ROW = 7;
-	private static final int STYLE_BUTTON_WIDTH = 58;
 	private static final int STYLE_ROW = 18;
 	private static final int STYLES_PER_ROW = 3;
 	/** Phase 26: the width of the random button. */
 	private static final int RANDOM_WIDTH = 56;
+
+	/** How large all of it is: as the page has room. */
+	private int hiltIcon;
+	private int gridWide;
+	private int styleWide;
+	private int colourWide;
+	private int colourLeft;
 
 	private final InteractionHand hand;
 	private Identifier hilt;
@@ -77,27 +80,33 @@ public class SaberCustomizeScreen extends SaberMenuScreen {
 		this.hiltButtons.clear();
 		this.colorButtons.clear();
 		this.styleButtons.clear();
+		int more = Math.max(0, this.high - 236);
+		this.hiltIcon = Math.clamp(Math.min(22 + more / 10, (Math.round(this.wide * 0.56F) + 3) / HILTS_PER_ROW - 3), 22, 32);
+		this.gridWide = HILTS_PER_ROW * (this.hiltIcon + 3) - 3;
+		this.styleWide = (Math.max(180, this.gridWide) - 2 * 3) / STYLES_PER_ROW;
+		this.colourLeft = this.left + 10 + Math.max(180, this.gridWide) + 14;
+		this.colourWide = (this.left + this.wide - 10 - this.colourLeft - 4) / 2;
 
 		// Hilts as a grid of icon buttons; the name of each is its tooltip and is written below.
 		int index = 0;
 
 		for (SaberHilt option : SaberHilts.all().values()) {
-			int x = this.left + 10 + index % HILTS_PER_ROW * (HILT_ICON + 3);
-			Button button = new IconButton(x, this.top + 32 + index / HILTS_PER_ROW * (HILT_ICON + 2), option.displayName(), b -> this.selectHilt(option));
+			int x = this.left + 10 + index % HILTS_PER_ROW * (this.hiltIcon + 3);
+			Button button = new IconButton(x, this.top + 37 + index / HILTS_PER_ROW * (this.hiltIcon + 2), this.hiltIcon, option.displayName(), b -> this.selectHilt(option));
 			button.setTooltip(Tooltip.create(option.displayName().copy().append("\n").append(option.description())
 					.append("\n").append(traitsLine(option.id()))));
 			this.hiltButtons.add(new HiltButton(option, this.addRenderableWidget(button)));
 			index++;
 		}
 
-		int colorLeft = this.left + PANEL_WIDTH - 10 - 2 * COLOR_BUTTON_WIDTH - 4;
+		int colorLeft = this.colourLeft;
 		index = 0;
 
 		for (Identifier id : SaberVariant.COLORS) {
-			int x = colorLeft + index % 2 * (COLOR_BUTTON_WIDTH + 4);
-			int rowY = this.top + 34 + index / 2 * ROW;
+			int x = colorLeft + index % 2 * (this.colourWide + 4);
+			int rowY = this.top + 37 + index / 2 * ROW;
 			Button button = Button.builder(colorName(id).copy().withColor(textColor(id)), b -> this.selectColor(id))
-					.bounds(x, rowY, COLOR_BUTTON_WIDTH, 20)
+					.bounds(x, rowY, this.colourWide, 20)
 					.build();
 			this.colorButtons.add(new ColorButton(id, this.addRenderableWidget(button)));
 			index++;
@@ -105,13 +114,17 @@ public class SaberCustomizeScreen extends SaberMenuScreen {
 
 		// Fighting style: three columns under the hilt; the staff styles take the first places.
 		int styleY = this.styleTop();
+		// (As many rows as there are have to end above the foot of the glass.)
+		int styleRow = Math.clamp((this.top + this.high - 7 - styleY) / ((SaberVariant.SINGLE_STYLES.size() + STYLES_PER_ROW - 1) / STYLES_PER_ROW), 13, STYLE_ROW);
 
 		for (Identifier id : SaberVariant.STYLES) {
 			int slot = SaberVariant.isStaffStyle(id) ? SaberVariant.DOUBLE_STYLES.indexOf(id) : SaberVariant.SINGLE_STYLES.indexOf(id);
-			int x = this.left + 10 + slot % STYLES_PER_ROW * (STYLE_BUTTON_WIDTH + 3);
-			int buttonY = styleY + slot / STYLES_PER_ROW * STYLE_ROW;
+			int x = this.left + 10 + slot % STYLES_PER_ROW * (this.styleWide + 3);
+			int buttonY = styleY + slot / STYLES_PER_ROW * styleRow;
+			// (The last one stands alone in its row and may take what its name needs.)
+			boolean alone = !SaberVariant.isStaffStyle(id) && slot == SaberVariant.SINGLE_STYLES.size() - 1 && slot % STYLES_PER_ROW < STYLES_PER_ROW - 1;
 			Button button = Button.builder(styleName(id), b -> this.style = id)
-					.bounds(x, buttonY, STYLE_BUTTON_WIDTH, STYLE_ROW - 2)
+					.bounds(x, buttonY, alone ? Math.max(this.styleWide, this.font.width(styleName(id)) + 10) : this.styleWide, styleRow - 2)
 					.tooltip(Tooltip.create(styleName(id).copy().append("\n").append(Component.translatable("sabercraft.style." + id.getPath() + ".description"))))
 					.build();
 			this.styleButtons.add(new StyleButton(id, this.addRenderableWidget(button)));
@@ -122,22 +135,22 @@ public class SaberCustomizeScreen extends SaberMenuScreen {
 		// Phase 26: a random saber (hilt, color and a style that fits the hilt), above the hilts:
 		// taken over at once, the menu stays open to roll again.
 		this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.menu.random"), b -> this.randomSaber(RandomSource.create()))
-				.bounds(this.left + 10 + HILTS_PER_ROW * (HILT_ICON + 3) - 3 - RANDOM_WIDTH, this.top + 14, RANDOM_WIDTH, 16)
+				.bounds(this.left + 10 + Math.max(180, this.gridWide) - RANDOM_WIDTH, this.top + 20, RANDOM_WIDTH, 14)
 				.tooltip(Tooltip.create(Component.translatable("sabercraft.customize.random.description")))
 				.build());
 
 		// Apply and cancel at the bottom of the color column; above them (Phase 12) the way back to
 		// a normal sword.
-		int columnWidth = 2 * COLOR_BUTTON_WIDTH + 4;
+		int columnWidth = 2 * this.colourWide + 4;
 		this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.customize.revert"), b -> this.revert())
-				.bounds(colorLeft, this.top + PANEL_HEIGHT - 73, columnWidth, 20)
+				.bounds(colorLeft, this.top + this.high - 73, columnWidth, 20)
 				.tooltip(Tooltip.create(Component.translatable("sabercraft.customize.revert.description")))
 				.build());
-		this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.customize.apply"), b -> this.apply())
-				.bounds(colorLeft, this.top + PANEL_HEIGHT - 50, columnWidth, 20)
-				.build());
-		this.addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), b -> this.onClose())
-				.bounds(colorLeft, this.top + PANEL_HEIGHT - 27, columnWidth, 20)
+		this.look.warm(this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.customize.apply"), b -> this.apply())
+				.bounds(colorLeft, this.top + this.high - 50, columnWidth, 20)
+				.build()));
+		this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.menu.cancel"), b -> this.onClose())
+				.bounds(colorLeft, this.top + this.high - 27, columnWidth, 20)
 				.build());
 
 		if (this.minecraft != null && !SaberSelection.canChange(this.minecraft)) {
@@ -222,6 +235,16 @@ public class SaberCustomizeScreen extends SaberMenuScreen {
 		return new SaberVariant(this.hilt, this.color, this.style);
 	}
 
+	@Override
+	public boolean chooseForTest(int number) {
+		if (number >= this.hiltButtons.size()) {
+			return false;
+		}
+
+		this.selectHilt(this.hiltButtons.get(number).hilt());
+		return true;
+	}
+
 	private void selectColor(Identifier id) {
 		this.color = id;
 	}
@@ -262,29 +285,29 @@ public class SaberCustomizeScreen extends SaberMenuScreen {
 	/** Top of the fighting style buttons, below the name and description of the hilt. */
 	private int styleTop() {
 		int hiltRows = (SaberHilts.all().size() + HILTS_PER_ROW - 1) / HILTS_PER_ROW;
-		return this.top + 32 + hiltRows * (HILT_ICON + 2) + 70;
+		return this.top + 37 + hiltRows * (this.hiltIcon + 2) + 66 + Math.max(0, this.high - 236) / 3;
 	}
 
 	@Override
 	protected void extractPanel(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		graphics.text(this.font, Component.translatable("sabercraft.customize.hilt"), this.left + 10, this.top + 22, 0xFFA0A0A8);
-		int colorLeft = this.left + PANEL_WIDTH - 10 - 2 * COLOR_BUTTON_WIDTH - 4;
-		graphics.text(this.font, Component.translatable("sabercraft.customize.color"), colorLeft, this.top + 22, 0xFFA0A0A8);
+		this.look.over(Component.translatable("sabercraft.customize.hilt"), this.left + 10, this.left + 10 + Math.max(180, this.gridWide) - RANDOM_WIDTH - 6, this.top + 25);
+		int colorLeft = this.colourLeft;
+		this.look.over(Component.translatable("sabercraft.customize.color"), colorLeft, this.left + this.wide - 10, this.top + 25);
 
 		// Icon of each hilt in the chosen color, and a frame around the current choices.
 		for (HiltButton entry : this.hiltButtons) {
 			Button button = entry.button();
-			graphics.fakeItem(previewStack(entry.hilt().id(), this.color), button.getX() + (HILT_ICON - 16) / 2, button.getY() + (HILT_ICON - 16) / 2);
+			graphics.fakeItem(previewStack(entry.hilt().id(), this.color), button.getX() + (this.hiltIcon - 16) / 2, button.getY() + (this.hiltIcon - 16) / 2);
 
 			if (entry.hilt().id().equals(this.hilt)) {
-				graphics.outline(button.getX() - 1, button.getY() - 1, button.getWidth() + 2, button.getHeight() + 2, 0xFFFFFFFF);
+				this.look.round(button);
 			}
 		}
 
 		for (ColorButton entry : this.colorButtons) {
 			if (entry.color().equals(this.color)) {
 				Button button = entry.button();
-				graphics.outline(button.getX() - 1, button.getY() - 1, button.getWidth() + 2, button.getHeight() + 2, 0xFF000000 | textColor(entry.color()));
+				this.look.round(button);
 			}
 		}
 
@@ -292,26 +315,23 @@ public class SaberCustomizeScreen extends SaberMenuScreen {
 			Button button = entry.button();
 
 			if (button.visible && entry.style().equals(this.style)) {
-				graphics.outline(button.getX() - 1, button.getY() - 1, button.getWidth() + 2, button.getHeight() + 2, 0xFFFFFFFF);
+				this.look.round(button);
 			}
 		}
 
-		graphics.text(this.font, Component.translatable("sabercraft.customize.style"), this.left + 10, this.styleTop() - 11, 0xFFA0A0A8);
+		this.look.over(Component.translatable("sabercraft.customize.style"), this.left + 10, this.left + 10 + Math.max(180, this.gridWide), this.styleTop() - 10);
 		this.extractPreview(graphics, colorLeft);
 
 		// Name and description of the chosen hilt below the hilt grid.
 		SaberHilt chosen = SaberHilts.get(this.hilt);
 		Component line = chosen.displayName().copy().append(" · ").append(colorName(this.color)).append(" · ").append(styleName(this.style));
 		int hiltRows = (SaberHilts.all().size() + HILTS_PER_ROW - 1) / HILTS_PER_ROW;
-		int textTop = this.top + 32 + hiltRows * (HILT_ICON + 2) + 4;
-		graphics.text(this.font, line, this.left + 10, textTop, 0xFFFFFFFF);
+		int textTop = this.top + 37 + hiltRows * (this.hiltIcon + 2) + 3;
+		this.look.words(line, this.left + 10, textTop, colorLeft - this.left - 20, TITLE);
 		// A problem (no server support, no saber) replaces the description, so nothing overlaps.
 		boolean problem = !this.status.getString().isEmpty();
-		graphics.textWithWordWrap(
-				this.font, problem ? this.status : chosen.description().copy().append(" ").append(traitsLine(chosen.id())), this.left + 10, textTop + 12,
-				colorLeft - this.left - 20,
-				problem ? 0xFFFF6060 : 0xFFB0B0B8
-		);
+		this.look.block(problem ? this.status : chosen.description().copy().append(" ").append(traitsLine(chosen.id())), this.left + 10, textTop + 12,
+				colorLeft - this.left - 20, this.styleTop() - 11 - (textTop + 12), problem ? BAD : QUIET);
 	}
 
 	/** The fighting edge of a hilt in one line, for example "Damage +8 % · Parry +1" (Phase 10). */
@@ -361,9 +381,11 @@ public class SaberCustomizeScreen extends SaberMenuScreen {
 	 * with the same core, bloom and halo colors as the real blade.
 	 */
 	private void extractPreview(GuiGraphicsExtractor graphics, int colorLeft) {
-		int columnWidth = 2 * COLOR_BUTTON_WIDTH + 4;
-		int y = this.top + 34 + 3 * ROW + 2;
-		int iconSize = PREVIEW_SIZE;
+		int columnWidth = 2 * this.colourWide + 4;
+		int rows = (SaberVariant.COLORS.size() + 1) / 2;
+		int y = this.top + 37 + rows * ROW + 2;
+		// (As large as there is room over the buttons.)
+		int iconSize = Math.clamp(this.top + this.high - 73 - y - 22, 32, 96);
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(colorLeft + (columnWidth - iconSize) / 2.0F, y);
 		graphics.pose().scale(iconSize / 16.0F, iconSize / 16.0F);
@@ -401,8 +423,8 @@ public class SaberCustomizeScreen extends SaberMenuScreen {
 
 	/** A square button that shows only its frame; the hilt icon is drawn over it. The name stays its message. */
 	private static final class IconButton extends Button {
-		private IconButton(int x, int y, Component message, OnPress onPress) {
-			super(x, y, HILT_ICON, HILT_ICON, message, onPress, DEFAULT_NARRATION);
+		private IconButton(int x, int y, int size, Component message, OnPress onPress) {
+			super(x, y, size, size, message, onPress, DEFAULT_NARRATION);
 		}
 
 		@Override

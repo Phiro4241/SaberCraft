@@ -1,0 +1,61 @@
+# Fights, the Force, companions: words on the screen and short calls.
+
+$use.takedown = Außer Gefecht setzen | Take down
+$use.rest = Ausruhen | Rest
+$use.echo = Echo ansehen | Watch the echo
+$use.helpup = Aufhelfen | Help up
+$use.echo_end = Echo beenden | End the echo
+$use.force_pull = Heranziehen | Pull
+$use.force_push = Wegstoßen | Push
+$use.force_throw = Werfen | Throw
+$hint.skill.echo = Wo die Luft flimmert, steckt ein Echo aus der Vergangenheit. Geh hin und drücke {use}. | Where the air shimmers there's an echo of the past. Go there and press {use}.
+$hint.skill.pull = Halte {pull}: Du ziehst etwas heran und trägst es, solange du drückst. | Hold {pull}: you pull something towards you and carry it for as long as you hold.
+$hint.skill.push = Drücke {push}: Du stößt weg, was vor dir ist. | Press {push}: you push away whatever is in front of you.
+$hint.skill.leap = Drücke in der Luft noch einmal {jump}: Du springst ein zweites Mal. | Press {jump} again in mid-air: you jump a second time.
+$hint.skill.lamplight = Halte {lamp}: Dein Lichtschwert leuchtet als Lampe und hält Nebelhunde fern. | Hold {lamp}: your lightsaber shines like a lamp and keeps fogjaws away.
+$hint.up.throw = Drücke {throw}: Du wirfst dein Lichtschwert, und es kommt zurück. | Press {throw}: you throw your lightsaber, and it comes back.
+$hint.guard = Halte {guard}, um Angriffe abzuwehren. Mit {dash} weichst du aus. | Hold {guard} to block attacks. Press {dash} to dodge.
+$hint.focus = Drücke {focus}: Für kurze Zeit wird alles langsamer, nur du nicht. | Press {focus}: for a short time everything slows down, except you.
+$hint.heal = Drücke {heal}, um dich mit Bacta zu heilen. Bleib dabei kurz stehen. | Press {heal} to heal yourself with bacta. Stand still for a moment while you do.
+$hint.takedown = Schleiche dich von hinten an und drücke {use}, um jemanden lautlos zu überwältigen. | Sneak up from behind and press {use} to take somebody down silently.
+$hint.wanted = Alle Streifen suchen dich jetzt und schießen sofort. Geh ihnen ein paar Minuten aus dem Weg. | Every patrol is looking for you now and will shoot on sight. Keep out of their way for a few minutes.
+$fight.no_bacta = Du hast kein Bacta mehr. | You have no bacta left.
+$fight.well = Du bist nicht verletzt. | You're not hurt.
+$fight.no_rest = Du kannst dich erst ausruhen, wenn niemand mehr hinter dir her ist. | You can only rest once nobody is after you any more.
+$fight.no_echo = Du kannst das Echo erst ansehen, wenn niemand mehr hinter dir her ist. | You can only watch the echo once nobody is after you any more.
+$fail.fall = Du bist abgestürzt. | You fell to your death.
+
+== ~foe.spot
+Da ist wer! | Someone is there!
+Halt! Stehen bleiben! | Halt! Stop right there!
+Kontakt! | Contact!
+Da drüben! | Over there!
+
+== ~foe.what
+War da was? | Was that something?
+Hast du das gehört? | Did you hear that?
+Ich seh mal nach. | I'll have a look.
+Wer ist da? | Who's there?
+
+== ~foe.search
+Muss hier irgendwo sein. | Got to be around here.
+Weit kann das nicht sein. | Can't have gone far.
+Ecken prüfen. | Check the corners.
+
+== ~foe.body
+Mann am Boden! | Man down!
+Hier liegt einer von uns! | One of ours is lying here!
+
+== ~foe.mandown
+Wir verlieren Leute! | We're losing people!
+Abstand halten! | Keep your distance!
+Jetzt keine Gefangenen mehr! | No prisoners now!
+
+== ~foe.call
+Verstärkung! Sofort! | Backup! Now!
+Zentrale, wir brauchen hier Leute! | Control, we need people here!
+
+== ~foe.man.spot
+Das wird teuer. | This is going to cost you.
+Falsche Gasse. | Wrong alley.
+Hübsches Leuchtding. | Nice glow stick.

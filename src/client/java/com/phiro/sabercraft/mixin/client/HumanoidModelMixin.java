@@ -27,4 +27,34 @@ public abstract class HumanoidModelMixin {
 		SaberCombat.applyThirdPerson((HumanoidModel<?>) (Object) this, state, data);
 		ci.cancel();
 	}
+
+	/** Phase 34: the figure drawn before may have climbed. */
+	@Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At("HEAD"))
+	private void sabercraft$straighten(HumanoidRenderState state, CallbackInfo ci) {
+		com.phiro.sabercraft.client.voyage.climb.Bent.straighten();
+	}
+
+	/** Phase 34: hands on the handlebar, or on the rungs. */
+	@Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At("TAIL"))
+	private void sabercraft$handlebar(HumanoidRenderState state, CallbackInfo ci) {
+		float[] posture = ((FabricRenderState) state).getData(com.phiro.sabercraft.client.voyage.vehicle.RiderPose.POSTURE);
+
+		if (posture != null) {
+			com.phiro.sabercraft.client.voyage.vehicle.RiderPose.pose((HumanoidModel<?>) (Object) this, posture);
+			return;
+		}
+
+		com.phiro.sabercraft.client.voyage.climb.ClimbPose climb = ((FabricRenderState) state).getData(com.phiro.sabercraft.client.voyage.climb.Climbing.POSE);
+
+		if (climb != null) {
+			climb.apply((HumanoidModel<?>) (Object) this);
+			return;
+		}
+
+		float[] force = ((FabricRenderState) state).getData(com.phiro.sabercraft.client.voyage.fight.ForceHand.POSE);
+
+		if (force != null) {
+			com.phiro.sabercraft.client.voyage.fight.ForceHand.apply((HumanoidModel<?>) (Object) this, state.mainArm, force);
+		}
+	}
 }

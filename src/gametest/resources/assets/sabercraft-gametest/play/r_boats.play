@@ -1,0 +1,22 @@
+# The five boats: on foot from the slipway, with leaps from deck to deck, one rope through all rings, then the winch.
+resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.lamps,c2.barricades,c2.town=2,m8.light=4
+at 308.6 86 278.2; look @juna; wait 40; talk juna; through 1 1 1; until at:m8.boats 5
+at 336.6 73 279.5 -90 10; wait 60; shot boats_0; until spot:m8.tie.0 30
+walk 343.4 70 280.4; leap 348.2 70.7 280.4 2; wait 6; where; shot boats_1; use m8.tie.0; until m8.tied=1 5
+wait 6; look 354.8 -20; shot boats_2
+leap 354.8 70.7 285.0 3; wait 6; where; use m8.tie.1; until m8.tied=2 5
+leap 361.0 70.7 285.4 3; wait 6; where; use m8.tie.2; until m8.tied=3 5; look @m8.boat.0; shot boats_3
+leap 366.6 70.7 284.2 3; wait 6; where; use m8.tie.3; until m8.tied=4 5
+leap 372.4 70.7 280.4 3; wait 6; where; use m8.tie.4; until m8.tied=5 5
+look @m8.boat.0; wait 10; shot boats_4; where
+until tmp.m8.hauled>=30 10; shot boats_h030; cam 360 82 296 150 35; wait 3; shot boats_c030
+until tmp.m8.hauled>=80 10; shot boats_c080
+until tmp.m8.hauled>=120 10; shot boats_c120
+until tmp.m8.hauled>=160 10; shot boats_c160; cam off; wait 2; shot boats_h160; where
+cam 360 82 296 130 35; until tmp.m8.hauled>=200 10; shot boats_c200
+until tmp.m8.hauled>=240 10; shot boats_c240
+until tmp.m8.hauled>=290 10; shot boats_c290; cam off; wait 2; shot boats_h290; where
+until at:m8.afternoon 25; expect c2.boats; where
+wait 60; shot boats_5; where
+cam 358 76 298 125 25; wait 3; shot boats_6; wait 300; shot boats_7; cam 336 74 279 -110 15; wait 3; shot boats_8; cam off
+audit

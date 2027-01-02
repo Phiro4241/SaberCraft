@@ -442,6 +442,7 @@ public final class Story {
 
 		if (player != null) {
 			Droids.replaceCrew(player, storyDroids(session));
+			nameDroids(session, player);
 		}
 	}
 
@@ -880,16 +881,32 @@ public final class Story {
 	private static void nameDroids(StorySession session, ServerPlayer player) {
 		for (DroidType type : storyDroids(session)) {
 			DroidEntity droid = Droids.droid(player, type);
-			String name = type == DroidType.MOUSE ? "M-31" : "R2-V7";
-			String mark = type == DroidType.MOUSE ? "m31" : "r2v7";
 
-			if (droid != null && (droid.getCustomName() == null || !droid.getCustomName().getString().equals(name))) {
-				droid.setCustomName(Component.literal(name));
+			if (droid != null) {
+				mark(droid, type);
 			}
+		}
+	}
 
-			if (droid != null && !mark.equals(com.phiro.sabercraft.droid.DroidMarker.story(droid))) {
-				droid.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, com.phiro.sabercraft.droid.DroidMarker.item(type, mark));
-			}
+	/** Phase 34: the same for a droid that is only just brought into the world (it never shows as the normal one). */
+	public static void mark(ServerPlayer player, DroidEntity droid, DroidType type) {
+		StorySession session = SESSIONS.get(player.getUUID());
+
+		if (session != null && storyDroids(session).contains(type)) {
+			mark(droid, type);
+		}
+	}
+
+	private static void mark(DroidEntity droid, DroidType type) {
+		String name = type == DroidType.MOUSE ? "M-31" : "R2-V7";
+		String mark = type == DroidType.MOUSE ? "m31" : "r2v7";
+
+		if (droid.getCustomName() == null || !droid.getCustomName().getString().equals(name)) {
+			droid.setCustomName(Component.literal(name));
+		}
+
+		if (!mark.equals(com.phiro.sabercraft.droid.DroidMarker.story(droid))) {
+			droid.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, com.phiro.sabercraft.droid.DroidMarker.item(type, mark));
 		}
 	}
 
@@ -1106,6 +1123,8 @@ public final class Story {
 		for (DroidType type : storyDroids(session)) {
 			Droids.bring(player, type);
 		}
+
+		nameDroids(session, player);
 	}
 
 	/** Saves the progress (at a checkpoint). */

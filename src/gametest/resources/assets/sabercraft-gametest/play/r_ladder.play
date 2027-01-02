@@ -1,0 +1,22 @@
+# Danger while somebody is on a ladder: nobody ducks half way up, and nobody is left hanging there.
+enter -
+hour 14
+at 290.5 86 250.8 180 -28
+wait 40
+carry kestrel 290.5 87 246.8
+walkto kestrel 287.6 95 247.5 1.6
+wait 40
+shot r_ladder_1
+prop foe e storm 0 0 6
+wait 25
+shot r_ladder_2
+wait 25
+shot r_ladder_3
+wait 60
+carry kestrel 290.5 91.3 244.5
+wait 8
+shot r_ladder_5
+wait 60
+shot r_ladder_6
+wait 60
+shot r_ladder_7

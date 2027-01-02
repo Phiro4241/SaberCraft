@@ -1,0 +1,253 @@
+# Mission 6: a night without enemies. (Phase 34)
+
+$quest.m6 = Namen im Holz | Names in the Wood
+$quest.m6.about = Die Schattenklinge sagt, ihr habt als Kinder zusammen im Kaihaus gelebt. Heute Nacht brennt dort zum ersten Mal seit zweiundzwanzig Jahren wieder Licht. Finde heraus, was damals wirklich passiert ist und wer Wenna ist. | The Shadowblade says the two of you lived in the Quay House together as children. Tonight there's a light on there, for the first time in twenty-two years. Find out what really happened back then, and who Wenna is.
+
+$goal.m6.supper = Setz dich zu den anderen an den Tisch. | Sit down at the table with the others.
+$goal.m6.air = Geh zum Alten Kai. Dort brennt ein Licht, wo keins sein dürfte. | Go to the Old Quay. There's a light on where there shouldn't be one.
+$goal.m6.quay = Geh zum Kaihaus. Dort drin ist jemand. | Go to the Quay House. There's somebody inside.
+$goal.m6.quay.corners = Sieh dir die verlassenen Häuser an | Look at the abandoned houses
+$goal.m6.house.0 = Sieh dich im Kaihaus um. Sieh dir vier Dinge genauer an. | Look around the Quay House. Take a closer look at four things.
+$goal.m6.house.1 = Sieh dich weiter um. Noch drei Dinge. | Keep looking around. Three more things.
+$goal.m6.house.2 = Sieh dich weiter um. Noch zwei Dinge. | Keep looking around. Two more things.
+$goal.m6.house.3 = Sieh dich weiter um. Noch ein Ding. | Keep looking around. One more thing.
+$goal.m6.box = Oben spielt eine Spieluhr und bleibt immer wieder hängen. Sieh nach, warum. | There's a music box playing upstairs, and it keeps getting stuck. Find out why.
+$goal.m6.seek = Eine Erinnerung: Du bist fünf Jahre alt. Versteck dich, bevor er fertig gezählt hat! | A memory: you're five years old. Hide before he's finished counting!
+$goal.m6.night = Sieh zu, was in jener Nacht passiert ist. | See what happened that night.
+$goal.m6.frame = Geh hinauf und sieh dir den Türrahmen mit den Kerben an. | Go upstairs and look at the door frame with the notches.
+$goal.m6.stairs = Sprich mit Wenna. | Talk to Wenna.
+$goal.m6.leap = Folge Wenna hinauf unters Dach. | Follow Wenna up to the attic.
+$goal.m6.leap.jump = Spring durch das Loch hinauf aufs Dach: {jump}, und in der Luft noch einmal {jump} | Leap through the hole onto the roof: {jump}, and once more in the air {jump}
+$goal.m6.roofs.walk = Geh unten auf der Straße weiter zum Kai. | Go on to the quay along the street.
+$goal.m6.lamp.choose = Zünde die Lampe für Jorin an, oder lass sie dunkel. Du entscheidest. | Light the lamp for Jorin, or leave it dark. It's your decision.
+$goal.m6.roofs = Lauf und spring über die Dächer zum Kai. In der Luft noch einmal {jump}: Flutsprung | Run and leap across the roofs to the quay. {jump} once more in the air: tideleap
+$goal.m6.lamp = Sprich mit Wenna an der Lampe am Kai. | Talk to Wenna by the lamp on the quay.
+$goal.m6.home = Leg dich in deiner Koje auf dem Falken schlafen. | Go to sleep in your bunk on the Falcon.
+$goal.m6.home.line = Erzähl Sefa, wer im Kaihaus war | Tell Sefa who was in the Quay House
+
+$who.m6.boy = Der Junge | The boy
+$who.m6.ilyra = Ilyra Voss | Ilyra Voss
+$who.m6.berth = Stimme vom Schiff | Voice from the ship
+
+$m6.next = Am selben Abend | The same evening
+$use.m6.sit = Dich dazusetzen | Take a seat
+$use.m6.look = Ansehen | Look
+$use.m6.gate = Mit Sefa sprechen | Talk to Sefa
+$use.m6.box = Die Spieluhr öffnen | Open the music box
+$use.m6.wheels = Die Zahnräder einsetzen | Fit the gear wheels
+$use.m6.hide = Hier verstecken | Hide here
+$use.m6.whistle = Zurückpfeifen | Whistle back
+$use.m6.frame = Die Kerben ansehen | Look at the notches
+$use.m6.light = Die Lampe anzünden | Light the lamp
+$use.m6.leave = Die Lampe dunkel lassen | Leave the lamp dark
+$use.m6.bed = Schlafen | Sleep
+$item.m6.flask = Eine kleine Flasche Öl | A small flask of oil
+$place.m6.house = Das Kaihaus | The Quay House
+$place.m6.house.under = Das alte Kinderheim | The old children's home
+
+# --- Aboard. Seven plates.
+
+== m6.rorrak
+~: Rorrak drückt dir einen Löffel in die Hand und zeigt auf den freien Platz. | Rorrak presses a spoon into your hand and points at the empty seat. <<does rorrak give:spoon>>
+
+== m6.dax
+dax: Setz dich bitte zwischen Mira und Kestrel. Die beiden streiten sich schon den ganzen Tag. | Please sit between Mira and Kestrel. Those two have been arguing all day.
+
+== m6.mira
+mira: Du wolltest vor der Flut zurück sein. | You were going to be back before the tide.
+* Die Flut kam zu früh. | The tide came early.
+* Ich bin doch da. | I'm here, aren't I? -> here
+mira: Ich weiß. Ich hab mir Sorgen gemacht. | I know. I was worried.
+-> END
+@here
+~: Sie will noch etwas sagen, schiebt dir dann aber nur dein Glas hin. | She's about to say something else, but then she just pushes your glass over to you. <<does mira almost*1.4, slide:glass>>
+
+== m6.kestrel
+kestrel: Als du unten warst, sind alle meine Messgeräte ausgeschlagen. Der Chor wird stärker. | While you were down there, all my instruments went off the scale. The Choir is getting stronger.
+
+== m6.tamsin
+tamsin: Zeig mal dein Handgelenk. | Let me see your wrist.
+~: Das Seil hat einen roten Streifen hinterlassen. Sie streicht dir Salbe darauf. | The rope has left a red mark. She puts some ointment on it. <<does tamsin look@you>>
+
+== m6.supper
+~: Rorrak hat für zwölf Leute gekocht. Alle sitzen um den Spieltisch. | Rorrak has cooked for twelve. Everybody's sitting round the games table.
+~: Dax hat den Tisch nicht ganz ausbekommen. Mitten in der Suppe blinkt noch eine Spielfigur. | Dax hasn't quite managed to switch the table off. There's still a game piece flickering in the middle of the soup.
+dax: Was ist das Graue da drin? | What's that grey stuff in there?
+~: Rorrak erklärt es ihm. | Rorrak explains it to him. <<does rorrak explain>>
+dax: Ich hätte nicht fragen sollen. <<act rorrak laugh>> | I shouldn't have asked.
+mira: Iss. Es schmeckt besser, als es aussieht. | Eat. It tastes better than it looks.
+* Nein, tut es nicht. | No, it doesn't.
+* (Essen.) | (Eat.) -> eat
+dax: Danke. Endlich sagt es mal jemand. | Thank you. Finally somebody says it.
+@eat
+~: Eine Weile essen alle, ohne zu reden. | For a while everybody eats without talking.
+[c2.hale.saved] -> saved
+~: Dann bemerkt Kestrel einen leeren Teller neben Elin. | Then Kestrel notices an empty plate next to Elin. <<does kestrel look@elin>>
+kestrel: Für wen ist der? | Who's that for?
+dax: Er sagt, er hat sich verzählt. | He says he miscounted.
+mira: Er hat sich nicht verzählt. Der ist für Hale. | He didn't miscount. It's for Hale.
+~: Kestrel schiebt den Teller weg. <<do m6.pushed; does kestrel slide:plate>> | Kestrel pushes the plate away.
+mira: Wir haben ihn in der Feste zurückgelassen. Das gefällt mir nicht. <<hold mira; act mira crossed>> | We left him behind in that fort. I don't like it.
+kestrel: Er hat uns auf der Tenebris verraten. Mein Mitleid hält sich in Grenzen. | He betrayed us on the Tenebris. My pity has its limits.
+* Er hat mich gebeten, ohne ihn zu gehen. | He asked me to go without him.
+* Ich hätte ihn holen können. | I could have gone back for him. -> turned
+* (Nichts sagen.) | (Say nothing.) -> none
+mira: Natürlich hat er das. Aber wir hätten nicht auf ihn hören müssen. <<set c2.table.mira>> | Of course he did. But we didn't have to listen to him.
+-> was
+@turned
+kestrel: Und dann hätten sie dich auch erwischt. Und Elin. Du hast es richtig gemacht. <<set c2.table.kestrel>> | And then they'd have caught you, too. And Elin. You did the right thing.
+mira: Trotzdem sitzt er jetzt in einer Zelle. | He's still sitting in a cell now.
+-> was
+@none
+~: Keiner fragt dich, wie es dir damit geht. <<set c2.table.none>> | Nobody asks you how you feel about it.
+@was
+dax: Hört auf damit. Seine Tochter sitzt mit am Tisch. | Stop it, you two. His daughter's sitting right here.
+-> cell
+@saved
+kestrel: Hale liegt oben in einem sauberen Bett. Auf unserem Schiff. <<act kestrel think>> | Hale is lying up there in a clean bed. On our ship.
+mira: Er ist verletzt, Kestrel. <<hold mira; act mira crossed>> | He's wounded, Kestrel.
+kestrel: Ich hab Leute aus seinen Zellen getragen. Die hatten kein Bett. | I've carried people out of his cells. They didn't have a bed.
+mira: Gestern hat er für euch das Tor offen gehalten. | Yesterday he held the gate open for you.
+kestrel: Für seine Tochter. | For his daughter.
+dax: Mir egal, warum. Ohne ihn wärt ihr alle nicht hier. | I don't care why. Without him, none of you would be here.
+kestrel: {player}, du bist umgekehrt, um ihn zu holen. War das richtig? | {player}, you went back to get him. Was that the right thing to do?
+* Ja. | Yes.
+* Ich weiß es nicht. | I don't know. -> unsure
+* Frag Elin. | Ask Elin. -> ask
+kestrel: Ich hoffe, du behältst recht. <<set c2.table.mira>> | I hope you turn out to be right.
+-> fuel
+@unsure
+kestrel: Wenigstens bist du ehrlich. <<set c2.table.kestrel>> | At least you're honest.
+-> fuel
+@ask
+~: Kestrel sieht zu Elin hinüber und sagt nichts mehr. | Kestrel looks over at Elin and doesn't say any more.
+mira: Eben. <<set c2.table.elin>> | Exactly.
+@fuel
+dax: Können wir bitte über etwas anderes reden? Treibstoff zum Beispiel. | Can we please talk about something else? Fuel, for example.
+@cell
+<<act rorrak serve>>
+[!ch1.opt.prisoner, !c2.tamsin] -> below
+tamsin: Ich hab selbst in so einer Zelle gesessen. Das Schlimmste war, dass ich nicht wusste, ob mich jemand vermisst. | I've been in one of those cells myself. The worst part was not knowing whether anybody missed me. <<mood tamsin low>>
+tamsin: Also seid froh, dass ihr euch wenigstens Gedanken macht. | So be glad that at least you care. <<mood tamsin sad>>
+~: Darauf weiß niemand etwas zu sagen. | Nobody knows what to say to that. <<does tamsin look@down>>
+@below
+dax: Und du, {player}? Seit du aus dem Graben zurück bist, hast du kaum etwas gesagt. | And you, {player}? You've hardly said a word since you came back from the Trench.
+mira: Was hast du da unten gefunden? | What did you find down there?
+* Einen Kreis aus singenden Steinen. | A ring of singing stones.
+* Jemand kennt mich von früher. | Somebody knows me from long ago. -> before
+* Darf ich erst aufessen? | Can I finish eating first? -> finish
+kestrel: Und die Schattenklinge. Das sehe ich dir doch an. Was hat er zu dir gesagt? | And the Shadowblade. I can tell by your face. What did he say to you?
+-> all
+@before
+~: Kestrel legt den Löffel hin. <<set c2.table.told; hold kestrel; act kestrel crossed>> | Kestrel puts down her spoon.
+kestrel: Die Schattenklinge kennt dich? Und das sagst du uns erst jetzt? | The Shadowblade knows you? And you're only telling us now?
+-> all
+@finish
+dax: Das hier? Freiwillig? Jetzt mache ich mir wirklich Sorgen. | This? Voluntarily? Now I'm really worried.
+@all
+~: Dann reden alle durcheinander: über den Graben, über Hale, über dich. Nur nicht mit dir. <<act mira wave; act kestrel shakehead; act dax talk>> | Then they all talk at once: about the Trench, about Hale, about you. Just not to you.
+<<do m6.stands>>
+elin: Hört auf zu streiten! | Stop arguing!
+~: Elin steht neben dem Tisch und hält ihren leeren Teller fest. | Elin is standing beside the table, clutching her empty plate. <<does elin look@down>>
+elin: Ihr redet alle über {player}, und keiner fragt nach. | You're all talking about {player}, and nobody's asking.
+~: Es wird still. Alle sehen dich an. | It goes quiet. They all look at you.
+elin: Du siehst traurig aus. | You look sad.
+* Ich gehe ein Stück spazieren. | I'm going for a walk.
+* (Aufstehen.) | (Get up.) -> up
+dax: Jetzt? Draußen ist Flut. | Now? The tide's in.
+* Ich bleibe oben auf dem Kai. | I'll stay up on the quay.
+* Ich weiß. | I know.
+dax: Na gut. Dann nimm eine Lampe mit. Wir warten auf dich. | All right. Take a lamp with you, then. We'll wait up for you.
+-> END
+@up
+~: Dax will dich aufhalten, aber Mira legt ihm die Hand auf den Arm. <<does dax almost*1.4, still; does mira rest@dax>> | Dax wants to stop you, but Mira lays a hand on his arm.
+
+# --- Those who stayed at the table, if one turns round once more.
+== m6.after.dax
+dax: Geh ruhig. Wir streiten auch ohne dich weiter. | Go on. We'll keep arguing without you.
+
+== m6.after.elin
+elin: Nimmst du die Laterne mit? | Are you taking the lantern?
+* Ja. | Yes.
+* Ich hab ein Lichtschwert. | I've got a lightsaber. -> glows
+elin: Gut. Dann muss ich keine Angst um dich haben. | Good. Then I don't have to worry about you.
+-> END
+@glows
+elin: Das ist zum Kämpfen. Nimm die Laterne. | That's for fighting. Take the lantern.
+
+== m6.after.mira
+~: Mira stapelt Teller. Immer wieder fasst sie an ihre Brusttasche. | Mira is stacking plates. She keeps touching her breast pocket. <<does mira pocket>>
+mira: Wir reden morgen. Ich muss euch allen etwas sagen. | We'll talk tomorrow. There's something I have to tell you all.
+
+== m6.after.kestrel
+kestrel: Wenn er dich von früher kennt, weiß er mehr über dich als wir. Das gefällt mir nicht. | If he knows you from long ago, he knows more about you than we do. I don't like that.
+* Mir auch nicht. | Neither do I.
+kestrel: Dann finde heraus, ob es stimmt. | Then find out whether it's true.
+
+# --- Outside.
+$m6.m31.1 = Ich begleite dich. Du musst nichts sagen. | I'm coming with you. You don't have to say anything.
+$m6.m31.2 = Dein Puls ist höher als vorhin am Lift. Dabei gehst du nur spazieren. | Your pulse is higher than it was at the lift. And you're only taking a walk.
+$m6.m31.3 = Auf dem Alten Kai wohnt seit zweiundzwanzig Jahren niemand mehr. Trotzdem brennt dort Licht. | Nobody has lived on the Old Quay for twenty-two years. And yet there's a light on.
+$m6.m31.4 = Ich warte vor der Tür. Das hier ist deine Geschichte, nicht meine. | I'll wait outside the door. This is your story, not mine.
+$m6.m31.5 = Du warst zwei Stunden da drin. Ich hab mir Sorgen gemacht. | You were in there for two hours. I was worried.
+
+== m6.sefa
+~: Sefa steht mit einer Laterne am Gitter zum Alten Kai. | Sefa is standing at the gate to the Old Quay with a lantern.
+sefa: Da drüben brennt Licht. Im Kaihaus, dem alten Kinderheim. | There's a light on over there. In the Quay House, the old children's home. <<mood sefa low>>
+* Wer wohnt da? | Who lives there?
+* Und deshalb stehst du im Schlafrock hier? | And that's why you're out here in your dressing gown? -> gown
+sefa: Niemand. Seit zweiundzwanzig Jahren. | Nobody. Not for twenty-two years.
+-> line
+@gown
+sefa: Ich komme jeden Abend hierher. Bisher war es immer dunkel. | I come here every evening. It's always been dark until now.
+@line
+~: Sie schlägt das alte Hafenbuch auf. | She opens the old harbour book. <<does sefa read:book>>
+sefa: Hier steht es: „Ilyra Voss, mit achtundzwanzig Kindern. Abgefahren.“ Zurückgekommen ist nie jemand. | Here it is: "Ilyra Voss, with twenty-eight children. Departed." Nobody ever came back.
+* Ilyra Voss! Ich trage ihr Lichtschwert. Aber wer war sie wirklich? | Ilyra Voss! I carry her lightsaber. But who was she really?
+* Ich kenne ihre Stimme aus einer Botschaft. Hast du sie gekannt? | I know her voice from a message. Did you know her? -> knew
+sefa: Dann ist das da ihr Schwert ... Sie hat das Kaihaus geleitet. Eine Jedi, die sich hier versteckt hat. Das wussten alle, und keiner hat darüber geredet. | So that's her blade you have there ... She ran the Quay House. A Jedi in hiding. Everybody knew it, and nobody talked about it. <<mood sefa sad>>
+-> go
+@knew
+sefa: Ja. Sie war eine Jedi und hat sich hier versteckt. Jeden Winter hat sie mir Tee geschenkt. Er war furchtbar. | Yes. She was a Jedi, hiding here. She gave me tea every winter. It was terrible.
+@go
+* Ich sehe nach, wer da ist. | I'll go and see who's there.
+* Kommst du mit? | Are you coming with me? -> with
+-> key
+@with
+sefa: Nein. Ich hab damals die Schüsse gehört und nichts getan. Ich traue mich nicht in dieses Haus. | No. I heard the shots that night, and I did nothing. I don't dare set foot in that house.
+@key
+~: Sie schließt dir das Gitter auf. <<do m6.gate; set m6.sefa>> | She unlocks the gate for you.
+sefa: Pass auf dich auf. Trockene Füße. | Take care of yourself. Dry feet.
+
+== m6.sefa.wait
+sefa: Ich warte hier, bis du zurück bist. | I'll wait here until you're back.
+
+== m6.sefa.late
+~: Sefa sitzt neben dem Tor. Das Hafenbuch liegt offen auf ihren Knien. | Sefa is sitting by the gate. The harbour book lies open on her knees. <<does sefa read:book>>
+sefa: Und? Wer war da? | Well? Who was it?
+* Ilyra Voss. Sie lebt. | Ilyra Voss. She's alive.
+* Du kannst den alten Eintrag abschließen. | You can close that old entry. -> close
+sefa: Ilyra? Sie lebt? ... Wenna. Natürlich. Dieser furchtbare Tee! | Ilyra? She's alive? ... Wenna. Of course. That terrible tea!
+~: Sie lacht und wischt sich die Augen. | She laughs and wipes her eyes. <<does sefa read:book>>
+@close
+~: Sie schreibt „Zurück“ ins Buch und hält dann inne. | She writes "Returned" in the book, and then she pauses. <<does sefa write:pen*2.6, still>>
+sefa: Und mit wie vielen Kindern? | And with how many children?
+* Mit einem. Mit mir. | With one. With me. -> one
+* Lass die Zahl noch offen. | Leave the number open for now. -> open
+@one
+~: Sie sieht dich lange an. Dann schreibt sie eine kleine Eins. <<set c2.line.one; set m6.line; does sefa write:pen>> | She looks at you for a long time. Then she writes a small one.
+sefa: Eins. Das ist viel mehr als keins. Willkommen zu Hause. | One. That's a lot more than none. Welcome home.
+-> END
+@open
+~: Sie nickt und legt den Stift ins offene Buch. <<set c2.line.open; set m6.line; does sefa nod*1.6, lay:pen>> | She nods and lays the pen in the open book.
+sefa: Dann hoffe ich auf die anderen. | Then I'll keep hoping for the others.
+
+# --- What people left behind. (Whoever looks.)
+$m6.look.feast = Sieben Kerzen auf dem Kuchen, sieben Teller. Hier wurde gerade Geburtstag gefeiert, als alle fliehen mussten. Die Geschenke sind noch eingepackt. | Seven candles on the cake, seven plates. They were celebrating a birthday when everybody had to flee. The presents are still wrapped.
+$m6.look.trunk = Ein Koffer, halb gepackt und dann wieder ausgepackt. Diese beiden sind geblieben. | A trunk, half packed and then unpacked again. These two stayed.
+$m6.look.bread = Brot für den nächsten Morgen. Auf einem Blech liegen neunundzwanzig kleine Brötchen, jedes mit einem Gesicht. Die waren für das Kaihaus. | Bread for the next morning. On one tray there are twenty-nine little rolls, each with a face. They were for the Quay House.
+$m6.look.lamps = Fertige Lampen bis unter die Decke, an jeder ein Zettel mit einem Namen. Niemand hat sie mehr abgeholt. | Finished lamps, stacked up to the ceiling, each with a name on a slip of paper. Nobody ever came to collect them.
+$m6.look.luggage = Koffer mit Nummern. Nur die ersten vierzig Leute haben noch einen Platz auf den Schiffen bekommen. | Suitcases with numbers. Only the first forty people got a place on the ships.
+$m6.look.view = Von hier oben haben sie den Schiffen nachgewinkt. Jemand hat einen Pfeil nach Westen in den Stein geritzt. | This is where they stood and waved after the ships. Somebody has scratched an arrow into the stone, pointing west.
+$m6.look.ash = In der alten Lampe liegt viel zu viel Asche für einen Docht. Und ein halber Holzknopf. Jemand hat hier alles Mögliche verbrannt. | There's far too much ash in the old lamp for a wick. And half a wooden button. Somebody burned everything they could find in here.
+$m6.look.case = Ein kleiner Koffer für ein Kind. Auf dem Anhänger steht kein Name. Er wurde hier stehen gelassen. | A small suitcase for a child. There's no name on the label. It was left behind here.

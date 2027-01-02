@@ -1,0 +1,16 @@
+# The effects outside the story.
+lang de; frame 1440 810 3; hud off
+cmd time set 6000; cmd gamemode creative @a; cmd fill -24 -61 -24 24 -61 24 minecraft:smooth_stone; cmd fill -24 -60 -24 24 -50 24 minecraft:air; cmd fill -6 -60 9 6 -52 9 minecraft:iron_block; cmd tp @a 0 -60 0 0 5; wait 30
+fx bolt#ff3020 0.55 5; wait 2; shot bolt; wait 20; fx bolt#30ff50 1.2 7; wait 2; shot shipbolt; wait 30
+fx blast 1.5 8; wait 3; shot blast; wait 6; shot blast2; wait 60; fx dust 2 6; wait 6; shot dust; wait 40
+saber; wait 20; view back; press push 3; strip push 4 2; wait 40; press jump 2; wait 40
+view first; cmd item replace entity @a weapon.mainhand with minecraft:bow; cmd execute as @a run sabercraft blaster; wait 20; mouse right 3; strip gun 4 1; wait 20
+cmd time set 18000; wait 20; fx bolt#ff3020 0.55 5; wait 2; shot nightbolt; wait 30; fx blast 1.5 8; wait 3; shot nightblast; wait 40
+cmd time set 4000; cmd fill -24 -60 9 24 -52 9 minecraft:air; cmd tp @a 0 -60 0 0 5; cmd execute as @a at @a run sabercraft droid r2d2; cmd execute as @a at @a run sabercraft droid mouse; wait 60
+cmd execute as @a at @e[type=pig,limit=1,sort=nearest] run tp @s ~2.2 ~ ~2.2 facing entity @e[type=pig,limit=1,sort=nearest]; wait 4; shot droids1
+cmd execute as @a at @a run sabercraft droid dismiss r2d2; cmd execute as @a at @a run sabercraft droid dismiss mouse; wait 10; cmd execute as @a at @a run sabercraft droid c3po; cmd execute as @a at @a run sabercraft droid k2so; wait 60
+cmd execute as @a at @e[type=pig,limit=1,sort=nearest] run tp @s ~2.6 ~ ~2.6 facing entity @e[type=pig,limit=1,sort=nearest]; wait 4; shot droids2
+cmd execute as @a at @a run sabercraft droid dismiss c3po; cmd execute as @a at @a run sabercraft droid dismiss k2so; wait 10; cmd execute as @a at @a run sabercraft droid probe; cmd execute as @a at @a run sabercraft droid b1; wait 60
+cmd execute as @a at @e[type=pig,limit=1,sort=nearest] run tp @s ~2.8 ~ ~2.8 facing entity @e[type=pig,limit=1,sort=nearest]; wait 4; shot droids3
+cmd execute as @a at @a run sabercraft droid dismiss probe; cmd execute as @a at @a run sabercraft droid dismiss b1; wait 10; cmd execute as @a at @a run sabercraft droid bb8; cmd execute as @a at @a run sabercraft droid chopper; wait 60
+cmd execute as @a at @e[type=pig,limit=1,sort=nearest] run tp @s ~2.2 ~ ~2.2 facing entity @e[type=pig,limit=1,sort=nearest]; wait 4; shot droids4

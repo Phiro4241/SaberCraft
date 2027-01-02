@@ -1,0 +1,4 @@
+# Mission 2. (Phase 34)
+
+$quest.m2 = Der blinde Leuchtturm | The Blind Lighthouse
+$quest.m2.about = Gestern Abend hat ein altes Schlaflied die ganze Bar zum Schweigen gebracht. Es hat dieselbe Melodie wie das Signal, das ihr sucht. Finde heraus, woher das Lied kommt und warum niemand darüber reden will. | Last night an old lullaby silenced the whole bar. It has the same tune as the signal you're looking for. Find out where the song comes from and why nobody wants to talk about it.

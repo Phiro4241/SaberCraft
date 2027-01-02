@@ -29,6 +29,7 @@ import com.phiro.sabercraft.client.render.BladeRenderState;
 import com.phiro.sabercraft.client.sound.SaberHumSoundInstance;
 import com.phiro.sabercraft.client.sound.SaberSoundSet;
 import com.phiro.sabercraft.client.sound.SaberSounds;
+import com.phiro.sabercraft.client.voyage.fight.HeldBlades;
 import com.phiro.sabercraft.saber.SaberVariant;
 
 /**
@@ -183,6 +184,11 @@ public final class SaberTracker {
 
 		if (state == null) {
 			return BladeRenderState.RETRACTED;
+		}
+
+		if (HeldBlades.length(partialTick) < 1.0F || HeldBlades.dim()) {
+			// (In a film: it goes out in the hand that holds it.)
+			return new BladeRenderState(state.extension(partialTick) * HeldBlades.length(partialTick), HeldBlades.dim() ? -0.72F : 0.0F, null, null, false);
 		}
 
 		return BladeRenderState.of(state.extension(partialTick), state.flare(partialTick));
@@ -343,7 +349,7 @@ public final class SaberTracker {
 				if (transition == SaberHandState.Transition.IGNITE) {
 					this.play(soundManager, sounds.ignite(), 1.0F, 1.0F);
 					SaberEffects.onIgnite(this.entity, hand);
-				} else if (transition == SaberHandState.Transition.RETRACT && before > 0.05F) {
+				} else if (transition == SaberHandState.Transition.RETRACT && before > 0.05F && !HeldBlades.dead()) {
 					this.play(soundManager, sounds.retract(), 1.0F, 1.0F);
 				}
 			}

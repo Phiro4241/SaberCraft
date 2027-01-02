@@ -16,6 +16,7 @@ import net.minecraft.world.phys.Vec3;
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
 import com.phiro.sabercraft.client.interior.Skin.Kind;
 import com.phiro.sabercraft.client.interior.Skin.Surface;
+import com.phiro.sabercraft.client.interior.tiles.ImperiumTiles;
 import com.phiro.sabercraft.interior.DestroyerInterior;
 import com.phiro.sabercraft.interior.InteriorPlan;
 
@@ -48,6 +49,7 @@ final class DestroyerRooms {
 		hiddenRoom(b);
 		// Phase 19: the story's rooms.
 		StoryRooms.build(b);
+		DestroyerFittings.build(b);
 		b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false);
 	}
 
@@ -59,7 +61,7 @@ final class DestroyerRooms {
 		float y = HANGAR + 1;
 		b.layer(Layer.SOLID).worldLight().white().anim(0);
 		// The cot: a metal frame, a blanket, a rolled-up jacket for a pillow.
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(14.02F, y, -5.95F, 15.98F, y + 0.33F, -5.05F);
 		b.fit(InteriorAtlas.IMP_CHAIR);
 		b.box(14.08F, y + 0.33F, -5.9F, 15.92F, y + 0.45F, -5.1F, MeshBuilder.ALL & ~MeshBuilder.DOWN);
@@ -70,7 +72,7 @@ final class DestroyerRooms {
 		Props.crate(b, 21, y, -7, 23, y + 2, -5, InteriorAtlas.IMP_CRATE);
 		Props.crate(b, 22, y, -5, 23, y + 1, -4, InteriorAtlas.IMP_CRATE);
 		// The desk against the south wall, a terminal on it, its screen lit.
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(17.02F, y + 0.76F, -1.7F, 18.98F, y + 0.82F, -1.0F, MeshBuilder.ALL);
 		b.box(17.1F, y, -1.6F, 17.2F, y + 0.76F, -1.1F);
 		b.box(18.8F, y, -1.6F, 18.9F, y + 0.76F, -1.1F);
@@ -124,7 +126,7 @@ final class DestroyerRooms {
 		// sides were left bare (taken for the round wall's), and from the working level below one
 		// saw blackstone under the metal platform at the reactor's entrance.
 		if (s.kind() != Kind.FLOOR && block == Blocks.POLISHED_BLACKSTONE_BRICKS && outInShaft(s)) {
-			b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false).tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false).tile(ImperiumTiles.FRAME, 1.0F);
 			Skin.face(b, s, Skin.EPS);
 			return;
 		}
@@ -141,14 +143,15 @@ final class DestroyerRooms {
 
 		b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false);
 
-		// Phase 17: the maintenance ways: grating all round, a dim lamp in the ceiling now and then.
+		// Phase 17: the maintenance ways: bare ribbed steel, grating underfoot, a dim lamp in the ceiling now and then.
 		if (s.in("vent")) {
 			boolean lamp = s.kind() == Kind.CEILING && plot.is(s.x(), s.y(), s.z(), Blocks.LIGHT);
-			b.fit(s.kind() == Kind.WALL ? InteriorAtlas.IMP_WALL_VENT : lamp ? InteriorAtlas.IMP_CEILING_LIGHT : InteriorAtlas.IMP_FLOOR_GRATE);
+			b.fit(s.kind() == Kind.WALL ? Math.floorMod(s.along(), 5) == 2 ? ImperiumTiles.RECESS : ImperiumTiles.WORKS : lamp ? ImperiumTiles.CEILING_LAMP
+					: s.kind() == Kind.CEILING ? ImperiumTiles.CEILING_PLAIN : InteriorAtlas.IMP_FLOOR_GRATE);
 			Skin.face(b, s, Skin.EPS);
 
 			if (lamp) {
-				b.layer(Layer.GLOW).fullBright().colour(0xFF8090B0).fit(InteriorAtlas.IMP_CEILING_LIGHT_GLOW);
+				b.layer(Layer.GLOW).fullBright().colour(0xFFD0B080).fit(InteriorAtlas.IMP_CEILING_LIGHT_GLOW);
 				Skin.face(b, s, Skin.EPS * 2);
 				b.layer(Layer.SOLID).worldLight().white();
 			}
@@ -157,7 +160,7 @@ final class DestroyerRooms {
 		}
 
 		switch (s.kind()) {
-			case FLOOR -> floor(b, s, block);
+			case FLOOR -> floor(b, s, block, plot);
 			case CEILING -> ceiling(b, s, plot);
 			case WALL -> wall(b, s, plot);
 		}
@@ -215,7 +218,7 @@ final class DestroyerRooms {
 		return dx * dx + dz * dz < r * r;
 	}
 
-	private static void floor(MeshBuilder b, Surface s, Block block) {
+	private static void floor(MeshBuilder b, Surface s, Block block, VirtualPlot plot) {
 		if (block == Blocks.CONCRETE.yellow()) {
 			b.fit(InteriorAtlas.IMP_HAZARD);
 			Skin.face(b, s, Skin.EPS);
@@ -224,7 +227,7 @@ final class DestroyerRooms {
 
 		if ((block == Blocks.CONCRETE.white() || block == Blocks.CONCRETE.lightGray()) && s.in("hangar")) {
 			// The landing circle has a round model of its own.
-			b.fit(InteriorAtlas.IMP_FLOOR);
+			b.fit(ImperiumTiles.DECK);
 			Skin.face(b, s, Skin.EPS);
 			return;
 		}
@@ -244,26 +247,30 @@ final class DestroyerRooms {
 			boolean walkway = s.x() >= WALK_X0 && s.x() <= WALK_X1 && s.y() == DECK + 1 && s.z() > PLATFORM_Z1 || s.in("command_corridor");
 
 			if (walkway && (s.x() == WALK_X0 || s.x() == WALK_X1 || s.in("command_corridor") && (s.x() == CX - 3 || s.x() == CX + 3))) {
-				b.fit(InteriorAtlas.IMP_FLOOR_WALKWAY, s.x() <= CX ? 0.0F : 0.5F, 0.0F, s.x() <= CX ? 0.5F : 1.0F, 1.0F);
+				b.fit(ImperiumTiles.GUIDE, s.x() <= CX ? 0.0F : 0.5F, 0.0F, s.x() <= CX ? 0.5F : 1.0F, 1.0F);
 			} else if (s.y() == PIT + 1) {
 				b.fit(InteriorAtlas.IMP_FLOOR_GRATE);
 			} else {
-				b.fit(InteriorAtlas.IMP_FLOOR);
+				b.fit(ImperiumTiles.FLOOR);
 			}
 
 			Skin.face(b, s, Skin.EPS);
 			return;
 		}
 
-		if (s.in("hangar")) {
-			b.tile(InteriorAtlas.IMP_FLOOR, 3.0F);
-		} else if (s.in("reactor")) {
+		if (s.in("reactor") || s.in("service") || s.in("airlock")) {
 			b.tile(InteriorAtlas.IMP_FLOOR_GRATE, 1.0F);
+		} else if (s.in("hangar_corridor") && (s.x() == CX - 3 || s.x() == CX + 3)) {
+			b.fit(ImperiumTiles.GUIDE, s.x() < CX ? 0.0F : 0.5F, 0.0F, s.x() < CX ? 0.5F : 1.0F, 1.0F);
 		} else {
-			b.fit(InteriorAtlas.IMP_FLOOR);
+			b.fit(s.in("hangar") || s.in("maintenance") || s.in("armory") || s.in("hidden_room") ? ImperiumTiles.DECK : ImperiumTiles.FLOOR);
 		}
 
 		Skin.face(b, s, Skin.EPS);
+
+		if (DestroyerLook.of(s) != DestroyerLook.WORKS && !s.in("hangar") && !s.in("armory")) {
+			DestroyerFittings.sheen(b, s, plot);
+		}
 	}
 
 	private static void ceiling(MeshBuilder b, Surface s, VirtualPlot plot) {
@@ -275,21 +282,24 @@ final class DestroyerRooms {
 
 		lamp |= plot.is(s.x(), s.y(), s.z(), Blocks.LIGHT);
 
-		if (lamp) {
-			b.fit(InteriorAtlas.IMP_CEILING_LIGHT);
+		if (lamp || DestroyerLook.lamp(s)) {
+			b.fit(ImperiumTiles.CEILING_LAMP);
 			Skin.face(b, s, Skin.EPS);
-			b.layer(Layer.GLOW).fullBright().colour(0xFFC8D4F0).fit(InteriorAtlas.IMP_CEILING_LIGHT_GLOW);
+			b.layer(Layer.GLOW).fullBright().colour(DestroyerLook.lampColour(s)).fit(InteriorAtlas.IMP_CEILING_LIGHT_GLOW);
 			Skin.face(b, s, Skin.EPS * 2);
 			b.layer(Layer.SOLID).worldLight().white();
+			DestroyerFittings.beam(b, s);
 			return;
 		}
 
-		if (s.in("hangar")) {
-			b.tile(InteriorAtlas.IMP_CEILING, 2.0F);
-		} else if (s.in("reactor")) {
+		if (s.in("reactor")) {
 			b.tile(InteriorAtlas.IMP_FLOOR_GRATE, 1.0F);
+		} else if (s.in("hangar")) {
+			b.tile(ImperiumTiles.CEILING_PLAIN, 2.0F);
+		} else if (s.in("lab")) {
+			b.fit(ImperiumTiles.CLINIC);
 		} else {
-			b.fit(InteriorAtlas.IMP_CEILING);
+			b.fit(Math.floorMod(s.x() + s.z(), 2) == 0 ? ImperiumTiles.CEILING : ImperiumTiles.CEILING_PLAIN);
 		}
 
 		Skin.face(b, s, Skin.EPS);
@@ -299,42 +309,37 @@ final class DestroyerRooms {
 		int h = s.height();
 		boolean hangar = s.in("hangar");
 		int strip = hangar ? 4 : 2;
-		int along = s.along();
+		DestroyerLook look = DestroyerLook.of(s);
+		// Which half of a module (two blocks wide) it is, as one sees it from the room.
+		boolean left = Math.floorMod(s.along(), 2) == 0 ^ (s.toward() == Direction.SOUTH || s.toward() == Direction.WEST);
+		boolean steel = look == DestroyerLook.WORKS || look == DestroyerLook.CELLS;
 
-		if (h == 0) {
-			b.fit(Math.floorMod(along, hangar ? 3 : 4) == 1 ? InteriorAtlas.IMP_WALL_VENT : InteriorAtlas.IMP_WALL);
+		if (h == strip && !steel || steel && h == 2 && look == DestroyerLook.CELLS) {
+			b.fit(ImperiumTiles.STRIP);
 			Skin.face(b, s, Skin.EPS);
-			b.tile(InteriorAtlas.IMP_METAL, 1.0F);
-			Skin.skirting(b, s, plot, 0.16F, 0.07F);
-		} else if (h == strip) {
-			b.fit(InteriorAtlas.IMP_WALL_STRIP);
-			Skin.face(b, s, Skin.EPS);
-			// Phase 25: the maintenance chamber behind the reactor: a dim amber strip.
-			b.layer(Layer.GLOW).fullBright().colour(s.in("service") ? 0xFFD89040 : 0xFFB0C4EC).fit(InteriorAtlas.IMP_WALL_STRIP_GLOW);
+			b.layer(Layer.GLOW).fullBright().colour(look.strip).fit(InteriorAtlas.IMP_WALL_STRIP_GLOW);
 			Skin.face(b, s, Skin.EPS * 2);
 			b.layer(Layer.SOLID).worldLight().white();
-		} else if (h < strip) {
-			b.fit(InteriorAtlas.IMP_WALL);
-			Skin.face(b, s, Skin.EPS);
-		} else if (hangar && h > strip + 2) {
-			b.tile(InteriorAtlas.IMP_HULL_DARK, 2.0F);
-			Skin.face(b, s, Skin.EPS);
 		} else {
-			// Tall panels, two blocks high.
-			boolean lower = (h - strip - 1) % 2 == 0;
-			b.fit(InteriorAtlas.IMP_WALL_TALL, 0.0F, lower ? 0.5F : 0.0F, 1.0F, lower ? 1.0F : 0.5F);
+			b.fit(look.tile(s, left, strip));
 			Skin.face(b, s, Skin.EPS);
+			look.extra(b, s);
+		}
+
+		if (h == 0) {
+			b.tile(ImperiumTiles.FRAME, 1.0F);
+			Skin.skirting(b, s, plot, 0.16F, 0.07F);
 		}
 
 		if (s.top() && s.roomHeight() >= 4) {
-			b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.tile(ImperiumTiles.FRAME, 1.0F);
 			Skin.ceilingChamfer(b, s, 0.55F);
 		}
 
 		Direction[] corner = Skin.corner(plot, s.x(), s.y(), s.z());
 
 		if (corner != null && corner[0] == s.toward()) {
-			b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.tile(ImperiumTiles.FRAME_LIGHT, 1.0F);
 			Skin.cornerPillar(b, s.x(), s.y(), s.y() + 1, s.z(), corner, 0.2F);
 		}
 	}
@@ -352,7 +357,7 @@ final class DestroyerRooms {
 		// The glass, and the frames inside matching the mullions outside.
 		b.layer(Layer.GLASS).worldLight().colourAlpha(0x38C0D0FF).fit(InteriorAtlas.IMP_GLASS).twoSided(true);
 		b.rect(wx0, wy1, wz, wx1 - wx0, 0, 0, 0, wy0 - wy1, 0);
-		b.twoSided(false).white().layer(Layer.SOLID).tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.twoSided(false).white().layer(Layer.SOLID).tile(ImperiumTiles.FRAME, 1.0F);
 
 		for (float x = wx0; x <= wx1 + 0.01F; x += (wx1 - wx0) / 9.0F) {
 			b.box(x - 0.22F, wy0, WINDOW_Z + 0.4F, x + 0.22F, wy1, WINDOW_Z + 1.0F + 0.05F, MeshBuilder.ALL & ~MeshBuilder.NORTH & ~MeshBuilder.DOWN & ~MeshBuilder.UP);
@@ -369,7 +374,7 @@ final class DestroyerRooms {
 		Props.at(b, CX + 0.5, DECK + 1, WINDOW_Z + 2.5, Props.south());
 		Props.desk(b, 5.0F, 0.78F, InteriorAtlas.IMP_CONSOLE, InteriorAtlas.IMP_CONSOLE_TOP, InteriorAtlas.IMP_CONSOLE_TOP_GLOW,
 				InteriorAtlas.IMP_SCREEN_TACTICAL_GLOW, false, 1);
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(-0.52F, 0.0F, -0.52F, 0.52F, 1.015F, 0.52F, MeshBuilder.ALL & ~MeshBuilder.DOWN);
 		// Phase 18: the throttle on it (a drawn lever: a black base, two arms leaning forward, the grip across).
 		b.fit(InteriorAtlas.IMP_BLACK);
@@ -389,10 +394,10 @@ final class DestroyerRooms {
 					float x = side == 0 ? WALK_X0 - 1 - i : WALK_X1 + 1 + i;
 					float y = DECK - i;
 					float hx0 = side == 0 ? x + 0.5F : x;
-					b.tile(InteriorAtlas.IMP_FLOOR_WALKWAY, 1.0F);
+					b.tile(ImperiumTiles.GUIDE, 1.0F);
 					b.box(x, y + 0.5F - 0.002F, z, x + 1, y + 0.5F, z + 2, MeshBuilder.UP);
 					b.box(hx0, y + 1.0F - 0.002F, z, hx0 + 0.5F, y + 1.0F, z + 2, MeshBuilder.UP);
-					b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+					b.tile(ImperiumTiles.FRAME, 1.0F);
 					b.box(x, y, z, x + 1, y + 0.5F - 0.002F, z + 2, side == 0 ? MeshBuilder.WEST | MeshBuilder.NORTH | MeshBuilder.SOUTH
 							: MeshBuilder.EAST | MeshBuilder.NORTH | MeshBuilder.SOUTH);
 					b.box(hx0, y + 0.5F, z, hx0 + 0.5F, y + 1.0F - 0.002F, z + 2, side == 0 ? MeshBuilder.WEST | MeshBuilder.NORTH | MeshBuilder.SOUTH
@@ -407,7 +412,7 @@ final class DestroyerRooms {
 		}
 
 		// A screen hanging over the helm, facing the walkway.
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(CX - 2.0F, BRIDGE_TOP - 4.2F, WINDOW_Z + 2.2F, CX + 3.0F, BRIDGE_TOP - 2.6F, WINDOW_Z + 2.5F);
 		b.cylinder(new Vector3f(CX + 0.5F, BRIDGE_TOP - 2.6F, WINDOW_Z + 2.35F), new Vector3f(0, 2.6F, 0), 0.08F, 0.08F, 6, 1.0F, false, false);
 		b.layer(Layer.GLOW).fullBright().anim(InteriorScene.ANIM_SCREEN).fit(InteriorAtlas.IMP_SCREEN_TACTICAL_GLOW);
@@ -466,7 +471,7 @@ final class DestroyerRooms {
 		}
 
 		// Screens along the back wall of the pits, and the big tactical display over the door.
-		b.layer(Layer.SOLID).tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.layer(Layer.SOLID).tile(ImperiumTiles.FRAME, 1.0F);
 		float back = BRIDGE_BACK - 0.02F;
 
 		for (int[] run : new int[][] {{BRIDGE_X0 + 2, WALK_X0 - 2}, {WALK_X1 + 2, BRIDGE_X1 - 2}}) {
@@ -475,7 +480,7 @@ final class DestroyerRooms {
 				b.layer(Layer.GLOW).fullBright().anim(InteriorScene.ANIM_SCREEN)
 						.fit((x / 4 & 1) == 0 ? InteriorAtlas.IMP_SCREEN_TEXT_GLOW : InteriorAtlas.IMP_SCREEN_RADAR_GLOW, 0.0F, 0.1F, 1.0F, 0.9F);
 				b.rect(x + 0.25F, PIT + 3.65F, back - 0.125F, 3.5F, 0, 0, 0, -1.5F, 0);
-				b.layer(Layer.SOLID).worldLight().anim(0).tile(InteriorAtlas.IMP_METAL, 1.0F);
+				b.layer(Layer.SOLID).worldLight().anim(0).tile(ImperiumTiles.FRAME, 1.0F);
 			}
 		}
 
@@ -487,7 +492,7 @@ final class DestroyerRooms {
 		b.layer(Layer.SOLID).worldLight().anim(0);
 
 		// Ceiling beams along the room.
-		b.tile(InteriorAtlas.IMP_METAL, 2.0F);
+		b.tile(ImperiumTiles.FRAME, 2.0F);
 
 		for (float x : new float[] {BRIDGE_X0 + 6.5F, BRIDGE_X0 + 13.5F, CX - 2.5F, CX + 3.5F, BRIDGE_X1 - 12.5F, BRIDGE_X1 - 5.5F}) {
 			b.box(x - 0.35F, BRIDGE_TOP - 0.7F, WINDOW_Z + 1, x + 0.35F, BRIDGE_TOP, BRIDGE_BACK, MeshBuilder.ALL & ~MeshBuilder.UP);
@@ -505,7 +510,7 @@ final class DestroyerRooms {
 
 	private static void commandDeck(MeshBuilder b) {
 		// Arches along the corridor.
-		b.layer(Layer.SOLID).worldLight().white().tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.layer(Layer.SOLID).worldLight().white().tile(ImperiumTiles.FRAME, 1.0F);
 
 		for (int z : new int[] {BRIDGE_BACK + 3, BRIDGE_BACK + 6, 111, 114}) {
 			arch(b, CX - 3, CX + 4, DECK + 1, COMMAND_TOP, z);
@@ -524,7 +529,7 @@ final class DestroyerRooms {
 		float[] outline = stadium(x0, z0, x1, z1, 8);
 		b.tile(InteriorAtlas.IMP_BLACK, 2.0F);
 		b.prism(outline, DECK + 1.72F, DECK + 1.0F + (float) DestroyerInterior.TABLE_TOP, true, true);
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.prism(stadium(x0 + 1.6F, z0 + 0.8F, x1 - 1.6F, z1 - 0.8F, 6), DECK + 1.0F, DECK + 1.72F, false, false);
 		b.layer(Layer.GLOW).fullBright().colour(0xFF5070A0);
 		b.fit(InteriorAtlas.IMP_WALL_STRIP_GLOW, 0.0F, 0.42F, 1.0F, 0.58F);
@@ -559,7 +564,7 @@ final class DestroyerRooms {
 		}
 
 		for (int z0s : new int[] {SIDE_Z0 + 1, SIDE_Z1 - 5}) {
-			b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.tile(ImperiumTiles.FRAME, 1.0F);
 			float wx = CX + 5 + 0.02F;
 			b.box(wx, DECK + 2.6F, z0s + 0.1F, wx + 0.12F, DECK + 4.8F, z0s + 3.9F, MeshBuilder.ALL & ~MeshBuilder.WEST);
 			b.layer(Layer.GLOW).fullBright().anim(InteriorScene.ANIM_SCREEN).fit(InteriorAtlas.IMP_SCREEN_RADAR_GLOW);
@@ -570,7 +575,7 @@ final class DestroyerRooms {
 		}
 
 		int sx = (CX + 4 + SIDE_EAST) / 2 + 4;
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(sx - 2 + 0.05F, DECK + 1, 105.05F, sx + 3 - 0.05F, DECK + 0.98F + 1, 109.95F, MeshBuilder.ALL & ~MeshBuilder.UP & ~MeshBuilder.DOWN);
 		b.fit(InteriorAtlas.IMP_SCREEN);
 		b.rect(sx - 2 + 0.05F, DECK + 1.98F, 105.05F, 4.9F, 0, 0, 0, 0, 4.9F);
@@ -591,7 +596,7 @@ final class DestroyerRooms {
 		float y1 = COMMAND_TOP - 1;
 		b.layer(Layer.GLASS).worldLight().colourAlpha(0x38C0D0FF).fit(InteriorAtlas.IMP_GLASS).twoSided(true);
 		b.rect(x, y1, z0, 0, 0, z1 - z0, 0, y0 - y1, 0);
-		b.twoSided(false).white().layer(Layer.SOLID).tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.twoSided(false).white().layer(Layer.SOLID).tile(ImperiumTiles.FRAME, 1.0F);
 
 		for (float z = z0; z <= z1 + 0.01F; z += (z1 - z0) / 4.0F) {
 			b.box(x - 0.6F, y0, z - 0.15F, x + 0.6F, y1, z + 0.15F, MeshBuilder.ALL & ~MeshBuilder.UP & ~MeshBuilder.DOWN);
@@ -605,7 +610,7 @@ final class DestroyerRooms {
 		float out = facing == Direction.SOUTH ? 1.0F : -1.0F;
 
 		for (int x = x0; x + 2 <= x1; x += 3) {
-			b.layer(Layer.SOLID).worldLight().tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.layer(Layer.SOLID).worldLight().tile(ImperiumTiles.FRAME, 1.0F);
 			b.box(x + 0.1F, y0, z, x + 2.9F, y1, z + out * 0.1F, MeshBuilder.ALL & ~(facing == Direction.SOUTH ? MeshBuilder.NORTH : MeshBuilder.SOUTH));
 			b.layer(Layer.GLOW).fullBright().anim(InteriorScene.ANIM_SCREEN)
 					.fit((x & 1) == 0 ? InteriorAtlas.IMP_SCREEN_TEXT_GLOW : InteriorAtlas.IMP_SCREEN_TACTICAL_GLOW);
@@ -661,7 +666,7 @@ final class DestroyerRooms {
 		b.layer(Layer.SOLID).worldLight().white().anim(0);
 		float top = HANGAR_TOP + 1;
 		// Girders across the ceiling, ribs up the walls.
-		b.tile(InteriorAtlas.IMP_METAL, 2.0F);
+		b.tile(ImperiumTiles.FRAME, 2.0F);
 
 		for (int z = HANGAR_Z0 + 4; z < HANGAR_Z1; z += 6) {
 			b.box(HANGAR_X0 + 1, top - 0.9F, z - 0.3F, HANGAR_X1, top, z + 0.3F, MeshBuilder.ALL & ~MeshBuilder.UP);
@@ -681,7 +686,7 @@ final class DestroyerRooms {
 
 		// Rails for the TIE racks, and the fighters hanging from them.
 		for (int x : TIE_X) {
-			b.tile(InteriorAtlas.IMP_METAL, 2.0F);
+			b.tile(ImperiumTiles.FRAME, 2.0F);
 			b.box(x + 0.1F, top - 1.4F, HANGAR_Z0 + 2, x + 0.9F, top - 0.9F, HANGAR_Z1 - 2, MeshBuilder.ALL & ~MeshBuilder.UP);
 
 			for (int z : tieZ()) {
@@ -712,7 +717,7 @@ final class DestroyerRooms {
 		b.white().anim(0).layer(Layer.SOLID).worldLight();
 
 		// Phase 18: the hangers holding the TIE racks up (they were iron chains).
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 
 		for (int x : TIE_X) {
 			for (int z : tieZ()) {
@@ -755,7 +760,7 @@ final class DestroyerRooms {
 		b.push().translate(x, y, z - 1.18F).rotateX(90.0F);
 		b.ring(0, 0, 0, 0.0F, 0.72F, 8, false);
 		b.pop();
-		b.colour(grey).tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.colour(grey).tile(ImperiumTiles.FRAME, 1.0F);
 		b.push().translate(x, y, z - 1.2F).rotateX(90.0F);
 		b.ring(0, 0, 0, 0.62F, 0.78F, 8, false);
 		b.pop();
@@ -804,7 +809,7 @@ final class DestroyerRooms {
 		}
 
 		// The frame round the edge and the spars from the hub to the corners.
-		b.colour(0xFF9EA4AE).tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.colour(0xFF9EA4AE).tile(ImperiumTiles.FRAME, 1.0F);
 
 		// (Phase 16: a band, not cylinders from corner to corner, which overlapped at every corner.)
 		float rim = 0.28F;
@@ -846,7 +851,7 @@ final class DestroyerRooms {
 		float x = HANGAR_X0 + 0.5F;
 		b.layer(Layer.GLASS).worldLight().colourAlpha(0x38C0D0FF).fit(InteriorAtlas.IMP_GLASS).twoSided(true);
 		b.rect(x, HANGAR + 7, -57, 0, 0, 21, 0, -4, 0);
-		b.twoSided(false).white().layer(Layer.SOLID).tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.twoSided(false).white().layer(Layer.SOLID).tile(ImperiumTiles.FRAME, 1.0F);
 
 		for (int z = -57; z <= -36; z += 3) {
 			b.box(x - 0.6F, HANGAR + 3, z - 0.12F, x + 0.6F, HANGAR + 7, z + 0.12F, MeshBuilder.ALL & ~MeshBuilder.UP & ~MeshBuilder.DOWN);
@@ -867,7 +872,7 @@ final class DestroyerRooms {
 		// Cabinets with screens along the back wall.
 		for (int z = -56; z <= -38; z += 3) {
 			Props.at(b, CONTROL_X0 + 1.5, HANGAR + 1, z + 0.5, Props.east());
-			b.layer(Layer.SOLID).worldLight().tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.layer(Layer.SOLID).worldLight().tile(ImperiumTiles.FRAME, 1.0F);
 			b.box(-0.46F, 0.0F, -0.45F, 0.46F, 1.0F, 0.42F, MeshBuilder.ALL & ~MeshBuilder.DOWN);
 			b.fit(InteriorAtlas.IMP_CONSOLE);
 			b.rect(-0.46F, 1.0F, 0.425F, 0.92F, 0, 0, 0, -1.0F, 0);
@@ -875,7 +880,7 @@ final class DestroyerRooms {
 			b.rect(-0.46F, 1.0F, 0.43F, 0.92F, 0, 0, 0, -1.0F, 0);
 			b.fit((z & 1) == 0 ? InteriorAtlas.IMP_SCREEN_RADAR_GLOW : InteriorAtlas.IMP_SCREEN_TACTICAL_GLOW);
 			b.rect(-0.9F, 3.3F, -0.42F, 1.8F, 0, 0, 0, -1.6F, 0);
-			b.layer(Layer.SOLID).worldLight().anim(0).tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.layer(Layer.SOLID).worldLight().anim(0).tile(ImperiumTiles.FRAME, 1.0F);
 			b.box(-0.98F, 1.62F, -0.5F, 0.98F, 3.38F, -0.43F, MeshBuilder.ALL & ~MeshBuilder.NORTH);
 			b.pop();
 		}
@@ -884,7 +889,7 @@ final class DestroyerRooms {
 	// --- Corridors, doors and lifts ------------------------------------------------------------
 
 	private static void corridors(MeshBuilder b) {
-		b.layer(Layer.SOLID).worldLight().white().tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.layer(Layer.SOLID).worldLight().white().tile(ImperiumTiles.FRAME, 1.0F);
 
 		for (int z = HANGAR_Z1 + 2; z <= LOBBY_Z1 - 2; z += 3) {
 			// (Phase 23: nor in front of the detention block's door, a post stood in its way.)
@@ -917,7 +922,7 @@ final class DestroyerRooms {
 
 		// Phase 17: a rack of rifles on the west wall (in its two proxy cells).
 		float rx = CX - 3;
-		b.layer(Layer.SOLID).worldLight().white().anim(0).tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.layer(Layer.SOLID).worldLight().white().anim(0).tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(rx, HANGAR + 1, -7.0F, rx + 0.55F, HANGAR + 1.12F, -5.0F, MeshBuilder.ALL & ~MeshBuilder.WEST & ~MeshBuilder.DOWN);
 		b.box(rx, HANGAR + 2.75F, -7.0F, rx + 0.55F, HANGAR + 2.85F, -5.0F, MeshBuilder.ALL & ~MeshBuilder.WEST);
 		b.box(rx, HANGAR + 1.12F, -7.0F, rx + 0.5F, HANGAR + 2.75F, -6.9F, MeshBuilder.ALL & ~MeshBuilder.WEST & ~MeshBuilder.DOWN & ~MeshBuilder.UP);
@@ -943,7 +948,7 @@ final class DestroyerRooms {
 			float x = side == 0 ? CX - 3 + 0.04F : CX + 4 - 0.04F;
 
 			for (int z0 : new int[] {101, 110}) {
-				b.layer(Layer.SOLID).worldLight().white().anim(0).tile(InteriorAtlas.IMP_METAL, 1.0F);
+				b.layer(Layer.SOLID).worldLight().white().anim(0).tile(ImperiumTiles.FRAME, 1.0F);
 				float d = side == 0 ? 0.06F : -0.06F;
 				b.box(Math.min(x, x + d), DECK + 2.0F, z0, Math.max(x, x + d), DECK + 3.3F, z0 + 2.0F,
 						MeshBuilder.ALL & ~(side == 0 ? MeshBuilder.WEST : MeshBuilder.EAST));
@@ -965,6 +970,7 @@ final class DestroyerRooms {
 	/** A frame round the inside of a corridor at z: posts on both walls and a beam under the ceiling. */
 	private static void arch(MeshBuilder b, float x0, float x1, float y0, float y1, int z) {
 		float d = 0.22F;
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		// The posts end under the beam (overlapping, their faces lay in the beam's and flickered).
 		b.box(x0, y0, z, x0 + d, y1 - d, z + 0.5F, MeshBuilder.ALL & ~MeshBuilder.WEST & ~MeshBuilder.UP & ~MeshBuilder.DOWN);
 		b.box(x1 - d, y0, z, x1, y1 - d, z + 0.5F, MeshBuilder.ALL & ~MeshBuilder.EAST & ~MeshBuilder.UP & ~MeshBuilder.DOWN);
@@ -1007,13 +1013,13 @@ final class DestroyerRooms {
 			}
 		}
 
-		// The threshold.
-		b.fit(hazard ? InteriorAtlas.IMP_HAZARD : InteriorAtlas.IMP_FLOOR_WALKWAY);
+		// The threshold. (Over the light that the walls throw on the floor, see DestroyerFittings.)
+		b.fit(hazard ? InteriorAtlas.IMP_HAZARD : ImperiumTiles.GUIDE);
 
 		if (axis == Direction.Axis.Z) {
-			b.rect(a0, y0 + 0.012F, wall, a1 + 1 - a0, 0, 0, 0, 0, 1);
+			b.rect(a0, y0 + 5 * Skin.EPS, wall, a1 + 1 - a0, 0, 0, 0, 0, 1);
 		} else {
-			b.rect(wall, y0 + 0.012F, a1 + 1, 0, 0, -(a1 + 1 - a0), 1, 0, 0);
+			b.rect(wall, y0 + 5 * Skin.EPS, a1 + 1, 0, 0, -(a1 + 1 - a0), 1, 0, 0);
 		}
 	}
 
@@ -1040,7 +1046,7 @@ final class DestroyerRooms {
 	private static void detentionEntry(MeshBuilder b) {
 		float wall = CX - 3;
 		float z0 = com.phiro.sabercraft.interior.DestroyerInterior.DETENTION_DOOR_Z0;
-		b.layer(Layer.SOLID).worldLight().white().anim(0).tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.layer(Layer.SOLID).worldLight().white().anim(0).tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(wall, HANGAR + 4.28F, z0 - 0.45F, wall + 0.1F, HANGAR + 4.5F, z0 + 2.45F, MeshBuilder.ALL & ~MeshBuilder.WEST);
 		b.layer(Layer.GLOW).fullBright().anim(InteriorScene.ANIM_SLOW).colour(0xFFD03028).fit(InteriorAtlas.IMP_WALL_STRIP_GLOW, 0.0F, 0.42F, 1.0F, 0.58F);
 		b.box(wall + 0.1F, HANGAR + 4.32F, z0 - 0.35F, wall + 0.13F, HANGAR + 4.46F, z0 + 2.35F, MeshBuilder.ALL & ~MeshBuilder.WEST);
@@ -1107,13 +1113,13 @@ final class DestroyerRooms {
 		// Phase 25: and the maintenance passage at the end of the walkway along the north-east wall.
 		List<InteriorPlan.Doorway> ways = List.of(DestroyerInterior.GALLERY, DestroyerInterior.LAB_WAY, DestroyerInterior.SERVICE_WAY);
 		RoundWalls.wall(b, cx, cz, r, (int) bottom, (int) top, true, 0.0F, 360.0F, 48, ways,
-				(pen, row, index) -> pen.colour(depthShade(bottom + row)).tile(InteriorAtlas.IMP_WALL_TALL, 2.0F));
+				(pen, row, index) -> pen.colour(Mesh.scale(depthShade(bottom + row), 0.62F, false)).tile(ImperiumTiles.HIGH_LOW, 1.6F));
 		b.white();
 		// Phase 19: the gallery's sides go on into the wall's cells, up to the curve (by its east side
 		// the curve passes just beyond the doorway's cells: one looked into the wall there).
 		RoundWalls.linings(b, ways, DestroyerInterior::openReactor, DestroyerRooms::reactorWallCell, (door, x, z) -> true,
-				() -> b.tile(InteriorAtlas.IMP_METAL, 1.0F), () -> b.tile(InteriorAtlas.IMP_METAL, 1.0F));
-		b.tile(InteriorAtlas.IMP_WALL_TALL, 2.0F);
+				() -> b.tile(ImperiumTiles.FRAME, 1.0F), () -> b.tile(ImperiumTiles.FRAME, 1.0F));
+		b.tile(ImperiumTiles.HIGH_LOW, 1.6F);
 
 		// Phase 25: the core's light on the wall round the working level (added light, pulsing with the
 		// core), brightest level with the walkways, fading out a few blocks up and down (the wall
@@ -1125,7 +1131,7 @@ final class DestroyerRooms {
 		float pull = (r - 0.06F) / r;
 		b.push().translate(cx, 0.0, cz).scale(pull, 1.0F, pull).translate(-cx, 0.0, -cz);
 		RoundWalls.wall(b, cx, cz, r, (int) work - 6, (int) work + 10, true, 0.0F, 360.0F, 48, ways,
-				(pen, row, index) -> pen.colour(0xFF1C3666).fit(InteriorAtlas.WHITE));
+				(pen, row, index) -> pen.colour(0xFF0C182E).fit(InteriorAtlas.WHITE));
 		b.pop();
 		b.noLight().white().anim(0).layer(Layer.SOLID).worldLight();
 
@@ -1189,7 +1195,7 @@ final class DestroyerRooms {
 
 		// The core: a column out of the depth to the top, collars all the way, a wide foot far down,
 		// a cone at the top; a heavy ring round it under the working level.
-		b.tile(InteriorAtlas.IMP_METAL, 2.0F);
+		b.tile(ImperiumTiles.FRAME, 2.0F);
 		b.cylinder(new Vector3f(cx, bottom, cz), new Vector3f(0, 6.0F, 0), 6.0F, 2.8F, 24, 4.0F, false, true);
 		b.cylinder(new Vector3f(cx, top - 5.0F, cz), new Vector3f(0, 5.0F, 0), 2.8F, 5.5F, 20, 4.0F, true, false);
 
@@ -1228,11 +1234,11 @@ final class DestroyerRooms {
 			float z = cz + Mth.sin(a) * (float) CONVERTER_R;
 			float s = (float) CONVERTER_SIZE - 0.05F;
 			float cap = CONVERTER_TOP;
-			b.tile(InteriorAtlas.IMP_METAL, 2.0F);
+			b.tile(ImperiumTiles.FRAME, 2.0F);
 			b.cylinder(new Vector3f(x, bottom, z), new Vector3f(0, 1.0F, 0), s + 0.3F, s, 12, 2.0F, false, true);
 			b.tile(InteriorAtlas.IMP_PIPE, 1.0F);
 			b.cylinder(new Vector3f(x, bottom + 1.0F, z), new Vector3f(0, cap - bottom - 2.0F, 0), s - 0.2F, s - 0.2F, 12, 3.0F, false, false);
-			b.tile(InteriorAtlas.IMP_METAL, 2.0F);
+			b.tile(ImperiumTiles.FRAME, 2.0F);
 			b.cylinder(new Vector3f(x, cap - 1.0F, z), new Vector3f(0, 1.0F, 0), s, s - 0.35F, 12, 2.0F, false, true);
 			b.tile(InteriorAtlas.IMP_PIPE, 1.0F);
 			b.pipe(0.3F, 8, x - Mth.cos(a) * (s - 0.2F), cap - 2.2F, z - Mth.sin(a) * (s - 0.2F), cx + Mth.cos(a) * 6.2F, cap - 2.2F, cz + Mth.sin(a) * 6.2F,
@@ -1332,7 +1338,7 @@ final class DestroyerRooms {
 		}
 
 		// The lift's shaft: four posts from the platform up to the one above.
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		float lx0 = (float) REACTOR_LIFT.minX;
 		float lz0 = (float) REACTOR_LIFT.minZ;
 		// Phase 18: as thick as they collide (LIFT_POST either side of the corner).
@@ -1392,7 +1398,7 @@ final class DestroyerRooms {
 		}
 
 		b.noLight().layer(Layer.SOLID).worldLight().white().anim(0);
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(x0, y - thick, z0, x1, y - 0.002F, z1, MeshBuilder.ALL & ~MeshBuilder.UP);
 		b.colour(0xFF9098A8);
 		float under = y - thick;

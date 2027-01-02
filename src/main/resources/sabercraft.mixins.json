@@ -10,6 +10,9 @@
     "ServerPlayerMixin",
     "BlockStateBaseMixin",
     "EntityMixin",
+    "ChunkStatusTasksMixin",
+    "ChunkMapMixin",
+    "ServerLevelMixin",
     "PlayerMixin"
   ],
   "injectors": {

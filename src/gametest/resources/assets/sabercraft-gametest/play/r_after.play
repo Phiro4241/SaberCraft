@@ -1,0 +1,18 @@
+# What the fire and the fall have left: nothing hangs in the air, what lay in the tower can still be reached on foot, one still looks out from it.
+enter - falcon.landed,has.speeder,seen.ride.speeder,skill.echo,skill.push,hinted.skill.push,skill.pull,hinted.skill.pull,skill.leap,hinted.skill.leap,skill.lamplight,hinted.skill.lamplight,hinted.skill.echo
+lang de
+loose on; quick window; easy; hour 12; wait 40
+done m1 m2 m3 m4 m5 m6 m7 m8 m9 m10
+# In the tower while it still stands: then it falls, and the shell with it.
+tp find.town.1; wait 20; expect !got.shell.5; shot after_before
+run set w.town.tower.fallen; set w.town.damaged; set w.mist.burnt; set w.mist.mended
+tp town.tower.foot; wait 60
+route 258.5 98.5 252.5 40; route 257.5 100.5 249.5 12; wait 10
+look @find.shell.5; wait 6; aims find.shell.5; shot after_shell; use find.shell.5; wait 12; expect got.shell.5; ui close; wait 10
+route 258.5 98.5 252.5 8; look @view.1; wait 4; aims view.1; shot after_stump; use view.1; wait 30; expect got.view.1; wait 60; shot after_view
+at 279.0 87.0 240.6 -145 0; wait 20; look @look.town.tower.bell; wait 6; aims look.town.tower.bell; shot after_bell; use look.town.tower.bell; wait 20; through 1
+audit after_tower
+# What lay in the burnt house was carried out: one gets to it on foot from the new jetty.
+tp mist.jetty; wait 60; shot after_mist
+route 534.6 76 430.0 30; wait 10
+look @find.part.ezra; wait 6; aims find.part.ezra; shot after_carried; use find.part.ezra; wait 12; expect got.part.ezra; ui close; wait 10; audit after_mist

@@ -20,5 +20,6 @@ abstract class LightmapRenderStateExtractorMixin {
 	@Inject(method = "extract", at = @At("TAIL"))
 	private void sabercraft$storyBrightness(LightmapRenderState state, float partialTicks, CallbackInfo info) {
 		StoryBrightness.lightmap(state);
+		state.blockFactor *= com.phiro.sabercraft.client.planet.Shine.plain();
 	}
 }

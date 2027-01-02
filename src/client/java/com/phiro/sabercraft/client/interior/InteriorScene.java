@@ -79,6 +79,8 @@ public final class InteriorScene {
 	public static final int ANIM_SHIMMER = 6;
 	/** Phase 16: a lamp, dimmed with the ship's lights. */
 	public static final int ANIM_LAMP = 7;
+	/** Phase 34: a row of low lamps: a soft light runs along it while the ship stands on the ground, else they only glimmer. */
+	public static final int ANIM_WAY = 8;
 
 	private static final List<InteriorVisuals> VISUALS = List.of(new FalconVisuals(), new DestroyerVisuals());
 	private static final Map<String, Integer> PLOTS = new HashMap<>();
@@ -87,6 +89,8 @@ public final class InteriorScene {
 	private static int lastQuads;
 	private static int lastCells;
 	private static long buildNanos;
+	/** Phase 34: the language the signs aboard were written in. */
+	private static String written = "";
 
 	private InteriorScene() {
 	}
@@ -112,6 +116,13 @@ public final class InteriorScene {
 				MODELS.clear();
 				InteriorSounds.stopAll();
 			} else {
+				String language = com.phiro.sabercraft.client.lang.SaberLanguage.effective();
+
+				if (!language.equals(written)) {
+					written = language;
+					MODELS.clear();
+				}
+
 				InteriorSounds.tick(client, MODELS.values());
 			}
 		});
@@ -144,6 +155,8 @@ public final class InteriorScene {
 		final List<Cell> cells = new ArrayList<>();
 		final EnumMap<Layer, Mesh> moving = new EnumMap<>(Layer.class);
 		final AABB bounds;
+		/** Phase 34: the light of its rooms. */
+		final InteriorBake bake;
 		int quads;
 		/** Phase 17: the step of the plot's dimmer (from its light blocks, looked at now and then). */
 		int lightStep;
@@ -163,21 +176,29 @@ public final class InteriorScene {
 			this.origin = origin;
 			this.visuals = visuals;
 			Map<Long, Cell> byKey = new HashMap<>();
+			List<InteriorBake.Quad> room = new ArrayList<>();
+			List<InteriorBake.Quad> glows = new ArrayList<>();
 			MeshBuilder builder = new MeshBuilder((layer, xyzuv, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> {
-				float cx = (xyzuv[0] + xyzuv[5] + xyzuv[10] + xyzuv[15]) * 0.25F;
-				float cy = (xyzuv[1] + xyzuv[6] + xyzuv[11] + xyzuv[16]) * 0.25F;
-				float cz = (xyzuv[2] + xyzuv[7] + xyzuv[12] + xyzuv[17]) * 0.25F;
-				int kx = Mth.floor(cx / CELL);
-				int ky = Mth.floor(cy / CELL);
-				int kz = Mth.floor(cz / CELL);
-				long k = BlockPos.asLong(kx, ky, kz);
-				Cell cell = byKey.computeIfAbsent(k, unused -> new Cell());
-				cell.mesh(layer).add(xyzuv, nx, ny, nz, colours, lightMode, fixedLight, anim, samples);
-				cell.include(xyzuv);
+				boolean inside = (anim & Mesh.INSIDE) != 0;
+
+				if (inside && layer == Layer.GLOW) {
+					glows.add(new InteriorBake.Quad(xyzuv.clone(), nx, ny, nz, colours.clone(), anim));
+				}
+
+				if (inside && layer == Layer.SOLID && lightMode == Mesh.LIGHT_WORLD) {
+					room.add(new InteriorBake.Quad(xyzuv.clone(), nx, ny, nz, colours.clone(), anim));
+				} else {
+					cell(byKey, xyzuv).mesh(layer).add(xyzuv, nx, ny, nz, colours, lightMode, fixedLight, anim, samples);
+				}
 			});
 			long start = System.nanoTime();
 			visuals.build(builder);
 			buildNanos = System.nanoTime() - start;
+			InteriorPlan plan = InteriorPlan.of(visuals.plan());
+			this.bake = new InteriorBake(plan, VirtualPlot.of(plan), room, glows, visuals.lamps(), visuals.ambience(), atlas());
+			this.bake.light(room, (xyzuv, nx, ny, nz, colours, anim) -> cell(byKey, xyzuv).mesh(Layer.SOLID).add(xyzuv, nx, ny, nz, colours, Mesh.LIGHT_FIXED,
+					LightCoordsUtil.pack(15, 0), anim | Mesh.BAKED, NO_SAMPLES));
+			bakeNanos = System.nanoTime() - start - buildNanos;
 			this.quads = builder.quads();
 			this.cells.addAll(byKey.values());
 			AABB all = null;
@@ -189,6 +210,34 @@ public final class InteriorScene {
 
 			this.bounds = all == null ? new AABB(origin) : all;
 		}
+	}
+
+	private static final int[] NO_SAMPLES = new int[15];
+	private static long bakeNanos;
+
+	private static Cell cell(Map<Long, Cell> byKey, float[] xyzuv) {
+		float cx = (xyzuv[0] + xyzuv[5] + xyzuv[10] + xyzuv[15]) * 0.25F;
+		float cy = (xyzuv[1] + xyzuv[6] + xyzuv[11] + xyzuv[16]) * 0.25F;
+		float cz = (xyzuv[2] + xyzuv[7] + xyzuv[12] + xyzuv[17]) * 0.25F;
+		Cell cell = byKey.computeIfAbsent(BlockPos.asLong(Mth.floor(cx / CELL), Mth.floor(cy / CELL), Mth.floor(cz / CELL)), unused -> new Cell());
+		cell.include(xyzuv);
+		return cell;
+	}
+
+	/** Phase 34: the colours of the rooms' picture, read once (what glows lights its surroundings in its own colour). */
+	private static InteriorBake.Paint atlas;
+
+	private static InteriorBake.Paint atlas() {
+		if (atlas == null) {
+			try (java.io.InputStream in = Minecraft.getInstance().getResourceManager().open(ATLAS); com.mojang.blaze3d.platform.NativeImage image = com.mojang.blaze3d.platform.NativeImage.read(in)) {
+				atlas = InteriorBake.paint(image.getPixels(), image.getWidth(), image.getHeight());
+			} catch (java.io.IOException error) {
+				SaberCraft.LOGGER.warn("Could not read the picture of the rooms", error);
+				atlas = (u, v) -> 0xFF808080;
+			}
+		}
+
+		return atlas;
 	}
 
 	static final class Cell {
@@ -238,8 +287,8 @@ public final class InteriorScene {
 				return null;
 			}
 
-			SaberCraft.LOGGER.info("Built the {} interior model: {} quads in {} cells, {} ms", plan, model.quads, model.cells.size(),
-					buildNanos / 1_000_000L);
+			SaberCraft.LOGGER.info("Built the {} interior model: {} quads in {} cells, {} ms, its light {} ms ({} lamps)", plan, model.quads, model.cells.size(),
+					buildNanos / 1_000_000L, bakeNanos / 1_000_000L, model.bake.lamps());
 			MODELS.put(origin, model);
 		}
 
@@ -269,6 +318,10 @@ public final class InteriorScene {
 		// but the ships are drawn from far off, and one saw the Falcon (or another player's ship)
 		// out in the distance through the Star Destroyer's bridge windows.
 		BlockPos inside = ShipInteriors.originAt(camera.x, camera.z);
+		Mesh.daylight = com.phiro.sabercraft.client.planet.Outside.hull();
+		// Phase 34: of the rooms only what the eye can see is worked out for the picture. (A shader pack casts shadows
+		// with what is behind the eye and with the backs: it gets all of it.)
+		view = ShaderCompat.shaderPackInUse() ? null : new View(camera, frustum, MeshPainter.Look.of(client));
 
 		for (Map.Entry<String, Integer> entry : PLOTS.entrySet()) {
 			String[] parts = entry.getKey().split("/", 2);
@@ -373,7 +426,7 @@ public final class InteriorScene {
 					}
 
 					quads += mesh.count;
-					submitMesh(collector, poseStack, layer.getKey(), mesh, seconds, dim, light);
+					submitMesh(collector, poseStack, layer.getKey(), mesh, seconds, dim, light, view);
 				}
 			}
 
@@ -383,7 +436,7 @@ public final class InteriorScene {
 			for (Map.Entry<Layer, Mesh> layer : moving.entrySet()) {
 				if (!layer.getValue().isEmpty() && !(shadow && layer.getKey() != Layer.SOLID)) {
 					quads += layer.getValue().count;
-					submitMesh(collector, poseStack, layer.getKey(), layer.getValue(), seconds, dim, light);
+					submitMesh(collector, poseStack, layer.getKey(), layer.getValue(), seconds, dim, light, null);
 				}
 			}
 
@@ -393,20 +446,52 @@ public final class InteriorScene {
 			poseStack.popPose();
 		}
 
+		view = null;
 		lastQuads = quads;
 		lastCells = cells;
 	}
 
-	private static void submitMesh(SubmitNodeCollector collector, PoseStack poseStack, Layer layer, Mesh mesh, float seconds, float brightness, float @org.jspecify.annotations.Nullable [] tint) {
+	/** Phase 34: the eye this picture is drawn for, what it has before it and how it looks (null: everything is to be drawn). */
+	private record View(Vec3 eye, Frustum frustum, MeshPainter.Look look) {
+	}
+
+	private static @Nullable View view;
+
+	/**
+	 * Phase 34: whether the eye has any of a box before it, {@code x, y, z} the middle of its foot in a plot's own space
+	 * (somebody behind one's back need not be drawn).
+	 */
+	public static boolean before(BlockPos origin, double x, double y, double z, double wide, double high) {
+		return view == null || view.frustum.isVisible(new AABB(x - wide, y - 0.5, z - wide, x + wide, y + high, z + wide).move(origin.getX(), origin.getY(), origin.getZ()));
+	}
+
+	/** Whether a quad shows the point its back (both of the triangles it is drawn as). */
+	private static boolean away(float[] q, float x, float y, float z) {
+		float ax = q[10] - q[0];
+		float ay = q[11] - q[1];
+		float az = q[12] - q[2];
+		float dx = q[0] - x;
+		float dy = q[1] - y;
+		float dz = q[2] - z;
+		return facing(q[5] - q[0], q[6] - q[1], q[7] - q[2], ax, ay, az, dx, dy, dz) >= 0.0F && facing(ax, ay, az, q[15] - q[0], q[16] - q[1], q[17] - q[2], dx, dy, dz) >= 0.0F;
+	}
+
+	private static float facing(float ax, float ay, float az, float bx, float by, float bz, float dx, float dy, float dz) {
+		return (ay * bz - az * by) * dx + (az * bx - ax * bz) * dy + (ax * by - ay * bx) * dz;
+	}
+
+	private static void submitMesh(SubmitNodeCollector collector, PoseStack poseStack, Layer layer, Mesh mesh, float seconds, float brightness, float @org.jspecify.annotations.Nullable [] tint,
+			@Nullable View view) {
 		boolean alpha = layer == Layer.GLASS || layer == Layer.HOLO;
 		float glow = com.phiro.sabercraft.interior.ShipLights.glow(brightness);
 		// A lamp is dimmed by the glow's share already: the rest makes it as dark as a lamp gets.
 		float lamp = com.phiro.sabercraft.interior.ShipLights.lamps(brightness) / glow;
 		collector.submitCustomGeometry(poseStack, renderType(layer), (pose, buffer) -> mesh.emit(pose, buffer,
-				(anim, quad) -> anim == ANIM_LAMP ? lamp : factor(anim, quad, seconds), alpha, brightness, glow, tint));
+				(anim, quad) -> anim == ANIM_LAMP ? lamp : factor(anim, quad, seconds), alpha, brightness, glow, tint,
+				view == null ? null : Mesh.Sight.of(pose.pose(), layer != Layer.SOLID, view.look)));
 	}
 
-	private static RenderType renderType(Layer layer) {
+	static RenderType renderType(Layer layer) {
 		return switch (layer) {
 			case SOLID -> RenderTypes.entityCutoutCull(ATLAS);
 			case GLOW -> RenderTypes.eyes(ATLAS);
@@ -418,7 +503,7 @@ public final class InteriorScene {
 			case GLASS -> RenderTypes.bannerPattern(ATLAS);
 			case HOLO -> RenderTypes.entityTranslucentEmissive(ATLAS);
 			// Phase 25: added light (see InteriorLight).
-			case LIGHT -> InteriorLight.TYPE;
+			case LIGHT -> InteriorLight.type();
 		};
 	}
 
@@ -433,8 +518,31 @@ public final class InteriorScene {
 			mesh.clear();
 		}
 
+		View seen = view;
+		float eyeX = seen == null ? 0.0F : (float) (seen.eye.x - model.origin.getX());
+		float eyeY = seen == null ? 0.0F : (float) (seen.eye.y - model.origin.getY());
+		float eyeZ = seen == null ? 0.0F : (float) (seen.eye.z - model.origin.getZ());
 		MeshBuilder builder = new MeshBuilder((layer, xyzuv, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> {
+			// (Half of a figure shows its back: nobody sees that, and its light is the dearest part of it.)
+			if (seen != null && layer == Layer.SOLID && away(xyzuv, eyeX, eyeY, eyeZ)) {
+				return;
+			}
+
 			Mesh mesh = moving.computeIfAbsent(layer, unused -> new Mesh());
+
+			if (layer == Layer.SOLID && lightMode == Mesh.LIGHT_WORLD && (anim & Mesh.INSIDE) != 0) {
+				// Phase 34: what moves stands in the same light as the room round it.
+				float[] light = model.bake.near((xyzuv[0] + xyzuv[10]) * 0.5F + nx * 0.3F, (xyzuv[1] + xyzuv[11]) * 0.5F + ny * 0.3F, (xyzuv[2] + xyzuv[12]) * 0.5F + nz * 0.3F);
+				float shade = 0.84F + 0.16F * ny - 0.06F * Math.abs(nz);
+
+				for (int i = 0; i < 4; i++) {
+					COLOURS[i] = Mesh.tint(colours[i], light[0] * shade, light[1] * shade, light[2] * shade);
+				}
+
+				mesh.add(xyzuv, nx, ny, nz, COLOURS, Mesh.LIGHT_FIXED, LightCoordsUtil.pack(15, 0), anim | Mesh.BAKED, samples);
+				return;
+			}
+
 			mesh.add(xyzuv, nx, ny, nz, colours, lightMode, fixedLight, anim, samples);
 		});
 		model.visuals.animate(builder, seconds, new InteriorVisuals.PlotView(model.origin, level));
@@ -445,6 +553,71 @@ public final class InteriorScene {
 
 		return moving;
 	}
+
+	private static final int[] COLOURS = new int[4];
+
+	/**
+	 * Phase 34: the light in a ship's drawn rooms at a point of the world, for somebody who stands there (0..1 each, a
+	 * little above 1 where it is bright: a figure's own shading takes some of it away); null outside of them and where
+	 * the plain blocks are seen. {@code dimmed}: with the ship's lights as they are now (what is drawn with the rooms
+	 * themselves is dimmed with them).
+	 */
+	public static float @Nullable [] roomLight(double x, double y, double z, boolean dimmed) {
+		if (MODELS.isEmpty() || !ImmersionConfig.get().shipInteriorDetail) {
+			return null;
+		}
+
+		for (Model model : MODELS.values()) {
+			if (!model.bounds.contains(x, y, z)) {
+				continue;
+			}
+
+			float[] light = model.bake.soft((float) (x - model.origin.getX()), (float) (y - model.origin.getY()), (float) (z - model.origin.getZ()));
+			float lit = FIGURES * (dimmed ? model.brightness * model.storyDim : 1.0F);
+			return new float[] {Math.min(1.15F, light[0] * lit), Math.min(1.15F, light[1] * lit), Math.min(1.15F, light[2] * lit)};
+		}
+
+		return null;
+	}
+
+	/**
+	 * The world's light for somebody the game itself draws (the player, and the hand in front of the eye), lifted to
+	 * that of the drawn room they stand in: the blocks behind it are darker than what is seen, and the player would
+	 * stand brown and dim between all the others. Never darker than the world's own light.
+	 */
+	public static int roomLight(net.minecraft.world.entity.LivingEntity entity, float partial, int light) {
+		if (MODELS.isEmpty()) {
+			return light;
+		}
+
+		Vec3 at = entity.getPosition(partial);
+		float[] room = roomLight(at.x, at.y + entity.getBbHeight() * 0.6, at.z, true);
+
+		if (room == null) {
+			return light;
+		}
+
+		float wanted = Math.min(0.96F, 0.30F * room[0] + 0.59F * room[1] + 0.11F * room[2]);
+		float gamma = Minecraft.getInstance().options.gamma().get().floatValue();
+		int level = LightCoordsUtil.block(light);
+
+		while (level < 14 && worldLight(level, gamma) < wanted) {
+			level++;
+		}
+
+		return LightCoordsUtil.pack(level, LightCoordsUtil.sky(light));
+	}
+
+	/** How bright the game draws with so much block light aboard (its own curve, see {@code lightmap.fsh}). */
+	private static float worldLight(int level, float gamma) {
+		float l = level / 15.0F;
+		float lit = Math.min(1.0F, 0.1F + l / (4.0F - 3.0F * l) * 1.4F * 0.92F);
+		float dark = (1.0F - lit) * (1.0F - lit);
+		return Mth.lerp(gamma, lit, 1.0F - dark * dark);
+	}
+
+	/** What a figure's shading takes away in the middle, given back. */
+	private static final float FIGURES = 1.45F;
 
 	/** Looks up the light of the cells of a few model cells every frame, all of them when new. */
 	private static void relight(ClientLevel level, Model model) {
@@ -496,7 +669,7 @@ public final class InteriorScene {
 				yield t < 0.55F ? 1.0F : 0.12F;
 			}
 			case ANIM_FLICKER -> 0.78F + 0.12F * Mth.sin(seconds * 9.0F + (seed & 31)) + 0.1F * Mth.sin(seconds * 23.0F + (seed & 15));
-			case ANIM_PULSE -> 0.72F + 0.28F * Mth.sin(seconds * 1.7F);
+			case ANIM_PULSE -> 0.85F + 0.15F * Mth.sin(seconds * 1.7F);
 			case ANIM_SCREEN -> {
 				// Phase 22: a screen now and then changes its picture, dimming softly for a moment;
 				// it used to drop to a third at once, which read as a broken, flickering terminal.
@@ -513,6 +686,14 @@ public final class InteriorScene {
 			}
 			case ANIM_SLOW -> 0.35F + 0.65F * (0.5F + 0.5F * Mth.sin(seconds * 1.2F + (seed & 7)));
 			case ANIM_SHIMMER -> 0.85F + 0.15F * Mth.sin(seconds * 3.0F + (seed & 15) * 0.4F);
+			case ANIM_WAY -> {
+				if (Mesh.daylight == null) {
+					yield 0.16F;
+				}
+
+				float t = Mth.positiveModulo(seconds * 0.7F - quad / 9.0F, 1.0F);
+				yield 0.26F + 0.6F * (float) Math.pow(0.5F + 0.5F * Mth.cos(t * Mth.TWO_PI), 3.0);
+			}
 			default -> 1.0F;
 		};
 	}

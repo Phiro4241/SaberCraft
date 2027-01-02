@@ -1,0 +1,11 @@
+# Whom one takes along is asked once more: a double click takes nobody, "back" changes nothing, a held key neither; then one is chosen on purpose.
+lang de
+enter m9.plan ch1.opt.prisoner,c2.hale.saved,c2.taken.elin,c2.fleet.wait,m9.plan
+wait 60; talk kestrel; wait 20; answer 1; wait 10; next; wait 70; shot mates_asks
+point 2; twice left 2; wait 3; shot mates_sure1; twice left 3; wait 50; shot mates_sure2; expect !c2.mate.kestrel; line kestrel.6
+point 1; twice left 2; wait 20; line kestrel.7; expect c2.mate.kestrel
+enter m9.plan ch1.opt.prisoner,c2.hale.saved,c2.taken.elin,c2.fleet.wait,m9.plan
+wait 60; talk kestrel; wait 20; answer 1; wait 10; next; wait 70; answer 2; wait 70; key enter 40; wait 10; expect !c2.mate.kestrel; line kestrel.6; answer 2; through; expect !c2.mate.kestrel
+tp town.harbour.door 0 0 2; look @rorrak; wait 10; shot mates_way; talk rorrak; wait 20; next; next; wait 90; answer 2; wait 90; shot mates_rorrak; key 2 2; wait 20; expect !c2.mate.rorrak; through; expect at:m9.plan
+reload; wait 40; expect at:m9.plan
+meet tamsin 25; wait 20; next; answer 1; next; wait 40; answer 1; wait 90; shot mates_tamsin; point 1; twice left 30; wait 40; expect c2.mate.tamsin; through; wait 20; expect at:m9.go

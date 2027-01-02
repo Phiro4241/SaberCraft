@@ -16,8 +16,6 @@ import net.minecraft.util.Util;
 
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.droid.DroidClient;
-import com.phiro.sabercraft.client.droid.DroidModels;
-import com.phiro.sabercraft.client.droid.DroidPose;
 import com.phiro.sabercraft.client.droid.DroidPreview;
 import com.phiro.sabercraft.droid.DroidType;
 import com.phiro.sabercraft.network.DroidStatusPayload;
@@ -30,13 +28,13 @@ import com.phiro.sabercraft.network.DroidStatusPayload;
  * and send it home. All of them are requests the server checks, as {@code /sabercraft droid}.
  */
 public class DroidMenuScreen extends SaberMenuScreen {
-	private static final int CARD_WIDTH = 50;
-	private static final int CARD_HEIGHT = 40;
 	private static final int CARDS_PER_ROW = 3;
-	private static final int PREVIEW_LEFT = 170;
-	private static final int PREVIEW_WIDTH = 150;
-	private static final int PREVIEW_HEIGHT = 92;
-	private static final int BUTTON_WIDTH = 74;
+	/** How large the cards and the turning droid are: as the page has room. */
+	private int cardWide;
+	private int cardHigh;
+	private int previewLeft;
+	private int previewWide;
+	private int previewHigh;
 
 	private static DroidType lastChosen = DroidType.R2D2;
 
@@ -66,27 +64,34 @@ public class DroidMenuScreen extends SaberMenuScreen {
 	@Override
 	protected void initPanel() {
 		this.cards.clear();
+		int gallery = Math.clamp(Math.round(this.wide * 0.46F), 156, 246);
+		this.cardWide = (gallery - 6) / CARDS_PER_ROW;
+		this.cardHigh = Math.clamp(40 + (this.high - 236) / 7, 40, 56);
+		this.previewLeft = 10 + gallery + 8;
+		this.previewWide = this.wide - 10 - this.previewLeft;
+		this.previewHigh = 92 + Math.max(0, this.high - 236) * 3 / 4;
+		int buttonWide = (this.previewWide - 2) / 2;
 		int index = 0;
 
 		for (DroidType type : DroidType.values()) {
-			int x = this.left + 10 + index % CARDS_PER_ROW * (CARD_WIDTH + 3);
-			int y = this.top + 22 + index / CARDS_PER_ROW * (CARD_HEIGHT + 3);
-			Button card = new CardButton(x, y, Component.translatable(type.translationKey()), b -> this.choose(type));
+			int x = this.left + 10 + index % CARDS_PER_ROW * (this.cardWide + 3);
+			int y = this.top + 22 + index / CARDS_PER_ROW * (this.cardHigh + 3);
+			Button card = new CardButton(x, y, this.cardWide, this.cardHigh, Component.translatable(type.translationKey()), b -> this.choose(type));
 			card.setTooltip(Tooltip.create(Component.translatable(type.translationKey()).append("\n").append(description(type))));
 			this.cards.add(new Card(type, this.addRenderableWidget(card)));
 			index++;
 		}
 
-		int x = this.left + PREVIEW_LEFT;
-		int y = this.top + PANEL_HEIGHT - 50;
-		this.call = this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.droid.menu.call"), b -> this.send("spawn"))
-				.bounds(x, y, BUTTON_WIDTH, 20).build());
+		int x = this.left + this.previewLeft;
+		int y = this.top + this.high - 50;
+		this.call = this.look.warm(this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.droid.menu.call"), b -> this.send("spawn"))
+				.bounds(x, y, buttonWide, 20).build()));
 		this.ability = this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.droid.menu.ability"), b -> this.send("ability"))
-				.bounds(x + BUTTON_WIDTH + 2, y, BUTTON_WIDTH, 20).build());
+				.bounds(x + buttonWide + 2, y, buttonWide, 20).build());
 		this.stay = this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.droid.menu.stay"), b -> this.send("stay"))
-				.bounds(x, y + 22, BUTTON_WIDTH, 20).build());
+				.bounds(x, y + 22, buttonWide, 20).build());
 		this.dismiss = this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.droid.menu.dismiss"), b -> this.send("dismiss"))
-				.bounds(x + BUTTON_WIDTH + 2, y + 22, BUTTON_WIDTH, 20).build());
+				.bounds(x + buttonWide + 2, y + 22, buttonWide, 20).build());
 		this.updateButtons();
 	}
 
@@ -98,6 +103,16 @@ public class DroidMenuScreen extends SaberMenuScreen {
 		}
 
 		this.updateButtons();
+	}
+
+	@Override
+	public boolean chooseForTest(int number) {
+		if (number >= this.cards.size()) {
+			return false;
+		}
+
+		this.choose(this.cards.get(number).type());
+		return true;
 	}
 
 	/** The droid in the preview says something. */
@@ -143,18 +158,18 @@ public class DroidMenuScreen extends SaberMenuScreen {
 	}
 
 	@Override
-	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+	protected boolean pressed(MouseButtonEvent event, boolean twice) {
 		if (this.inPreview(event.x(), event.y())) {
 			this.dragging = true;
 			this.dragged = false;
 			return true;
 		}
 
-		return super.mouseClicked(event, doubleClick);
+		return super.pressed(event, twice);
 	}
 
 	@Override
-	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+	protected boolean dragged(MouseButtonEvent event, double dx, double dy) {
 		if (this.dragging) {
 			this.yaw += (float) dx * 2.0F;
 			this.pitch = Math.clamp(this.pitch + (float) dy, -40.0F, 50.0F);
@@ -162,33 +177,23 @@ public class DroidMenuScreen extends SaberMenuScreen {
 			return true;
 		}
 
-		return super.mouseDragged(event, dx, dy);
+		return super.dragged(event, dx, dy);
 	}
 
 	@Override
-	public boolean mouseReleased(MouseButtonEvent event) {
+	protected boolean released(MouseButtonEvent event) {
 		if (this.dragging && !this.dragged) {
 			this.talk();
 		}
 
 		this.dragging = false;
-		return super.mouseReleased(event);
+		return super.released(event);
 	}
 
 	private boolean inPreview(double x, double y) {
-		int x0 = this.left + PREVIEW_LEFT;
+		int x0 = this.left + this.previewLeft;
 		int y0 = this.top + 22;
-		return x >= x0 && x < x0 + PREVIEW_WIDTH && y >= y0 && y < y0 + PREVIEW_HEIGHT;
-	}
-
-	/** The preview walks on the spot every few seconds, so its moving parts show. */
-	private DroidPose previewPose(long now) {
-		float seconds = (now - this.opened) / 1000.0F;
-		float cycle = seconds % 8.0F;
-		float speed = cycle < 4.0F ? 0.0F : Math.min(1.0F, Math.min(cycle - 4.0F, 8.0F - cycle) * 2.0F) * 0.8F;
-		float talk = (now - this.talkStart) / 1200.0F;
-		return new DroidPose(seconds * 2.4F, speed, (float) Math.sin(seconds * 0.7) * 25.0F, 0.0F, seconds * 20.0F,
-				talk < 1.0F ? DroidPose.TALK : 0, Math.max(0.0F, talk));
+		return x >= x0 && x < x0 + this.previewWide && y >= y0 && y < y0 + this.previewHigh;
 	}
 
 	@Override
@@ -204,43 +209,45 @@ public class DroidMenuScreen extends SaberMenuScreen {
 		// Gallery: icon and name on each card, green when the droid is out, a frame around the chosen one.
 		for (Card card : this.cards) {
 			Button button = card.button();
-			int iconX = button.getX() + (CARD_WIDTH - 24) / 2;
-			int iconY = button.getY() + 3;
-			graphics.pose().pushMatrix();
-			graphics.pose().translate(iconX, iconY);
-			graphics.pose().scale(1.5F, 1.5F);
-			graphics.fakeItem(DroidModels.icon(card.type()), 0, 0);
-			graphics.pose().popMatrix();
-			graphics.centeredText(this.font, Component.translatable(card.type().translationKey() + ".short"), button.getX() + CARD_WIDTH / 2, button.getY() + CARD_HEIGHT - 11,
-					0xFFE8E8F0);
+			int iconX = button.getX() + (this.cardWide - 24) / 2;
+			int iconY = button.getY() + Math.max(3, (this.cardHigh - 34) / 2 - 1);
+			graphics.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, com.phiro.sabercraft.SaberCraft.id("droid/" + card.type().id()), iconX, iconY, 24, 24);
+			graphics.centeredText(this.font, Component.translatable(card.type().translationKey() + ".short"), button.getX() + this.cardWide / 2, button.getY() + this.cardHigh - 11,
+					TEXT);
 
 			if (DroidClient.entry(card.type()) != null) {
-				graphics.fill(button.getX() + CARD_WIDTH - 7, button.getY() + 3, button.getX() + CARD_WIDTH - 3, button.getY() + 7, 0xFF52D273);
+				this.look.light(button.getX() + this.cardWide - 6.0F, button.getY() + 6.0F, true);
 			}
 
 			if (card.type() == this.chosen) {
-				graphics.outline(button.getX() - 1, button.getY() - 1, CARD_WIDTH + 2, CARD_HEIGHT + 2, 0xFF7FB2FF);
+				this.look.round(button);
 			}
 		}
 
 		// The big droid.
-		int x0 = this.left + PREVIEW_LEFT;
+		int x0 = this.left + this.previewLeft;
 		int y0 = this.top + 22;
-		graphics.fill(x0, y0, x0 + PREVIEW_WIDTH, y0 + PREVIEW_HEIGHT, 0xFF15161C);
-		graphics.outline(x0, y0, PREVIEW_WIDTH, PREVIEW_HEIGHT, 0xFF3A3B46);
-		DroidPreview.draw(graphics, this.chosen, this.previewPose(now), this.yaw, this.pitch, x0 + 2, y0 + 2, x0 + PREVIEW_WIDTH - 2, y0 + PREVIEW_HEIGHT - 2);
+		this.look.well(x0, y0, x0 + this.previewWide, y0 + this.previewHigh);
+		// It walks on the spot every few seconds, so one sees how it goes.
+		float since = (now - this.opened) / 1000.0F;
+		float cycle = since % 8.0F;
+		float walks = cycle < 4.0F ? 0.0F : Math.min(1.0F, Math.min(cycle - 4.0F, 8.0F - cycle) * 2.0F) * 1.9F;
+		DroidPreview.draw(graphics, this.chosen, now - this.talkStart < 1800L ? DroidClient.TALK : 0, walks, (float) Math.sin(since * 0.7) * 25.0F, this.yaw, this.pitch, this.real(x0 + 2), this.real(y0 + 2), this.real(x0 + this.previewWide - 2),
+				this.real(y0 + this.previewHigh - 2));
 
 		// Name, ability and state.
-		int y = y0 + PREVIEW_HEIGHT + 4;
-		graphics.text(this.font, Component.translatable(this.chosen.translationKey()), x0, y, 0xFFFFFFFF);
+		int y = y0 + this.previewHigh + 4;
+		this.look.words(Component.translatable(this.chosen.translationKey()), x0, y, this.previewWide, TITLE);
 		y += 11;
-		graphics.textWithWordWrap(this.font, Component.translatable("sabercraft.droid." + this.chosen.id() + ".ability"), x0, y, PREVIEW_WIDTH, 0xFFB8C8E0);
-		graphics.textWithWordWrap(this.font, this.state(), x0, this.top + PANEL_HEIGHT - 62, PREVIEW_WIDTH, 0xFFD8C890);
+		// (The state above the buttons, however many lines it takes; the ability in what is left.)
+		int stateY = this.top + this.high - 53 - this.font.split(this.state(), this.previewWide).size() * 9;
+		this.look.block(Component.translatable("sabercraft.droid." + this.chosen.id() + ".ability"), x0, y, this.previewWide, stateY - 2 - y, TEXT);
+		graphics.textWithWordWrap(this.font, this.state(), x0, stateY, this.previewWide, WARM);
 
 		// Under the gallery: what the droid is like, and how to talk to droids in the world.
-		int noteY = this.top + 22 + 3 * (CARD_HEIGHT + 3) + 2;
-		graphics.textWithWordWrap(this.font, description(this.chosen), this.left + 10, noteY, PREVIEW_LEFT - 16, 0xFFB0B0B8);
-		graphics.textWithWordWrap(this.font, this.hint(), this.left + 10, this.top + PANEL_HEIGHT - 40, PREVIEW_LEFT - 16, 0xFF8890A0);
+		int noteY = this.top + 22 + 3 * (this.cardHigh + 3) + 2;
+		this.look.block(description(this.chosen), this.left + 10, noteY, this.previewLeft - 20, this.top + this.high - 42 - noteY, QUIET);
+		this.look.block(this.hint(), this.left + 10, this.top + this.high - 40, this.previewLeft - 20, 34, QUIET);
 	}
 
 	private Component state() {
@@ -291,8 +298,8 @@ public class DroidMenuScreen extends SaberMenuScreen {
 
 	/** A card of the gallery: only its frame is drawn by the button, icon and name come on top. */
 	private static final class CardButton extends Button {
-		private CardButton(int x, int y, Component message, OnPress onPress) {
-			super(x, y, CARD_WIDTH, CARD_HEIGHT, message, onPress, DEFAULT_NARRATION);
+		private CardButton(int x, int y, int wide, int high, Component message, OnPress onPress) {
+			super(x, y, wide, high, message, onPress, DEFAULT_NARRATION);
 		}
 
 		@Override

@@ -8,9 +8,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.TextAlignment;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -24,10 +22,9 @@ import com.phiro.sabercraft.client.ImmersionConfig;
 /**
  * Phase 24: the title screen in SaberCraft's style.
  *
- * <p>The background is our own picture (drawn by {@code tools/make_title_background.py}, no game
- * or film files): a space scene that drifts slowly, with a few twinkling stars on top and dark
- * gradients so the logo and the buttons stay easy to read. It is also used behind the other menus
- * before a world is loaded (options, world list), blurred by the game as usual. The yellow splash
+ * <p>The background is a place of the mod's own, all round ({@link TitlePanorama}; until Phase 34 a still
+ * picture of space), with dark gradients so the logo and the buttons stay easy to read. It is also used
+ * behind the other menus before a world is loaded (options, world list), blurred by the game as usual. The yellow splash
  * text becomes a random SaberCraft saying in a blade's colour, a small "SaberCraft" line with two
  * blades sits under the Minecraft logo (which stays as it is), and the title screen's buttons
  * get a dark panel with cut corners, steel edges and a blue glow when the mouse is on them.
@@ -36,15 +33,10 @@ import com.phiro.sabercraft.client.ImmersionConfig;
  * {@code immersion_client.json} switches all of it off.
  */
 public final class TitleStyle {
-	public static final Identifier BACKGROUND = Identifier.fromNamespaceAndPath(SaberCraft.MOD_ID, "textures/gui/title/background.png");
-	private static final int IMAGE_W = 1600;
-	private static final int IMAGE_H = 900;
 	/** Number of sayings, {@code sabercraft.title.splash.0} to {@code .N-1}. */
 	public static final int SAYINGS = 24;
 	/** The blades' colours the sayings take turns with: blue, green, red, purple. */
 	private static final int[] SAYING_COLOURS = {0x9AD8FF, 0xA6FF94, 0xFF8A80, 0xD9A6FF};
-	/** Twinkling stars, in the picture's pixels: x, y, phase, speed (dark parts of the sky only). */
-	private static final float[][] TWINKLE = twinkle();
 	private static int lastSaying = -1;
 	private static String version;
 
@@ -62,61 +54,10 @@ public final class TitleStyle {
 
 	// --- Background ---------------------------------------------------------------------------------
 
-	/** Draws the background over the whole screen, in place of the panorama. */
-	public static void background(GuiGraphicsExtractor graphics, int width, int height) {
-		double seconds = Util.getMillis() / 1000.0;
-		// Cover the screen, a little larger, so the slow drift never shows an edge.
-		float zoom = 1.07F + 0.02F * (float) Math.sin(seconds * 0.021);
-		float scale = Math.max((float) width / IMAGE_W, (float) height / IMAGE_H) * zoom;
-		float spareX = Math.max(0.0F, IMAGE_W * scale - width) * 0.5F;
-		float spareY = Math.max(0.0F, IMAGE_H * scale - height) * 0.5F;
-		float driftX = spareX * 0.8F * (float) Math.sin(seconds * 0.027);
-		float driftY = spareY * 0.6F * (float) Math.sin(seconds * 0.019 + 1.3);
-		graphics.fill(0, 0, width, height, 0xFF04060A);
-		graphics.pose().pushMatrix();
-		graphics.pose().translate(width * 0.5F + driftX, height * 0.5F + driftY);
-		graphics.pose().scale(scale, scale);
-		graphics.pose().translate(-IMAGE_W * 0.5F, -IMAGE_H * 0.5F);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, 0, 0, 0.0F, 0.0F, IMAGE_W, IMAGE_H, IMAGE_W, IMAGE_H);
-		// Twinkling: small crosses that brighten and fade, each at its own pace.
-		for (float[] star : TWINKLE) {
-			float glow = (float) Math.sin(seconds * star[3] + star[2]);
-			if (glow <= 0.15F) {
-				continue;
-			}
-			int alpha = Mth.clamp(Math.round((glow - 0.15F) / 0.85F * 200.0F), 0, 255);
-			int x = Math.round(star[0]);
-			int y = Math.round(star[1]);
-			graphics.fill(x - 1, y - 1, x + 2, y + 2, alpha << 24 | 0xE8F2FF);
-			graphics.fill(x - 4, y, x + 5, y + 1, (alpha / 3) << 24 | 0xCFE4FF);
-			graphics.fill(x, y - 4, x + 1, y + 5, (alpha / 3) << 24 | 0xCFE4FF);
-		}
-		graphics.pose().popMatrix();
-		// Readability: darker at the top (logo) and the bottom (texts, buttons), gently.
-		int top = Math.max(1, height / 3);
-		graphics.fillGradient(0, 0, width, top, 0x8A02040A, 0x0002040A);
-		graphics.fillGradient(0, height - height / 3, width, height, 0x0002040A, 0x9002040A);
-	}
-
-	private static float[][] twinkle() {
-		RandomSource random = RandomSource.create(2477L);
-		float[][] stars = new float[34][];
-		int found = 0;
-		for (int tries = 0; tries < 2000 && found < stars.length; tries++) {
-			float x = 20 + random.nextFloat() * (IMAGE_W - 40);
-			float y = 20 + random.nextFloat() * (IMAGE_H * 0.85F);
-			// Not on the planet (its disc at the lower left) and not on the ship (to the right).
-			float px = (x - 216.7F) / 816.7F;
-			float py = (y - 1266.7F) / 816.7F;
-			if (px * px + py * py < 1.06F) {
-				continue;
-			}
-			if (x > 880 && y > 150 && y < 560 && (y > 560 - (x - 880) * 0.62F)) {
-				continue;
-			}
-			stars[found++] = new float[] {x, y, random.nextFloat() * 6.28F, 0.6F + random.nextFloat() * 1.6F};
-		}
-		return java.util.Arrays.copyOf(stars, found);
+	/** Over the panorama: darker at the top (logo) and the bottom (texts, buttons), gently, so that everything stays easy to read. */
+	public static void shade(GuiGraphicsExtractor graphics, int width, int height) {
+		graphics.fillGradient(0, 0, width, Math.max(1, height * 2 / 5), 0x7802040A, 0x0002040A);
+		graphics.fillGradient(0, height - height / 3, width, height, 0x0002040A, 0x8002040A);
 	}
 
 	// --- The saying next to the logo ---------------------------------------------------------------
@@ -261,10 +202,5 @@ public final class TitleStyle {
 	/** For the tests: the saying picked last (-1 before the first title screen). */
 	public static int lastSayingForTest() {
 		return lastSaying;
-	}
-
-	/** For the tests: the twinkling stars in use. */
-	public static int twinkleCountForTest() {
-		return TWINKLE.length;
 	}
 }

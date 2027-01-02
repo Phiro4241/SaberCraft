@@ -23,7 +23,6 @@ import com.phiro.sabercraft.character.OutfitSync;
 import com.phiro.sabercraft.client.SaberCraftClient;
 import com.phiro.sabercraft.client.character.CharacterConfig;
 import com.phiro.sabercraft.client.character.OutfitClient;
-import com.phiro.sabercraft.client.menu.CharacterMenuScreen;
 import com.phiro.sabercraft.client.menu.SaberMenuScreen;
 import com.phiro.sabercraft.client.select.SaberCustomizeScreen;
 import com.phiro.sabercraft.saber.SaberVariant;
@@ -65,10 +64,10 @@ public class CharacterGameTest implements FabricClientGameTest {
 			context.waitTicks(20);
 			UUID self = context.computeOnClient(client -> client.player.getUUID());
 
-			// V without a sword: the character area.
+			// The menu's key without a sword: the chapters, the menu's first page.
 			context.getInput().pressKey(SaberCraftClient.CUSTOMIZE_KEY);
 			context.waitTicks(3);
-			check(context.computeOnClient(client -> client.gui.screen() instanceof CharacterMenuScreen), "V without a sword opens the character area");
+			check(context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.ui.SheetPlay.shows("chapters")), "the menu's key without a sword opens the chapters");
 			context.takeScreenshot("menu_character_plain");
 			context.runOnClient(client -> client.gui.setScreen(null));
 
@@ -177,6 +176,11 @@ public class CharacterGameTest implements FabricClientGameTest {
 			for (SaberMenuScreen.Tab tab : SaberMenuScreen.Tab.values()) {
 				context.runOnClient(client -> SaberMenuScreen.open(client, tab));
 				context.waitTicks(3);
+
+				if (tab == SaberMenuScreen.Tab.STORY) {
+					check(context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.ui.SheetPlay.shows("chapters")), "the menu's first page are the chapters");
+					continue;
+				}
 
 				// Phase 11: each page fades in; the picture shows it done.
 				for (int i = 0; i < 40 && context.computeOnClient(client -> ((SaberMenuScreen) client.gui.screen()).transition()) < 1.0F; i++) {

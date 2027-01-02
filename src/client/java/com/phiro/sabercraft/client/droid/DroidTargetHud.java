@@ -9,6 +9,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 
 import com.phiro.sabercraft.client.ImmersionConfig;
+import com.phiro.sabercraft.client.lang.KeyNames;
+import com.phiro.sabercraft.client.voyage.ui.HudPlate;
 import com.phiro.sabercraft.droid.DroidMarker;
 import com.phiro.sabercraft.droid.DroidType;
 import com.phiro.sabercraft.network.DroidStatusPayload;
@@ -40,7 +42,7 @@ final class DroidTargetHud implements HudElement {
 		// Phase 22: the story's own droids (R2-V7, M-31) by their names and with what they do in
 		// the story (no "R2-D2", no "Repair").
 		String story = DroidMarker.story(droid);
-		Component ability = Component.translatable("sabercraft.droid.key.ability", DroidControl.ABILITY_KEY.getTranslatedKeyMessage(),
+		Component ability = Component.translatable("sabercraft.droid.key.ability", KeyNames.of(DroidControl.ABILITY_KEY),
 				story != null ? Component.translatable("sabercraft.story.droid." + story + ".ability_name")
 						: Component.translatable("sabercraft.droid." + type.id() + ".ability_name"));
 
@@ -49,14 +51,14 @@ final class DroidTargetHud implements HudElement {
 		}
 
 		Component order = Component.translatable(entry.staying() ? "sabercraft.droid.key.follow" : "sabercraft.droid.key.stay",
-				DroidControl.ORDER_KEY.getTranslatedKeyMessage());
+				KeyNames.of(DroidControl.ORDER_KEY));
 		int x = graphics.guiWidth() / 2;
 		int y = graphics.guiHeight() / 2 + 12;
 		Component name = story != null ? Component.translatable("sabercraft.story.name." + story) : Component.translatable(type.translationKey());
 		int width = Math.max(client.font.width(name), Math.max(client.font.width(ability), client.font.width(order))) + 8;
-		graphics.fill(x - width / 2, y - 2, x + width / 2, y + 31, 0x70000000);
-		graphics.centeredText(client.font, name, x, y, 0xFFE8F0FF);
-		graphics.centeredText(client.font, ability, x, y + 10, cooldown > 0 ? 0xFF9098A0 : 0xFFFFD060);
-		graphics.centeredText(client.font, order, x, y + 20, 0xFFB8C8D8);
+		HudPlate.middle(graphics, x - width / 2 - 6, y - 4, x + width / 2 + 6, y + 31, 1.0F);
+		graphics.centeredText(client.font, name, x, y, HudPlate.LAMP);
+		graphics.centeredText(client.font, ability, x, y + 10, cooldown > 0 ? HudPlate.QUIET : HudPlate.WORDS);
+		graphics.centeredText(client.font, order, x, y + 20, HudPlate.QUIET);
 	}
 }

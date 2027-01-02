@@ -1,0 +1,299 @@
+# Mission 5: the way down. (Phase 34)
+
+$quest.m5 = Der Chor | The Choir
+$quest.m5.about = Elin hört dasselbe Lied wie du und malt den Ort, von dem es kommt: einen Kreis aus singenden Steinen tief unter dem Graben. Dort wartet die Schattenklinge. Finde heraus, was dieser Ort ist und was dieser Mann mit dir zu tun hat. | Elin hears the same song as you, and she's drawing the place it comes from: a ring of singing stones deep below the Trench. The Shadowblade is waiting there. Find out what that place is, and what this man has to do with you.
+
+$goal.m5.morning = Elin malt etwas. Sieh es dir an. | Elin is drawing something. Take a look.
+$goal.m5.legend = Frag den alten Merrit auf dem Markt nach dem Steinkreis auf Elins Zeichnung. | Ask Old Merrit at the market about the ring of stones in Elin's drawing.
+$goal.m5.legend.book = Trag dich bei Sefa ins Hafenbuch ein | Sign Sefa's harbour book
+$goal.m5.road = Fahr mit dem Speeder zum alten Salzlift am Graben. | Take the speeder to the old salt lift at the Trench.
+$goal.m5.winch = Sprich mit deiner Begleitung am Salzlift. | Talk to whoever is waiting for you at the salt lift.
+$goal.m5.winch.kick = Tritt gegen die Winde, damit der Lift anspringt. | Kick the winch to get the lift going.
+$goal.m5.lift = Fahr hinunter in den Graben. | Ride down into the Trench.
+$goal.m5.lift.way = Steig in den Lift. | Get into the lift.
+$goal.m5.lift.ride = Fahr hinunter in den Graben. | Ride down into the Trench.
+$goal.m5.forest = Geh durch den versteinerten Tangwald zum Eingang der Ruinen. | Go through the petrified kelp forest to the entrance of the ruins.
+$goal.m5.forest.camp = Sieh dir das Lager des Tauchers an | Look at the diver's camp
+$goal.m5.stones = Berühr die Steine in derselben Reihenfolge, in der sie im Nachhall geklungen haben. | Touch the stones in the same order in which they rang in the echo.
+$goal.m5.stones.echo = Die Tür ist zu. Hör dir den Nachhall vor den Steinen an. | The door is shut. Listen to the echo in front of the stones.
+$goal.m5.stones.last = Die Stimme lässt den letzten Ton weg. Berühr den Stein, der ihn singt. | The voice leaves out the last note. Touch the stone that sings it.
+$goal.m5.stones.open = Folge dem Lied tiefer in die Ruinen. | Follow the song deeper into the ruins.
+$goal.m5.stones.open.way = Die Tür ist offen. Geh hindurch. | The door is open. Go through.
+$goal.m5.lintel = Folge dem Lied tiefer in die Ruinen. | Follow the song deeper into the ruins.
+$goal.m5.lintel.way = Geh weiter in die nächste Halle. | Go on into the next hall.
+$goal.m5.hold = Halt den Stein mit der Macht hoch, bis der Taucher frei ist. Halte dazu {pull} gedrückt. | Hold the stone up with the Force until the diver is free. Keep {pull} pressed.
+$goal.m5.hold.push = Der Stein kippt! Stoß ihn mit der Macht weg: {push} | The stone is tipping! Push it away with the Force: {push}
+$goal.m5.hold.rusk = Sprich mit dem Taucher. | Talk to the diver.
+$goal.m5.piers = Folge dem Lied auf die andere Seite des Abgrunds. | Follow the song to the other side of the chasm.
+$goal.m5.piers.way = Geh über die drei Pfeiler auf die andere Seite. | Cross the chasm on the three piers.
+$goal.m5.piers.1 = Stoß den Steinklotz die Rille entlang ({push}). Sein Gewicht hebt den Pfeiler im Abgrund. | Push the stone block along its groove ({push}). Its weight raises the pier in the chasm.
+$goal.m5.piers.2 = Zieh den zweiten Klotz in seinen Ring ({pull}) und stoß ihn dann die Rille entlang ({push}). | Pull the second block into its ring ({pull}), then push it along the groove ({push}).
+$goal.m5.piers.3 = Heb auch den dritten Pfeiler an. | Raise the third pier as well.
+$goal.m5.piers.4 = Zieh den echten dritten Klotz vom Schutthaufen in den letzten Ring ({pull}) und stoß ihn die Rille entlang ({push}). | Pull the real third block down from the rubble into the last ring ({pull}), then push it along the groove ({push}).
+$goal.m5.light = Dreh die Spiegel. Wo der Lichtstrahl entlangläuft, entsteht eine Brücke. | Turn the mirrors. Wherever the beam of light goes, a bridge appears.
+$goal.m5.light.push = Der letzte Spiegel klemmt. Stoß ihn mit der Macht an: {push} | The last mirror is stuck. Give it a push with the Force: {push}
+$goal.m5.light.door = Folge dem Lied tiefer in die Ruinen. | Follow the song deeper into the ruins.
+$goal.m5.light.door.way = Geh geduckt über die Lichtbrücken zur offenen Tür. Wer im Lichtstrahl steht, lässt die Brücken verschwinden. | Cross the bridges of light to the open door, and stay low. If you stand in the beam, the bridges disappear.
+$goal.m5.mother = Besiege die Klippenmutter. Lock sie gegen die Säulen. | Defeat the Cliffmother. Lure her into the pillars.
+$goal.m5.mercy = Die Klippenmutter ist besiegt. Verschone sie, oder töte sie. | The Cliffmother is beaten. Spare her, or kill her.
+$goal.m5.climb = Oben summt jemand das Lied. Finde heraus, wer es ist. | Somebody up there is humming the song. Find out who it is.
+$goal.m5.climb.way = Kletter hinauf. Oben summt jemand das Lied. | Climb up. Somebody up there is humming the song.
+$goal.m5.ring = Sprich mit der Schattenklinge. | Talk to the Shadowblade.
+$goal.m5.quake = Der Nebel steigt! Lauf zurück zum Lift! | The fog is rising! Run back to the lift!
+$goal.m5.cages = Spring von Korb zu Korb nach oben, bevor der Nebel dich einholt. | Jump from cage to cage, up to the top, before the fog catches you.
+$goal.m5.rise = Weiter nach oben, von Korb zu Korb! | Keep going up, from cage to cage!
+$goal.m5.above = Du hast es geschafft. Ruh dich aus. | You made it. Rest for a moment.
+
+$m5.next = Am nächsten Morgen | The next morning
+$use.m5.book = Ins Hafenbuch eintragen | Sign the harbour book
+$use.m5.winch = Gegen die Winde treten | Kick the winch
+$use.m5.note = Lesen | Read
+$use.m5.kettle = Den Kessel vom Feuer nehmen | Take the kettle off the fire
+$use.m5.stone = Den Stein berühren | Touch the stone
+$use.m5.mirror = Den Spiegel drehen | Turn the mirror
+$use.m5.lower = Die Klinge senken und sie leben lassen | Lower the blade and let her live
+$use.m5.blade = Dein Lichtschwert aufheben | Pick up your lightsaber
+$item.m5.drawing = Elins Zeichnung | Elin's drawing
+$item.m5.glove = Ein schwarzer Handschuh | A black glove
+$fail.m5.tide = Der Nebel hat dich eingeholt. | The fog caught up with you.
+$fail.m5.lintel = Der Stein ist heruntergefallen. | The stone came down.
+$place.m5.deep = Der Graben | The Trench
+$place.m5.deep.under = Tief unter dem Nebel | Far below the fog
+
+# --- Aboard, in the morning.
+
+== m5.elin
+[m5.elin] -> again
+~: Elin malt mit den Wartungsstiften aus Dax' Werkzeugfach. | Elin is drawing with the maintenance pens from Dax's tool locker. <<does elin write>>
+elin: Nicht an den Tisch stoßen. Ich bin bei neunzehn. | Don't bump the table. I'm at nineteen.
+* Neunzehn was? | Nineteen what?
+* (Warten.) | (Wait.) -> wait
+elin: Steine. | Stones.
+-> ring
+@wait
+~: Du wartest. Bei achtundzwanzig legt sie den Stift hin. | You wait. At twenty-eight she puts the pen down. <<does elin still*1.2, putdown:pen>>
+elin: Du kannst gut warten. Papa kann das nicht. | You're good at waiting. Daddy isn't.
+@ring
+elin: Es sind achtundzwanzig große Steine. Sie stehen im Kreis und singen. Einer ist kaputt, den hab ich durchgestrichen. | There are twenty-eight big stones. They stand in a ring and sing. One of them's broken, so I crossed it out.
+* Wo hast du das gesehen? | Where did you see this?
+* Woher weißt du, dass einer kaputt ist? | How do you know one of them's broken? -> broken
+elin: Ich hab es nicht gesehen. Ich höre es. Das Lied, das ich gesummt hab, kommt von da. | I didn't see it. I hear it. The song I was humming comes from there.
+-> middle
+@broken
+elin: Weil in dem Lied ein Ton fehlt. Das Lied, das ich gesummt hab, kommt von diesen Steinen. | Because there's a note missing in the song. The song I was humming comes from those stones. <<mood elin low>>
+@middle
+~: In der Mitte des Kreises hat sie einen kleinen Menschen gemalt, mit einem roten Strich in der Hand. | In the middle of the ring she has drawn a small person with a red line in his hand. <<does elin present@down>>
+* Ist das die Schattenklinge? | Is that the Shadowblade?
+* Ist er immer da? | Is he always there? -> always
+elin: Ja, der Mann mit dem roten Licht. Er hat vor meiner Zelle gestanden. | Yes, the man with the red light. He stood outside my cell.
+@always
+elin: Er sitzt seit drei Tagen dort unten und singt. Ich glaube, er wartet auf jemanden. | He's been sitting down there for three days, singing. I think he's waiting for somebody.
+elin: In der Feste hat er mich gefragt, ob ich Angst hab. Ich hab Ja gesagt. | In the fort he asked me if I was scared. I said yes.
+* Hat er dir wehgetan? | Did he hurt you?
+* Hat er noch was gefragt? | Did he ask anything else? -> asked
+elin: Nein. Mir war kalt, und er hat mir das hier gegeben. | No. I was cold, and he gave me this.
+-> glove
+@asked
+elin: Ob ich jemanden kenne, der dasselbe Lied im Schlaf summt. Von früher. | If I know anybody who hums the same song in their sleep. Somebody from long ago.
+~: Sie sieht dich an. | She looks at you. <<does elin look@you>>
+elin: Und weil mir kalt war, hat er mir das hier gegeben. | And because I was cold, he gave me this.
+@glove
+~: Es ist ein Handschuh aus schwarzem Leder, am Daumen geflickt. | It's a glove made of black leather, mended at the thumb. <<does elin present@down>>
+elin: Gibst du ihn ihm zurück? Sonst hat er nur einen. <<mood elin warm; item m5.glove>> | Will you give it back to him? Otherwise he's only got one.
+* Wo ist dieser Kreis, Elin? | Where is this ring, Elin?
+* Ich weiß nicht, ob ich den treffen will. | I'm not sure I want to meet him. -> sure
+-> down
+@sure
+elin: Er kennt das Lied. Vielleicht kann er dir sagen, warum du es auch kennst. | He knows the song. Maybe he can tell you why you know it, too.
+@down
+elin: Ganz tief unten. Noch unter dem Nebel. | Deep, deep down. Even below the fog.
+~: Sie reißt das Blatt ab und schiebt es dir über den Tisch. <<item m5.drawing; does elin yank*0.9, slide:paper>> | She tears off the page and pushes it across the table to you.
+[c2.hale.saved] elin: Papa schläft noch. Ich hab ihm auch etwas gemalt. | Daddy's still asleep. I drew something for him, too.
+[c2.hale.saved] -> close
+[!c2.hale.left] -> close
+elin: Wenn du da unten bist ... Kannst du dann auch Papa hören? | When you're down there ... Can you hear Daddy, too?
+* Vielleicht. | Maybe. -> close <<set c2.elin.maybe>>
+* Nein. Aber ich höre hin. | No. But I'll listen for him. <<set c2.elin.listen>>
+* (Nichts sagen.) | (Say nothing.) -> close
+elin: Danke. | Thank you.
+@close
+~: Sie nimmt ein neues Blatt und malt weiter. <<set m5.elin; does elin write*2.0, shake:pen*1.4, write>> | She takes a new page and goes on drawing.
+kestrel: Ich hab auch etwas gemessen: ein Signal, hundertsechzig Meter unter dem Graben. Genau dort, wo Elin den Kreis gemalt hat. | I've picked something up as well: a signal, a hundred and sixty metres below the Trench. Exactly where Elin drew that ring.
+kestrel: Auf dem Markt sitzt der alte Merrit. Er kennt jede Geschichte über das Meer. Zeig ihm die Zeichnung. | Old Merrit sits at the market. He knows every story there is about the sea. Show him the drawing.
+-> END
+@again
+elin: Ich male jetzt den Nebel. Dafür braucht man viel Papier. | I'm drawing the fog now. You need a lot of paper for that.
+
+== m5.dax
+~: Dax steht vor dem Werkzeugfach und zählt seine Stifte. | Dax is standing at the tool locker, counting his pens. <<does dax tally>>
+dax: Mit Grün markiere ich die Kühlleitungen. Jetzt ist der Stift leer, weil Elin eine Wiese gemalt hat. | I use green to mark the coolant lines. Now the pen's empty because Elin drew a meadow.
+* Kauf ihr doch eigene. | Buy her some of her own, then.
+* Kommst du mit nach unten? | Are you coming down there with me? -> down
+dax: Hab ich. Zwölf Farben. Sie sagt, meine sind besser. | I did. Twelve colours. She says mine are better.
+-> END
+@down
+dax: In ein Loch, in dem das Meer verschwunden ist? Nein danke. Ich bin Pilot. | Into the hole where the sea went? No, thanks. I'm a pilot.
+~: Er dreht den leeren Stift zu. | He puts the cap back on the empty pen. <<does dax twist>>
+dax: Aber ich warte auf dich. So lange, wie es dauert. | But I'll wait for you. For as long as it takes.
+
+== m5.mira
+mira: Wie lange wirst du unten im Graben sein? | How long will you be down in the Trench?
+* Warum? | Why?
+* So lange es dauert. | As long as it takes. -> long
+mira: Damit ich weiß, ab wann ich einen Suchtrupp schicken muss. | So that I know when to send out a search party.
+-> close
+@long
+mira: Das hilft mir nicht. | That doesn't help me.
+@close
+~: In ihrer Brusttasche steckt ein gefalteter Zettel. Als sie merkt, dass du hinsiehst, knöpft sie die Tasche zu. | There's a folded slip of paper in her breast pocket. When she notices you looking, she buttons it shut. <<does mira pocket>>
+mira: Sei vor der Flut zurück. Bitte. | Be back before the tide. Please.
+
+== m5.rorrak
+~: Rorrak kocht. In seinem Topf schwimmt etwas mit Beinen. | Rorrak is cooking. There's something with legs floating in his pot. <<does rorrak cook:ladle>>
+rorrak: Mrrrah? | Mrrrah?
+* Ein Löffel. Nur einer. | One spoon. Just one.
+* Später. Ganz sicher später. | Later. Definitely later. -> later
+~: Es schmeckt nach Meer, und gar nicht schlecht. Rorrak ist sehr zufrieden. | It tastes of the sea, and it isn't bad at all. Rorrak is very pleased. <<does rorrak look@you*1.6, smile>>
+-> END
+@later
+~: Er zeigt mit der Kelle auf dich, auf den Topf und auf die Uhr. Heute Abend also. | He points the ladle at you, at the pot and at the clock. Tonight, then. <<does rorrak point:ladle@you*1.1, point:ladle@down*1.1, point:ladle@up>>
+
+== m5.tamsin
+tamsin: Am Graben gibt es einen alten Salzlift. Ich hab ihn mir gestern angesehen. Er fährt noch, meistens. | There's an old salt lift at the Trench. I had a look at it yesterday. It still runs, mostly.
+* Hältst du oben das Seil? | Will you hold the rope up top?
+* Du musst nicht mitkommen. | You don't have to come. -> need
+tamsin: Natürlich. Ich fahre schon mal vor und warte da auf dich. | Of course. I'll go on ahead and wait for you there.
+-> END
+@need
+tamsin: Ich weiß. Ich komme trotzdem. Ich warte am Lift auf dich. | I know. I'm coming anyway. I'll wait for you at the lift.
+
+== m5.hale
+~: Hale liegt verbunden im Bett und versucht, wie ein Offizier auszusehen. | Hale is lying in bed, all bandaged up, trying to look like an officer.
+hale: Elin sagt, du willst hinunter zu dem Steinkreis. Zu ihm. | Elin says you want to go down to that ring of stones. To him.
+* Ich hab schon gegen ihn gekämpft. Was weißt du über ihn? | I've already fought him. What do you know about him?
+* Ruh dich aus. | Get some rest. -> rest
+hale: Nicht viel mehr als du. Seinen richtigen Namen kennt im Imperium niemand. Man sagt nur, dass er als Kind zu ihnen kam. | Not much more than you do. Nobody in the Empire knows his real name. They only say he came to them as a child.
+hale: Und dass er nie lügt. Hör dir also an, was er zu sagen hat. Und dann lauf. | And that he never lies. So listen to what he has to say. And then run.
+-> END
+@rest
+hale: Ich ruhe mich aus. Mein Gesicht sieht dabei nur immer so aus. | I am resting. This is just what my face looks like.
+
+# --- The market.
+
+== m5.merrit
+[m5.merrit] -> again
+merrit: ... und deshalb, liebe Kinder, hat die Krabbe keine Nase. Nächste Frage! | ... and that, my dear children, is why the crab has no nose. Next question!
+* Was ist unten im Graben? | What's down at the bottom of the Trench?
+* (Ihm die Zeichnung zeigen.) | (Show him the drawing.) -> drawing
+merrit: Salz, versteinerter Tang und ein paar Leute, die besser aufgepasst hätten. | Salt, petrified kelp and a few people who should have been more careful.
+~: Dann bemerkt er das Blatt in deiner Hand. | Then he notices the page in your hand. <<does merrit look@belt>>
+@drawing
+~: Er sieht sich die Zeichnung an und hört auf zu lachen. | He looks at the drawing and stops laughing. <<does merrit laugh*1.8, still>>
+merrit: Kinder, geht spielen. Die Geschichte erzähle ich euch morgen zu Ende. | Children, go and play. I'll finish the story tomorrow. <<mood merrit low; do m5.play>>
+~: Er wartet, bis sie weg sind. | He waits until they've gone. <<does merrit look@away>>
+merrit: Wer hat das gemalt? | Who drew this?
+* Ein Mädchen. Sechs Jahre. | A girl. Six years old.
+* Jemand, der die Steine hören kann. | Somebody who can hear the stones.
+merrit: Das ist der Chor. Meine Großmutter hat mir davon erzählt. Uralte Steine, tief unter dem Graben. Ihr Gesang hat das Meer festgehalten. | That's the Choir. My grandmother told me about it. Ancient stones, deep below the Trench. Their singing held the sea in place.
+merrit: Vor zweiundzwanzig Jahren haben die Steine plötzlich geschwiegen, nur drei Sekunden lang. Und in derselben Nacht war das Meer weg. | Twenty-two years ago the stones suddenly went silent, for just three seconds. And that same night the sea was gone.
+* Warum haben sie aufgehört? | Why did they stop?
+* Das ist doch nur ein Märchen. | That's just a fairy tale. -> tale
+merrit: Jemand hat sie zum Schweigen gebracht. Kurz davor war ein imperiales Forschungsschiff hier. | Somebody made them. There was an Imperial research ship here, just before it happened.
+-> lift
+@tale
+merrit: Das erzähle ich allen, seit zweiundzwanzig Jahren. Es ist gesünder. Denn kurz davor war ein imperiales Forschungsschiff hier. | That's what I've been telling everybody for twenty-two years. It's healthier that way. Because there was an Imperial research ship here, just before it happened.
+@lift
+merrit: Am Rand des Grabens steht ein alter Salzlift. Der bringt dich hinunter. Unten lebt ein Taucher, Rusk. Er kennt den Weg zu den Ruinen. | There's an old salt lift on the edge of the Trench. It'll take you down. A diver lives at the bottom, Rusk. He knows the way to the ruins.
+merrit: Und wenn die Steine dir etwas vorsingen, dann sing es nach. So öffnen sich die Türen, sagt man. <<mood merrit plain; set m5.merrit>> | And if the stones sing something to you, sing it back. They say that's how the doors open.
+~: Er gibt dir die Zeichnung zurück. | He gives you back the drawing. <<does merrit slide:paper>>
+-> END
+@again
+merrit: Der Salzlift steht am Rand des Grabens. Und denk dran: Wenn die Steine singen, sing es nach. | The salt lift is on the edge of the Trench. And remember: when the stones sing, sing it back.
+
+== m5.sefa
+~: Sefa schlägt das Hafenbuch auf. | Sefa opens the harbour book. <<does sefa read:book>>
+sefa: Deinen Namen kenne ich. Wohin? | I know your name. Where to?
+* Nach unten. | Down.
+* In den Graben. | Into the Trench.
+sefa: Da will sonst keiner hin. Dafür hab ich nicht mal eine Spalte. | Nobody else ever wants to go there. I haven't even got a column for that.
+~: Sie zieht mit dem Lineal eine neue. | She draws a new one with a ruler. <<does sefa write>>
+sefa: Ich schreibe jeden auf, der hinausgeht, und jeden, der zurückkommt. Wenn einer fehlt, schlafe ich schlecht. | I write down everybody who goes out and everybody who comes back. When somebody's missing, I sleep badly.
+* Fehlt denn jemand? | Is somebody missing?
+* Ich bin vor der Flut zurück. | I'll be back before the tide. -> back
+~: Sie legt die Hand auf ein älteres Buch. | She lays her hand on an older book. <<does sefa lay>>
+sefa: Ein Schiff voller Kinder. Seit zweiundzwanzig Jahren. | A ship full of children. For twenty-two years now.
+-> close
+@back
+sefa: Das sagen alle. Bei den meisten stimmt es auch. | Everybody says that. With most of them it's true.
+@close
+sefa: Trockene Füße, {player}. <<set c2.book.signed>> | Dry feet, {player}.
+
+# --- The lift.
+
+== m5.winch.tamsin
+tamsin: Da ist der Lift. Der ist älter als wir beide zusammen, aber er läuft. | There's the lift. It's older than the two of us put together, but it runs.
+* Hält das? | Will it hold?
+* Wie tief geht es? | How deep does it go? -> deep
+tamsin: Mich hat er gestern getragen. Zwei Mal. | It carried me yesterday. Twice.
+-> rope
+@deep
+tamsin: Sechsundzwanzig Meter bis zum Tangwald. Wie tief es danach noch geht, weiß keiner. | Twenty-six metres to the kelp forest. How much further down it goes after that, nobody knows.
+@rope
+~: Sie knotet dir ein dünnes Seil ans Handgelenk. | She ties a thin rope round your wrist. <<does tamsin tie>>
+tamsin: Der Funk reicht nicht bis da unten. Wenn du Hilfe brauchst, zieh dreimal am Seil. Dann hole ich dich hoch. | Comlinks don't work down there. If you need help, tug on the rope three times. Then I'll pull you up.
+* Und wenn ich zweimal ziehe? | And if I tug twice?
+* Und wenn das Seil zu kurz ist? | And if the rope's too short? -> short
+tamsin: Dann komme ich runter und sehe nach dir. | Then I'll come down and look for you.
+-> close
+@short
+tamsin: Dann klettere ich dir entgegen. | Then I'll climb down to meet you.
+@close
+tamsin: Du hast mich damals aus der Zelle geholt. Jetzt passe ich auf dich auf. Tritt gegen die Winde, dann springt er an. <<set m5.winch>> | You got me out of that cell. Now I'm looking after you. Kick the winch, that'll start it.
+
+== m5.winch.won
+tamsin: Ich hab gehört, du brauchst jemanden an der Winde. | I heard you need somebody on the winch.
+* Ich hab dich nicht gefragt. | I didn't ask you.
+* Danke, dass du da bist. | Thanks for being here. -> thanks
+tamsin: Nein. Aber ich bin trotzdem hier. | No. But I'm here anyway.
+-> rope
+@thanks
+~: Sie zuckt mit der Schulter, aber sie freut sich. | She shrugs, but she's pleased. <<does tamsin shrug>>
+@rope
+~: Sie knotet dir ein dünnes Seil ans Handgelenk. | She ties a thin rope round your wrist. <<does tamsin tie>>
+tamsin: Der Funk reicht nicht bis da unten. Wenn du Hilfe brauchst, zieh dreimal am Seil. Dann hole ich dich hoch. | Comlinks don't work down there. If you need help, tug on the rope three times. Then I'll pull you up.
+* Und du wartest so lange? | And you'll wait that long?
+* Dreimal. Verstanden. | Three times. Got it. -> close
+tamsin: Ja. Ich weiß, wie es ist, wenn man in einer Zelle liegt und jemand weitergeht. Das mache ich nicht. | Yes. I know what it's like to lie in a cell and hear somebody walk on. I won't do that.
+@close
+tamsin: Tritt gegen die Winde, dann springt der Lift an. Und komm heil zurück. <<set m5.winch>> | Kick the winch, that'll start the lift. And come back in one piece.
+
+== m5.winch.dax
+dax: Ich bin nur hier, weil Rorrak mich hergeschleppt hat. | I'm only here because Rorrak dragged me along.
+* Und wo ist Rorrak? | And where's Rorrak?
+* Du wolltest doch an Bord warten. | You said you'd wait on board. -> wait
+dax: Am anderen Ende vom Seil. Wenn du Hilfe brauchst, zieht er dich hoch. | On the other end of the rope. If you need help, he'll pull you up.
+-> winch
+@wait
+dax: Wollte ich auch. Dann hab ich mir vorgestellt, wie du da unten allein bist. Und dann hat Rorrak mich hergeschleppt. | I wanted to. Then I pictured you down there on your own. And then Rorrak dragged me along.
+@winch
+~: Er tritt einen Kiesel über die Kante. Ihr hört ihn nicht aufschlagen. | He kicks a pebble over the edge. Neither of you hears it land. <<does dax kick>>
+dax: Ich bin in meinem Leben schon von vielen Leuten weggeflogen, die auf mich gewartet haben. | I've flown away from a lot of people in my life who were waiting for me.
+* Diesmal bist du geblieben. | This time you've stayed.
+* Dann mach es heute anders. | Then do it differently today. -> lever
+dax: Ja. Ganz ungewohnt. | Yes. Feels strange.
+@lever
+dax: Der Funk reicht nicht bis da unten. Aber ich bleibe hier, bis du wieder oben bist. Tritt gegen die Winde, dann springt der Lift an. <<set m5.winch>> | Comlinks don't work down there. But I'm staying right here until you're back up. Kick the winch, that'll start the lift.
+
+$m5.lift.1 = Er läuft! Sieh einfach nicht nach unten. | It's running! Just don't look down.
+$m5.lift.2 = Und wenn da unten etwas leuchtet: nicht anfassen! | And if anything down there glows: don't touch it!
+$m5.lift.3 = ... höre dich ... schlecht ... viel Glück ... | ... can hardly ... hear you ... good luck ...
+$m5.lift.t1 = Er läuft. Schön langsam, dann hält er auch. | It's running. Nice and slow, then it'll hold.
+$m5.lift.t2 = Gleich kommt der Tangwald. Der leuchtet, erschrick nicht. | You'll see the kelp forest in a moment. It glows, don't be alarmed.
+$m5.lift.t3 = ... dreimal ... ziehen ... hörst du ... | ... tug ... three times ... can you hear ...
+
+# --- The forest.
+$m5.camp.note = Auf dem Zettel steht: „Ich bin in den Ruinen. Der Tee ist noch heiß. Fasst nichts an, was Beine hat. Rusk.“ | The note says: "I'm in the ruins. The tea's still hot. Don't touch anything that has legs. Rusk."
+$m5.camp.kettle = Du nimmst den Kessel vom Feuer. Rusk wollte wohl nicht lange wegbleiben. | You take the kettle off the fire. Rusk can't have meant to be gone for long.
+$m5.chalk.1 = Mit Kreide steht da: „Vorsicht, das ist kein Stein. Das ist eine Krabbe. Rusk.“ | In chalk it says: "Careful, this isn't a rock. It's a crab. Rusk."
+$m5.chalk.2 = Mit Kreide steht da: „Zu den Ruinen rechts herum. Rusk.“ | In chalk it says: "Turn right for the ruins. Rusk."
+$m5.chalk.3 = Mit Kreide steht da: „Achtung, Stufe! Rusk.“ | In chalk it says: "Mind the step! Rusk."

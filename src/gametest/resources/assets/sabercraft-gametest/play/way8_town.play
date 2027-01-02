@@ -1,0 +1,19 @@
+# The barricades, the infirmary and the bell of the eighth mission, as somebody plays them: with keys, mouse and the use key alone.
+small
+normal
+lang de
+resume m8.afternoon skill.push,skill.pull,skill.leap,skill.echo,hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,has.lamp,has.speeder,c2.tamsin,c2.hale.saved,c2.lamps,m8.list,m8.on.lamps,m8.light=1 296,86,266
+wait 60
+meet marl 90; through 1 1 1; until at:m8.barricades 5; wait 40; shot w8_b1
+route 297.4 86.0 260.8 30; look @m8.load.1; wait 10; hold j; wait 14; walk 298.0 86 263.2 6; look at 301.4 86.6 263.0; until m8.b.1 8; release; shot w8_b2
+meet m8.owner 40; through 3; until m8.b.coat 3
+route 293.4 86.0 265.4 30; look @m8.load.2; wait 10; hold j; wait 14; walk 297.6 86.0 264.9 6; look at 301.4 87 264.55; until m8.b.2 10; release
+route 295.6 86.0 260.6 30; look @m8.load.3; wait 10; hold j; wait 14; walk 298.6 86.0 262.2 6; look at 301.4 86.6 265.85; until m8.b.3 10; release
+route 305.6 86.0 262.6 40; look @m8.load.4; wait 10; hold j; wait 14; walk 304.2 86.0 264.4 6; look at 302.5 86.75 267.2; until m8.b.4 10; release; shot w8_b3
+until at:m8.afternoon 30; expect c2.barricades; shot w8_b4
+meet ansa 120; shot w8_i0; through 1 1 1; until at:m8.infirmary 5; wait 30
+meet m8.store 60; wait 20; ui solve; until m8.i.open 8; wait 60; shot w8_i1
+meet ansa 90; through 1 2 1 1 1; until at:m8.afternoon 25; expect c2.infirmary; shot w8_i2
+meet oswin 120; through 1 1; until at:m8.bell 5; wait 30; shot w8_o1; where
+audit
+log

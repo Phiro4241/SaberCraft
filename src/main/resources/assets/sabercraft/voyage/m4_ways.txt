@@ -1,0 +1,158 @@
+# Mission 4: three ways in. (Phase 34)
+
+# --- The crane ---
+
+== m4.crane
+~: R2-V7 steht vor dem Hebelkasten des Krans. M-31 sitzt auf seiner Kuppel. | R2-V7 is standing in front of the crane's lever box. M-31 is perched on his dome. <<does r2v7 look@right; does m31 look@right>>
+m31: R2-V7 sagt, der Kranführer ist beim Essen. Er übernimmt das. | R2-V7 says the operator's gone to eat. He'll take over.
+m31: Er sagt außerdem, dass er noch nie einen Kran bedient hat. | He also says he's never worked a crane before.
+~: R2-V7 pfeift. Es klingt beleidigt. <<sound droid.r2d2.interact; does r2v7 chirp>> | R2-V7 whistles. It sounds offended.
+m31: Er sagt: „Wie schwer kann das schon sein?“ Ich übersetze nur. | He says, "How hard can it be?" I'm only translating.
+* Und was sagst du? | And what do you say?
+* Sag ihm, ich vertraue ihm. | Tell him I trust him. -> trust
+m31: Ich sage: Halt dich gut fest. | I say: hold on tight.
+-> tip
+@trust
+m31: Er sagt, das macht ihn noch nervöser. | He says that makes him even more nervous.
+@tip
+[m4.tip.juna] -> juna
+m31: Der Kran setzt dich im Lager der Feste ab. Bleib in der Kiste geduckt, sonst sehen sie dich von der Mauer aus. <<set m4.crane.ready>> | The crane will put you down in the fort's store. Stay crouched in the crate, or they'll see you from the wall.
+-> END
+@juna
+m31: Er fragt, ob er noch etwas wissen muss. | He's asking if there's anything he should know.
+* Über der Mauer bleibt er hängen. Dann der grüne Hebel, zweimal kurz. | It gets stuck above the wall. Then it's the green lever, two short pulls.
+~: Die beiden sehen sich an. Dann den grünen Hebel. | The two of them look at each other. Then at the green lever. <<does r2v7 look@m31*1.4, look@right; does m31 look@r2v7*1.4, look@right>>
+m31: R2-V7 sagt, das hätte er auch selbst herausgefunden. Bleib in der Kiste geduckt, bis du unten bist. <<set m4.crane.ready>> | R2-V7 says he'd have worked that out himself. Stay crouched in the crate until you're down.
+
+$m4.lift.1 = Er fragt, welcher Hebel für „hoch“ ist. Ich habe gesagt: der mit dem Pfeil nach oben. | He's asking which lever means "up". I told him: the one with the arrow pointing up.
+$m4.lift.2 = Der Kran hängt fest. Nicht bewegen! R2-V7 probiert die Hebel durch. | The crane's stuck. Don't move! R2-V7 is trying all the levers.
+$m4.lift.2.juna = Der Kran hängt fest. Jetzt der grüne Hebel, zweimal kurz. Moment. | The crane's stuck. Now the green lever, two short pulls. One moment.
+$m4.lift.3 = Der Kran hängt schon wieder. | Crane's stuck again.
+$m4.lift.4 = Die Kiste sieht heute schwer aus. | That crate looks heavy today.
+$m4.lift.5 = Da sind Salzfilter drin. | It's salt filters.
+$m4.lift.6 = Salzfilter wiegen doch nichts. | Salt filters don't weigh anything.
+$m4.lift.7 = Hat sich da drin was bewegt? | Did something move in there?
+$m4.lift.8 = Da ist jemand in der Kiste! | There's somebody in that crate!
+$m4.lift.9 = R2-V7 sagt, das war perfekt. Ich sage: Hauptsache, du lebst noch. | R2-V7 says that was perfect. I say: at least you're still alive.
+
+# --- The path ---
+
+$m4.cliff.1 = Schon wieder diese Möwen. | Those gulls again.
+$m4.cliff.2 = Ruhe da unten! | Quiet down there!
+$m4.cliff.3 = Da unten ist doch jemand. Leuchte mal runter. | There's somebody down there. Get a light on it.
+$m4.cliff.fish = Jetzt sind die Möwen mit den Fischköpfen beschäftigt. | Now the gulls are busy with the fish heads.
+$m4.cliff.talk.1 = Die Kleine in Zelle E zählt. Den ganzen Tag. | The little girl in cell E keeps counting. All day long.
+$m4.cliff.talk.2 = Was zählt sie denn? | Counting what?
+$m4.cliff.talk.3 = Alles. Schritte, Türen, Leute. Sie hat mir gesagt, dass ich hinke. Seit Dienstag, auf dem linken Fuß. | Everything. Steps, doors, people. She told me I've got a limp. Since Tuesday, on the left foot.
+$m4.cliff.talk.4 = Und? | And?
+$m4.cliff.talk.5 = Es stimmt. Ich hatte es selbst nicht gemerkt. | It's true. I hadn't noticed it myself.
+$m4.cliff.talk.6 = Morgen früh holen sie sie ab. | They're taking her away tomorrow morning.
+$m4.cliff.talk.7 = Ja. | Yeah.
+$m4.cliff.talk.8 = Ein sechsjähriges Kind. Ich gehe da nicht mehr gern Wache. | A six-year-old child. I don't like standing guard down there any more.
+
+# --- The gate ---
+
+== m4.walk
+hale: Du willst also mit mir durch das Tor. | So you want to go through the gate with me.
+* Ja, gehen wir. | Yes, let's go.
+* Noch nicht. | Not yet. -> END
+~: Er hält Handschellen hoch. Dann streckt er die andere Hand aus. | He holds up a pair of binders. Then he holds out his other hand. <<does hale offer:binders>>
+hale: Ein Gefangener trägt keine Waffe. Gib mir dein Lichtschwert. | A prisoner doesn't carry a weapon. Give me your lightsaber.
+* (Es ihm geben.) | (Give it to him.) -> given
+* Wenn du mich verkaufst ... | If you sell me out ...
+hale: Ohne dich komme ich nicht an meine Tochter heran. Warum sollte ich dich verkaufen? | Without you I can't get to my daughter. Why would I sell you out?
+@given
+kestrel^: Ich sehe dir genau zu, Hale. | I'm watching you closely, Hale.
+hale: Das würde ich an deiner Stelle auch tun. | In your place, I'd do the same.
+~: Die Handschellen schließen nicht richtig. Er hat eine Büroklammer hineingesteckt, damit du jederzeit herauskommst. <<do m4.bound; does hale present@down>> | The binders don't quite close. He's stuck a paper clip in them so that you can get out at any time.
+hale: Hände nach vorn, Blick nach unten. Wenn sie uns durchschauen, erschießen sie uns beide. | Hands in front, eyes down. If they see through us, they'll shoot us both.
+* Verstanden. | Understood.
+* Und dann holen wir Elin. | And then we get Elin.
+hale: Ja. Bleib dicht neben mir, und überlass mir das Reden. <<set m4.bound>> | Yes. Stay close to me, and leave the talking to me.
+
+$m4.side.near = Bleib neben mir, nicht hinter mir. | Stay next to me, not behind me.
+$m4.side.1 = Die Wachen sehen nur auf die Handschellen, nicht auf dein Gesicht. Gut so. | The guards only look at the binders, not at your face. Good.
+$m4.side.2 = Ich habe hier vier Jahre lang Gefangene gebracht. Echte. Darauf bin ich nicht stolz. | I brought prisoners in here for four years. Real ones. I'm not proud of it.
+
+== m4.sergeant
+~: Der Sergeant am Tor hält euch mit der Hand auf. Hinter ihm heben zwei Truppler die Gewehre. | The sergeant at the gate holds up a hand to stop you. Behind him, two troopers raise their rifles. <<does officer halt; do m4.guns>>
+officer: Stehen bleiben! Sie sind nicht angekündigt, Lieutenant. Ihren Ausweis. | Halt! You're not expected, Lieutenant. Your ID.
+hale: Bitte sehr. Ich bringe einen Gefangenen für den Zellentrakt. Machen Sie auf, Sergeant. | Here you are. I have a prisoner for the cell block. Open up, Sergeant.
+officer: Der Ausweis ist echt. Aber von einem Gefangenen hat mir niemand etwas gesagt. Wer ist das? | The ID is genuine. But nobody told me about a prisoner. Who is this?
+* (Nichts sagen.) | (Say nothing.) -> word
+* Niemand. Ich habe nichts getan. | Nobody. I haven't done anything. -> duty
+* Fragen Sie doch den Lieutenant. | Why don't you ask the Lieutenant?
+~: Er packt dich am Kragen und sieht dir ins Gesicht. | He grabs you by the collar and looks you in the face. <<does officer loom>>
+officer: Ich habe dich gefragt. | I asked you.
+hale: Ein Schmuggler. Für den Sicherheitsdienst, nicht für Sie. Hände weg, Sergeant. | A smuggler. For the Security Bureau, not for you. Hands off, Sergeant.
+-> word
+@duty
+officer: Das sagen sie alle. Wissen Sie, was wir mit Rebellen machen, die sich hier einschleichen? | They all say that. Do you know what we do with rebels who sneak in here?
+* Nein. | No.
+* Ich bin kein Rebell. | I'm not a rebel.
+officer: Wir stellen sie an diese Mauer. Letzte Woche waren es zwei. | We put them up against this wall. Last week it was two of them.
+@word
+officer: Und jetzt die Parole, Lieutenant. Ohne sie darf ich niemanden hineinlassen, auch keinen Offizier. Befehl vom Captain. | And now the password, Lieutenant. Without it I can't let anybody in, not even an officer. Captain's orders.
+~: Hale verzieht keine Miene. Aber seine Hand drückt deinen Arm. Er kennt die Parole nicht. | Hale doesn't bat an eyelid. But his hand squeezes your arm. He doesn't know the password. <<see hale; does officer still>>
+* [m4.tip.denn] (Stolpern und Hale zuflüstern:) Trockene Füße. | (Stumble and whisper to Hale:) Dry feet. -> known
+* (Abwarten, was Hale tut.) | (Wait and see what Hale does.)
+hale: Ich komme von Direktorin Thorne. Dort kennt niemand Ihre Parole. Wie heißen Sie, Sergeant? | I've come from Director Thorne. Nobody there knows your password. What's your name, Sergeant?
+officer: Orlo, Sir. | Orlo, sir.
+hale: Sergeant Orlo, morgen früh um sechs landet hier ihr Transport. Dieser Gefangene muss mitfliegen. Sehen Sie in Ihrer Liste nach. | Sergeant Orlo, at six tomorrow morning her transport is landing here. This prisoner has to be on it. Check your list.
+~: Der Sergeant liest seine Liste zweimal. Der Transport steht wirklich darin. Dann winkt er den beiden hinter ihm. | The sergeant reads his list twice. The transport really is on it. Then he waves to the two behind him. <<does officer read:list*1.4, look@fort.gate>>
+officer: Gut. Aber der Gefangene bleibt die ganze Zeit neben Ihnen. Entfernt er sich, schießen wir. <<do m4.gate.open>> | All right. But the prisoner stays next to you the whole time. If they wander off, we shoot.
+-> END
+@known
+hale: „Trockene Füße“, Sergeant. Und jetzt nehmen Sie die Gewehre herunter. | "Dry feet", Sergeant. And now lower those rifles.
+officer: ... Danke, Lieutenant. Gehen Sie durch. | ... Thank you, Lieutenant. Go ahead. <<mood officer plain>>
+hale: Woher wusstest du das? ... Egal. Danke. <<do m4.gate.open; set m4.word>> | How did you know that? ... Never mind. Thank you.
+
+== m4.meet
+stroud: Lieutenant Hale. Man hat mir gesagt, Sie sind auf der Tenebris umgekommen. | Lieutenant Hale. They told me you died on the Tenebris.
+hale: Da hat man Sie falsch informiert, Captain. | You were misinformed, Captain.
+~: Captain Stroud sieht nicht Hale an. Er sieht deine Hände an. | Captain Stroud isn't looking at Hale. He's looking at your hands. <<does stroud look@belt>>
+stroud: Solche Schwielen bekommt man vom Schwertkampf. Nicht vom Schmuggeln. | You get calluses like that from fighting with a sword. Not from smuggling.
+* Vom Rudern. | From rowing. -> row
+* (Seinem Blick standhalten.) | (Hold his gaze.)
+stroud: Sie schweigen. Das ist klüger als eine Lüge. | You keep quiet. That's wiser than a lie.
+-> five
+@row
+stroud: Auf einem Meer ohne Wasser. | On a sea without water.
+* Früher war es voll. | It used to be full.
+* Ich rudere, wo ich will. | I row wherever I like.
+~: Er kommt einen Schritt näher. Sein Schatten fällt auf dich. | He takes a step closer. His shadow falls on you.
+stroud: Lügen Sie mich nicht noch einmal an. | Don't lie to me again.
+@five
+stroud: Ich weiß, warum Sie hier sind, Hale. Das Mädchen in Zelle E hat Ihre Augen. | I know why you're here, Hale. The girl in cell E has your eyes.
+~: Hale bringt kein Wort heraus. | Hale can't get a word out. <<does hale almost>>
+stroud: Ich gehe jetzt einmal um den Hof. Das dauert fünf Minuten. Danach löse ich Alarm aus. | I'm going to walk once round the yard now. That takes five minutes. After that, I'll sound the alarm.
+stroud: Wen ich dann noch in meiner Feste finde, den töte ich. Auch Sie, Lieutenant. Wegtreten. <<set m4.stroud.met>> | Anyone I still find in my fort after that, I'll kill. That includes you, Lieutenant. Dismissed.
+
+== m4.down
+~: Unten steht ein Truppler vor den Zellen Wache. | Downstairs a trooper is standing guard in front of the cells.
+hale: Abtreten. Den Gefangenen verhöre ich allein. | Dismissed. I'll interrogate the prisoner alone.
+storm: Das darf ich nicht, Lieutenant. Der Captain sagt, die Zellen werden Tag und Nacht bewacht. | I can't do that, Lieutenant. The captain says the cells are to be guarded day and night.
+hale: Verhöre des Sicherheitsbüros sind geheim. Wer zuhört, wird selbst verhört. Bewachen Sie so lange den Gang davor, dann kommt auch niemand heraus. | Security Bureau interrogations are secret. Anyone who listens in gets interrogated too. Guard the passage outside until I'm done, and nobody will get out either. <<do m4.coffee>>
+~: Er wartet, bis die Schritte weg sind. Dann gibt er dir dein Lichtschwert zurück. <<do m4.saber; does hale look@away*1.6, offer:hilt>> | He waits until the footsteps are gone. Then he gives you back your lightsaber.
+hale: Elin sitzt am Ende des Gangs, hinter der runden Tür. Du musst allein gehen. | Elin's at the end of the corridor, behind the round door. You have to go alone.
+* Komm mit. | Come with me.
+* Du gehst nicht zu ihr? | You're not going to her? -> not
+~: Er sieht den Gang hinunter, zu der runden Tür. | He looks down the corridor, at the round door. <<does hale look@away>>
+@not
+hale: Jemand muss das Tor offen halten, sonst kommt keiner von uns hier raus. Und wenn ich sie jetzt sehe, kann ich nicht mehr weggehen. | Somebody has to keep the gate open, or none of us gets out of here. And if I see her now, I won't be able to walk away.
+* Ich bringe sie dir. | I'll bring her to you.
+* Vierzehn Stufen. Die neunte ist kaputt. | Fourteen steps. The ninth one's broken.
+hale: Danke. Ich bin oben im Raum über dem Tor. <<do m4.parted>> | Thank you. I'll be up in the room above the gate.
+
+# --- What one hears of the men who live here ---
+
+$m4.mess.1 = Wer hat das denn gekocht? | Who cooked this?
+$m4.mess.2 = Der Küchendroide, wie immer. | The kitchen droid, as always.
+$m4.mess.3 = Gestern war es besser. | It was better yesterday.
+$m4.mess.4 = Das ist ja völlig versalzen! Wasser! | It's pure salt! Water!
+$m4.guard.1 = Hast du gehört? Der Captain will mehr Wachen. | Heard that? The captain wants more guards.
+$m4.guard.2 = Wer einen Fremden durchlässt, landet selbst in der Zelle, hat er gesagt. Also Augen auf. | He said anyone who lets a stranger through ends up in a cell himself. So keep your eyes open.
+$m4.guard.3 = Morgen früh kommt ein Transport von der Station. Sie holen das Kind ab. | There's a transport coming from the station tomorrow morning. They're picking up the child.
+$m4.guard.4 = So viel Aufwand für ein Kind? | All that fuss for one kid?
+$m4.guard.5 = Frag mich nicht. Direktorin Thorne will es so. | Don't ask me. Director Thorne wants it that way.
+$fail.m4.stray = Du hast dich zu weit von Hale entfernt. Das ist den Wachen aufgefallen. | You strayed too far from Hale. The guards noticed.

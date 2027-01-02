@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.client.story;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.joml.Matrix4f;
@@ -13,12 +14,18 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.client.ImmersionConfig;
+import com.phiro.sabercraft.client.lang.KeyNames;
+import com.phiro.sabercraft.client.voyage.fight.FightHud;
+import com.phiro.sabercraft.client.voyage.ui.GameInk;
+import com.phiro.sabercraft.client.voyage.ui.HudArt;
+import com.phiro.sabercraft.client.voyage.ui.Ink;
+import com.phiro.sabercraft.client.voyage.ui.Sheet;
+import com.phiro.sabercraft.client.voyage.ui.SheetHud;
 import com.phiro.sabercraft.mixin.client.HudAccessor;
 import com.phiro.sabercraft.network.StoryFiguresPayload;
 import com.phiro.sabercraft.network.StoryStatePayload;
@@ -33,11 +40,6 @@ import com.phiro.sabercraft.network.StoryStatePayload;
  * through walls), a fade to black (a capture), and the chapter's end.
  */
 public final class StoryHud implements HudElement {
-	static final int PANEL_WIDTH = 168;
-	static final int TEXT = 0xFFE8EEF6;
-	static final int DIM = 0xFF9AA6B4;
-	static final int GOLD = 0xFFE8C46A;
-	static final int[] STAGE_COLOURS = {0xFFFFFFFF, 0xFFF2D848, 0xFFF59A32, 0xFFF2382C};
 
 	/** Phase 24: the lights failing for a moment (dark dips), the reactor's red at the screen's edges. */
 	private static void reactor(GuiGraphicsExtractor graphics, float partial, int width, int height) {
@@ -87,185 +89,157 @@ public final class StoryHud implements HudElement {
 			reactor(graphics, partial, width, height);
 		}
 
+		// Phase 34: drawn with the second chapter's pen (HudArt, FightHud), so that both are of one hand.
+		float time = Util.getMillis() % 3_600_000L / 1000.0F;
+
 		if (state != null && state.active() && !hidden) {
 			alarm(graphics, state, width, height);
 			duel(graphics, client, width, height);
-			scan(graphics, client, width, height);
-			noise(graphics, client, width, height);
-			checkpoint(graphics, client.font, width);
+			GameInk ink = new GameInk(graphics);
+			HudArt.noGoals();
+			scan(ink, client, width, height, time);
+			noise(ink, client, width, height);
+			objectives(ink, state, time);
 
 			if (ImmersionConfig.get().storyMarker) {
-				marker(graphics, client, state, width, height);
+				marker(ink, client, state, width, height, partial, time);
+				ink.layer();
 				suspicion(graphics, client, partial, width, height);
 			}
 
-			objectives(graphics, client.font, state, width);
-			droidTip(graphics, client, state, partial, width, height);
-			prompt(graphics, client, partial, width, height);
-			progress(graphics, client.font, width, height);
-			hint(graphics, client.font, width, height);
-			radio(graphics, client.font);
+			checkpoint(ink, client.font, width, time);
+			droidTip(ink, client, state, partial, height, time);
+			prompt(ink, client, partial);
+			progress(ink, client.font, width, height);
+			hint(ink, height);
+			radio(ink, client, width, height, partial, time);
+			ink.layer();
 		}
 
-		title(graphics, client.font, partial, width, height);
+		title(graphics, client.font, partial, width, height, time);
 		fade(graphics, client.font, partial, width, height);
-		end(graphics, client.font, width, height);
+		end(graphics, client.font, width, height, time);
 	}
 
 	// --- The objectives ----------------------------------------------------------------------------
 
-	private static void objectives(GuiGraphicsExtractor graphics, Font font, StoryStatePayload state, int width) {
-		if (state.objective().isEmpty() || Minecraft.getInstance().gui.screen() != null) {
-			return;
-		}
+	/** What is to be done and how things stand, in words (the same for drawing it and for asking how much room it takes), or null: nothing. */
+	private record Goals(String title, String goal, List<String> parts, boolean[] done, List<HudArt.State> states) {
+	}
 
-		int x = width - PANEL_WIDTH - 6;
-		int y = 6;
+	private static @Nullable Goals goals(@Nullable StoryStatePayload state) {
+		// (Nor do they shine through the chapter's last card.)
+		if (state == null || !state.active() || state.objective().isEmpty() || StoryClient.ended()) {
+			return null;
+		}
 
 		// Phase 22: after the chapter no mission is shown any more (the last one's goal stood there),
 		// only that chapter 1 is complete, quietly, and how to play it again.
 		if (StoryClient.has("chapter.done")) {
-			List<FormattedCharSequence> done = font.split(Component.translatable("sabercraft.story.hud.chapter_done_hint", com.phiro.sabercraft.client.SaberCraftClient.CUSTOMIZE_KEY.getTranslatedKeyMessage()), PANEL_WIDTH - 12);
-			int h = 8 + 20 + done.size() * 10;
-			graphics.fill(x - 4, y - 4, x + PANEL_WIDTH, y + h - 2, 0x58000000);
-			graphics.fill(x - 4, y - 4, x - 2, y + h - 2, 0xC070D890);
-			graphics.text(font, Component.translatable("sabercraft.story.hud.chapter_done"), x, y, GOLD);
-			graphics.text(font, Component.translatable("sabercraft.story.hud.chapter_done_state"), x, y + 11, 0xFF90E0A8);
-			y += 22;
-
-			for (FormattedCharSequence line : done) {
-				graphics.text(font, line, x, y, DIM);
-				y += 10;
-			}
-
-			return;
+			return new Goals(say("sabercraft.story.hud.chapter_done"), Component.translatable("sabercraft.story.hud.chapter_done_hint",
+					KeyNames.of(com.phiro.sabercraft.client.SaberCraftClient.CUSTOMIZE_KEY)).getString(), List.of(say("sabercraft.story.hud.chapter_done_state")), new boolean[] {true}, List.of());
 		}
 
-		List<FormattedCharSequence> main = font.split(Component.translatable(state.objective()), PANEL_WIDTH - 12);
-		int lines = 1 + main.size();
+		List<String> parts = new ArrayList<>();
+		boolean[] done = new boolean[state.optional().size()];
 
 		for (StoryStatePayload.Objective opt : state.optional()) {
-			lines += font.split(Component.translatable(opt.key()), PANEL_WIDTH - 22).size();
+			done[parts.size()] = opt.done();
+			parts.add(say(opt.key()));
 		}
 
-		int h = 8 + lines * 10 + (state.optional().isEmpty() ? 0 : 3) + (state.disguise() > 0 ? 11 : 0) + (state.alarm() > 0 || StoryClient.wary() ? 11 : 0);
-		graphics.fill(x - 4, y - 4, x + PANEL_WIDTH, y + h - 2, 0x78000000);
-		graphics.fill(x - 4, y - 4, x - 2, y + h - 2, 0xC0E8C46A);
-		graphics.text(font, Component.translatable("sabercraft.story.hud.mission", state.mission() + 1, Component.translatable(state.title())), x, y, GOLD);
-		y += 11;
-
-		for (FormattedCharSequence line : main) {
-			graphics.text(font, line, x, y, TEXT);
-			y += 10;
-		}
-
-		if (!state.optional().isEmpty()) {
-			y += 3;
-		}
-
-		for (StoryStatePayload.Objective opt : state.optional()) {
-			// A small box, filled when done (drawn, not a glyph: every font has it then).
-			int bx = x + 1;
-			int by = y + 1;
-			int box = opt.done() ? 0xFF70D890 : DIM;
-			graphics.fill(bx, by, bx + 6, by + 1, box);
-			graphics.fill(bx, by + 5, bx + 6, by + 6, box);
-			graphics.fill(bx, by, bx + 1, by + 6, box);
-			graphics.fill(bx + 5, by, bx + 6, by + 6, box);
-
-			if (opt.done()) {
-				graphics.fill(bx + 2, by + 2, bx + 4, by + 4, box);
-			}
-
-			for (FormattedCharSequence line : font.split(Component.translatable(opt.key()), PANEL_WIDTH - 22)) {
-				graphics.text(font, line, x + 11, y, opt.done() ? 0xFF7A8A7E : DIM);
-				y += 10;
-			}
-		}
+		List<HudArt.State> states = new ArrayList<>();
 
 		if (state.disguise() > 0) {
 			boolean burned = state.disguise() == 2;
-			graphics.text(font, Component.translatable(burned ? "sabercraft.story.hud.disguise_burned" : "sabercraft.story.hud.disguise"), x, y + 1,
-					burned ? 0xFFE87060 : 0xFFB8D8F0);
-			y += 11;
+			states.add(new HudArt.State(say(burned ? "sabercraft.story.hud.disguise_burned" : "sabercraft.story.hud.disguise"), burned ? 0xE87060 : 0xB8D8F0, false));
 		}
 
 		// Phase 20: after one (ALARM), searching, the ship on alert; calm again, the crew wary.
 		if (state.alarm() > 0) {
 			String key = state.alarm() >= 3 ? "sabercraft.story.hud.alarm" : state.alarm() == 2 ? "sabercraft.story.hud.search" : "sabercraft.story.hud.alert";
-			int colour = state.alarm() >= 3 ? 0xFFFF5040 : state.alarm() == 2 ? 0xFFF0A040 : 0xFFC8A070;
-			graphics.text(font, Component.translatable(key), x, y + 1, colour);
+			states.add(new HudArt.State(say(key), state.alarm() >= 3 ? 0xFF5040 : state.alarm() == 2 ? 0xF0A040 : 0xC8A070, state.alarm() >= 2));
 		} else if (StoryClient.wary()) {
-			graphics.text(font, Component.translatable("sabercraft.story.hud.wary"), x, y + 1, 0xFFC8B890);
+			states.add(new HudArt.State(say("sabercraft.story.hud.wary"), 0xC8B890, false));
 		}
+
+		return new Goals(Component.translatable("sabercraft.story.hud.mission", state.mission() + 1, Component.translatable(state.title())).getString(), say(state.objective()), parts, done, states);
 	}
 
-	/** How wide the objectives' panel is now (0 when none is shown), so nothing is drawn under it. */
-	static int objectivesWidth(StoryStatePayload state) {
-		return state == null || !state.active() || state.objective().isEmpty() ? 0 : PANEL_WIDTH + 10;
+	private static String say(String key) {
+		return Component.translatable(key).getString();
+	}
+
+	/** What was to be done when it was last drawn (a light goes through it when it is new), and since when. */
+	private static String goalShown = "";
+	private static long goalSince;
+
+	private static void objectives(Ink ink, StoryStatePayload state, float time) {
+		Goals goals = Minecraft.getInstance().gui.screen() != null ? null : goals(state);
+
+		if (goals == null) {
+			return;
+		}
+
+		int ready = 0;
+
+		for (boolean one : goals.done) {
+			ready += one ? 1 : 0;
+		}
+
+		String now = state.objective() + "/" + ready;
+
+		if (!now.equals(goalShown)) {
+			goalShown = now;
+			goalSince = Util.getMillis();
+		}
+
+		// (A mission's large words have the picture for themselves.)
+		float strong = Math.max(0.0F, 1.0F - 2.0F * titled(0.0F));
+
+		if (strong <= 0.0F) {
+			goalSince = Util.getMillis();
+			return;
+		}
+
+		float fresh = Mth.clamp(1.0F - (Util.getMillis() - goalSince) / 2000.0F, 0.0F, 1.0F);
+		ink.push().pale(strong);
+		HudArt.goals(ink, top(), goals.title, goals.goal, goals.parts, goals.done, goals.states, fresh, time);
+		ink.pop();
+	}
+
+	/** Where the topmost things begin: under the boss's strength while that shows. */
+	private static float top() {
+		return 9.0F + FightHud.foot(bossIn);
+	}
+
+	/** How wide the goals at the top right are in a picture of that width, from its right edge (0 when none are shown), so nothing is drawn under them. */
+	static int objectivesWidth(@Nullable StoryStatePayload state, int width) {
+		float[] box = objectivesBox(state, width);
+		return box == null ? 0 : (int) Math.ceil(width - box[0]);
+	}
+
+	private static float @Nullable [] objectivesBox(@Nullable StoryStatePayload state, int width) {
+		Goals goals = goals(state);
+		return goals == null ? null : HudArt.goalsBox(GameInk.measure(width, Minecraft.getInstance().getWindow().getGuiScaledHeight()), top(), goals.title, goals.goal, goals.parts, goals.done, goals.states);
 	}
 
 	/**
-	 * Phase 28: where the objectives' panel ends at the bottom (GUI y), 0 when none is shown: the
-	 * same height as {@link #objectives} draws it.
+	 * Phase 28: where the goals end at the bottom (GUI y), 0 when none are shown: the
+	 * same height as {@link #objectives} draws them.
 	 */
-	static int objectivesBottom(Font font, StoryStatePayload state) {
-		if (objectivesWidth(state) == 0) {
-			return 0;
-		}
-
-		if (StoryClient.has("chapter.done")) {
-			int done = font.split(Component.translatable("sabercraft.story.hud.chapter_done_hint", com.phiro.sabercraft.client.SaberCraftClient.CUSTOMIZE_KEY.getTranslatedKeyMessage()), PANEL_WIDTH - 12).size();
-			return 6 + 8 + 20 + done * 10 - 2;
-		}
-
-		int lines = 1 + font.split(Component.translatable(state.objective()), PANEL_WIDTH - 12).size();
-
-		for (StoryStatePayload.Objective opt : state.optional()) {
-			lines += font.split(Component.translatable(opt.key()), PANEL_WIDTH - 22).size();
-		}
-
-		int h = 8 + lines * 10 + (state.optional().isEmpty() ? 0 : 3) + (state.disguise() > 0 ? 11 : 0) + (state.alarm() > 0 || StoryClient.wary() ? 11 : 0);
-		return 6 + h - 2;
+	static int objectivesBottom(@Nullable StoryStatePayload state) {
+		float[] box = objectivesBox(state, Minecraft.getInstance().getWindow().getGuiScaledWidth());
+		return box == null ? 0 : (int) Math.ceil(box[1]);
 	}
 
 	// --- The marker towards the objective ------------------------------------------------------------
 
-	private static void marker(GuiGraphicsExtractor graphics, Minecraft client, StoryStatePayload state, int width, int height) {
-		if (!state.target() || client.gui.screen() != null) {
-			return;
+	private static void marker(GameInk ink, Minecraft client, StoryStatePayload state, int width, int height, float partial, float time) {
+		if (state.target() && client.gui.screen() == null) {
+			float titled = StoryClient.title() == null ? -1.0F : titled(partial);
+			com.phiro.sabercraft.client.voyage.VoyageHud.lead(ink, client, width, height, partial, time, state.marker().add(0.0, 0.6, 0.0), false, titled);
 		}
-
-		Vec3 at = state.marker();
-		float[] p = project(client, at.add(0.0, 0.6, 0.0), width, height);
-		double distance = client.player.getEyePosition().distanceTo(at);
-
-		if (distance < 2.5) {
-			return;
-		}
-
-		int colour = 0xD0E8C46A;
-		boolean inside = p != null && p[0] > 12 && p[0] < width - 12 && p[1] > 12 && p[1] < height - 12;
-
-		if (inside) {
-			int x = Math.round(p[0]);
-			int y = Math.round(p[1]);
-			diamond(graphics, x, y, 4, colour);
-			String metres = Math.round(distance) + " m";
-			graphics.text(client.font, metres, x - client.font.width(metres) / 2, y + 7, 0xC0E8E0C8);
-			return;
-		}
-
-		// Off screen: a small arrow at the edge, towards where it is.
-		Vec3 eye = client.player.getEyePosition();
-		Vec3 to = at.subtract(eye);
-		float yaw = (float) Math.toDegrees(Math.atan2(-to.x, to.z));
-		float rel = Mth.wrapDegrees(yaw - client.gameRenderer.mainCamera().yRot()) * Mth.DEG_TO_RAD;
-		int cx = width / 2;
-		int cy = height / 2;
-		int x = Math.round(cx + Mth.sin(rel) * (height / 2.0F - 26));
-		int y = Math.round(cy - Mth.cos(rel) * (height / 2.0F - 26));
-		diamond(graphics, x, y, 3, 0xA0E8C46A);
 	}
 
 	// --- Phase 20: what M-31 can do, with a guard near ----------------------------------------------
@@ -275,7 +249,7 @@ public final class StoryHud implements HudElement {
 	 * line above the hotbar says what the droid key does; it is no longer shown once the noise was
 	 * made a few times.
 	 */
-	private static void droidTip(GuiGraphicsExtractor graphics, Minecraft client, StoryStatePayload state, float partial, int width, int height) {
+	private static void droidTip(Ink ink, Minecraft client, StoryStatePayload state, float partial, int height, float time) {
 		var origin = StoryClient.figuresOrigin();
 
 		if (origin == null || client.gui.screen() != null || !state.droids().contains("m31") || state.alarm() >= 3 || StoryClient.noisesMade() >= 3) {
@@ -299,12 +273,9 @@ public final class StoryHud implements HudElement {
 			return;
 		}
 
-		Component text = Component.translatable("sabercraft.story.hud.droid_tip", com.phiro.sabercraft.client.droid.DroidControl.ABILITY_KEY.getTranslatedKeyMessage());
-		int w = client.font.width(text);
-		int x = width - w - 8;
-		int y = height - 34;
-		graphics.fill(x - 4, y - 2, x + w + 4, y + 10, 0x70000000);
-		graphics.text(client.font, text, x, y, 0xFFE8D8A8);
+		Component text = Component.translatable("sabercraft.story.hud.droid_tip", KeyNames.of(com.phiro.sabercraft.client.droid.DroidControl.ABILITY_KEY));
+		// Over the word beside the bar of one's own strength, which is there while one is hurt.
+		HudArt.gain(ink, "look", text.getString(), 0xE8D8A8, height - 52.0F, 1.0F, time);
 	}
 
 	// --- Who is noticing ----------------------------------------------------------------------------
@@ -319,6 +290,7 @@ public final class StoryHud implements HudElement {
 		int cx = width / 2;
 		int cy = height / 2;
 		int worst = 0;
+		float most = 0.0F;
 		float camera = client.gameRenderer.mainCamera().yRot();
 		Vec3 me = client.player.position();
 
@@ -335,48 +307,37 @@ public final class StoryHud implements HudElement {
 			double dz = pose.z() + origin.getZ() - me.z;
 			float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
 			float rel = Mth.wrapDegrees(yaw - camera);
-			arc(graphics, cx, cy, 19, rel, fig.suspicion() / 255.0F, STAGE_COLOURS[Mth.clamp(Math.max(fig.stage(), 1), 1, 3)]);
+			FightHud.arc(graphics, cx, cy, 22.0F, rel, 34.0F, fig.suspicion() / 255.0F, FightHud.colour(MIND[Mth.clamp(Math.max(fig.stage(), 1), 1, 3)]), 0x38FFFFFF);
+			most = Math.max(most, fig.suspicion() / 255.0F);
 		}
 
 		if (worst > 0) {
 			Component stage = Component.translatable("sabercraft.story.hud.stage." + worst);
-			int colour = STAGE_COLOURS[worst];
+			int colour = FightHud.colour(MIND[worst]);
 			int w = client.font.width(stage);
-			// The eye: a small almond with a pupil, then the stage. Phase 20: above the crosshair
-			// when a hint of several lines reaches up to it (with a large interface they overlapped).
-			int ex = cx - (w + 12) / 2;
-			int ey = cy + 26;
+			// The eye that opens the more they have seen, and how it stands. Phase 20: above the crosshair
+			// when a hint of several lines reaches up to it (with a large interface they overlapped), or
+			// what the use key does now stands there.
+			int ex = cx - (w + 18) / 2;
+			int ey = cy + 32;
 
-			if (ey + 11 > hintTop(client.font, height)) {
+			if (ey + 8 > hintTop(height) || StoryInput.target(client, partial) != null) {
 				ey = cy - 34;
 
 				// Phase 21: and beside the crosshair when a long comlink line reaches down to that.
-				if (ey < radioBottom(client.font, width) + 2) {
-					ex = cx + 26;
-					ey = cy - 4;
+				if (ey < radioBottom(client.font, width) + 6) {
+					ex = cx + 30;
+					ey = cy;
 				}
 			}
-			graphics.fill(ex, ey + 3, ex + 9, ey + 5, colour);
-			graphics.fill(ex + 1, ey + 2, ex + 8, ey + 6, colour & 0x80FFFFFF);
-			graphics.fill(ex + 3, ey + 2, ex + 6, ey + 6, 0xFF101010);
-			graphics.text(client.font, stage, ex + 12, ey, colour);
+
+			FightHud.eye(graphics, ex + 7, ey, Math.max(most, worst / 3.0F), colour);
+			graphics.text(client.font, stage, ex + 18, ey - 4, colour);
 		}
 	}
 
-	/** An arc round the crosshair, centred on {@code angle} (0 = ahead, 90 = to the right), filled from its middle. */
-	private static void arc(GuiGraphicsExtractor graphics, int cx, int cy, int radius, float angle, float fill, int colour) {
-		int steps = 16;
-		float span = 34.0F;
-
-		for (int i = 0; i <= steps; i++) {
-			float t = i / (float) steps;
-			float a = (angle - span / 2.0F + span * t) * Mth.DEG_TO_RAD;
-			int x = Math.round(cx + Mth.sin(a) * radius);
-			int y = Math.round(cy - Mth.cos(a) * radius);
-			boolean lit = Math.abs(t - 0.5F) * 2.0F <= fill;
-			graphics.fill(x - 1, y - 1, x + 1, y + 1, lit ? colour : 0x50FFFFFF);
-		}
-	}
+	/** How far somebody's mind has got by what they have noticed (the stages 1 to 3), for its colour. */
+	private static final int[] MIND = {0, 20, 60, 95};
 
 	/**
 	 * Phase 23: where a hurt came from: a red arc round the crosshair on that side (ahead, to a
@@ -403,7 +364,7 @@ public final class StoryHud implements HudElement {
 		int colour = alpha << 24 | 0xE0281C;
 
 		for (int r = 0; r < 3; r++) {
-			arc(graphics, width / 2, height / 2, 34 + r * 2, angle, 1.0F, colour);
+			FightHud.arc(graphics, width / 2, height / 2, 36.0F + r * 2.0F, angle, 40.0F - r * 6.0F, 1.0F, colour, 0);
 		}
 	}
 
@@ -465,81 +426,99 @@ public final class StoryHud implements HudElement {
 			graphics.fill(0, 0, width, height, Math.round(Math.min(1.0F, age / 6.0F) * 28.0F) << 24 | 0x203A70);
 		}
 
-		StoryFiguresPayload.Fig shadow = StoryClient.duelist();
-
-		if (shadow != null) {
-			// Left of the objectives' panel (top right), so the two do not overlap.
-			int room = width - PANEL_WIDTH - 24;
-			int barWidth = Math.min(182, room - 24);
-			int centre = room / 2 + 6;
-			int x = centre - barWidth / 2;
-			// Under a comlink line or a shout at the top left (it covered his name).
-			int y = Math.max(22, radioBottom(client.font, width) + 15);
-			float health = shadow.health() / 255.0F;
-			Component name = Component.translatable("sabercraft.story.name." + shadow.speaker());
-			graphics.centeredText(client.font, name, centre, y - 11, 0xFFFF7A6A);
-			graphics.fill(x - 1, y - 1, x + barWidth + 1, y + 6, 0xC0000000);
-			graphics.fill(x, y, x + Math.round(barWidth * health), y + 5, 0xFFD8302A);
-			graphics.fill(x, y, x + Math.round(barWidth * health), y + 1, 0xFFFF8A80);
-
-			for (float mark : PHASE_MARKS) {
-				int mx = x + Math.round(barWidth * mark);
-				graphics.fill(mx, y - 2, mx + 1, y + 7, 0xFFE8EEF6);
-			}
-
-			// Phase 26: no words under her bar any more (her moves were named there): what she is
-			// about to do is seen and heard (the wind-ups, the ring spinning up, its whirr).
-		}
+		boss(graphics, client, width);
 
 		if (StoryClient.meterShown()) {
-			int meter = StoryClient.focusMeter();
-			int barWidth = 60;
-			int x = width / 2 - 91 - barWidth - 8;
-			int y = height - 14;
-			boolean full = meter >= 100;
-			float pulse = full ? 0.5F + 0.5F * Mth.sin(Util.getMillis() / 180.0F) : 0.0F;
-			graphics.fill(x - 1, y - 1, x + barWidth + 1, y + 5, 0xB0000000);
-			graphics.fill(x, y, x + barWidth * Math.min(100, meter) / 100, y + 4, StoryClient.focusOn() ? 0xFFB8D8FF : full ? 0xFF4C8CFF : 0xFF2C5AA8);
-
-			Component label = Component.translatable(full ? "sabercraft.story.duel.focus_ready" : "sabercraft.story.duel.focus",
-					StoryClient.FOCUS_KEY.getTranslatedKeyMessage());
-			graphics.text(client.font, label, x, y - 10, (full ? Math.round(160 + 95 * pulse) : 150) << 24 | 0xBCD4FF);
+			int meter = Mth.clamp(StoryClient.focusMeter(), 0, 100);
+			FightHud.focus(graphics, client.font, width / 2 - 98, height - 13, 255, meter / 100.0F, 1, StoryClient.focusOn(), KeyNames.of(StoryClient.FOCUS_KEY));
 		}
 
 		if (StoryClient.stuns() > 0 && StoryClient.stunAge() < 200) {
-			// The stun hits: three marks under the crosshair (the third means caught). Phase 27:
+			// The stun hits: small lamps under the crosshair (the last means caught). Phase 27:
 			// as many as the difficulty allows (four on Easy, two on Hard).
-			int cx = width / 2;
-			int cy = height / 2 + 14;
+			GameInk ink = new GameInk(graphics);
+			float cx = width / 2.0F;
+			float cy = height / 2.0F + (StoryInput.target(client, partial) != null ? -16.0F : 15.0F);
 			int marks = StoryClient.stunMax();
 
 			for (int i = 0; i < marks; i++) {
-				int sx = cx - (marks * 10 - 3) / 2 + i * 10;
-				graphics.fill(sx, cy, sx + 7, cy + 3, i < StoryClient.stuns() ? 0xE05A9CFF : 0x60FFFFFF);
+				float x = cx + (i - (marks - 1) / 2.0F) * 10.0F;
+
+				if (i < StoryClient.stuns()) {
+					ink.glow(x, cy, 7.0F, Ink.tone(0x5A9CFF, 0.5F));
+					ink.diamond(x, cy, 3.2F, Ink.tone(0x9CC6FF, 1.0F));
+				} else {
+					ink.diamond(x, cy, 3.2F, Ink.tone(Sheet.SALT, 0.6F));
+					ink.diamond(x, cy, 2.2F, Ink.tone(0x04141A, 1.0F));
+				}
 			}
+
+			ink.layer();
+		}
+	}
+
+	/** Her strength as shown (it runs after the real one), what it was just now, how far it has come in, and who it is. */
+	private static float bossHealth = 1.0F;
+	private static float bossGhost = 1.0F;
+	private static float bossIn;
+	private static String bossName = "";
+	private static long bossAt;
+
+	/** Phase 34: the strength of the one one fights, at the top in the middle, as the second chapter's bosses have it. */
+	private static void boss(GuiGraphicsExtractor graphics, Minecraft client, int width) {
+		StoryFiguresPayload.Fig shadow = StoryClient.duelist();
+		long now = Util.getMillis();
+		float passed = Math.min(4.0F, (now - bossAt) / 50.0F);
+		bossAt = now;
+
+		if (shadow != null) {
+			float health = shadow.health() / 255.0F;
+
+			if (bossIn <= 0.0F || health > bossGhost + 0.3F) {
+				bossHealth = health;
+				bossGhost = health;
+			}
+
+			bossName = shadow.speaker();
+			bossHealth += (health - bossHealth) * Math.min(1.0F, 0.5F * passed);
+			bossGhost = health > bossGhost ? health : bossGhost + (health - bossGhost) * Math.min(1.0F, 0.07F * passed);
+		}
+
+		bossIn = Mth.clamp(bossIn + (shadow != null ? 0.05F : -0.05F) * passed, 0.0F, 1.0F);
+
+		// Phase 26: no words under her bar any more (her moves were named there): what she is
+		// about to do is seen and heard (the wind-ups, the ring spinning up, its whirr).
+		if (bossIn > 0.01F && !bossName.isEmpty()) {
+			int[] marks = new int[PHASE_MARKS.length];
+
+			for (int i = 0; i < marks.length; i++) {
+				marks[i] = Math.round(PHASE_MARKS[i] * 1000.0F);
+			}
+
+			FightHud.boss(graphics, client.font, width, Component.translatable("sabercraft.story.name." + bossName), bossIn, bossHealth, bossGhost, marks, 0);
 		}
 	}
 
 	// --- A droid's scan ----------------------------------------------------------------------------
 
-	private static void scan(GuiGraphicsExtractor graphics, Minecraft client, int width, int height) {
+	private static void scan(Ink ink, Minecraft client, int width, int height, float time) {
 		float left = StoryClient.scanLeft();
 
 		if (left <= 0.0F) {
 			return;
 		}
 
-		int alpha = Math.round(Math.min(1.0F, left * 3.0F) * 220);
+		float strong = Math.min(1.0F, left * 3.0F);
+		float beat = 0.5F + 0.5F * Mth.sin(time * 8.0F);
 
 		for (Vec3 at : StoryClient.scan()) {
 			float[] p = project(client, at.add(0.0, 1.0, 0.0), width, height);
 
 			if (p != null) {
-				int x = Math.round(p[0]);
-				int y = Math.round(p[1]);
-				int size = 3 + Math.round(2 * (0.5F + 0.5F * Mth.sin(Util.getMillis() / 120.0F)));
-				diamond(graphics, x, y, size, alpha << 24 | 0x60E0FF);
-				graphics.fill(x, y - 12, x + 1, y - size, alpha / 2 << 24 | 0x60E0FF);
+				ink.glow(p[0], p[1], 9.0F + 2.0F * beat, Ink.tone(0x60E0FF, 0.35F * strong));
+				ink.path(new float[] {p[0], p[1] - 5.0F, p[0] + 5.0F, p[1], p[0], p[1] + 5.0F, p[0] - 5.0F, p[1]}, true, 1.0F, Ink.tone(0x60E0FF, strong));
+				ink.diamond(p[0], p[1], 1.6F + 0.8F * beat, Ink.tone(0xB8F2FF, strong));
+				ink.line(p[0], p[1] - 14.0F, p[0], p[1] - 6.0F, 0.8F, Ink.tone(0x60E0FF, 0.5F * strong));
 			}
 		}
 	}
@@ -547,14 +526,14 @@ public final class StoryHud implements HudElement {
 	// --- Phase 20: where M-31's noise went, a checkpoint saved ----------------------------------
 
 	/** Rings spreading from where the droid made its noise (amber, like a sound on a scope). */
-	private static void noise(GuiGraphicsExtractor graphics, Minecraft client, int width, int height) {
+	private static void noise(Ink ink, Minecraft client, int width, int height) {
 		float age = StoryClient.noiseAge();
 
 		if (StoryClient.noise().isEmpty()) {
 			return;
 		}
 
-		int alpha = Math.round((1.0F - age) * 230);
+		float strong = 1.0F - age;
 
 		for (Vec3 at : StoryClient.noise()) {
 			float[] p = project(client, at.add(0.0, 0.3, 0.0), width, height);
@@ -563,34 +542,18 @@ public final class StoryHud implements HudElement {
 				continue;
 			}
 
-			int x = Math.round(p[0]);
-			int y = Math.round(p[1]);
-
 			for (int ring = 0; ring < 2; ring++) {
 				float grow = (age * 2.0F + ring * 0.5F) % 1.0F;
-				int r = 4 + Math.round(grow * 14);
-				int a = Math.round(alpha * (1.0F - grow));
-				ring(graphics, x, y, r, a << 24 | 0xF0B040);
+				ink.ring(p[0], p[1], 4.0F + grow * 15.0F, 1.1F, Ink.tone(0xF0B040, strong * (1.0F - grow)));
 			}
 
-			diamond(graphics, x, y, 2, alpha << 24 | 0xFFD070);
-		}
-	}
-
-	/** A diamond's outline (the noise's rings). */
-	private static void ring(GuiGraphicsExtractor graphics, int x, int y, int r, int colour) {
-		for (int i = -r; i <= r; i++) {
-			int w = r - Math.abs(i);
-			graphics.fill(x - w, y + i, x - w + 1, y + i + 1, colour);
-
-			if (w > 0) {
-				graphics.fill(x + w, y + i, x + w + 1, y + i + 1, colour);
-			}
+			ink.glow(p[0], p[1], 7.0F, Ink.tone(0xFFD070, 0.5F * strong));
+			ink.diamond(p[0], p[1], 2.2F, Ink.tone(0xFFD070, strong));
 		}
 	}
 
 	/** "Checkpoint saved" for a moment, small, at the top in the middle. */
-	private static void checkpoint(GuiGraphicsExtractor graphics, Font font, int width) {
+	private static void checkpoint(Ink ink, Font font, int width, float time) {
 		int age = StoryClient.checkpointAge();
 
 		if (age < 0) {
@@ -598,19 +561,22 @@ public final class StoryHud implements HudElement {
 		}
 
 		float fade = Math.min(1.0F, Math.min(age / 5.0F, (StoryClient.CHECKPOINT_TICKS - age) / 12.0F));
-		int alpha = Math.round(Mth.clamp(fade, 0.0F, 1.0F) * 255);
-
-		if (alpha < 8) {
+		if (fade < 0.03F) {
 			return;
 		}
 
 		Component text = Component.translatable("sabercraft.story.hud.checkpoint");
 		int[] box = checkpointBox(font, text, width, radioBottom(font, width), radioRight(width), StoryClient.objectivesLeftEdge(width), StoryClient.topRightReserved());
-		int x = box[0] + 14;
-		int y = box[1] + 3;
-		graphics.fill(box[0], box[1], box[2], box[3], (alpha / 2) << 24);
-		diamond(graphics, x - 8, y + 3, 3, alpha << 24 | 0x80D8A0);
-		graphics.text(font, text, x, y, alpha << 24 | 0xD8F0E0);
+		int mid = Ink.tone(0x04141A, 0.62F);
+		int none = Ink.tone(0x04141A, 0.0F);
+		ink.push().pale(fade);
+		ink.sweep(box[0] - 18.0F, box[1], box[0], box[3], none, mid);
+		ink.fill(box[0], box[1], box[2], box[3], mid);
+		ink.sweep(box[2], box[1], box[2] + 18.0F, box[3], mid, none);
+		ink.glow(box[0] + 6.0F, box[1] + 6.5F, 9.0F, Ink.tone(Sheet.GOOD, 0.35F + 0.1F * Mth.sin(time * 4.0F)));
+		ink.diamond(box[0] + 6.0F, box[1] + 6.5F, 3.0F, Ink.tone(Sheet.GOOD, 1.0F));
+		ink.text(text.getString(), box[0] + 14.0F, box[1] + 3.0F, Ink.tone(Sheet.WORDS, 1.0F), Ink.TEXT);
+		ink.pop();
 	}
 
 	/**
@@ -634,13 +600,14 @@ public final class StoryHud implements HudElement {
 
 	/** Phase 28: the right edge of the comlink line's box (when one is shown). */
 	public static int radioRight(int width) {
-		return 8 + 32 + 10 + Mth.clamp(width - objectivesWidth(StoryClient.state()) - 8 - 32 - 18, 100, 220);
+		return 34 + Math.round(Math.min(220.0F, width * 0.40F));
 	}
 
 	// --- What the crosshair is on ------------------------------------------------------------------
 
-	private static void prompt(GuiGraphicsExtractor graphics, Minecraft client, float partial, int width, int height) {
-		if (client.gui.screen() != null) {
+	private static void prompt(Ink ink, Minecraft client, float partial) {
+		// (Nor through the chapter's last card.)
+		if (client.gui.screen() != null || StoryClient.ended()) {
 			return;
 		}
 
@@ -650,14 +617,14 @@ public final class StoryHud implements HudElement {
 			return;
 		}
 
-		Component text = promptText(client, target);
-		int w = client.font.width(text);
-		int x = width / 2 - w / 2;
-		int y = height / 2 + 14;
-		graphics.fill(x - 4, y - 2, x + w + 4, y + 10, 0x80000000);
-		// Phase 31: a takedown while one stands: grey (crouch first).
-		int colour = target.hack() ? 0xFFB0C8E8 : target.takedown() && !crouching(client) ? 0xFFA8A8A8 : TEXT;
-		graphics.text(client.font, text, x, y, colour);
+		// Phase 31: a takedown while one stands: crouch first (that key is shown then).
+		boolean crouch = target.takedown() && !crouching(client);
+		Component key = KeyNames.of(crouch ? client.options.keyShift : target.hack() ? com.phiro.sabercraft.client.droid.DroidControl.ABILITY_KEY : client.options.keyUse);
+		Component words = crouch ? Component.translatable("sabercraft.story.hud.crouch_first", words(target.label(), "sabercraft.story.point.generic"))
+				: target.hack() ? Component.translatable("sabercraft.story.hud.hack", words(target.label(), "sabercraft.story.point.generic"))
+				: target.figure() > 0 && !target.takedown() ? Component.translatable("sabercraft.story.hud.talk_to", StoryPortraits.name(target.speaker()))
+				: words(target.label(), "sabercraft.story.point.generic");
+		HudArt.prompt(ink, key.getString(), words.getString(), false, 0.0F);
 	}
 
 	/** Phase 31: whether the player crouches (a takedown needs it). */
@@ -670,12 +637,12 @@ public final class StoryHud implements HudElement {
 	 * (while one stands, it says to crouch first).
 	 */
 	private static Component promptText(Minecraft client, StoryInput.Target target) {
-		Component key = client.options.keyUse.getTranslatedKeyMessage();
+		Component key = KeyNames.of(client.options.keyUse);
 
 		if (target.takedown()) {
 			Component label = words(target.label(), "sabercraft.story.point.generic");
 			return crouching(client) ? Component.translatable("sabercraft.story.hud.use", key, label)
-					: Component.translatable("sabercraft.story.hud.takedown_crouch", client.options.keyShift.getTranslatedKeyMessage(),
+					: Component.translatable("sabercraft.story.hud.takedown_crouch", KeyNames.of(client.options.keyShift),
 							Component.translatable("sabercraft.story.hud.use", key, label));
 		}
 
@@ -740,55 +707,84 @@ public final class StoryHud implements HudElement {
 			return 0;
 		}
 
-		int room = width - objectivesWidth(StoryClient.state()) - 8 - 32 - 18;
-		int lines = font.split(Component.translatable(line.key()), Mth.clamp(room, 100, 220)).size();
-		return 8 + Math.max(32 + 4, 14 + lines * 10);
+		if (line.heard() && over(Minecraft.getInstance(), line, width, Minecraft.getInstance().getWindow().getGuiScaledHeight(), 1.0F) != null) {
+			return 0;
+		}
+
+		Ink ink = GameInk.measure(width, Minecraft.getInstance().getWindow().getGuiScaledHeight());
+		return Math.round(top() + 15.0F + ink.split(say(line.key()), Math.min(220.0F, ink.width * 0.40F), Ink.TEXT).size() * 10.0F);
 	}
 
-	private static void radio(GuiGraphicsExtractor graphics, Font font) {
+	/** Phase 34: where on the screen the head is of whoever says something in the room, or null: not in the picture, or nobody who stands there. */
+	private static float @Nullable [] over(Minecraft client, StoryClient.Line line, int width, int height, float partial) {
+		var origin = StoryClient.figuresOrigin();
+
+		if (origin == null || client.player == null) {
+			return null;
+		}
+
+		float[] best = null;
+		double nearest = 18.0;
+
+		for (StoryClient.Pose pose : StoryClient.figures(origin, partial)) {
+			if (!pose.fig().speaker().equals(line.who())) {
+				continue;
+			}
+
+			Vec3 at = new Vec3(pose.x() + origin.getX(), pose.y() + origin.getY() + ("down".equals(pose.fig().pose()) ? 0.9 : 2.2), pose.z() + origin.getZ());
+			double far = at.distanceTo(client.player.getEyePosition());
+			float[] on = far < nearest ? project(client, at, width, height) : null;
+
+			if (on != null && on[0] > 20.0F && on[0] < width - 20.0F && on[1] > 24.0F && on[1] < height - 70.0F
+					&& client.level.clip(new net.minecraft.world.level.ClipContext(client.player.getEyePosition(), at, net.minecraft.world.level.ClipContext.Block.VISUAL,
+							net.minecraft.world.level.ClipContext.Fluid.NONE, client.player)).getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
+				nearest = far;
+				best = on;
+			}
+		}
+
+		return best;
+	}
+
+	private static void radio(Ink ink, Minecraft client, int width, int height, float partial, float time) {
 		StoryClient.Line line = StoryClient.radio();
 
 		// Phase 28: not over the cover's screws (the line waits till that screen is closed).
-		if (line == null || Minecraft.getInstance().gui.screen() instanceof CoverScreen) {
+		if (line == null || client.gui.screen() instanceof CoverScreen) {
 			return;
 		}
 
 		int age = StoryClient.radioAge();
-		float fade = Math.min(1.0F, Math.min(age / 6.0F, (line.ticks() - age) / 10.0F));
-		int alpha = Math.round(Mth.clamp(fade, 0.0F, 1.0F) * 255);
+		float fade = Mth.clamp(Math.min(age / 6.0F, (line.ticks() - age) / 10.0F), 0.0F, 1.0F);
 
-		if (alpha < 8) {
+		if (fade < 0.03F) {
 			return;
 		}
 
-		int x = 8;
-		int y = 8;
-		int size = 32;
-		// Left of the objectives' panel, never under it.
-		int room = graphics.guiWidth() - objectivesWidth(StoryClient.state()) - x - size - 18;
-		int textWidth = Mth.clamp(room, 100, 220);
-		List<FormattedCharSequence> lines = font.split(Component.translatable(line.key()), textWidth);
-		int h = Math.max(size + 4, 14 + lines.size() * 10);
-		graphics.fill(x - 4, y - 4, x + size + 10 + textWidth, y + h, (alpha * 3 / 5) << 24);
-		// Over the comlink a blue hologram; overheard in the room, the face itself.
-		StoryPortraits.draw(graphics, line.who(), x, y, size, !line.heard(), alpha);
-		int tx = x + size + 8;
-		graphics.text(font, StoryPortraits.name(line.who()), tx, y, alpha << 24 | (line.heard() ? 0xD8C8A0 : 0x8CC0FF));
-		int ty = y + 11;
+		HudArt.hush();
+		// Phase 34: said in the room: over the head of whoever says it, where one sees them.
+		float[] over = line.heard() ? over(client, line, width, height, partial) : null;
 
-		for (FormattedCharSequence text : lines) {
-			graphics.text(font, text, tx, ty, alpha << 24 | 0xE8EEF6);
-			ty += 10;
+		if (over != null) {
+			HudArt.bark(ink, over[0], over[1], ink.split(say(line.key()), 160.0F, Ink.TEXT), fade);
+		} else {
+			HudArt.radio(ink, StoryPortraits.name(line.who()).getString(), say(line.key()), DialogScreen.nameColour(line.who(), !line.heard()), top(), fade, time, !line.heard());
 		}
 	}
 
 	/** Phase 20: where the hint's first line is now (or far below the screen without one). */
-	private static int hintTop(Font font, int height) {
+	private static int hintTop(int height) {
 		String key = StoryClient.hint();
-		return key == null ? Integer.MAX_VALUE : height - 72 - font.split(Component.translatable(key), 280).size() * 10 - 2;
+
+		if (key == null) {
+			return Integer.MAX_VALUE;
+		}
+
+		Ink ink = GameInk.measure(Minecraft.getInstance().getWindow().getGuiScaledWidth(), height);
+		return (int) Math.floor(SheetHud.top(ink, say(key)));
 	}
 
-	private static void hint(GuiGraphicsExtractor graphics, Font font, int width, int height) {
+	private static void hint(Ink ink, int height) {
 		String key = StoryClient.hint();
 
 		if (key == null) {
@@ -796,21 +792,10 @@ public final class StoryHud implements HudElement {
 		}
 
 		int age = StoryClient.hintAge();
-		float fade = Math.min(1.0F, Math.min(age / 4.0F, (StoryClient.HINT_TICKS - age) / 12.0F));
-		int alpha = Math.round(Mth.clamp(fade, 0.0F, 1.0F) * 255);
+		float fade = Mth.clamp(Math.min(age / 4.0F, (StoryClient.HINT_TICKS - age) / 12.0F), 0.0F, 1.0F);
 
-		if (alpha < 8) {
-			return;
-		}
-
-		List<FormattedCharSequence> lines = font.split(Component.translatable(key), 280);
-		int y = height - 72 - lines.size() * 10;
-
-		for (FormattedCharSequence line : lines) {
-			int w = font.width(line);
-			graphics.fill(width / 2 - w / 2 - 4, y - 2, width / 2 + w / 2 + 4, y + 9, (alpha / 2) << 24);
-			graphics.text(font, line, width / 2 - w / 2, y, alpha << 24 | 0xF0E6C8);
-			y += 11;
+		if (fade > 0.03F) {
+			HudArt.low(ink, com.phiro.sabercraft.client.voyage.fight.KeyWords.fill(Component.translatable(key)).getString(), fade, 0.0F);
 		}
 	}
 
@@ -833,7 +818,7 @@ public final class StoryHud implements HudElement {
 	private static int clearTop(Font font, int width, int height, int boxHeight, int avoidTop, int avoidBottom, int... tops) {
 		Minecraft client = Minecraft.getInstance();
 		boolean prompt = client.gui.screen() == null && StoryInput.target(client, 1.0F) != null || StoryClient.stuns() > 0 && StoryClient.stunAge() < 200;
-		int hint = hintTop(font, height);
+		int hint = hintTop(height);
 		boolean line = ((HudAccessor) client.gui.hud).sabercraft$overlayMessageTime() > 0;
 		// (Its words from 72 over the screen's bottom; 2 more with the text background Minecraft draws behind them only when set so.)
 		int lineTop = height - 72 - (client.options.getBackgroundColor(0.0F) != 0 ? 2 : 0);
@@ -850,14 +835,14 @@ public final class StoryHud implements HudElement {
 				boolean clear = top >= 0 && bottom <= height
 						// The crosshair.
 						&& (bottom <= height / 2 - 8 || top >= height / 2 + 8)
-						// What the crosshair is on ("Use: …", from 2 over its words to 10 under them) and the stun marks.
-						&& (!prompt || bottom <= height / 2 + 12 || top >= height / 2 + 24)
+						// What the crosshair is on (the key and its words) and the stun marks.
+						&& (!prompt || bottom <= height / 2 + 12 || top >= height / 2 + 30)
 						// A hint over the hotbar: its box (and a little room over it) and what is under it.
 						&& bottom <= hint - 2
 						// The line over the hotbar (Minecraft's: a room's name, a message).
 						&& (!byLine || !line || bottom <= lineTop)
 						// A mission's title card: its small line, its big words and the line under them.
-						&& (!byTitle || title == null || bottom <= card || top >= card + 37)
+						&& (!byTitle || title == null || bottom <= card || top >= card + TITLE_HIGH)
 						// Another box (the maintenance lift's panel).
 						&& (avoidTop == avoidBottom || bottom <= avoidTop || top >= avoidBottom);
 
@@ -895,15 +880,15 @@ public final class StoryHud implements HudElement {
 		// crosshair (on a small screen with a title and a hint at once). See clearTop.
 		int box = PROGRESS_BOX;
 		// (Phase 30: clear of the maintenance lift's panel too, while it shows; else just under it.)
-		int[] tops = avoidBottom > avoidTop ? new int[] {height / 2 + 27, height / 2 - 10 - box, hintTop(font, height) - 2 - box, avoidBottom + 2}
-				: new int[] {height / 2 + 27, height / 2 - 10 - box, hintTop(font, height) - 2 - box};
+		int[] tops = avoidBottom > avoidTop ? new int[] {height / 2 + 27, height / 2 - 10 - box, hintTop(height) - 2 - box, avoidBottom + 2}
+				: new int[] {height / 2 + 27, height / 2 - 10 - box, hintTop(height) - 2 - box};
 		return clearTop(font, width, height, box, avoidTop, avoidBottom, tops);
 	}
 
 	/** Phase 30: how high the progress bar's box is (its words and bar, 3 over them and 4 under). */
 	public static final int PROGRESS_BOX = 21;
 
-	private static void progress(GuiGraphicsExtractor graphics, Font font, int width, int height) {
+	private static void progress(Ink ink, Font font, int width, int height) {
 		String key = StoryClient.progressKey();
 		int avoidTop = liftTop;
 		int avoidBottom = liftBottom;
@@ -929,57 +914,55 @@ public final class StoryHud implements HudElement {
 			progressUnderTitle++;
 		}
 
-		graphics.fill(x - 4, y - 3, x + w + 4, y + 18, 0x90000000);
-		graphics.text(font, text, width / 2 - font.width(text) / 2, y, 0xFFB8E0F0);
-		graphics.fill(x, y + 11, x + w, y + 14, 0xFF20303A);
-		graphics.fill(x, y + 11, x + w * value / 100, y + 14, 0xFF50C8F0);
+		int mid = Ink.tone(0x04141A, 0.66F);
+		int none = Ink.tone(0x04141A, 0.0F);
+		ink.sweep(x - 24.0F, y - 3.0F, x - 4.0F, y + 18.0F, none, mid);
+		ink.fill(x - 4.0F, y - 3.0F, x + w + 4.0F, y + 18.0F, mid);
+		ink.sweep(x + w + 4.0F, y - 3.0F, x + w + 24.0F, y + 18.0F, mid, none);
+		ink.middle(text.getString(), width / 2.0F, y, Ink.tone(Sheet.WORDS, 1.0F), Ink.TEXT);
+		float end = x + w * value / 100.0F;
+		ink.fill(x, y + 12.0F, x + w, y + 13.5F, Ink.tone(Sheet.SALT, 0.28F));
+		ink.fill(x, y + 12.0F, end, y + 13.5F, Ink.tone(Sheet.LAMP, 0.95F));
+		ink.glow(end, y + 12.7F, 7.0F, Ink.tone(Sheet.LAMP, 0.6F));
+		ink.diamond(end, y + 12.7F, 2.2F, Ink.tone(0xFFE6B8, 1.0F));
 	}
 
 	// --- Title, fade, end ----------------------------------------------------------------------------
 
-	private static void title(GuiGraphicsExtractor graphics, Font font, float partial, int width, int height) {
-		String key = StoryClient.title();
-
-		if (key == null) {
-			return;
+	/** How much of a mission's large words shows (0: none). */
+	private static float titled(float partial) {
+		if (StoryClient.title() == null) {
+			return 0.0F;
 		}
 
 		float age = StoryClient.titleAge() + partial;
-		float fade = Mth.clamp(Math.min(age / 12.0F, (StoryClient.TITLE_TICKS - age) / 20.0F), 0.0F, 1.0F);
-		int alpha = Math.round(fade * 255);
+		return Mth.clamp(Math.min(age / 12.0F, (StoryClient.TITLE_TICKS - age) / 20.0F), 0.0F, 1.0F);
+	}
 
-		if (alpha < 8) {
+	private static void title(GuiGraphicsExtractor graphics, Font font, float partial, int width, int height, float time) {
+		String key = StoryClient.title();
+		float in = titled(partial);
+
+		if (key == null || in < 0.03F) {
 			return;
 		}
 
 		StoryStatePayload state = StoryClient.state();
-		Component small = Component.translatable("sabercraft.story.hud.chapter_mission", state != null ? state.mission() + 1 : 1);
-		Component big = Component.translatable(key);
-		int y = titleTop(font, key, width, height);
-		graphics.text(font, small, width / 2 - font.width(small) / 2, y, alpha << 24 | 0xC8B070);
-		graphics.pose().pushMatrix();
-		graphics.pose().translate(width / 2.0F, y + 14);
-		graphics.pose().scale(2.0F, 2.0F);
-		graphics.text(font, big, -font.width(big) / 2, 0, alpha << 24 | 0xF2ECDC);
-		graphics.pose().popMatrix();
-		int lw = Math.round(font.width(big) * fade);
-		graphics.fill(width / 2 - lw, y + 36, width / 2 + lw, y + 37, alpha / 2 << 24 | 0xE8C46A);
+		GameInk ink = new GameInk(graphics);
+		// (Lower where a long comlink line reaches down to it.)
+		ink.push().move(0.0F, titleTop(font, key, width, height) + 4.0F - Math.round(height * 0.24F));
+		HudArt.title(ink, say(key), Component.translatable("sabercraft.story.hud.chapter_mission", state != null ? state.mission() + 1 : 1).getString(), in, time);
+		ink.pop();
+		ink.layer();
 	}
 
-	/** Phase 30: where a mission's title card begins (GUI y); it reaches 37 further down (see title). */
+	/** How high a mission's title card is: its big words, the line under them, the small one. */
+	private static final int TITLE_HIGH = 48;
+
+	/** Phase 30: where a mission's title card begins (GUI y); it reaches {@link #TITLE_HIGH} further down (see title). */
 	private static int titleTop(Font font, String key, int width, int height) {
-		StoryStatePayload state = StoryClient.state();
-		Component small = Component.translatable("sabercraft.story.hud.chapter_mission", state != null ? state.mission() + 1 : 1);
-		Component big = Component.translatable(key);
-		int y = height / 4;
-		int half = Math.max(font.width(small), font.width(big) * 2) / 2 + 4;
-
-		// Phase 28: on a narrow screen it reached under the mission panel at the top right: below it then.
-		if (width / 2 + half > StoryClient.objectivesLeftEdge(width)) {
-			y = Math.max(y, StoryClient.topRightReserved() + 2);
-		}
-
-		return y;
+		// (The goals at the top right are not shown while it is; a comlink line may be.)
+		return Math.max(Math.round(height * 0.24F) - 4, radioBottom(font, width) + 4);
 	}
 
 	private static void fade(GuiGraphicsExtractor graphics, Font font, float partial, int width, int height) {
@@ -993,18 +976,13 @@ public final class StoryHud implements HudElement {
 		String key = StoryClient.fadeText();
 
 		if (!key.isEmpty() && dark > 0.6F) {
-			int alpha = Math.round((dark - 0.6F) / 0.4F * 255);
-			List<FormattedCharSequence> lines = font.split(Component.translatable(key), 300);
-			int y = height / 2 - lines.size() * 5;
-
-			for (FormattedCharSequence line : lines) {
-				graphics.text(font, line, width / 2 - font.width(line) / 2, y, alpha << 24 | 0xE8E0D0);
-				y += 11;
-			}
+			GameInk ink = new GameInk(graphics);
+			com.phiro.sabercraft.client.voyage.ui.StoryCard.line(ink, say(key), (dark - 0.6F) / 0.4F);
+			ink.layer();
 		}
 	}
 
-	private static void end(GuiGraphicsExtractor graphics, Font font, int width, int height) {
+	private static void end(GuiGraphicsExtractor graphics, Font font, int width, int height, float time) {
 		if (!StoryClient.ended()) {
 			return;
 		}
@@ -1019,18 +997,10 @@ public final class StoryHud implements HudElement {
 		float fade = Mth.clamp(Math.min(age / 30.0F, (END_TICKS - age) / 40.0F), 0.0F, 1.0F);
 		int alpha = Math.round(fade * 255);
 		graphics.fill(0, 0, width, height, Math.round(fade * 200) << 24);
-		Component big = Component.translatable("sabercraft.story.hud.end_title");
-		graphics.pose().pushMatrix();
-		graphics.pose().translate(width / 2.0F, height / 3.0F);
-		graphics.pose().scale(2.0F, 2.0F);
-		graphics.text(font, big, -font.width(big) / 2, 0, alpha << 24 | 0xF2ECDC);
-		graphics.pose().popMatrix();
-		int y = height / 3 + 30;
-
-		for (FormattedCharSequence line : font.split(Component.translatable("sabercraft.story.end", com.phiro.sabercraft.client.SaberCraftClient.CUSTOMIZE_KEY.getTranslatedKeyMessage()), 300)) {
-			graphics.text(font, line, width / 2 - font.width(line) / 2, y, alpha << 24 | 0xC8C0B0);
-			y += 11;
-		}
+		GameInk ink = new GameInk(graphics);
+		int y = Math.round(HudArt.title(ink, say("sabercraft.story.hud.end_title"), Component.translatable("sabercraft.story.end",
+				KeyNames.of(com.phiro.sabercraft.client.SaberCraftClient.CUSTOMIZE_KEY)).getString(), fade, time)) + 6;
+		ink.layer();
 
 		// Phase 32: who made it, a small credit in the mission cards' style (their gold, a gold rule
 		// over it), in wide capitals, coming in a little after the text and fading out with it.
@@ -1097,13 +1067,6 @@ public final class StoryHud implements HudElement {
 	}
 
 	// --- Helpers -------------------------------------------------------------------------------------
-
-	static void diamond(GuiGraphicsExtractor graphics, int x, int y, int r, int colour) {
-		for (int i = -r; i <= r; i++) {
-			int w = r - Math.abs(i);
-			graphics.fill(x - w, y + i, x + w + 1, y + i + 1, colour);
-		}
-	}
 
 	/** Where a point in the world is on the screen (GUI pixels), or {@code null} behind the camera. */
 	static float @Nullable [] project(Minecraft client, Vec3 world, int width, int height) {

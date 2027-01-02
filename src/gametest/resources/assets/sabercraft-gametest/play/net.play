@@ -1,0 +1,8 @@
+# Over the net: somewhere in the third mission, with a talk, a puzzle, a film and a ride, out and in again.
+enter m3.search falcon.landed,has.lamp,skill.echo,wreck.crust,wreck.ramp,wreck.belts,wreck.boat,wreck.scorch
+wait 40; at 420 ~52 578 -120 -10; wait 80
+until at:m3.tamsin 20
+heard 10; through 1 3 1 1 2 1 1
+until at:m3.search 10
+at 443 ~52 586 0 0; wait 40; shot net_wreck
+quit; wait 40; again; wait 20; expect at:m3.search

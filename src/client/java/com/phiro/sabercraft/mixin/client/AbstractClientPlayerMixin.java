@@ -23,7 +23,7 @@ public abstract class AbstractClientPlayerMixin {
 	private void sabercraft$characterSkin(CallbackInfoReturnable<PlayerSkin> info) {
 		OutfitClient.Look look = OutfitClient.look(((AbstractClientPlayer) (Object) this).getUUID());
 
-		if (look != null) {
+		if (look != null && look.clothes() == null) {
 			info.setReturnValue(look.skin());
 		}
 	}

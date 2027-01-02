@@ -1,0 +1,20 @@
+# The recorded lines: a memory and a film from the first word to the last, in both languages; the pause, the skipped film, the way out of the chapter, death and a world loaded anew.
+lang de
+enter m2.echo has.lamp,falcon.landed,pip.saved,met.pip,met.marl,met.sefa,met.denn,met.oswin,m1.pip.owed,m1.pasks
+wait 40; use echo.m2.gallery; voice m2.echo.1 20; wait 20; shot vo_1
+key escape; wait 5; shot vo_pause; sounds; wait 60; sounds; key escape; wait 5; shot vo_on; sounds
+voice m2.echo.2 20; voice m2.echo.3 20; strip vo_head 6 4; voice m2.echo.4 20; voice m2.echo.5 20; voice - 20
+enter m2.echo has.lamp,falcon.landed,pip.saved,met.pip,met.marl,met.sefa,met.denn,met.oswin,m1.pip.owed,m1.pasks
+wait 40; use echo.m2.gallery; voice m2.echo.2 30; wait 10; quit; voice - 1; wait 10; again
+wait 40; use echo.m2.gallery; voice m2.echo.1 20; wait 10; reload; voice - 1
+wait 40; use echo.m2.gallery; voice m2.echo.1 20; wait 10; die; voice - 2
+film m1.dream; voice m1.dream.1 20; voice m1.dream.3 20; wait 5; skip; voice - 1
+lang en
+film m6.night; voice m6.night.1 30; voice m6.night.3 30; voice m6.night.9 60; voice m6.night.11 30; voice - 20; watch
+enter m2.echo has.lamp,falcon.landed,pip.saved,met.pip,met.marl,met.sefa,met.denn,met.oswin,m1.pip.owed,m1.pasks
+wait 40; use echo.m2.gallery; voice m2.echo.1 20; voice m2.echo.5 60; voice - 20
+lang de
+# The language changed in the middle of a line: in a memory, hardly begun and well on its way, and in a conversation.
+enter m2.echo has.lamp,falcon.landed,pip.saved,met.pip,met.marl,met.sefa,met.denn,met.oswin,m1.pip.owed,m1.pasks
+wait 40; use echo.m2.gallery; voice m2.echo.2 30; ui menu story; wait 5; ui click tongue.en; wait 5; tongue en; voice m2.echo.2 3; key escape 2; tongue en; shot vo_turned
+voice m2.echo.3 20; wait 30; ui menu story; wait 3; ui click tongue.de; wait 3; voice - 0; tongue de; key escape 2; voice m2.echo.4 20; tongue de; voice - 20

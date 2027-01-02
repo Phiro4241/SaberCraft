@@ -9,6 +9,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
 
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
+import com.phiro.sabercraft.client.interior.tiles.ImperiumTiles;
 import com.phiro.sabercraft.client.story.StoryClient;
 
 /**
@@ -90,7 +91,7 @@ final class StoryRooms {
 		b.pipe(0.11F, 6, 47.18F, R, 6.4F, 47.18F, R + 2.7F, 6.4F, 50.6F, R + 2.7F, 6.4F);
 		b.pipe(0.08F, 6, 47.15F, R + 0.4F, 9.6F, 47.15F, R + 0.4F, 6.6F, 47.15F, R + 2.5F, 6.6F);
 		b.pipe(0.07F, 6, 50.8F, R + 2.85F, 6.3F, 50.8F, R + 2.85F, 9.7F);
-		b.colour(0xFFB03020).tile(InteriorAtlas.IMP_METAL, 1.0F).twoSided(true);
+		b.colour(0xFFB03020).tile(ImperiumTiles.FRAME, 1.0F).twoSided(true);
 		b.push().translate(47.32F, R + 1.4F, 7.9F).rotateZ(90.0F);
 		b.ring(0, 0, 0, 0.18F, 0.23F, 14, true);
 		b.pop();
@@ -167,10 +168,10 @@ final class StoryRooms {
 		float z0 = (float) MACHINERY.minZ;
 		float z1 = (float) MACHINERY.maxZ;
 		float top = H + 1.72F;
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(x0 + 0.02F, top, z0 + 0.02F, x1 - 0.02F, top + 0.06F, z1 - 0.02F, MeshBuilder.ALL & ~MeshBuilder.DOWN);
 		panels(b, x0 + 0.06F, H, z0 + 0.06F, x1 - 0.06F, top, z1 - 0.06F, InteriorAtlas.STORY_MACHINE);
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(x0, H, z0, x1, H + 0.12F, z1, MeshBuilder.ALL & ~MeshBuilder.DOWN);
 		b.tile(InteriorAtlas.IMP_PIPE, 1.0F);
 		b.cylinder(new Vector3f(x0 + 0.4F, top + 0.36F, (z0 + z1) / 2.0F), new Vector3f(x1 - x0 - 0.8F, 0, 0), 0.32F, 0.32F, 12, 2.0F, true, true);
@@ -191,7 +192,7 @@ final class StoryRooms {
 
 		// The workbench against the east wall (the datapad lies on it, drawn by the story).
 		float bx = 11.36F;
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(bx, H + 0.78F, 0.04F, 11.98F, H + 0.85F, 1.96F);
 
 		for (float z : new float[] {0.1F, 1.82F}) {
@@ -210,7 +211,7 @@ final class StoryRooms {
 		b.ring(11.62F, H + 0.86F, 0.55F, 0.07F, 0.16F, 10, true);
 
 		// The cable tangle on the west wall: a junction box torn open, cables spilling to the floor.
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(2.0F, H + 0.35F, -5.0F, 2.28F, H + 1.0F, -4.05F, MeshBuilder.ALL & ~MeshBuilder.WEST);
 		b.fit(InteriorAtlas.IMP_BLACK);
 		b.box(2.28F, H + 0.45F, -4.9F, 2.3F, H + 0.9F, -4.15F, MeshBuilder.EAST);
@@ -245,7 +246,7 @@ final class StoryRooms {
 		b.tile(InteriorAtlas.IMP_METAL_LIGHT, 1.0F);
 		b.translate(0, 0.01F, 0);
 		b.ring(0, 0, 0, 1.15F, 1.42F, 24, true);
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 
 		// The locking bolts round the hatch.
 		for (int i = 0; i < 8; i++) {
@@ -282,14 +283,14 @@ final class StoryRooms {
 		float face = ARMORY_LOCKER_X + 0.3F;
 
 		for (int z : ARMORY_LOCKERS) {
-			b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.tile(ImperiumTiles.FRAME, 1.0F);
 			b.box(face, H, z + 0.02F, ARMORY_LOCKER_X + 1.0F, H + 2.0F, z + 0.98F, MeshBuilder.UP | MeshBuilder.NORTH | MeshBuilder.SOUTH);
 			b.fit(InteriorAtlas.STORY_LOCKER);
 			b.rect(face - 0.002F, H + 2.0F, z + 0.04F, 0, 0, 0.92F, 0, -2.0F, 0);
 		}
 
 		// Helmets on the shelf above.
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(face - 0.15F, H + 2.0F, ARMORY_LOCKERS[0], ARMORY_LOCKER_X + 1.0F, H + 2.06F, ARMORY_LOCKERS[ARMORY_LOCKERS.length - 1] + 1.0F);
 
 		for (int i = 0; i < ARMORY_LOCKERS.length; i += 2) {
@@ -303,7 +304,7 @@ final class StoryRooms {
 
 		// The weapon racks along the north wall: a back board, a tray, rifles standing in a row.
 		float back = (float) ARMORY.minZ;
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(47.0F, H, back, 54.0F, H + 1.9F, back + 0.12F, MeshBuilder.ALL & ~MeshBuilder.NORTH);
 		b.box(47.0F, H, back + 0.12F, 54.0F, H + 0.16F, back + 0.45F, MeshBuilder.ALL & ~MeshBuilder.DOWN);
 		b.box(47.0F, H + 1.1F, back + 0.12F, 54.0F, H + 1.15F, back + 0.4F);
@@ -312,18 +313,18 @@ final class StoryRooms {
 			b.fit(InteriorAtlas.IMP_BLACK);
 			b.box(x - 0.035F, H + 0.16F, back + 0.2F, x + 0.035F, H + 1.45F, back + 0.29F);
 			b.box(x - 0.03F, H + 0.55F, back + 0.29F, x + 0.03F, H + 0.66F, back + 0.38F);
-			b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.tile(ImperiumTiles.FRAME, 1.0F);
 			b.box(x - 0.022F, H + 1.45F, back + 0.22F, x + 0.022F, H + 1.72F, back + 0.27F);
 		}
 
 		// The quartermaster's desk: a flat top, a front panel, a terminal facing the room.
 		float dz0 = DESK_Z + 0.15F;
 		float dz1 = DESK_Z + 0.85F;
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(47.02F, H + 0.79F, dz0, 49.98F, H + 0.85F, dz1);
 		b.fit(InteriorAtlas.IMP_CONSOLE);
 		b.box(47.06F, H, dz1 - 0.08F, 49.94F, H + 0.79F, dz1 - 0.02F, MeshBuilder.SOUTH | MeshBuilder.NORTH);
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(47.04F, H, dz0, 47.12F, H + 0.79F, dz1);
 		b.box(49.88F, H, dz0, 49.96F, H + 0.79F, dz1);
 		b.fit(InteriorAtlas.IMP_BLACK);
@@ -343,7 +344,7 @@ final class StoryRooms {
 		// corridor's frame at z -8, its face in the post's face, and flickered there.
 		float wall = CX + 4;
 		float dz = (float) (com.phiro.sabercraft.interior.DestroyerInterior.SECURITY_DESK_Z + 8.5);
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(wall - 0.22F, H + 0.55F, -9.4F + dz, wall, H + 1.45F, -7.6F + dz, MeshBuilder.ALL & ~MeshBuilder.EAST);
 		b.fit(InteriorAtlas.IMP_SCREEN);
 		b.rect(wall - 0.228F, H + 1.38F, -9.3F + dz, 0, 0, 0.9F, 0, -0.5F, 0);
@@ -361,7 +362,7 @@ final class StoryRooms {
 			float x0 = cell[0];
 			float x1 = cell[1] + 1;
 			// A bench along the back wall.
-			b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.tile(ImperiumTiles.FRAME, 1.0F);
 			b.box(x0 + 0.08F, H + 0.4F, -0.98F, x1 - 0.08F, H + 0.48F, -0.42F);
 			b.box(x0 + 0.15F, H, -0.9F, x0 + 0.25F, H + 0.4F, -0.5F);
 			b.box(x1 - 0.25F, H, -0.9F, x1 - 0.15F, H + 0.4F, -0.5F);
@@ -390,7 +391,7 @@ final class StoryRooms {
 		b.box(cx - 0.12F, H + 1.0F, wall - 0.3F, cx + 0.12F, H + 1.12F, wall);
 		b.layer(Layer.GLOW).fullBright().anim(InteriorScene.ANIM_BLINK).colour(0xFFFF4030).fit(InteriorAtlas.IMP_CEILING_LIGHT_GLOW);
 		b.box(cx - 0.03F, H + 1.12F, wall - 0.25F, cx + 0.03F, H + 1.16F, wall - 0.19F, MeshBuilder.UP);
-		b.layer(Layer.SOLID).worldLight().anim(0);
+		b.layer(Layer.SOLID).worldLight().white().anim(0);
 
 		// A guard's terminal on a column in the corridor.
 		b.fit(InteriorAtlas.IMP_CONSOLE);
@@ -401,7 +402,7 @@ final class StoryRooms {
 		b.rect(30.8F, H + 1.75F, 6.11F, -0.6F, 0, 0, 0, -0.5F, 0);
 		b.layer(Layer.SOLID).worldLight().anim(0);
 		// The guards' bench.
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(33.05F, H + 0.42F, 9.08F, 34.95F, H + 0.5F, 9.92F);
 		b.box(33.15F, H, 9.2F, 33.25F, H + 0.42F, 9.8F);
 		b.box(34.75F, H, 9.2F, 34.85F, H + 0.42F, 9.8F);
@@ -415,13 +416,13 @@ final class StoryRooms {
 		float tz = (float) TRACKER_Z;
 		float r = (float) TRACKER_R;
 		// The tracker: a wide base, a ribbed body, a crown of emitters (its lights move, see animate).
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.cylinder(new Vector3f(tx, R, tz), new Vector3f(0, 0.35F, 0), r - 0.02F, r - 0.1F, 24, 6.0F, false, true);
 		b.fit(InteriorAtlas.IMP_CONSOLE);
 		b.cylinder(new Vector3f(tx, R + 0.35F, tz), new Vector3f(0, 1.5F, 0), r - 0.3F, r - 0.45F, 24, 8.0F, false, false);
 		b.tile(InteriorAtlas.IMP_METAL_LIGHT, 1.0F);
 		b.cylinder(new Vector3f(tx, R + 1.85F, tz), new Vector3f(0, 0.2F, 0), r - 0.2F, r - 0.2F, 24, 6.0F, true, true);
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.cylinder(new Vector3f(tx, R + 2.05F, tz), new Vector3f(0, 0.5F, 0), 1.0F, 0.3F, 16, 3.0F, false, true);
 
 		for (int i = 0; i < 6; i++) {
@@ -440,7 +441,7 @@ final class StoryRooms {
 
 		// The consoles along the east wall: tall cabinets with screens.
 		for (int z = 42; z <= 48; z += 2) {
-			b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.tile(ImperiumTiles.FRAME, 1.0F);
 			b.box(51.04F, R, z + 0.04F, 52.0F, R + 1.85F, z + 0.96F, MeshBuilder.ALL & ~MeshBuilder.EAST & ~MeshBuilder.DOWN);
 			b.fit(InteriorAtlas.IMP_SCREEN);
 			b.rect(51.03F, R + 1.75F, z + 0.08F, 0, 0, 0.84F, 0, -0.7F, 0);
@@ -457,13 +458,13 @@ final class StoryRooms {
 		float sz = SABER_FIELD.getZ() + 0.5F;
 		b.tile(InteriorAtlas.IMP_METAL_LIGHT, 1.0F);
 		b.cylinder(new Vector3f(sx, R, sz), new Vector3f(0, 0.95F, 0), 0.34F, 0.28F, 12, 2.0F, false, true);
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.cylinder(new Vector3f(sx, R + 2.35F, sz), new Vector3f(0, 0.1F, 0), 0.34F, 0.34F, 12, 2.0F, true, true);
 		b.pipe(0.04F, 5, sx + 0.3F, R + 2.45F, sz, sx + 0.3F, R + 5.0F, sz);
 		// The holo projector.
 		float hx = HOLO.getX() + 0.5F;
 		float hz = HOLO.getZ() + 0.5F;
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.cylinder(new Vector3f(hx, R, hz), new Vector3f(0, 0.14F, 0), 0.38F, 0.34F, 12, 2.0F, false, true);
 		b.layer(Layer.GLOW).fullBright().anim(InteriorScene.ANIM_SLOW).colour(0xFF5A8AE8).fit(InteriorAtlas.IMP_CEILING_LIGHT_GLOW);
 		b.ring(hx, R + 0.145F, hz, 0.0F, 0.2F, 12, true);
@@ -573,7 +574,7 @@ final class StoryRooms {
 	 * out now and then (more often towards the end), the whole field blinking off for a frame or
 	 * two, its colour paling; the bands near the emitter's end, where M-31 works, go first.
 	 */
-	static void fieldFlicker(MeshBuilder b, float x0, float x1, float seconds, float p) {
+	static void fieldFlicker(MeshBuilder b, float x0, float x1, float seconds, float p, int field) {
 		int frame = (int) (seconds * 30.0F);
 		// The whole field off for a moment: rarely at first, often at the end.
 		float off = hash(frame, 7);
@@ -599,7 +600,7 @@ final class StoryRooms {
 			float shift = hash(frame + k * 31, 11) < p * 0.4F ? (hash(frame, k + 5) - 0.5F) * 0.3F : 0.0F;
 			float a0 = Math.max(x0, x0 + shift);
 			float a1 = Math.min(x1, x1 + shift);
-			int colour = (Math.max(0, Math.min(255, alpha)) << 24) | (p > 0.6F && hash(frame, k) < 0.3F ? 0xC8E0FF : 0x78B8FF);
+			int colour = (Math.max(0, Math.min(255, alpha)) << 24) | (p > 0.6F && hash(frame, k) < 0.3F ? field | 0xC8C0C0 : field);
 			b.layer(Layer.HOLO).fullBright().colourAlpha(colour).tile(InteriorAtlas.IMP_FORCE_FIELD_GLOW, 1.0F).anim(InteriorScene.ANIM_SHIMMER).twoSided(true);
 			b.rect(a0, top - k * height, CELL_FRONT + 0.5F, a1 - a0, 0, 0, 0, -height + 0.01F, 0);
 		}
@@ -640,7 +641,7 @@ final class StoryRooms {
 			b.box(main0 - 0.15F, y, mainZ - 0.09F, main1 + 0.15F, y + 0.26F, mainZ - 0.01F);
 		}
 
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(main0 - 0.3F, H + 0.85F, mainZ - 0.12F, main0 - 0.1F, H + 2.75F, mainZ - 0.01F, MeshBuilder.ALL & ~MeshBuilder.SOUTH);
 		b.box(main1 + 0.1F, H + 0.85F, mainZ - 0.12F, main1 + 0.3F, H + 2.75F, mainZ - 0.01F, MeshBuilder.ALL & ~MeshBuilder.SOUTH);
 		// The flight control room's door (its wall x HANGAR_X0 .. + 1; the hangar to the east of it).
@@ -677,13 +678,13 @@ final class StoryRooms {
 			float px = side == 0 ? x0 - 0.17F : x1 + 0.17F;
 			b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false);
 			// Foot, post, hazard band and the lamp's housing.
-			b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.tile(ImperiumTiles.FRAME, 1.0F);
 			b.box(px - 0.24F, H, z - 0.2F, px + 0.24F, H + 0.12F, z + 0.28F);
 			b.tile(InteriorAtlas.IMP_HULL_DARK, 1.0F);
 			b.box(px - 0.13F, H + 0.12F, z - 0.1F, px + 0.13F, H + 2.85F, z + 0.18F);
 			b.tile(InteriorAtlas.IMP_HAZARD, 0.5F);
 			b.box(px - 0.135F, H + 1.0F, z - 0.105F, px + 0.135F, H + 1.3F, z + 0.185F, MeshBuilder.ALL & ~MeshBuilder.UP & ~MeshBuilder.DOWN);
-			b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.tile(ImperiumTiles.FRAME, 1.0F);
 			b.box(px - 0.15F, H + 2.85F, z - 0.12F, px + 0.15F, H + 2.95F, z + 0.2F);
 			// The lamp: blinking, one pylon after the other.
 			boolean on = ((seconds + side * 0.6F) % 1.2F) < 0.6F;
@@ -724,7 +725,7 @@ final class StoryRooms {
 			// The housing's back (west), the fan in the middle, the frame and the grille (east).
 			b.tile(InteriorAtlas.IMP_HULL_DARK, 1.0F);
 			b.box(x + 0.02F, y + 0.02F, z + 0.02F, x + 0.08F, y + 0.98F, z + 0.98F);
-			b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.tile(ImperiumTiles.FRAME, 1.0F);
 			b.box(x + 0.08F, y + 0.4F, z + 0.4F, x + 0.2F, y + 0.6F, z + 0.6F);
 			b.push().translate(x + 0.45F, y + 0.5F, z + 0.5F).rotateX(seconds * 40.0F % 360.0F);
 
@@ -754,7 +755,7 @@ final class StoryRooms {
 		float x = cell.getX() + 0.9F;
 		float y = cell.getY();
 		float z = cell.getZ();
-		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(x, y, z + 0.02F, x + 0.08F, y + 0.08F, z + 0.98F);
 		b.box(x, y + 0.92F, z + 0.02F, x + 0.08F, y + 1.0F, z + 0.98F);
 		b.box(x, y + 0.08F, z + 0.02F, x + 0.08F, y + 0.92F, z + 0.1F);
@@ -786,7 +787,7 @@ final class StoryRooms {
 		// A low pallet under it, the box on it.
 		b.tile(InteriorAtlas.IMP_CRATE, 1.0F);
 		b.box(x + 0.08F, y, z + 0.12F, x + 0.92F, y + 0.1F, z + 0.88F);
-		b.colour(0xFFB83A28).tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.colour(0xFFB83A28).tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(x + 0.15F, y + 0.1F, z + 0.25F, x + 0.85F, y + 0.48F, z + 0.75F);
 		b.white();
 		b.tile(InteriorAtlas.IMP_BLACK, 1.0F);
@@ -795,7 +796,7 @@ final class StoryRooms {
 		if (taken) {
 			// The lid open, swung back on its hinge (north edge); a spanner left inside.
 			b.push().translate(x + 0.5F, y + 0.48F, z + 0.25F).rotateX(-105.0F);
-			b.colour(0xFFB83A28).tile(InteriorAtlas.IMP_METAL, 1.0F);
+			b.colour(0xFFB83A28).tile(ImperiumTiles.FRAME, 1.0F);
 			b.box(-0.35F, 0.0F, 0.0F, 0.35F, 0.05F, 0.5F);
 			b.white().pop();
 			b.tile(InteriorAtlas.IMP_METAL_LIGHT, 1.0F);
@@ -803,7 +804,7 @@ final class StoryRooms {
 			return;
 		}
 
-		b.colour(0xFFC84A34).tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.colour(0xFFC84A34).tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(x + 0.14F, y + 0.48F, z + 0.24F, x + 0.86F, y + 0.53F, z + 0.76F);
 		b.white().tile(InteriorAtlas.IMP_METAL_LIGHT, 1.0F);
 		// The lid's handle.
@@ -811,7 +812,7 @@ final class StoryRooms {
 		b.box(x + 0.62F, y + 0.53F, z + 0.47F, x + 0.65F, y + 0.6F, z + 0.53F);
 		b.box(x + 0.35F, y + 0.6F, z + 0.47F, x + 0.65F, y + 0.63F, z + 0.53F);
 		// The screwdriver's red and black handle and its shaft, sticking out at the lid's edge.
-		b.colour(0xFFD8B020).tile(InteriorAtlas.IMP_METAL, 1.0F);
+		b.colour(0xFFD8B020).tile(ImperiumTiles.FRAME, 1.0F);
 		b.box(x + 0.62F, y + 0.53F, z + 0.27F, x + 0.82F, y + 0.57F, z + 0.31F);
 		b.white().tile(InteriorAtlas.IMP_METAL_LIGHT, 1.0F);
 		b.box(x + 0.82F, y + 0.54F, z + 0.284F, x + 0.95F, y + 0.556F, z + 0.296F);
@@ -843,6 +844,8 @@ final class StoryRooms {
 		// Phase 26: the one M-31 works on stutters first (stripes drop out, the whole field blinks,
 		// more and more often, brighter where the sparks fly) before it dies.
 		float flicker = story ? StoryClient.effect("field_flicker", 0.0F) : -1.0F;
+		// (On the emergency lights it burns red as every lamp: a blue one would all but vanish in that light.)
+		int field = story && StoryClient.emergency() ? 0xFF8868 : 0x78B8FF;
 
 		for (int i = 0; i < CELLS.length; i++) {
 			int[] cell = CELLS[i];
@@ -852,11 +855,11 @@ final class StoryRooms {
 				float x1 = cell[1] + 1;
 
 				if (i == 1 && flicker >= 0.0F) {
-					fieldFlicker(b, x0, x1, seconds, flicker);
+					fieldFlicker(b, x0, x1, seconds, flicker, field);
 					continue;
 				}
 
-				b.layer(Layer.HOLO).fullBright().colourAlpha(0x5878B8FF).tile(InteriorAtlas.IMP_FORCE_FIELD_GLOW, 1.0F).anim(InteriorScene.ANIM_SHIMMER)
+				b.layer(Layer.HOLO).fullBright().colourAlpha((field == 0x78B8FF ? 0x58000000 : 0x78000000) | field).tile(InteriorAtlas.IMP_FORCE_FIELD_GLOW, 1.0F).anim(InteriorScene.ANIM_SHIMMER)
 						.twoSided(true);
 				b.rect(x0, H + 2.86F, CELL_FRONT + 0.5F, x1 - x0, 0, 0, 0, -2.74F, 0);
 				b.twoSided(false).layer(Layer.SOLID).worldLight().white().anim(0);
@@ -884,7 +887,7 @@ final class StoryRooms {
 		// The coolant valve's wheel: turned (and a warning lamp) once the story turned it.
 		boolean turned = story && StoryClient.has("opt.coolant");
 		b.push().translate(VALVE_X, R + 1.0F, VALVE_Z).rotateY(45.0F).rotateX(-90.0F).rotateY(turned ? 90.0F : 0.0F);
-		b.colour(0xFFC03828).tile(InteriorAtlas.IMP_METAL, 1.0F).twoSided(true);
+		b.colour(0xFFC03828).tile(ImperiumTiles.FRAME, 1.0F).twoSided(true);
 		b.ring(0, 0, 0, 0.24F, 0.3F, 16, true);
 		b.box(-0.3F, -0.01F, -0.025F, 0.3F, 0.01F, 0.025F);
 		b.box(-0.025F, -0.01F, -0.3F, 0.025F, 0.01F, 0.3F);
@@ -965,7 +968,7 @@ final class StoryRooms {
 		float z1 = LAB_WALL;
 		float z0 = z1 - 0.28F;
 		b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false).tile(InteriorAtlas.IMP_HAZARD, 1.0F);
-		b.box(x0, y0, z1 - 1.25F, x1, y0 + 0.012F, z1, MeshBuilder.UP);
+		b.box(x0, y0, z1 - 1.25F, x1, y0 + 5 * Skin.EPS, z1, MeshBuilder.UP);
 		// The frame: a light strip up each side and across the top, a step before the door.
 		b.layer(Layer.GLOW).fullBright().colour(0xFFE8A040).fit(InteriorAtlas.IMP_WALL_STRIP_GLOW, 0.0F, 0.4F, 1.0F, 0.6F);
 		b.box(x0, y0, z0, x0 + 0.03F, y1, z1 - 0.06F, MeshBuilder.EAST);
@@ -1042,18 +1045,9 @@ final class StoryRooms {
 		if (!taken) {
 			// The saber, hanging in its field and turning slowly; the field round it.
 			b.push().translate(sx, R + 1.55F + 0.04F * Mth.sin(seconds * 1.3F), sz).rotateY(seconds * 18.0F).rotateZ(90.0F);
-			b.tile(InteriorAtlas.IMP_METAL_LIGHT, 1.0F);
-			b.box(-0.03F, -0.14F, -0.03F, 0.03F, 0.14F, 0.03F);
-			b.fit(InteriorAtlas.IMP_BLACK);
-			b.box(-0.034F, -0.06F, -0.034F, 0.034F, 0.04F, 0.034F);
-			b.box(-0.036F, 0.12F, -0.036F, 0.036F, 0.15F, 0.036F);
-			b.colour(0xFF3AA860).fit(InteriorAtlas.WHITE);
-			b.box(-0.012F, -0.02F, 0.029F, 0.012F, 0.02F, 0.036F);
-			b.white();
+			hilt(b);
 			b.pop();
-			b.layer(Layer.HOLO).fullBright().anim(InteriorScene.ANIM_SHIMMER).twoSided(true).colourAlpha(0x4870E8B0).tile(InteriorAtlas.IMP_FORCE_FIELD_GLOW, 1.0F);
-			b.cylinder(new Vector3f(sx, R + 0.95F, sz), new Vector3f(0, 1.4F, 0), 0.3F, 0.3F, 16, 2.0F, false, true);
-			b.twoSided(false).layer(Layer.SOLID).worldLight().white().anim(0);
+			field(b, sx, R + 0.95F, sz, 1.4F, seconds);
 		}
 
 		// Ilyra Voss's message: her figure in blue light over the projector, until the saber is taken.
@@ -1062,10 +1056,62 @@ final class StoryRooms {
 		}
 	}
 
+	/** A piece of a hilt: a turned drum about the pen's y axis. */
+	private static void turned(MeshBuilder b, int tile, int tint, float y0, float y1, float r0, float r1) {
+		b.colour(0xFF000000 | tint).tile(tile, 0.25F);
+		b.cylinder(new Vector3f(0, y0, 0), new Vector3f(0, y1 - y0, 0), r0, r1, 14, 1.0F, true, true);
+	}
+
+	/** Ilyra's saber without its blade, as it hangs in the field: about the pen's y axis, its emitter up. */
+	private static void hilt(MeshBuilder b) {
+		b.layer(Layer.SOLID).worldLight();
+		turned(b, InteriorAtlas.IMP_METAL_LIGHT, 0x6E6A62, -0.200F, -0.178F, 0.024F, 0.030F);
+		turned(b, InteriorAtlas.IMP_METAL_LIGHT, 0xD8DCE0, -0.178F, 0.060F, 0.027F, 0.027F);
+
+		for (int i = 0; i < 6; i++) {
+			// The grip's black ribs.
+			turned(b, InteriorAtlas.IMP_BLACK, 0x5A5A60, -0.166F + i * 0.026F, -0.150F + i * 0.026F, 0.0315F, 0.0315F);
+		}
+
+		turned(b, InteriorAtlas.IMP_METAL_LIGHT, 0xC09A58, 0.004F, 0.014F, 0.0335F, 0.0335F);
+		turned(b, InteriorAtlas.IMP_METAL_LIGHT, 0xE6EAEE, 0.014F, 0.082F, 0.031F, 0.031F);
+		turned(b, InteriorAtlas.IMP_METAL_LIGHT, 0xC09A58, 0.082F, 0.090F, 0.0335F, 0.0335F);
+		turned(b, InteriorAtlas.IMP_METAL_LIGHT, 0x9CA2A8, 0.090F, 0.128F, 0.021F, 0.021F);
+		turned(b, InteriorAtlas.IMP_METAL_LIGHT, 0xE6EAEE, 0.128F, 0.176F, 0.024F, 0.036F);
+		turned(b, InteriorAtlas.IMP_BLACK, 0x404048, 0.1755F, 0.178F, 0.027F, 0.027F);
+		b.colour(0xFF2A2C30).fit(InteriorAtlas.WHITE);
+		b.box(-0.011F, 0.020F, 0.026F, 0.011F, 0.074F, 0.037F);
+		b.layer(Layer.GLOW).fullBright().colour(0xFF58E890).fit(InteriorAtlas.WHITE);
+		b.box(-0.006F, 0.050F, 0.030F, 0.006F, 0.064F, 0.040F);
+		b.layer(Layer.SOLID).worldLight().white();
+	}
+
+	/** A holding field: a column of soft light with rings that climb in it, strongest at its rim. */
+	private static void field(MeshBuilder b, float x, float y, float z, float high, float seconds) {
+		b.layer(Layer.LIGHT).fullBright().anim(InteriorScene.ANIM_SHIMMER).twoSided(true).fit(InteriorAtlas.WHITE);
+		b.colour(0xFF0C2E24);
+		b.cylinder(new Vector3f(x, y, z), new Vector3f(0, high, 0), 0.30F, 0.30F, 20, 1.0F, false, false);
+		b.colour(0xFF0A241C);
+		b.cylinder(new Vector3f(x, y, z), new Vector3f(0, high, 0), 0.16F, 0.16F, 16, 1.0F, false, false);
+
+		for (int i = 0; i < 4; i++) {
+			float rise = (seconds * 0.22F + i / 4.0F) % 1.0F;
+			float bright = Mth.sin(rise * Mth.PI);
+			b.colour(0xFF000000 | (int) (0x2E * bright) << 16 | (int) (0xB4 * bright) << 8 | (int) (0x84 * bright));
+			b.cylinder(new Vector3f(x, y + rise * high, z), new Vector3f(0, 0.014F, 0), 0.302F, 0.302F, 20, 1.0F, false, false);
+		}
+
+		// Where it comes from and where it ends.
+		b.colour(0xFF3CC090);
+		b.ring(x, y + 0.006F, z, 0.26F, 0.31F, 20, true);
+		b.ring(x, y + high - 0.006F, z, 0.26F, 0.31F, 20, true);
+		b.twoSided(false).layer(Layer.SOLID).worldLight().white().anim(0);
+	}
+
 	/**
 	 * Phase 25: the light of something glowing on the open floor round it (added light, fading out
 	 * from {@code inner} to {@code radius}): on each floor cell near it where nothing stands, just
-	 * over the floor's plates.
+	 * over the floor's plates and whatever is painted on them (the landing place, lanes, numbers).
 	 */
 	static void floorLight(MeshBuilder b, InteriorVisuals.PlotView plot, float x, float y, float z, float inner, float radius, int colour,
 			int anim) {
@@ -1080,11 +1126,15 @@ final class StoryRooms {
 				float dz = Math.max(0.0F, Math.abs(cz + 0.5F - z) - 0.5F);
 				BlockPos cell = plot.origin().offset(cx, fy, cz);
 
-				if (dx * dx + dz * dz >= radius * radius || !plot.level().getBlockState(cell).isAir() || !plot.level().getBlockState(cell.below()).canOcclude()) {
+				// (Phase 34: right at what glows its own foot may stand in the cell: the floor beside it is lit all the
+				// same. Without that the light began a block away from it.)
+				boolean foot = dx * dx + dz * dz < (inner + 0.6F) * (inner + 0.6F);
+
+				if (dx * dx + dz * dz >= radius * radius || !foot && !plot.level().getBlockState(cell).isAir() || !plot.level().getBlockState(cell.below()).canOcclude()) {
 					continue;
 				}
 
-				Skin.face(b, cx, fy, cz, net.minecraft.core.Direction.DOWN, Skin.EPS * 3, 0.0F, 0.0F, 1.0F, 1.0F);
+				Skin.face(b, cx, fy, cz, net.minecraft.core.Direction.DOWN, Skin.EPS * 7.5F, 0.0F, 0.0F, 1.0F, 1.0F);
 			}
 		}
 

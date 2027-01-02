@@ -1,0 +1,70 @@
+# The second mission from the first to the last stage, with a defeat and two departures in between.
+quick window
+normal
+enter m2.morning has.lamp,falcon.landed,pip.saved,met.pip,met.marl,met.sefa,met.denn,met.oswin,m1.pip.owed,m1.pasks
+wait 60; skip; wait 40; shot m2_morning
+by marl 2.6 0; talk marl; through 1 1 1
+by pip 2.6 0; talk pip; through 1 1
+by dax 2.6 0; talk dax; through 1 1 1 1
+until at:m2.juna 15
+quit; wait 40; again
+expect at:m2.juna
+by juna 2.6 0; talk juna; through 1 1 1 1 1
+until at:m2.wires 15
+by m2.engine 1.6; use m2.engine; wait 20; shot m2_wires; ui solve; wait 40; skip
+until at:m2.slip 30
+ride along 22 336 279.5 352 280 360 288 364 296
+until at:m2.test 20
+wait 90
+ride drive on 1 0.7 240
+until at:m2.kept 60
+heard 20; through 1 1 1
+until at:m2.ask 15
+by sefa 2.6 0; talk sefa; through 1 1 1 1
+by tarn 2.6 0; talk tarn; through 1 1 1
+by ansa 2.6 0; talk ansa; through 1 1 1
+until at:m2.tower 60
+by oswin 2.6 0; heard 20; through 1 1 1 1; wait 20; skip; wait 10; through 1 1 1 1
+until at:m2.out 15
+# (The speeder comes when it is called.)
+tp town.quay.plaza; wait 60; key x 3; wait 60; shot m2_called; use ride.speeder; wait 10
+ride along 12 330 270 345 262; ride off; wait 5
+tp travel.lighthouse
+until at:m2.foot 15
+wait 20; skip
+# (The way up is walked in m2_climb and m2_climb2.)
+tp light.climb.1; wait 10; tp light.climb.2; wait 10; tp light.climb.3
+until at:m2.ledge 10
+die; wait 20
+expect at:m2.ledge
+tp light.climb.4; wait 10; tp light.climb.5; wait 10; tp light.climb.6; wait 10; tp light.climb.7
+until at:m2.last 10
+tp light.climb.8; wait 10; tp light.climb.9; wait 10; tp light.climb.10; wait 10; tp light.top
+until at:m2.door 10
+wait 20; skip; wait 10; through 1 1 1 1 1 1
+tp light.room
+until at:m2.tea 10
+by m2.sit 1.4; use m2.sit; heard 10; through 1 1 1 1 1 1 1 1
+until at:m2.lens1 10
+tp light.mirror.1 0 0 1.4; wait 20; use m2.mirror; wait 20; ui solve
+until at:m2.lens2 20
+quit; wait 40; again
+expect at:m2.lens2
+wait 20; tp light.mirror.2 0 0 1.4; use m2.mirror; wait 20; ui solve
+until at:m2.lens3 20
+wait 20; tp light.mirror.3 0 0 1.4; use m2.mirror; wait 20; ui solve
+until at:m2.seen 20
+wait 20; skip; wait 10; through 1 1 1 1
+until at:m2.lesson 15
+at 467.4 132 226.4 90 0; heard 15; through 1 1 1 1
+until at:m2.echo 10
+wait 20; use echo.m2.gallery; wait 300; shot m2_echo
+until at:m2.after 60
+wait 10; by wenna 2.6 0; talk wenna; through 1 1 1 1 1 1
+until at:m2.leave 10
+by wenna 2.4 0; heard 10; through 1 1 1 1
+tp light.lift.top; wait 10; shot m2_lift; walk 449.7 112 230.5
+until at:m2.down 10
+wait 200; shot m2_down
+until done:m2 40
+until at:m3.ready 20

@@ -1,0 +1,35 @@
+# The world left and opened again: while the card of a mission is open, in the middle of a film, a fight, a flight, a ride, a talk.
+small
+normal
+lang de
+cards read
+enter m6.home
+wait 60; tp falcon:bunk; wait 40; by m6.bed 1.3; wait 6; use m6.bed; wait 170; picture; shot cq_card; where
+reload; wait 20; picture; shot cq_again; where
+wait 100; picture; shot cq_again2; key space 3; wait 90; shot cq_m7; where; expect at:m7.wake
+reload; wait 20; shot cq_m7b; where; expect at:m7.wake
+# At the very beginning of the eighth mission, its card still open.
+enter m7.noon c2.hale.saved
+wait 60; run next m7
+wait 170; shot cq_m8card; where; reload; wait 20; shot cq_m8again; wait 100; shot cq_m8again2; key space 3; wait 90; shot cq_m8; where
+reload; wait 20; shot cq_m8b; where; expect at:m8.ready
+cards hasty
+enter m9.keeper c2.mate.kestrel,c2.hale.left,c2.taken.elin,skills
+wait 60; picture; shot rs_film; reload; wait 10; picture; shot rs_film1; wait 40; picture; shot rs_film2; where; expect at:m9.keeper
+until at:m9.warden 60; wait 100; shot rs_boss; hp 9; reload; wait 20; picture; shot rs_boss1; wait 60; shot rs_boss2; where; hp; expect at:m9.warden
+enter m7.sortie c2.hale.saved,c2.codes,m7.tilde.aboard
+wait 260; picture; shot rs_sky; reload; wait 20; picture; shot rs_sky1; wait 100; picture; shot rs_sky2; where; expect at:m7.sortie
+enter m4.ride c2.hale.saved
+wait 60; hold w; wait 40; release w; shot rs_ride; reload; wait 20; picture; shot rs_ride1; wait 60; shot rs_ride2; where; expect at:m4.ride
+enter m1.guns
+wait 200; picture; shot rs_guns; reload; wait 20; picture; shot rs_guns1; wait 100; shot rs_guns2; where; expect at:m1.guns
+enter m8.seat c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,c2.infirmary,c2.town=8,c2.hale.saved,c2.tamsin,skills
+wait 60; picture; shot rs_talk; reload; wait 20; picture; shot rs_talk1; wait 60; shot rs_talk2; where; expect at:m8.seat
+enter m10.hunter c2.taken.elin,m10.awake,skills
+wait 150; shot rs_duel; reload; wait 20; picture; shot rs_duel1; wait 80; shot rs_duel2; where; expect at:m10.hunter
+# In free play, a ship of one's own under way.
+enter - falcon.landed,has.speeder,seen.ride.speeder,met.juna,credits=60
+done m1 m2 m3 m4 m5 m6 m7
+tp town.quay; wait 40; shot rs_free; reload; wait 20; picture; shot rs_free1; where
+audit
+log

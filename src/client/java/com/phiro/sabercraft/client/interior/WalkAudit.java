@@ -108,6 +108,7 @@ public final class WalkAudit {
 			add(into, new Tri(p[0], p[2], p[3], layer, from));
 		});
 		visuals.build(builder);
+		visuals.shut(builder);
 		// Phase 19: the crew no longer collide; one may stand partly in someone (that is no wall).
 
 		Vec3 home = player.position();
@@ -220,6 +221,7 @@ public final class WalkAudit {
 			add(grid, new Tri(p[0], p[2], p[3], layer, ""));
 		});
 		InteriorScene.visuals(plan.id()).build(builder);
+		InteriorScene.visuals(plan.id()).shut(builder);
 		it.unimi.dsi.fastutil.longs.Long2ObjectMap<BlockState> blocks = ProxyShapes.blocks(plan);
 		it.unimi.dsi.fastutil.longs.Long2ObjectMap<VoxelShape> shapes = ProxyShapes.of(plan);
 		it.unimi.dsi.fastutil.longs.LongSet ghosts = ProxyShapes.ghosts(plan);
@@ -341,6 +343,7 @@ public final class WalkAudit {
 			}
 		});
 		InteriorScene.visuals(plan.id()).build(builder);
+		InteriorScene.visuals(plan.id()).shut(builder);
 		List<String> out = new ArrayList<>();
 		BlockPos size = plan.size();
 

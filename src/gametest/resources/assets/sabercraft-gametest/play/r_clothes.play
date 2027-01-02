@@ -1,0 +1,17 @@
+# The clothes stall, with the real mouse: a look costs nothing, too little money buys nothing, a long or a repeated press pays once,
+# what was bought can be put on at once, taken off, and is still there after the game was left and opened again.
+lang de; frame 1440 810 3
+enter - done:m1,done:m2,done:m3,done:m4,has.lamp,has.speeder,falcon.landed,credits=130,skills
+wait 20
+tp town.market.bexa.front; wait 40
+tells r.bexa.menu bexa; pick 1; wait 6; line -; ui is shop 2; wait 10; shot clothes_shop
+ui click ware.outfit.sentinel; wait 20; shot clothes_try; ui close; wait 6; expect credits=130,!own.outfit.sentinel,!wear.outfit.sentinel
+tells r.bexa.menu bexa; pick 1; ui is shop 2; wait 10
+ui click ware.outfit.sentinel; wait 6; ui click buy; wait 6; expect credits=130,!own.outfit.sentinel
+ui keep buy 60; wait 10; expect credits=45,own.outfit.sentinel,!wear.outfit.sentinel; shot clothes_bought
+ui click wear; wait 10; expect wear.outfit.sentinel,credits=45; shot clothes_worn
+ui click ware.outfit.twilight; wait 6; ui press ware.outfit.twilight; wait 6; shot clothes_poor; expect credits=45,!own.outfit.twilight
+ui close; wait 10; view front; wait 20; shot clothes_world
+reload; wait 40; expect wear.outfit.sentinel,own.outfit.sentinel,credits=45
+ui book looks; wait 20; shot clothes_looks; ui click outfit.; wait 10; expect !wear.outfit.sentinel,own.outfit.sentinel; shot clothes_own
+ui click outfit.sentinel; wait 10; expect wear.outfit.sentinel; ui close

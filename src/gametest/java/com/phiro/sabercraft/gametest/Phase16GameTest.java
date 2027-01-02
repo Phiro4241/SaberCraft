@@ -233,7 +233,7 @@ public class Phase16GameTest implements FabricClientGameTest {
 	/** The lights and the ship's status at the engineering station. */
 	private static void consoles(ClientGameTestContext context, TestServerContext server, UUID self, BlockPos falcon) {
 		tp(context, server, falcon, new Vec3(23.5, 7, 31.5), 90, 0);
-		server.runOnServer(s -> InteriorSystems.useForTest(me(s, self), falcon.offset(27, FalconInterior.FLOOR + 2, 31)));
+		server.runOnServer(s -> InteriorSystems.useForTest(me(s, self), falcon.offset(lamps(FalconInterior.CONSOLES))));
 		context.waitTicks(20);
 		InteriorPlan plan = InteriorPlan.of("falcon");
 		check(server.computeOnServer(s -> InteriorSystems.dimmed(s.getLevel(ShipInteriors.DIMENSION), falcon, plan)), "the light switch dims the lights");
@@ -241,7 +241,7 @@ public class Phase16GameTest implements FabricClientGameTest {
 		check(context.computeOnClient(client -> InteriorClient.dimmed(client.level, falcon, plan)), "the client sees the lights dimmed");
 		// Phase 17: a dimmer in steps; from the darkest the next use brings full light back.
 		for (int i = 1; i < com.phiro.sabercraft.interior.ShipLights.steps(); i++) {
-			server.runOnServer(s -> InteriorSystems.useForTest(me(s, self), falcon.offset(27, FalconInterior.FLOOR + 2, 31)));
+			server.runOnServer(s -> InteriorSystems.useForTest(me(s, self), falcon.offset(lamps(FalconInterior.CONSOLES))));
 			context.waitTicks(5);
 		}
 
@@ -340,6 +340,11 @@ public class Phase16GameTest implements FabricClientGameTest {
 		for (String line : raw) {
 			SaberCraft.LOGGER.info("UNCOVERED {}: {}", plan, line);
 		}
+	}
+
+	/** Phase 34: where a ship's switch for its lights is. */
+	static BlockPos lamps(java.util.List<com.phiro.sabercraft.interior.InteriorPlan.Console> consoles) {
+		return consoles.stream().filter(console -> console.action().equals(com.phiro.sabercraft.interior.InteriorPlan.Console.LIGHTS)).findFirst().orElseThrow().cell();
 	}
 
 	static void tp(ClientGameTestContext context, TestServerContext server, BlockPos origin, Vec3 local, float yaw, float pitch) {

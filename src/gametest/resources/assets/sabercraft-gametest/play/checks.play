@@ -1,0 +1,8 @@
+# What can be checked without playing it: whether all stairs can be walked, whether one bumps into the ships where they are
+# seen, how they fly in all films, and whether anybody stands in somebody else, in a wall, in the air or sits on nothing in
+# any stage of any quest (each stage in one of the four courses the story can take; "stages all all" goes through all four).
+stairs
+hulls
+enter m1.guns
+flights
+stages all mixed 60

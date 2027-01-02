@@ -13,8 +13,6 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Holder;
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -48,6 +46,7 @@ import com.phiro.sabercraft.network.BlasterHeatPayload;
 import com.phiro.sabercraft.network.BlasterSettingsPayload;
 import com.phiro.sabercraft.network.BlasterShotPayload;
 import com.phiro.sabercraft.network.SelectBlasterPayload;
+import com.phiro.sabercraft.story.Effects;
 
 /**
  * The blasters on the server (Phase 10, ammunition and the menu in Phase 11). Right-clicking with a
@@ -126,7 +125,7 @@ public final class Blasters {
 		});
 		ServerPlayNetworking.registerGlobalReceiver(SelectBlasterPayload.TYPE, (payload, context) -> {
 			// Phase 22: not while a story runs.
-			if (!com.phiro.sabercraft.story.Story.refuse(context.player())) {
+			if (!com.phiro.sabercraft.story.Stories.refuse(context.player())) {
 				select(context.player(), payload);
 			}
 		});
@@ -214,8 +213,7 @@ public final class Blasters {
 		// A few sparks a little in front of the barrel, small enough not to cover the view.
 		int rgb = boltRgb(type);
 		Vec3 flash = muzzle.add(player.getLookAngle().scale(0.6));
-		level.sendParticles(new DustParticleOptions(rgb, 0.5F), flash.x, flash.y, flash.z, 3, 0.02, 0.02, 0.02, 0.0);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, flash.x, flash.y, flash.z, 2, 0.02, 0.02, 0.02, 0.08);
+		Effects.show(level, "muzzle", rgb, flash, 0.35);
 		level.playSound(null, muzzle.x, muzzle.y, muzzle.z, sound("blaster." + type.id().getPath()), SoundSource.PLAYERS, 1.0F,
 				0.95F + level.getRandom().nextFloat() * 0.1F);
 		sync(player, heat);

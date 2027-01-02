@@ -1,0 +1,6 @@
+# And after the line was cut: the story goes on where it was.
+wait 60; until at:m3.search 60
+wait 40; shot net_back
+at 372.1 55.5 566.9 -80 20; wait 20; where
+stage m3.chase; wait 60; ride follow 20; shot net_ride
+quit; wait 40

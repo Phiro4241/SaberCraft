@@ -171,6 +171,11 @@ public final class StoryCinema {
 		double z = Math.floor(client.player.getZ() / 1024.0) * 1024.0 + 512.0;
 		anchor = new Vec3(x, 140.0, z);
 		if (!running) {
+			// Phase 34: a talk or the menu that is still open has put the HUD away itself, and gives it back as it closes: first that.
+			if (client.gui.screen() != null) {
+				client.gui.setScreen(null);
+			}
+
 			hudWasHidden = client.gui.hud.isHidden();
 		}
 
@@ -220,6 +225,7 @@ public final class StoryCinema {
 		afterglow = inWorld() ? AFTERGLOW : 0;
 		FilmCamera.reset();
 		film = null;
+		com.phiro.sabercraft.client.interior.FilmStage.clear();
 
 		if (client.gui.hud.isHidden() != hudWasHidden) {
 			client.gui.hud.toggle();
@@ -358,6 +364,11 @@ public final class StoryCinema {
 	}
 
 	/** Whether a film runs now. */
+	/** Phase 34: a scene of the duel runs (the men standing round it are in nobody's way then). */
+	public static boolean duelling() {
+		return active() && film != null && (film.startsWith("duel") || film.startsWith("boss"));
+	}
+
 	public static boolean active() {
 		return film != null;
 	}
@@ -368,7 +379,9 @@ public final class StoryCinema {
 	 * black bars before, at the bottom where its words are.)
 	 */
 	public static boolean hidesHud() {
-		return film != null || isFilmScreen(Minecraft.getInstance().gui.screen());
+		// Phase 34: and in the films and conversations of the second chapter.
+		return film != null || isFilmScreen(Minecraft.getInstance().gui.screen()) || com.phiro.sabercraft.client.voyage.FilmPlayer.running()
+				|| com.phiro.sabercraft.client.voyage.TalkScreen.is(Minecraft.getInstance().gui.screen()) || StoryClient.ended();
 	}
 
 	/**
@@ -559,6 +572,19 @@ public final class StoryCinema {
 		return film != null ? length : -1;
 	}
 
+	/** Who says a line of the film just now (empty: nobody, or no film). */
+	static String says() {
+		if (film != null) {
+			for (Line line : lines()) {
+				if (age >= line.from() && age < line.to()) {
+					return line.speaker();
+				}
+			}
+		}
+
+		return "";
+	}
+
 	/** Only for tests: which film runs, or null. */
 	public static @Nullable String filmForTest() {
 		return film;
@@ -726,41 +752,23 @@ public final class StoryCinema {
 
 			if (t >= titleFrom && t < titleTo) {
 				float in = Mth.clamp(Math.min(t - titleFrom, titleTo - t) / 14.0F, 0.0F, 1.0F);
-				int alpha = Math.max(4, Math.round(in * 255.0F));
-				Component title = Component.translatable("sabercraft.story.film." + film + ".title");
-				Component under = Component.translatable("sabercraft.story.film." + film + ".subtitle");
-				var pose = graphics.pose();
-				pose.pushMatrix();
-				pose.translate(this.width / 2.0F, bar + 16.0F);
-				pose.scale(2.4F, 2.4F);
-				graphics.centeredText(this.font, title, 0, 0, alpha << 24 | 0xE8ECF2);
-				pose.popMatrix();
-				graphics.centeredText(this.font, under, this.width / 2, bar + 42, alpha << 24 | 0x9AA6B8);
+				// Phase 34: in the same letters as in the second chapter.
+				com.phiro.sabercraft.client.voyage.FilmPlayer.title(graphics, Component.translatable("sabercraft.story.film." + film + ".title").getString(),
+						Component.translatable("sabercraft.story.film." + film + ".subtitle").getString(), in);
 			}
 
 			// The crew's lines, in the lower bar.
 			for (Line line : lines()) {
 				if (t >= line.from() && t < line.to()) {
 					float in = Mth.clamp(Math.min(t - line.from(), line.to() - t) / 6.0F, 0.0F, 1.0F);
-					int alpha = Math.max(4, Math.round(in * 255.0F));
-					Component name = Component.translatable("sabercraft.story.name." + line.speaker());
-					Component words = Component.translatable(line.key());
-					// Phase 21: long lines in two (they ran off the screen's edges).
-					java.util.List<net.minecraft.util.FormattedCharSequence> rows = this.font.split(words, Math.max(120, this.width - 60));
-					int count = Math.min(2, rows.size());
-					// Centred in the lower bar; a line in two rises over the picture's edge rather than off the screen.
-					int y = Math.min(this.height - bar + Math.max(2, (bar - 10 - 10 * count) / 2), this.height - 3 - (10 + 10 * count));
 					int tint = switch (line.speaker()) {
 						case "mira" -> 0x8CC0FF;
 						case "shadow" -> 0xFF6A5C;
 						case "hale", "trooper", "intercom" -> 0xC8D0DC;
 						default -> 0xE8C878;
 					};
-					graphics.centeredText(this.font, name, this.width / 2, y, alpha << 24 | tint);
-
-					for (int r = 0; r < count; r++) {
-						graphics.centeredText(this.font, rows.get(r), this.width / 2, y + 11 + r * 10, alpha << 24 | 0xECEFF4);
-					}
+					com.phiro.sabercraft.client.voyage.FilmPlayer.subtitle(graphics, this.font, this.width, this.height, bar, Component.translatable("sabercraft.story.name." + line.speaker()), tint,
+							Component.translatable(line.key()), 0xECEFF4, in);
 				}
 			}
 

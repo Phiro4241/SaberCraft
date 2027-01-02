@@ -92,6 +92,7 @@ public final class MeshAudit {
 			}
 		});
 		visuals.build(builder);
+		visuals.shut(builder);
 
 		Map<Long, List<Quad>> buckets = new HashMap<>();
 
@@ -214,6 +215,7 @@ public final class MeshAudit {
 			}
 		});
 		visuals.build(builder);
+		visuals.shut(builder);
 		animating[0] = true;
 		visuals.animate(builder, 0.0F);
 		com.phiro.sabercraft.interior.InteriorPlan of = com.phiro.sabercraft.interior.InteriorPlan.of(plan);
@@ -325,6 +327,7 @@ public final class MeshAudit {
 			}
 		});
 		visuals.build(builder);
+		visuals.shut(builder);
 		visuals.animate(builder, 0.0F);
 
 		if (plot != null && of != null) {
@@ -489,6 +492,7 @@ public final class MeshAudit {
 			}
 		});
 		visuals.build(builder);
+		visuals.shut(builder);
 		visuals.animate(builder, 0.0F);
 
 		out.add("leak: " + leak(grid, normals, blocks, o, dir, reach));
@@ -646,6 +650,7 @@ public final class MeshAudit {
 			}
 		});
 		visuals.build(builder);
+		visuals.shut(builder);
 		found.sort(java.util.Comparator.comparingInt(Near::point).thenComparingDouble(Near::distance));
 		return found;
 	}
@@ -751,6 +756,7 @@ public final class MeshAudit {
 			}
 		});
 		visuals.build(builder);
+		visuals.shut(builder);
 		TreeMap<String, Integer> places = new TreeMap<>();
 		int faces = 0;
 

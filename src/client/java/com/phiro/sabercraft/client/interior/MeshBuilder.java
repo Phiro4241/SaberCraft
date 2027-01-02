@@ -12,6 +12,9 @@ import org.jspecify.annotations.Nullable;
 
 import net.minecraft.util.Mth;
 
+import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
+import com.phiro.sabercraft.client.interior.tiles.TechTiles;
+
 /**
  * Phase 15: builds the models of the interiors and hulls from shapes: textured rectangles and
  * polygons (split along the texture grid so the atlas tiles repeat), boxes, prisms, cylinders,
@@ -48,14 +51,17 @@ public final class MeshBuilder {
 
 	private static final float INSET = 0.5F / InteriorAtlas.TILE;
 
-	private final Sink sink;
+	private Sink sink;
 	private final Deque<Matrix4f> stack = new ArrayDeque<>();
 	private Matrix4f matrix = new Matrix4f();
 	private final Matrix3f normalMatrix = new Matrix3f();
 
 	// The pen.
 	private int tile = InteriorAtlas.WHITE;
+	/** Phase 34: whether the sink knows the sheets of {@link TechTiles} (what is baked into the land does, what is drawn as an actor has only the great one). */
+	private boolean sheets;
 	private @Nullable Vector3f lightA;
+	private @Nullable Vector3f shine;
 	private @Nullable Vector3f lightB;
 	private float lightInner;
 	private float lightRadius;
@@ -66,6 +72,7 @@ public final class MeshBuilder {
 	private int fixedLight;
 	private int anim;
 	private boolean twoSided;
+	private int hurt;
 	private boolean fit;
 	private float subU0;
 	private float subV0;
@@ -73,6 +80,7 @@ public final class MeshBuilder {
 	private float subV1 = 1.0F;
 	private Vector3f sun;
 	private float sunAmbient = 0.6F;
+	private float sunMost = 1.0F;
 	/** Other tiles that may stand in for the pen's tile, picked per tile cell (for big plated surfaces). */
 	private int[] variants;
 	private int variantSeed;
@@ -80,6 +88,15 @@ public final class MeshBuilder {
 	private int quads;
 
 	public MeshBuilder(Sink sink) {
+		this.sink = sink;
+	}
+
+	/** Where the quads go now (see {@link Apart}). */
+	Sink sink() {
+		return this.sink;
+	}
+
+	void sink(Sink sink) {
 		this.sink = sink;
 	}
 
@@ -116,6 +133,11 @@ public final class MeshBuilder {
 	 */
 	public Vector3f toLocal(Vector3f base) {
 		return new Matrix4f(this.matrix).invert().transformPosition(new Vector3f(base));
+	}
+
+	/** Phase 34: where a point of the present space lies in the builder's own base space. */
+	public Vector3f point(float x, float y, float z) {
+		return this.matrix.transformPosition(new Vector3f(x, y, z));
 	}
 
 	/** Multiplies the transform by a basis: x to {@code right}, y to {@code up}, z to {@code back}. */
@@ -201,8 +223,29 @@ public final class MeshBuilder {
 	}
 
 	/** Lit by the blocks around (the default). */
+	private boolean space;
+
+	/**
+	 * Phase 34: everything that follows floats in open space: what would be lit by the world is lit by the sun
+	 * from that way (its shadow side as bright as {@code ambient}); what glows is left as it is. Null: ends it.
+	 */
+	public MeshBuilder space(@Nullable Vector3f sun, float ambient) {
+		this.space = sun != null;
+		this.sun = sun == null ? null : new Vector3f(sun).normalize();
+		this.sunAmbient = sun == null ? 0.6F : ambient;
+		this.sunMost = 1.0F;
+		return this;
+	}
+
+	/** The same where the light is weaker: most (0..1): how bright a side is that faces it. */
+	public MeshBuilder space(Vector3f sun, float ambient, float most) {
+		this.space(sun, ambient);
+		this.sunMost = most;
+		return this;
+	}
+
 	public MeshBuilder worldLight() {
-		this.lightMode = Mesh.LIGHT_WORLD;
+		this.lightMode = this.space ? Mesh.LIGHT_FULL : Mesh.LIGHT_WORLD;
 		return this;
 	}
 
@@ -226,6 +269,37 @@ public final class MeshBuilder {
 	private boolean inside;
 
 	/** Phase 17: whether the next shapes belong to the rooms (they dim with the ship's lights). */
+	/** Phase 34: everything from here on belongs to somebody who has just been hurt: it flashes red, as the game's own creatures do. */
+	public MeshBuilder hurt(boolean hurt) {
+		this.hurt = hurt ? Mesh.HURT : 0;
+		return this;
+	}
+
+	/** Phase 34: whatever is lit by what is round it takes on this light (0..1 each), not the blocks', until it is set to null. */
+	public MeshBuilder tone(float @Nullable [] tone) {
+		this.tone = tone;
+		return this;
+	}
+
+	private static final int ROOM = net.minecraft.util.LightCoordsUtil.pack(15, 0);
+	private float @Nullable [] tone;
+	private final int[] toned = new int[4];
+
+	/** The colours of a quad in the light of {@link #tone}. */
+	private int[] toned(Layer layer, int[] colours, boolean shines) {
+		float[] tone = this.tone;
+
+		if (tone == null || shines || layer != Layer.SOLID && layer != Layer.GLASS) {
+			return colours;
+		}
+
+		for (int i = 0; i < 4; i++) {
+			this.toned[i] = Mesh.tint(colours[i], tone[0], tone[1], tone[2]);
+		}
+
+		return this.toned;
+	}
+
 	public MeshBuilder inside(boolean inside) {
 		this.inside = inside;
 		return this;
@@ -240,6 +314,13 @@ public final class MeshBuilder {
 	public MeshBuilder sun(Vector3f direction, float ambient) {
 		this.sun = direction == null ? null : new Vector3f(direction).normalize();
 		this.sunAmbient = ambient;
+		this.sunMost = 1.0F;
+		return this;
+	}
+
+	/** Phase 34: shaded as if it faced this way, whichever way it does (dust and smoke that turn to the eye), null: as it is. */
+	public MeshBuilder shadedAs(@Nullable Vector3f normal) {
+		this.shine = normal;
 		return this;
 	}
 
@@ -267,6 +348,12 @@ public final class MeshBuilder {
 	/** Turns around y by degrees (90 turns +z onto +x... as Minecraft's yaw would: south to west is +90). */
 	public MeshBuilder rotateY(float degrees) {
 		this.matrix.rotateY(degrees * Mth.DEG_TO_RAD);
+		return this;
+	}
+
+	/** Phase 34: any other change of space (moved, turned). */
+	public MeshBuilder multiply(Matrix4f by) {
+		this.matrix.mul(by);
 		return this;
 	}
 
@@ -305,6 +392,22 @@ public final class MeshBuilder {
 
 	public MeshBuilder rect(float ox, float oy, float oz, float ux, float uy, float uz, float vx, float vy, float vz) {
 		return this.rect(new Vector3f(ox, oy, oz), new Vector3f(ux, uy, uz), new Vector3f(vx, vy, vz));
+	}
+
+	/**
+	 * Phase 34: any four corners (counter-clockwise as seen from the front: top left, bottom left,
+	 * bottom right, top right; the last two may be the same) with their places in the pen's tile
+	 * ({@code uv}: four pairs, 0..1), for lofted hulls, cloth, turned shapes.
+	 */
+	public MeshBuilder quad(Vector3f a, Vector3f b, Vector3f c, Vector3f d, float... uv) {
+		Vector3f n = new Vector3f(c).sub(a).cross(new Vector3f(d).sub(b));
+
+		if (n.lengthSquared() < 1.0E-12F) {
+			return this;
+		}
+
+		this.emit(new Vector3f[] {a, b, c, d}, new float[] {uv[0], uv[2], uv[4], uv[6]}, new float[] {uv[1], uv[3], uv[5], uv[7]}, n.normalize());
+		return this;
 	}
 
 	/** A flat convex polygon, counter-clockwise as seen from the front. */
@@ -581,6 +684,47 @@ public final class MeshBuilder {
 		return sum;
 	}
 
+	/** Phase 34: any four points with their places in the pen's tile (0..1), seen from the side {@code outward} points to. They may lie a little askew. */
+	public MeshBuilder quad(Vector3f a, Vector3f b, Vector3f c, Vector3f d, float u0, float v0, float u1, float v1, Vector3f outward) {
+		Vector3f n = new Vector3f(c).sub(a).cross(new Vector3f(d).sub(b));
+
+		if (n.lengthSquared() < 1.0E-12F) {
+			return this;
+		}
+
+		n.normalize();
+
+		if (n.dot(outward) < 0.0F) {
+			n.negate();
+		}
+
+		this.emit(new Vector3f[] {a, b, c, d}, new float[] {u0, u1, u1, u0}, new float[] {v0, v0, v1, v1}, n);
+		return this;
+	}
+
+	/** Phase 34: a flat polygon whose points say themselves where they lie in the pen's tile (0..1). */
+	public MeshBuilder patch(List<float[]> xyzuv, Vector3f outward) {
+		int k = xyzuv.size();
+
+		if (k < 3) {
+			return this;
+		}
+
+		Vector3f[] p = new Vector3f[k];
+		float[] u = new float[k];
+		float[] v = new float[k];
+
+		for (int i = 0; i < k; i++) {
+			float[] q = xyzuv.get(i);
+			p[i] = new Vector3f(q[0], q[1], q[2]);
+			u[i] = q[3];
+			v[i] = q[4];
+		}
+
+		this.fan(p, u, v, new Vector3f(outward).normalize());
+		return this;
+	}
+
 	/** A flat polygon facing {@code direction} (its points in either order). */
 	public MeshBuilder polyFacing(List<Vector3f> points, Vector3f direction) {
 		Vector3f n = new Vector3f();
@@ -636,6 +780,44 @@ public final class MeshBuilder {
 
 			if (capTop && r1 > 0.0F) {
 				this.emitTri(top, t1, t0, dir, false);
+			}
+		}
+
+		return this;
+	}
+
+	/** Phase 34: a cylinder whose caps are seen from outside (those of the other one are only seen from within). */
+	public MeshBuilder can(Vector3f base, Vector3f axis, float r0, float r1, int segments, float uRepeat, boolean capBase, boolean capTop) {
+		this.cylinder(base, axis, r0, r1, segments, uRepeat, false, false);
+		Vector3f dir = new Vector3f(axis).normalize();
+		Vector3f side = Math.abs(dir.y) < 0.9F ? new Vector3f(0, 1, 0).cross(dir).normalize() : new Vector3f(1, 0, 0).cross(dir).normalize();
+		Vector3f up = new Vector3f(dir).cross(side).normalize();
+
+		for (int end = 0; end < 2; end++) {
+			float r = end == 0 ? r0 : r1;
+
+			if (!(end == 0 ? capBase : capTop) || r <= 0.0F) {
+				continue;
+			}
+
+			Vector3f middle = end == 0 ? new Vector3f(base) : new Vector3f(base).add(axis);
+
+			for (int i = 0; i < segments; i++) {
+				float a0 = Mth.TWO_PI * i / segments;
+				float a1 = Mth.TWO_PI * (i + 1) / segments;
+				Vector3f p = new Vector3f(side).mul(Mth.cos(a0) * r).add(new Vector3f(up).mul(Mth.sin(a0) * r)).add(middle);
+				Vector3f q = new Vector3f(side).mul(Mth.cos(a1) * r).add(new Vector3f(up).mul(Mth.sin(a1) * r)).add(middle);
+				Vector3f n = end == 0 ? new Vector3f(dir).negate() : new Vector3f(dir);
+				float u0 = 0.5F + 0.5F * Mth.cos(a0);
+				float v0 = 0.5F + 0.5F * Mth.sin(a0);
+				float u1 = 0.5F + 0.5F * Mth.cos(a1);
+				float v1 = 0.5F + 0.5F * Mth.sin(a1);
+
+				if (end == 0) {
+					this.emitTile(new Vector3f[] {middle, q, p, p}, new float[] {0.5F, u1, u0, u0}, new float[] {0.5F, v1, v0, v0}, n);
+				} else {
+					this.emitTile(new Vector3f[] {middle, p, q, q}, new float[] {0.5F, u0, u1, u1}, new float[] {0.5F, v0, v1, v1}, n);
+				}
 			}
 		}
 
@@ -774,6 +956,94 @@ public final class MeshBuilder {
 
 	// --- Output --------------------------------------------------------------------------------
 
+	/** Phase 34: the pen's transform as it is now, for who works out many corners themselves ({@link #raw}). */
+	public Matrix4f transform(Matrix4f into) {
+		return into.set(this.matrix);
+	}
+
+	/**
+	 * Phase 34: a finished quad, handed on as it is (the pen does not matter): four corners in the
+	 * builder's base space (counter-clockwise from the front), each with its place in the atlas
+	 * ({@link #atlasU}), one normal, a colour for each corner. {@code light}: a packed light, -1 full
+	 * brightness, -2 the light of the block it is in. The arrays are copied.
+	 */
+	public void raw(Layer layer, float[] corners, float nx, float ny, float nz, int[] cornerColours, int light, int anim) {
+		if (light == -2) {
+			for (int i = 0; i < 15; i += 3) {
+				int c = i < 12 ? i / 3 * 5 : 0;
+				this.samples[i] = Mth.floor(corners[c] + nx * 0.45F);
+				this.samples[i + 1] = Mth.floor(corners[c + 1] + ny * 0.45F);
+				this.samples[i + 2] = Mth.floor(corners[c + 2] + nz * 0.45F);
+			}
+		}
+
+		this.sink.quad(layer, corners, nx, ny, nz, this.toned(layer, cornerColours, light == -1), light == -2 && this.tone == null ? Mesh.LIGHT_WORLD : light == -1 ? Mesh.LIGHT_FULL : Mesh.LIGHT_FIXED, this.tone != null ? ROOM : light,
+				(this.inside ? anim | Mesh.INSIDE : anim) | this.hurt,
+				this.samples);
+		this.quads++;
+	}
+
+	/** Phase 34: this builder's sink knows the tiles of {@link TechTiles}. */
+	public MeshBuilder sheets() {
+		this.sheets = true;
+		return this;
+	}
+
+	/** What comes nearest to a tile of the other sheets on the great one. */
+	private static int plain(int tile) {
+		if (tile < TechTiles.TECH) {
+			return tile;
+		}
+
+		if (tile >= TechTiles.LIVE) {
+			return tile == TechTiles.LAMPS ? CommonTiles.LAMP_WARM : CommonTiles.SCREEN;
+		}
+
+		return switch (tile) {
+			case TechTiles.SIGNS_A, TechTiles.SIGNS_B, TechTiles.SIGNS_C, TechTiles.STICKERS -> CommonTiles.SCRIPT;
+			case TechTiles.SPRAY_A, TechTiles.SPRAY_B, TechTiles.SPRAY_C, TechTiles.STROKE -> CommonTiles.STENCIL;
+			case TechTiles.GRAPHITE, TechTiles.GLASSY, TechTiles.PLATE_DARK, TechTiles.FLOOR_DUCT -> CommonTiles.IRON;
+			case TechTiles.CASING, TechTiles.HATCH, TechTiles.CARGO, TechTiles.PATCH -> CommonTiles.PAINT_PANEL;
+			case TechTiles.RIBBED, TechTiles.FINS, TechTiles.COIL, TechTiles.CERAMIC -> CommonTiles.CORRUGATED;
+			case TechTiles.GRILLE -> CommonTiles.LOUVRE;
+			case TechTiles.KEYS, TechTiles.BREAKERS -> CommonTiles.SWITCHES;
+			case TechTiles.MESH -> CommonTiles.NET;
+			case TechTiles.STRIPES -> CommonTiles.HAZARD;
+			case TechTiles.PLATE_LIT, TechTiles.LENS -> CommonTiles.LAMP_WARM;
+			case TechTiles.DIAL -> CommonTiles.GAUGES;
+			default -> CommonTiles.PAINT;
+		};
+	}
+
+	/** Phase 34: where a place of a tile (0..1) is in the atlas; for the tiles of {@link TechTiles} 2 more than its place on the first sheet, 4 on the second. */
+	public static float atlasU(int tile, float u) {
+		float inside = INSET + Mth.clamp(u, 0.0F, 1.0F) * (1.0F - 2.0F * INSET);
+
+		if (tile >= TechTiles.LIVE) {
+			return 4.0F + ((tile - TechTiles.LIVE) % TechTiles.LIVE_ROW + inside) / TechTiles.LIVE_ROW;
+		}
+
+		if (tile >= TechTiles.TECH) {
+			return 2.0F + ((tile - TechTiles.TECH) % TechTiles.TECH_ROW + inside) / TechTiles.TECH_ROW;
+		}
+
+		return (tile % InteriorAtlas.GRID + inside) / InteriorAtlas.GRID;
+	}
+
+	public static float atlasV(int tile, float v) {
+		float inside = INSET + Mth.clamp(v, 0.0F, 1.0F) * (1.0F - 2.0F * INSET);
+
+		if (tile >= TechTiles.LIVE) {
+			return ((tile - TechTiles.LIVE) / TechTiles.LIVE_ROW + inside) / TechTiles.LIVE_ROWS;
+		}
+
+		if (tile >= TechTiles.TECH) {
+			return ((tile - TechTiles.TECH) / TechTiles.TECH_ROW + inside) / TechTiles.TECH_ROW;
+		}
+
+		return (tile / InteriorAtlas.GRID + inside) / InteriorAtlas.GRID;
+	}
+
 	/** A quad with UVs in tile space (0..1). */
 	private void emitTile(Vector3f[] p, float[] u, float[] v, Vector3f n) {
 		this.emit(p, u, v, n);
@@ -811,15 +1081,13 @@ public final class MeshBuilder {
 
 	private void emitOne(Vector3f[] p, float[] u, float[] v, Vector3f localNormal, boolean back) {
 		this.matrix.normal(this.normalMatrix);
-		Vector3f n = this.normalMatrix.transform(new Vector3f(localNormal)).normalize();
-		int col = this.tile % InteriorAtlas.GRID;
-		int row = this.tile / InteriorAtlas.GRID;
-		float cell = 1.0F / InteriorAtlas.GRID;
+		Vector3f n = this.shine != null ? this.shine : this.normalMatrix.transform(new Vector3f(localNormal)).normalize();
 		Vector3f centre = new Vector3f();
 		int colour = this.colour;
+		int tile = this.sheets ? this.tile : plain(this.tile);
 
-		if (this.sun != null) {
-			float light = this.sunAmbient + (1.0F - this.sunAmbient) * Math.max(0.0F, n.dot(this.sun));
+		if (this.sun != null && !(this.space && this.layer != Layer.SOLID && this.layer != Layer.GLASS)) {
+			float light = this.sunAmbient + (this.sunMost - this.sunAmbient) * Math.max(0.0F, n.dot(this.sun));
 			colour = Mesh.scale(colour, light, false);
 		}
 
@@ -829,10 +1097,8 @@ public final class MeshBuilder {
 			this.xyzuv[i * 5] = w.x;
 			this.xyzuv[i * 5 + 1] = w.y;
 			this.xyzuv[i * 5 + 2] = w.z;
-			float uu = Mth.clamp(u[i], 0.0F, 1.0F);
-			float vv = Mth.clamp(v[i], 0.0F, 1.0F);
-			this.xyzuv[i * 5 + 3] = (col + INSET + uu * (1.0F - 2.0F * INSET)) * cell;
-			this.xyzuv[i * 5 + 4] = (row + INSET + vv * (1.0F - 2.0F * INSET)) * cell;
+			this.xyzuv[i * 5 + 3] = atlasU(tile, u[i]);
+			this.xyzuv[i * 5 + 4] = atlasV(tile, v[i]);
 			Vector3f lightA = this.lightA;
 			Vector3f lightB = this.lightB;
 			this.colours[i] = lightA == null || lightB == null ? colour : Mesh.scale(colour, falloff(p[i], lightA, lightB, this.lightInner, this.lightRadius), false);
@@ -845,7 +1111,8 @@ public final class MeshBuilder {
 		this.samples[12] = Mth.floor(centre.x + n.x * 0.55F);
 		this.samples[13] = Mth.floor(centre.y + n.y * 0.55F);
 		this.samples[14] = Mth.floor(centre.z + n.z * 0.55F);
-		this.sink.quad(this.layer, this.xyzuv, n.x, n.y, n.z, this.colours, this.lightMode, this.fixedLight, this.inside ? this.anim | Mesh.INSIDE : this.anim, this.samples);
+		this.sink.quad(this.layer, this.xyzuv, n.x, n.y, n.z, this.toned(this.layer, this.colours, this.lightMode == Mesh.LIGHT_FULL),
+				this.tone != null && this.lightMode == Mesh.LIGHT_WORLD ? Mesh.LIGHT_FIXED : this.lightMode, this.tone != null ? ROOM : this.fixedLight, (this.inside ? this.anim | Mesh.INSIDE : this.anim) | this.hurt, this.samples);
 		this.quads++;
 	}
 }

@@ -1,0 +1,51 @@
+# The last catch after the fire: boards first, the lamp, the boat that hangs; and the bench in the morning.
+lang de
+soft
+small on
+loose on
+enter - skills
+done m1 m2 m3 m4 m5 m6 m7
+run unset w.mist.mended; unset w.mist.boats.afloat; set w.mist.burnt
+hour 17
+wait 10
+at 536.8 76 421.6 0 8
+wait 60
+shot s1e_burnt
+run start s1
+wait 60
+expect !w.mist.mended
+shot s1e_before
+by bo 2.2
+wait 16
+by bo 2.2
+wait 6
+talk bo
+wait 10
+wait 30
+shot s1e_talk
+through 1 1 1
+wait 40
+shot s1e_boards
+reach s1.mend 8
+expect w.mist.mended
+wait 40
+shot s1e_mend
+at 536.4 76 441.6 -90 6
+wait 6
+shot s1e_deck
+at 537 76 436 -100 0
+wait 6
+shot s1e_boat
+run set s1.free
+stage s1.end
+wait 80
+shot s1e_end
+use s1.sit
+talking 10
+wait 24
+shot s1e_sit
+through 2 1
+until done:s1 10
+wait 30
+shot s1e_done
+where

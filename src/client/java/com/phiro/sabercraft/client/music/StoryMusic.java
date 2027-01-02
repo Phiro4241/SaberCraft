@@ -67,15 +67,22 @@ public final class StoryMusic {
 	private StoryMusic() {
 	}
 
+	/** Whether the music is a chapter's own at the moment. */
+	public static boolean has() {
+		return owns;
+	}
+
 	/** Whether the story's music plays now (the other music holds back then). Called every tick by {@link SaberMusic}. */
 	static boolean tick(Minecraft client, float crossfade) {
-		boolean wanted = ImmersionConfig.get().music && client.level != null && client.player != null && StoryClient.active();
+		boolean wanted = ImmersionConfig.get().music && client.level != null && client.player != null
+				&& (StoryClient.active() || com.phiro.sabercraft.client.voyage.VoyageClient.active());
 
 		if (!wanted) {
 			if (owns) {
 				owns = false;
 				fadeOut(Math.max(10.0F, crossfade * 0.5F));
 				playing = null;
+				due = null;
 				// Phase 33: the danger of before stays behind (back in the story later, no calming piece of it).
 				dangerAt = Long.MIN_VALUE / 2;
 				suspectAt = Long.MIN_VALUE / 2;
@@ -92,7 +99,10 @@ public final class StoryMusic {
 		String was = mood;
 		String piece = wantedPiece();
 
-		if (!java.util.Objects.equals(piece, playing)) {
+		if (com.phiro.sabercraft.client.voyage.VoyageClient.active()) {
+			// Phase 34: the second chapter has its own way from one piece to the next.
+			inTurn(client, piece, was);
+		} else if (!java.util.Objects.equals(piece, playing)) {
 			// Phase 24: rising danger cuts in quickly, calming down fades out slowly.
 			// Phase 26: never a cut: rising danger comes in within a second while the old piece
 			// takes half as long again to go; the story's own pieces (the duel, the escape, the
@@ -100,7 +110,7 @@ public final class StoryMusic {
 			// the new one to play before it fades (no gap), both on the equal-power curve.
 			boolean up = rising(was, mood);
 			float fade = up ? Math.max(RISE_MIN, crossfade * 0.4F) : calming(was, mood) ? Math.max(40.0F, crossfade * 2.0F) : Math.max(STORY_MIN, crossfade);
-			MusicPiece next = piece != null ? new MusicPiece(SaberCraft.id(piece), true, Math.max(10.0F, fade)) : null;
+			MusicPiece next = piece != null ? new MusicPiece(SaberCraft.id(piece), !once(piece), Math.max(10.0F, fade)) : null;
 			fadeOut(up ? fade * 1.5F : fade, next);
 			playing = piece;
 			changes++;
@@ -110,14 +120,14 @@ public final class StoryMusic {
 				current = next;
 				client.getSoundManager().play(next);
 			}
-		} else if (current != null && !current.isPlaying(client) && !current.fadingOut() && current.age() > 40 && piece != null) {
+		} else if (current != null && !current.isPlaying(client) && !current.fadingOut() && current.age() > 40 && piece != null && !once(piece)) {
 			// A looping piece the sound engine dropped (a reload): start it again.
 			MusicPiece again = new MusicPiece(SaberCraft.id(piece), true, 20.0F);
 			current = again;
 			client.getSoundManager().play(again);
 		}
 
-		float volume = ImmersionConfig.get().musicVolume * client.getMusicVolume();
+		float volume = ImmersionConfig.get().musicVolume * client.getMusicVolume() * com.phiro.sabercraft.client.voyage.VoyageVoices.music();
 
 		if (current != null) {
 			// Phase 26: the tense bed under her words before the duel sits low too.
@@ -133,11 +143,93 @@ public final class StoryMusic {
 		return true;
 	}
 
+	/** Phase 34: the piece that comes in when the one before is gone, and in how many ticks. */
+	private static @Nullable String due;
+	private static int dueIn;
+	private static float dueFade;
+
+	/**
+	 * Phase 34: the pieces of the second chapter never sound at the same time: the old one goes, and the next comes in
+	 * when it is all but gone; at once when there is danger, slowly from one place to the next. A piece that is wanted
+	 * again before it has gone just comes back.
+	 */
+	private static void inTurn(Minecraft client, @Nullable String piece, String was) {
+		if (!java.util.Objects.equals(piece, playing)) {
+			boolean danger = "chase".equals(mood);
+			boolean story = "film".equals(mood) || "story".equals(mood) || "film".equals(was);
+			float out = danger ? 14.0F : story ? 32.0F : 64.0F;
+			playing = piece;
+			changes++;
+			lastFade = out;
+			due = null;
+
+			// (Two changes in a row: what was going already makes way at once.)
+			for (MusicPiece old : FADING) {
+				if (!old.getIdentifier().equals(piece == null ? null : SaberCraft.id(piece))) {
+					old.fadeOut(Math.min(8.0F, out));
+				}
+			}
+
+			boolean heard = current != null && current.level() > 0.05F || FADING.stream().anyMatch(old -> old.level() > 0.05F);
+			fadeOut(out);
+
+			if (piece != null) {
+				MusicPiece before = FADING.stream().filter(old -> old.getIdentifier().equals(SaberCraft.id(piece)) && !old.isStopped() && old.isPlaying(client)).findFirst().orElse(null);
+
+				if (before != null) {
+					FADING.remove(before);
+					before.comeBack(out * 0.6F);
+					current = before;
+				} else {
+					due = piece;
+					dueIn = heard ? Math.round(out * 0.86F) : 0;
+					dueFade = danger ? 6.0F : story ? 24.0F : 50.0F;
+				}
+			}
+		} else if (current != null && !current.isPlaying(client) && !current.fadingOut() && current.age() > 40 && piece != null && !once(piece)) {
+			// (The sound engine dropped it: a reload.)
+			current = null;
+			due = piece;
+			dueIn = 0;
+			dueFade = 20.0F;
+		}
+
+		if (due != null && --dueIn <= 0) {
+			current = new MusicPiece(SaberCraft.id(due), !once(due), dueFade);
+			client.getSoundManager().play(current);
+			due = null;
+		}
+	}
+
+	/** Phase 34: for the tests: how loud each of the pieces is that sound now. */
+	public static List<String> levelsForTest() {
+		Minecraft client = Minecraft.getInstance();
+		List<String> levels = new ArrayList<>();
+
+		if (current != null && current.isPlaying(client) && current.age() > 0) {
+			levels.add(current.getIdentifier().getPath() + " " + Math.round(current.level() * 100.0F));
+		}
+
+		for (MusicPiece piece : FADING) {
+			if (piece.isPlaying(client) && !piece.isStopped()) {
+				levels.add(piece.getIdentifier().getPath() + " " + Math.round(piece.level() * 100.0F));
+			}
+		}
+
+		return levels;
+	}
+
 	/**
 	 * The piece the story wants now: a film's own; the server's choice when it is a moment of its
 	 * own (the duel, the escape); over a calm one the mood of the danger.
 	 */
 	private static @Nullable String wantedPiece() {
+		// Phase 34: the second chapter chooses for itself.
+		if (com.phiro.sabercraft.client.voyage.VoyageClient.active()) {
+			mood = com.phiro.sabercraft.client.voyage.VoyageSounds.mood();
+			return com.phiro.sabercraft.client.voyage.VoyageSounds.wanted();
+		}
+
 		// Phase 20: a film has its own music.
 		// (Phase 24: a short scene without music of its own keeps the piece playing.)
 		String film = com.phiro.sabercraft.client.story.StoryCinema.active() ? com.phiro.sabercraft.client.story.StoryCinema.music() : null;
@@ -217,6 +309,11 @@ public final class StoryMusic {
 		}
 
 		return calmTurn % 2 == 0 ? STEALTH : CORRIDORS;
+	}
+
+	/** Phase 34: whether a piece of the second chapter has an end (it is played once, and stays silent then). */
+	private static boolean once(String piece) {
+		return com.phiro.sabercraft.client.voyage.VoyageMusic.once(piece);
 	}
 
 	private static final List<String> LADDER = List.of("calm", "tension", "after", "search", "chase");
@@ -311,6 +408,7 @@ public final class StoryMusic {
 		FADING.clear();
 		current = null;
 		playing = null;
+		due = null;
 		owns = false;
 		dangerAt = Long.MIN_VALUE / 2;
 		suspectAt = Long.MIN_VALUE / 2;

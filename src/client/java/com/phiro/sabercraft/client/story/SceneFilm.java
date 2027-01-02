@@ -50,10 +50,10 @@ final class SceneFilm {
 					new Shot(0, 36, v(48.2, H + 1.95, -9.6), v(47.6, H + 1.8, -10.3), v(44.6, H + 1.3, -12.6), v(44.6, H + 1.25, -12.5)),
 					// Low in the room: he steps in and comes up to the player.
 					new Shot(36, 76, v(50.4, H + 0.95, -12.2), v(49.9, H + 1.05, -11.6), v(45.2, H + 1.55, -12.6), v(47.1, H + 1.6, -9.6)),
-					// From the side of the room: he stands before the player, the door shuts behind him, the bolt goes home.
-					new Shot(76, 104, v(49.9, H + 1.7, -10.9), v(49.7, H + 1.65, -10.3), v(45.6, H + 1.4, -11.6), v(45.9, H + 1.35, -11.1)),
-					// Over his right shoulder onto the player (a cut back to the player's eyes as the talk begins).
-					new Shot(104, 130, v(46.0, H + 1.9, -9.85), v(46.2, H + 1.85, -9.7), v(48.6, H + 1.5, -7.6), v(48.6, H + 1.55, -7.6))),
+					// Beside the player, his face in the picture: he comes to a stop, behind him the door shuts and the bolt goes home.
+					new Shot(76, 104, v(49.35, H + 1.60, -9.35), v(49.05, H + 1.62, -9.15), v(46.6, H + 1.52, -10.5), v(46.7, H + 1.56, -10.2)),
+					// Over his shoulder onto the player, both in the picture (a cut back to the player's eyes as the talk begins).
+					new Shot(104, 130, v(47.60, H + 1.85, -11.40), v(47.62, H + 1.82, -11.15), v(48.05, H + 1.42, -8.2), v(48.05, H + 1.45, -8.2))),
 			"service", List.of(
 					// Outside, on the walkway: the troopers come running to the door the player bolted.
 					new Shot(0, 54, v(50.8, R + 1.6, 21.8), v(50.3, R + 1.7, 21.0), v(48.9, R + 1.3, 16.2), v(49.0, R + 1.2, 14.6)),
@@ -68,17 +68,21 @@ final class SceneFilm {
 			// black behind the player and ends through a moment of black back in their eyes. Every
 			// camera stays well clear of the player (more than two blocks), the figure always drawn.
 			"saber", List.of(
-					// Behind the player, over the right shoulder: the field, the saber in its holder; the player steps up.
-					new Shot(0, 40, v(45.7, R + 1.95, 46.1), v(45.4, R + 1.85, 46.6), v(44.5, R + 1.25, 50.4), v(44.5, R + 1.3, 50.3)),
+					// Close on the saber as it hangs turning in its field.
+					new Shot(0, 26, v(45.45, R + 1.86, 49.55), v(45.2, R + 1.7, 49.85), v(44.5, R + 1.53, 50.5), v(44.5, R + 1.55, 50.5)),
+					// Past the field into the player's face: they stand before it.
+					new Shot(26, 44, v(43.45, R + 1.62, 51.2), v(43.6, R + 1.64, 51.05), v(44.75, R + 1.5, 48.7), v(44.7, R + 1.52, 48.7)),
 					// By the holder from the side, the player's face and hand in the picture (more than
 					// two blocks off them): the hand closes on the hilt and takes it.
-					new Shot(40, 80, v(42.4, R + 1.55, 50.3), v(42.6, R + 1.5, 50.1), v(44.4, R + 1.3, 49.6), v(44.4, R + 1.3, 49.9)),
-					// Wide over the lab: the field dies, the lights flicker, sparks from the panels.
-					new Shot(80, 132, v(39.0, R + 3.6, 43.0), v(39.6, R + 3.4, 43.4), v(44.5, R + 0.9, 48.5), v(45.0, R + 1.0, 47.5)),
+					new Shot(44, 82, v(42.4, R + 1.55, 50.3), v(42.7, R + 1.5, 50.05), v(44.4, R + 1.3, 49.6), v(44.4, R + 1.3, 49.9)),
+					// Wide across the lab: the field dies, the lights flicker, sparks from the panels, the
+					// blade the only steady light; the player between the empty holder and the tracker.
+					new Shot(82, 132, v(50.4, R + 2.5, 50.6), v(49.6, R + 2.2, 50.5), v(44.3, R + 1.1, 47.9), v(44.4, R + 1.15, 48.2)),
 					// Out through the door to the shaft: the core flares, the first tremor.
 					new Shot(132, 176, v(44.0, R + 2.2, 38.2), v(44.0, R + 2.6, 37.0), v(41.0, R + 2.0, 28.0), v(40.6, R + 4.0, 25.0)),
-					// Back to the player (over their shoulder, the empty holder before them); into their eyes through black.
-					new Shot(176, 200, v(45.8, R + 2.0, 46.4), v(45.5, R + 1.9, 46.8), v(44.5, R + 1.3, 50.0), v(44.5, R + 1.3, 50.1))));
+					// Back to the player, from the front: the blade before their face, the failing tracker behind
+					// them; into their eyes through black.
+					new Shot(176, 200, v(46.5, R + 1.75, 50.9), v(46.2, R + 1.72, 50.6), v(44.4, R + 1.5, 48.6), v(44.45, R + 1.52, 48.7))));
 
 	private SceneFilm() {
 	}

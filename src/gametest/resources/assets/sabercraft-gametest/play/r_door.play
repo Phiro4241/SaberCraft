@@ -1,0 +1,13 @@
+# The ship in the dock once the sea has come back: what one sees standing before its open ramp and round it; up the ramp and down again.
+lang de
+enter m10.night c2.lamp.lit,c2.hale.saved,c2.tamsin,c2.jorin.home,skills,m10.book,m10.frame,falcon.landed,has.speeder
+done m1 m2 m3 m4 m5 m6 m7 m8 m9 s1 s2 s3 s4 s5 s6
+wait 40; stage m10.pages; wait 40; skip; wait 60
+tp falcon.outside; wait 60; look -90 0; wait 10; shot door_1; look -90 -20; wait 5; shot door_2; look -90 15; wait 5; shot door_3
+at 311.0 80 229.1 -90 -5; wait 20; shot door_4
+cam 311.5 80.3 226.0 -60 -8; wait 10; shot door_9
+cam 324.5 82.0 208.0 0 4; wait 10; shot door_12
+cam off
+at 312.0 80 229.1 -90 0; wait 10; hold w; wait 14; shot door_up1; wait 8; shot door_up2; wait 8; shot door_up3; wait 5; shot door_up4; wait 15; release; wait 40; shot door_in2
+where
+tp falcon:ramp; wait 20; look 0 10; hold w; wait 16; shot door_down1; wait 14; shot door_down2; wait 14; release; shot door_down3; wait 60; shot door_out; where

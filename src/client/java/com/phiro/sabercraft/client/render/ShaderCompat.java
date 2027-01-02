@@ -1,6 +1,10 @@
 package com.phiro.sabercraft.client.render;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.jspecify.annotations.Nullable;
 
@@ -23,6 +27,10 @@ public final class ShaderCompat {
 	private static @Nullable Method packInUse;
 	private static @Nullable Method shadowPass;
 	private static boolean looked;
+	/** Iris's own way of drawing without a pack, and where its manager keeps what it draws with now. */
+	private static @Nullable Object plain;
+	private static @Nullable Field drawnWith;
+	private static boolean noPlain;
 
 	private ShaderCompat() {
 	}
@@ -66,6 +74,52 @@ public final class ShaderCompat {
 			SaberCraft.LOGGER.info("Handed {} blade pipelines to Iris as beacon beams", pipelines.length);
 		} catch (ReflectiveOperationException | LinkageError | RuntimeException error) {
 			SaberCraft.LOGGER.error("Could not hand the blade pipelines to Iris; the blade may look washed out with shaders", error);
+		}
+	}
+
+	/**
+	 * Has Iris draw this picture without the pack ({@code IrisPipelineMixin}).
+	 *
+	 * @param manager Iris's pipeline manager
+	 * @return what it draws with then; nothing if this Iris is built in another way
+	 */
+	public static @Nullable Object plainPipeline(Object manager) {
+		if (noPlain) {
+			return null;
+		}
+
+		try {
+			if (plain == null) {
+				Field field = manager.getClass().getDeclaredField("pipeline");
+				field.setAccessible(true);
+				Class<?> settings = Class.forName("net.irisshaders.iris.shaderpack.materialmap.WorldRenderingSettings");
+				Object kept = settings.getField("INSTANCE").get(null);
+				Map<Field, Object> before = new HashMap<>();
+
+				for (Field one : settings.getDeclaredFields()) {
+					if (!Modifier.isStatic(one.getModifiers())) {
+						one.setAccessible(true);
+						before.put(one, one.get(kept));
+					}
+				}
+
+				// (Making it sets how the world's chunks are built; those are to stay as the pack wants them.)
+				Object made = Class.forName("net.irisshaders.iris.pipeline.VanillaRenderingPipeline").getConstructor().newInstance();
+
+				for (Map.Entry<Field, Object> one : before.entrySet()) {
+					one.getKey().set(kept, one.getValue());
+				}
+
+				drawnWith = field;
+				plain = made;
+			}
+
+			drawnWith.set(manager, plain);
+			return plain;
+		} catch (ReflectiveOperationException | LinkageError | RuntimeException error) {
+			noPlain = true;
+			SaberCraft.LOGGER.warn("This Iris does not let a shader pack rest; in space the pack's own sky is drawn", error);
+			return null;
 		}
 	}
 

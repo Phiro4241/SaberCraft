@@ -35,7 +35,6 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
@@ -288,7 +287,7 @@ public final class ShipInteriors {
 
 	/** Whether a player may not build there: in an interior, unless in creative mode. */
 	public static boolean protectedFor(Level level, @Nullable Player player) {
-		return isInterior(level) && (player == null || !player.isCreative());
+		return (isInterior(level) || com.phiro.sabercraft.planet.Osmara.is(level)) && (player == null || !player.isCreative());
 	}
 
 	/** The plan of a spot in the interiors dimension (from its coordinates), or {@code null}. */
@@ -436,8 +435,8 @@ public final class ShipInteriors {
 			Vec3 spot = safeSpot(level, pos.add(Math.cos(angle) * distance, 1.0, Math.sin(angle) * distance));
 			teleport(player, level, spot, player.getYRot());
 			fairLanding(player, spot, level);
-			player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 100, 4));
-			player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200));
+			player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 100, 4, false, false, true));
+			player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200, 0, false, false, true));
 			player.sendOverlayMessage(Component.translatableWithFallback("sabercraft.interior.escape_pod",
 					"The ship is lost! An escape pod brought you down next to the wreck."));
 		}
@@ -856,7 +855,7 @@ public final class ShipInteriors {
 			if (exit != null && aboard.zoneTicks >= EXIT_TICKS) {
 				// Phase 19: the story's ships lead where the story goes (the Falcon's ramp into the
 				// Star Destroyer's airlock), not out into the world.
-				if (com.phiro.sabercraft.story.Story.exit(player)) {
+				if (com.phiro.sabercraft.story.Stories.exit(player)) {
 					aboard.armed = false;
 					aboard.zoneTicks = 0;
 					return;
@@ -955,7 +954,7 @@ public final class ShipInteriors {
 
 				beamed.add(player.getUUID());
 				int checks = TRACTOR.merge(player.getUUID(), 1, Integer::sum);
-				level.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.0, player.getZ(), 6, 0.6, 1.2, 0.6, 0.02);
+				com.phiro.sabercraft.story.Effects.show(level, "beam", 0x9CD4FF, player.position(), 1.0);
 
 				if (checks >= TRACTOR_CHECKS) {
 					TRACTOR.remove(player.getUUID());
@@ -1227,7 +1226,7 @@ public final class ShipInteriors {
 		BlockPos ground = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlockPos.containing(spot));
 
 		if (spot.y - ground.getY() > 3.0) {
-			player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 600));
+			player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 600, 0, false, false, true));
 		}
 	}
 

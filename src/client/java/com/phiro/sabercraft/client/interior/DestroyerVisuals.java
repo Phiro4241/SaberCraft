@@ -63,6 +63,11 @@ public final class DestroyerVisuals implements InteriorVisuals {
 	}
 
 	@Override
+	public InteriorBake.Ambience ambience() {
+		return room -> DestroyerLook.of(room).ambient;
+	}
+
+	@Override
 	public void build(MeshBuilder b) {
 		hull(b);
 		superstructure(b);
@@ -120,7 +125,7 @@ public final class DestroyerVisuals implements InteriorVisuals {
 			if (StoryModels.drawsCrew(plot)) {
 				StoryModels.draw(b, plot, partial);
 			} else {
-				CrewModels.draw(b, com.phiro.sabercraft.interior.DestroyerInterior.CREW, plot.level().getGameTime() + partial);
+				CrewModels.draw(b, plot, com.phiro.sabercraft.interior.DestroyerInterior.CREW, plot.level().getGameTime() + partial);
 			}
 
 			StoryRooms.animate(b, seconds, plot);

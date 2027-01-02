@@ -1,0 +1,12 @@
+# Chapter 1, missions 5 and 6 as they are.
+lang de; frame 1440 810 3
+enter 4 m5.recording; unseen; figures; wait 20; shot rec0
+enter 4 m5.r2; unseen; figures; wait 20; hud off; shot det0
+at 35.3 20 7.5 90 6; shot det1; at 26.6 20 5.2 290 6; shot det2; at 31.5 20 5.5 180 4; shot det3; at 27 20 0.2 0 4; shot det4
+cam @det_guard 0.8 0.1 2.2; shot det_guard; cam off
+enter 4 m5.cell1; unseen; figures; wait 20; hud off; at 27.3 20 5.5 180 4; shot cell1
+enter 5 m6.plan; unseen; figures; wait 20; hud on; look @kestrel; talk m6_plan; wait 40; shot m6_talk; converse
+enter 5 m6.door; unseen; figures; wait 20; hud off; at 44.5 14 33 0 4; shot labdoor; cam @lab_guard 0.8 0.1 2.2; shot lab_guard; cam off
+enter 5 m6.saber; unseen; wait 20; hud off; at 44.5 14 41.5 0 6; shot lab1; at 38.5 14 51 225 6; shot lab2; at 51 14 42 40 6; shot lab3
+enter 5 m6.escape1 saber.taken; unseen; saber; wait 20; hud off; at 44.5 14 34 170 -8; shot esc1; at 48.5 14 8.5 0 4; shot serv1
+enter 5 m6.epilogue saber.taken; unseen; wait 20; figures; wait 30; shot epi0; hud off; wait 40; shot epi1

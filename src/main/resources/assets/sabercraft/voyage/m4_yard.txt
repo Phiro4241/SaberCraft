@@ -1,0 +1,145 @@
+# Mission 4: the yard and the gate. (Phase 34)
+
+# --- The alarm ---
+$m4.alarm.1 = Papa ist da oben, über dem Tor. | Daddy's up there, above the gate.
+$m4.alarm.2 = Feste, hier Kontrollraum. Zelle E ist offen. Wiederhole: Zelle E ist offen! | All posts, control. Cell E is open. Repeat: cell E is open!
+$m4.alarm.3 = Tor zu. Niemand verlässt diesen Hof. | Shut the gate. Nobody leaves this yard.
+$m4.alarm.4 = Das Tor klemmt, Captain! | The gate's stuck, Captain!
+$m4.alarm.5 = Dann stelle ich mich davor. | Then I'll stand in front of it myself.
+
+== m4.stroud
+stroud: Keinen Schritt weiter. Das hier ist zu Ende. | Not one step further. This ends here. <<do m4.closer>>
+elin: Nummer elf? Ich hab Angst. | Number eleven? I'm scared.
+stroud: Das Kind geht in die Wachstube. Sofort. Ich schlage nicht zu, solange sie neben Ihnen steht. Danach schon. | The child goes into the guardroom. Now. I won't swing while she's standing next to you. After that, I will. <<does stroud point>>
+* Geh, Elin. Mach die Tür zu. Ich hole dich da raus. | Go, Elin. Shut the door. I'll come and get you out of there.
+* Sie bleibt bei mir. | She stays with me. -> stay
+elin: Und wenn du nicht kommst? | And what if you don't come?
+* Ich komme. Zähl bis fünfhundert. | I'll come. Count to five hundred.
+* Dann holt dich dein Vater. Er ist gleich da oben. | Then your father will get you. He's right up there.
+elin: Ich zähle bis fünfhundert. Dann musst du da sein. <<do m4.child>> | I'll count to five hundred. You have to be there by then.
+-> man
+@stay
+stroud: Dieser Hammer schlägt durch Panzerplatten. Soll sie danebenstehen, wenn ich aushole? | This hammer goes through armour plating. Do you want her standing there when I swing it?
+elin: Ich geh schon. Ich zähle bis fünfhundert. Dann musst du da sein. <<do m4.child>> | I'm going. I'll count to five hundred. You have to be there by then.
+@man
+~: Er wartet, bis die Tür zufällt. Dann nimmt er den Hammer von der Schulter. | He waits until the door falls shut. Then he takes the hammer off his shoulder. <<does stroud look@behind*1.6, loom>>
+[m4.stroud.met] stroud: Ich habe Ihnen fünf Minuten gegeben. Sie hätten laufen sollen. | I gave you five minutes. You should have run.
+stroud: Ihr Name. Für den Bericht. | Your name. For the report.
+* {player}. | {player}.
+* Von mir erfahren Sie nichts. | You'll get nothing out of me.
+stroud: Captain Varrik Stroud. Aus dieser Feste ist noch niemand entkommen. Sie sind heute nicht der Erste. | Captain Varrik Stroud. Nobody has ever escaped from this fort. You won't be the first today.
++ [m4.log] Neun Gesuche um Versetzung, Captain. Sie wollen das hier doch selbst nicht. | Nine requests for a transfer, Captain. You don't want this any more than I do. -> nine
+* Gehen Sie mir aus dem Weg. Ich sage es nur einmal. | Get out of my way. I'm only saying this once.
+* Sie sperren Kinder ein. Und das nennen Sie Dienst? | You lock up children. And you call that duty?
+stroud: Wenn das Mädchen durch dieses Tor kommt, erschießt das Imperium morgen jeden Dritten meiner Leute. Ich habe es schon erlebt. | If that girl gets through this gate, the Empire will shoot every third one of my men tomorrow. I've seen it done.
+stroud: Sie kommen hier nicht vorbei. Nicht lebend. | You're not getting past me. Not alive.
+-> fight
+@nine
+~: Einen Augenblick lang sagt er nichts. Dann wird sein Blick hart. | For a moment he says nothing. Then his eyes harden. <<does stroud startle>>
+stroud: Zehn. Das zehnte liegt auf meinem Tisch. Und Sie haben also in meinen Papieren gewühlt. | Ten. The tenth is on my desk. So you've been going through my papers.
+* Dann hören Sie auf, für die zu kämpfen. | Then stop fighting for them.
+* Sie haben Angst vor denen. | You're afraid of them.
+stroud: Ich bin noch nie weggelaufen. Vor denen nicht, und vor Ihnen auch nicht. | I've never run away. Not from them, and not from you.
+stroud: Truppler, Waffen runter! Wer sich einmischt, bekommt es mit mir zu tun. Das hier ist mein Kampf. <<set m4.alone>> | Troopers, lower your weapons! Anyone who interferes answers to me. This fight is mine.
+@fight
+~: Er hebt den Schild und kommt auf dich zu. <<set m4.stroud.talked; does stroud still>> | He raises his shield and comes towards you.
+
+== m4.after
+stroud: ... Genug. Sie haben gewonnen. Das ist hier noch keinem gelungen. | ... Enough. You've won. Nobody has ever managed that here. <<mood stroud low>>
+~: Er legt den Hammer weg und bleibt am Boden sitzen. | He puts the hammer aside and stays down on the ground. <<does stroud look@down>>
+stroud: Hören Sie zu. Der Transport kommt nicht erst morgen. Ich habe ihn gerufen, als der Alarm losging. Er ist gleich hier, mit zwei Kompanien. | Listen. The transport isn't coming tomorrow. I called it when the alarm went off. It'll be here any minute, with two companies.
+stroud: Das war meine Pflicht. Sie zu warnen ist es nicht. Ich tue es trotzdem. | That was my duty. Warning you isn't. I'm doing it anyway.
+* Kommen Sie mit. | Come with us. -> come
+* Danke. | Thank you. -> thanks
+* (Ihm die Hand hinhalten.) | (Hold out your hand.)
+~: Er will nicht aufstehen. Er schüttelt dir nur die Hand. | He doesn't want to get up. He just shakes your hand. <<does stroud shakehead>>
+-> go
+@come
+stroud: Nein. Wenn ich weg bin, bestrafen sie meine Leute dafür. | No. If I'm gone, they'll punish my men for it.
+-> go
+@thanks
+stroud: Bedanken Sie sich nicht. Laufen Sie! | Don't thank me. Run!
+@go
+[m4.alone] stroud: Und mein zehntes Gesuch hat sich wohl erledigt. Mich will nach heute keiner mehr behalten. | And I suppose I won't need that tenth request. After today, nobody will want to keep me.
+stroud: Passen Sie auf die Kleine auf. Sie hat hier jedem meiner Leute gesagt, wenn er krank aussah. Sie hat besser auf uns aufgepasst als wir auf sie. | Take care of that little girl. She told every one of my men when he looked ill. She took better care of us than we did of her.
+~: Er salutiert, im Knien. <<set m4.after; does stroud salute>> | He salutes, on his knees.
+
+# --- The gate ---
+$m4.gate.1 = Vierhundertzwölf. Ich war noch gar nicht fertig. | Four hundred and twelve. I wasn't even finished yet.
+$m4.gate.2 = {player}, hier ist Hale. Das Tor steht halb offen. Es bleibt nur offen, solange ich hier oben den Hebel drücke. | {player}, this is Hale. The gate's half open. It only stays open as long as I hold the lever up here.
+$m4.gate.3 = Wenn ich loslasse, fällt es zu. Ich kann also nicht mitkommen. | If I let go, it drops. So I can't come with you.
+$m4.gate.4 = Es sind nur zweiundzwanzig Schritte bis draußen. | It's only twenty-two steps to the outside.
+$m4.gate.5 = Die Wachen brechen gerade meine Tür auf. Nimm Elin, und geh. | The guards are breaking down my door. Take Elin and go.
+$m4.gate.6 = Bitte. Lass mich hier. | Please. Leave me here.
+$m4.gate.7 = Papa ist da oben. Die Treppe geht durch die Wachstube. | Daddy's up there. The stairs go up through the guardroom.
+$m4.gate.wait.1 = Ich warte hier unten. Ich zähle bis hundert, dann musst du zurück sein. | I'll wait down here. I'll count to a hundred, and then you have to be back.
+$m4.gate.wait.2 = Beeil dich! | Hurry!
+$m4.gate.c.10 = Zehn. | Ten.
+$m4.gate.c.20 = Zwanzig. | Twenty.
+$m4.gate.c.30 = Dreißig. | Thirty.
+$m4.gate.c.40 = Vierzig. | Forty.
+$m4.gate.c.50 = Fünfzig. Halb. | Fifty. Halfway.
+$m4.gate.c.60 = Sechzig. | Sixty.
+$m4.gate.c.70 = Siebzig. | Seventy.
+$m4.gate.c.80 = Achtzig. Papa? | Eighty. Daddy?
+$m4.gate.c.90 = Neunzig. | Ninety.
+$m4.gate.c.95 = Fünfundneunzig. Sechsundneunzig. | Ninety-five. Ninety-six.
+$m4.gate.hale.1 = Die Tür hält nicht mehr lange. | The door won't hold much longer.
+$m4.gate.hale.2 = Was machst du hier? Du solltest mit Elin gehen! | What are you doing up here? You were supposed to go with Elin!
+$m4.gate.hale.3 = Der Kasten mit den Steuerakten ist schwer genug. Schieb ihn auf den Hebel! | That box of tax files is heavy enough. Push it onto the lever!
+$m4.gate.hale.4 = Vier Jahre Lampensteuer. Endlich sind sie zu etwas gut. | Four years of lamp tax. It's finally good for something.
+$m4.gate.men = Aufmachen! Aufmachen, Lieutenant! | Open up! Open up, Lieutenant!
+$m4.gate.wim = Geradeaus. Alle geradeaus. | Straight ahead. Everybody straight ahead.
+
+# --- Without him ---
+$m4.left.1 = Zweiundzwanzig. | Twenty-two.
+$m4.left.2 = Elin. Wie viele Stufen hat unsere Treppe? | Elin. How many steps does our staircase have?
+$m4.left.3 = Vierzehn. | Fourteen.
+$m4.left.4 = Und welche ist kaputt? | And which one's broken?
+$m4.left.5 = Die neunte. | The ninth.
+$m4.left.6 = Wenn ich nach Hause komme, repariere ich sie. | When I come home, I'll fix it.
+$m4.left.7 = Das sagst du immer. | You always say that.
+
+# --- With him ---
+$m4.saved.1 = Achtundneunzig. | Ninety-eight.
+$m4.saved.2 = Du bist zu spät, Papa. | You're late, Daddy.
+$m4.saved.3 = Ja. Es tut mir leid. | Yes. I'm sorry.
+$m4.saved.4 = Drei Tage zu spät. | Three days late.
+$m4.saved.5 = Ich lasse dich nicht wieder allein. | I won't leave you alone again.
+$m4.saved.6 = Hast du die Neun noch? | Have you still got the nine?
+$m4.saved.7 = Immer bei mir. | Always with me.
+
+# --- Away ---
+$m4.run.1 = Runter von der Straße! | Get off the road!
+$m4.run.2 = Es geht schon. Mich hat nur einer an der Seite getroffen. | I'm all right. One of them just caught me in the side.
+$m4.run.3 = Papa läuft schief. | Daddy's walking all crooked.
+$m4.run.4 = Hier lang! Beeilt euch, ich hab einen Speeder! | This way! Hurry up, I've got a speeder!
+$m4.run.probe = Ein Sondendroide aus dem Schuppen verfolgt uns! | There's a probe droid from the shed coming after us!
+$m4.run.shed = Die Droiden summen wie verrückt in ihrem Schuppen. Aber der Riegel hält. | Those droids are humming like mad in their shed. But the bolt's holding.
+$m4.run.tamsin = Ich hab das Tor im Visier. Lauft. | I've got the gate in my sights. Run.
+$m4.run.kestrel = Noch sechzig Meter bis zu den Speedern. Lauft einfach! | Sixty metres to the speeders. Just run!
+
+== m4.kestrel.takes
+~: Kestrel sitzt auf einem geliehenen Speeder. Sie sieht Hale an. Hale sieht den freien Platz an. | Kestrel is sitting on a borrowed speeder. She looks at Hale. Hale looks at the empty seat. <<does kestrel look@hale; does hale look@down>>
+kestrel: Ich hatte mir geschworen, dass ich dir nie wieder helfe. | I swore I'd never help you again.
+hale: Das könnte ich dir nicht verdenken. | I couldn't blame you.
+kestrel: Halt den Mund. Du blutest. | Shut up. You're bleeding.
+* Kestrel, bitte. | Kestrel, please.
+* Fahr einfach. | Just drive.
+kestrel: Steig auf. Ich bring dich zur Ärztin. Und fass mich nicht an. <<do m4.hale.sits>> | Get on. I'm taking you to the doctor. And don't touch me.
+elin: Er muss sich aber festhalten. Sonst fällt er runter. | But he has to hold on. Or he'll fall off.
+kestrel: ... Na gut. Festhalten darf er sich. | ... All right. He can hold on.
+hale: Elin fährt mit dir, {player}. Du bist von uns allen am besten auf dem Speeder. | Elin rides with you, {player}. You're the best rider of us all.
+* Woher willst du das wissen? | How would you know?
+* Bis gleich. | See you there.
+hale: Ich habe versucht, dir auf der Salzebene zu entkommen. Es hat nicht funktioniert. <<do m4.kestrel.goes>> | I tried to get away from you out on the salt flats. It didn't work.
+
+# --- What Hale says over the loudspeakers while they fight ---
+$m4.fight.coupling.1 = Das hat ihm wehgetan! Noch einmal! | That hurt him! Do it again!
+$m4.fight.coupling.2 = Vorsicht, die Kupplungen stehen unter Strom! | Careful, those couplings are live!
+$m4.fight.tip.1 = Wenn er anstürmt, geh zur Seite. Er kann auf diesem Boden nicht bremsen. | When he charges, step aside. He can't stop on this floor.
+$m4.fight.tip.2 = Die Kupplungen stehen unter Strom, und er trägt viel Metall. Lock ihn dagegen! | Those couplings are live, and he's wearing a lot of metal. Lure him into one!
+$m4.fight.tip.3 = Durch den Schild kommst du nicht. Lass ihn zuschlagen, weich aus, und triff ihn, bevor der Schild wieder oben ist. | You won't get through that shield. Let him swing, dodge, and hit him before the shield comes back up.
+$m4.fight.magnet.seen = Der Magnetkran, den du von oben gesehen hast, läuft. Lock Stroud in die Mitte, darunter! | The magnet crane you saw from up there is running. Lure Stroud to the middle, underneath it!
+$m4.fight.magnet.1 = Der Magnetkran läuft. Lock Stroud in die Mitte, unter den Haken! | The magnet crane's running. Lure Stroud to the middle, under the hook!
+$m4.fight.magnet.2 = Der Schild hängt am Magneten. Den bekommt er nicht zurück. | The shield's stuck to the magnet. He won't be getting that back.

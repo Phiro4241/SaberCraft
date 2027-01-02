@@ -1,0 +1,9 @@
+# the words on the screen in chapter 1
+lang de; frame 1440 810 3
+enter 0 m1.briefing; unseen; wait 24; shot title; wait 110; at f 20.6 4 27.2 150 4; wait 30; shot goals; look @mira; wait 5; shot prompt
+talk m1_briefing; wait 14; shot talk_a; wait 60; shot talk_b; converse 3; wait 50; shot talk_c; converse
+enter 1 m2.drop; unseen; wait 130; at 12 20 -40 180 4; wait 20; shot marker; at 20 20 -60 90 4; wait 10; shot marker2
+enter 2 m3.armour; wait 130; shot m3_goal; strip m3_seen 6 20
+enter 5 m6.duel; film 300; skip; wait 30; strip duel 8 15
+frame 854 480 0
+enter 0 m1.briefing; unseen; wait 24; shot small_title; wait 110; at f 20.6 4 27.2 150 4; talk m1_briefing; wait 80; shot small_talk

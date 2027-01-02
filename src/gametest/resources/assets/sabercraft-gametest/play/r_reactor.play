@@ -1,0 +1,13 @@
+# The reactor in all its states, seen from beside it: calm, two nodes off, four off, dying, dark; and the column afterwards.
+lang de
+enter m9.down c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,m9.corin
+wait 20; at 668 130 80 180 -8; wait 50; shot re_before
+enter m9.reactor c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,m9.corin
+hud off; at 673.6 130 79.6 157 -14; wait 50; shot re_0
+tp dusk.reactor.node3; use m9.node; wait 8; at 673.6 130 79.6 157 -14; wait 30; hud off; wait 2; shot re_1
+tp dusk.reactor.node1; use m9.node; wait 8; at 673.6 130 79.6 157 -14; wait 30; hud off; wait 2; shot re_2; draw; win 40 tmp.cleared.stairs
+tp dusk.reactor.node4; use m9.node; wait 8; at 673.6 130 79.6 157 -14; wait 30; hud off; wait 2; shot re_3
+tp dusk.reactor.node2; use m9.node; wait 8; at 673.6 130 79.6 157 -14; wait 30; hud off; wait 2; shot re_4; win 40 tmp.cleared.stairs2
+at 673.6 130 79.6 157 -14; wait 40; shot re_4b
+tp dusk.reactor.node5; use m9.node; at 673.6 130 79.6 157 -14; wait 12; shot re_dies; wait 60; shot re_dark
+until at:m9.cell 20; wait 20; shot re_cell; at 673.6 130 79.6 157 -14; wait 20; shot re_after; audit

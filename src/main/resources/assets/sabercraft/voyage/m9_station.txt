@@ -1,0 +1,423 @@
+# Mission 9: inside the station. (Phase 34)
+
+# --- The voice in the ceiling.
+$m9.voice.ward = Falls Sie mein Besuch sind: Station eins ist links. Bitte setzen Sie sich nicht auf die Betten. | In case you're my visitor: ward one is on the left. Please don't sit on the beds.
+$m9.voice.woken = Sergeant, im Erdgeschoss ist ein Einbrecher. Halten Sie ihn auf, und zwar leise. Meine Patienten schlafen. | Sergeant, there's an intruder on the ground floor. Stop them, and do it quietly. My patients are asleep.
+$m9.voice.quiet = Sergeant? ... Sergeant, bitte melden Sie sich. | Sergeant? ... Sergeant, please come in.
+$m9.voice.again = Unser Einbrecher ist noch immer im Haus. Sergeant, nehmen Sie alle Leute, die Sie haben. Aber auf der Station wird nicht geschossen. | Our intruder is still in the building. Sergeant, take everyone you have. But no shooting on the ward.
+$m9.voice.down = Wir haben Besuch. Liebe Patienten, bitte bleiben Sie liegen. Sergeant, auf der Station wird nicht geschossen. Unten im Reaktor, wenn es sein muss. | We have a visitor. Dear patients, please stay in bed. Sergeant, no shooting on the ward. Down in the reactor, if you must.
+$m9.voice.reactor = Mit dem Reaktor schalten Sie auch die Heizung für zweiundsechzig Kranke ab. Ich dachte, das sollten Sie wissen. | Along with the reactor you're also switching off the heating for sixty-two patients. I thought you ought to know.
+$m9.voice.hall = Das ist der Wärter. Er bewacht den Aufgang zu mir. Bitte laufen Sie nicht weg, sonst hält er Sie für einen Ausbrecher. | That is the Warden. It guards the way up to me. Please don't run, or it will take you for an escaping patient.
+$m9.voice.cage = Er schließt nur die Türen, damit niemand entkommt. Dafür habe ich ihn gebaut. | It's only closing the doors so that nobody escapes. That's what I built it for.
+$m9.voice.rise = Die Tür ist offen. Kommen Sie herauf, ich mache uns einen Tee. | The door is open. Come on up, I'm making us some tea.
+
+# --- Ward one.
+
+== m9.nurse
+[m9.nurse] -> again
+nurse: Pst! Bett vier ist gerade erst eingeschlafen. | Shh! Bed four has only just fallen asleep.
+* Entschuldigung. | Sorry.
+* Ich bin nicht zu Besuch hier. | I'm not here on a visit.
+nurse: Ich weiß, wer du bist. Dein Fahndungsplakat hängt in unserem Personalraum. | I know who you are. Your wanted poster is up in our staff room.
+* Und du rufst nicht die Wachen? | And you're not calling the guards?
+nurse: Auf meiner Station wird nicht gekämpft. Hier liegen Kranke. | There's no fighting on my ward. People are ill here.
+~: Sie zieht eine Decke gerade, die schon gerade liegt. | She straightens a blanket that is straight already. <<does nurse smoothe>>
+* Was macht ihr mit diesen Leuten? | What are you doing to these people?
+* Sind sie freiwillig hier? | Are they here of their own free will? -> free
+nurse: Sie spüren die Macht. Sie hören Stimmen, sie haben Visionen, und viele leiden darunter. Direktorin Thorne schaltet das ab. | They can feel the Force. They hear voices, they have visions, and many of them suffer from it. Director Thorne switches that off.
+@free
+nurse: Manche sind freiwillig hier. Der Mann dort drüben hat jeden Sturm zwei Tage vorher im Kopf gehört. Er hat sich heißes Wachs in die Ohren gegossen, damit es aufhört. | Some of them are here by choice. That man over there used to hear every storm in his head two days ahead. He poured hot wax into his ears to make it stop.
+* Und die anderen? | And the others?
+* Wie geht es ihnen danach? | How are they afterwards? -> corin
+nurse: Die anderen hat das Imperium gebracht. | The others were brought here by the Empire.
+~: Sie sieht dich dabei nicht an. | She doesn't look at you when she says it. <<does nurse look@down>>
+@corin
+nurse: Sie schlafen gut, und sie haben keine Angst mehr. Aber sie freuen sich auch über nichts mehr. Sprich mit Corin im hinteren Zimmer, dann verstehst du es. | They sleep well, and they're not afraid any more. But nothing makes them happy any more, either. Talk to Corin in the back room and you'll understand.
+nurse: Er klopft den ganzen Tag dieselbe Melodie auf sein Bettgestell. Eigentlich dürfte er das gar nicht mehr können. Ich habe es nicht gemeldet. | He taps the same tune on his bed frame all day long. By rights he shouldn't be able to do that any more. I haven't reported it.
+* Warum nicht? | Why not?
+* Schließ mir auf. | Unlock it for me. -> open
+nurse: Weil ich glaube, dass wir hier etwas falsch machen. | Because I think that what we're doing here is wrong.
+@open
+~: Sie sucht den Schlüssel heraus und schließt das hintere Zimmer auf. <<set m9.nurse; do m9.quiet; does nurse search>> | She picks out the key and unlocks the back room.
+-> END
+@again
+nurse: Corin ist im hinteren Zimmer. Sei bitte leise. | Corin's in the back room. Please be quiet.
+
+# (While there is shooting in the house.)
+== m9.nurse.later
+nurse: Nicht jetzt! Erst müssen die Soldaten weg sein. | Not now! Not while the soldiers are here.
+-> END
+
+== m9.corin.later
+corin: Da draußen wird geschossen. Komm wieder, wenn es ruhig ist. | They're shooting out there. Come back when it's quiet.
+-> END
+
+== m9.oldpatient
+oldpatient: Schön ruhig hier, nicht wahr? | Nice and quiet here, isn't it?
+* Ja. | Yes.
+* Mir ist es zu ruhig. | Too quiet for me. -> too
+oldpatient: Früher habe ich immer das Meer im Kopf gehört. Tag und Nacht. Am Ende konnte ich nicht mehr schlafen. | I always used to hear the sea in my head. Day and night. In the end I couldn't sleep any more. <<mood oldpatient low>>
+* Fehlt es dir? | Do you miss it?
+* Schlaf gut. | Sleep well. -> END
+oldpatient: Das weiß ich nicht. Mir fehlt gar nichts mehr. | I don't know. I don't miss anything any more.
+-> END
+@too
+oldpatient: Das sagt meine Tochter auch. Sie besucht mich manchmal. Leider erkenne ich sie nicht mehr. | That's what my daughter says, too. She visits me sometimes. I'm afraid I don't recognise her any more. <<mood oldpatient sad>>
+
+== m9.bed.1
+~: „Bett 1. Konnte Regen hören, bevor er kam. Seit der Behandlung schläft er jede Nacht durch.“ | "Bed 1. Could hear rain before it came. Since the treatment he has slept through every night."
+~: Darunter steht in anderer Schrift: „Fragt nicht mehr nach seinem Hund.“ <<add m9.beds>> | Below, in different handwriting: "No longer asks after his dog."
+
+== m9.bed.2
+~: „Bett 9. Hatte Träume, die am nächsten Tag wahr wurden. Seit der Behandlung traumlos und zufrieden.“ | "Bed 9. Had dreams that came true the next day. Since the treatment no dreams, content."
+~: Unter dem Kopfkissen liegt ein Kinderschuh. Davon steht nichts auf der Karte. <<add m9.beds>> | There's a child's shoe under the pillow. The card doesn't mention it.
+
+== m9.bed.3
+~: „Bett 12. Ist freiwillig gekommen.“ Das Wort „freiwillig“ ist zweimal unterstrichen. <<add m9.beds>> | "Bed 12. Came of her own free will." The words "free will" are underlined twice.
+
+# --- The quiet room.
+
+== m9.corin
+[m9.corin] -> again
+~: Ein Mann um die dreißig, ordentlich gekämmt. Mit dem Finger klopft er eine Melodie auf das Bettgestell. Du kennst sie: Es ist das Wiegenlied aus dem Kaihaus. | A man of about thirty, his hair neatly combed. With one finger he's tapping a tune on the bed frame. You know it: it's the lullaby from the Quay House. <<does corin drum>>
+corin: Guten Morgen. Danke, mir geht es gut. | Good morning. Thank you, I'm fine. <<mood corin low>>
+* Du bist Corin, oder? | You're Corin, aren't you?
+* Was klopfst du da? | What's that you're tapping?
+corin: Danke, mir geht es gut. | Thank you, I'm fine.
+* (Mitklopfen.) | (Tap along.) -> tap
+* Erinnerst du dich an das Haus am Kai? | Do you remember the house on the quay?
+corin: Es ist sehr ruhig hier. | It's very quiet here.
+~: Für einen Moment hat sein Finger gestockt. Irgendetwas in ihm erinnert sich. | For a moment his finger faltered. Something in him remembers. <<does corin still>>
+* (Mitklopfen.) | (Tap along.) -> tap
+* (Ihn in Ruhe lassen.) | (Leave him in peace.)
+corin: Guten Morgen. <<set m9.corin>> | Good morning.
+-> END
+@tap
+~: Du klopfst das Lied mit. Beim dritten Mal hört er auf, und du klopfst das Ende allein. <<do m9.tune; does corin drum>> | You tap the song along with him. The third time round he stops, and you tap the ending on your own.
+~: Er hebt den Kopf. Zum ersten Mal sieht er dich wirklich an. | He raises his head. For the first time he really looks at you. <<does corin look@you>>
+corin: Bett drei. | Bed three.
+* Hast du in Bett drei geschlafen? | Did you sleep in bed three?
+* ... | ...
+corin: Nein, du. Im Kaihaus. Ich lag im Bett daneben. | No, you did. In the Quay House. I was in the bed next to yours.
+corin: Du hast im Schlaf gezählt. Wir haben jede Nacht gewettet, wie weit du kommst. | You used to count in your sleep. Every night we'd bet on how far you'd get. <<mood corin warm>>
+* Und wie weit bin ich gekommen? | And how far did I get?
+* Wer hat mitgewettet? | Who joined in the betting? -> we
+corin: Meistens bis neun. | Up to nine, mostly.
+-> last
+@we
+corin: Alle. Jorin hat immer gesagt, du schaffst es bis zehn. | Everybody. Jorin always said you'd make it to ten.
+@last
+corin: Jorin spielt das Lied am Ende falsch. Du hast es eben richtig geklopft. Bring es ihm bei. | Jorin plays the end of the song wrong. You tapped it right just now. Teach him.
+~: Dann wird sein Gesicht wieder leer. | Then his face goes blank again. <<does corin look@front>>
+corin: Danke, mir geht es gut. <<mood corin low; set m9.corin.tap; set m9.corin>> | Thank you, I'm fine.
+-> END
+@again
+~: Corin klopft weiter das Wiegenlied. | Corin goes on tapping the lullaby. <<does corin drum>>
+
+# --- The archive.
+
+== m9.file.1
+~: „Isa Thorne, vier Jahre alt. Das Kind hat im Schlaf mit der Macht einen Brand ausgelöst.“ | "Isa Thorne, four years old. While asleep, the child started a fire with the Force."
+~: „Zwei Tote: der Vater und eine Nachbarin, die helfen wollte.“ Isa war Thornes Tochter. | "Two dead: her father, and a neighbour who tried to help." Isa was Thorne's daughter.
+~: Darunter hat Thorne selbst geschrieben: „Heute hat sie gelacht.“ „Heute hat sie wieder nicht geschlafen.“ „Wieder nicht geschlafen.“ <<set m9.file>> | Below, Thorne herself has written: "She laughed today." "She didn't sleep again today." "Didn't sleep again."
+
+== m9.file.2
+~: Eintausendachthundertsechs Tonbänder. Fünf Jahre lang hat Thorne jede Nacht aufgenommen, wie ihre Tochter schläft. | One thousand eight hundred and six tapes. For five years Thorne recorded her daughter's sleep every night.
+~: Das letzte Band hat keine Nummer. Isa ist mit neun Jahren gestorben. | The last tape has no number. Isa died when she was nine.
+
+== m9.file.3
+~: „Der Chor. Verbrauch je Stimme.“ Eine Tabelle mit siebenundzwanzig Namen: die Kinder aus dem Kaihaus. Die letzte Spalte heißt „Rest“. | "The Choir. Consumption per voice." A table with twenty-seven names: the children from the Quay House. The last column is headed "Remainder".
+~: Bei jedem Namen steht dort eine Null. Wer für den Chor singt, überlebt es nicht. <<set m9.files>> | Next to every name it says zero. Nobody who sings for the Choir will survive it.
+
+== m9.file.4
+~: Ein Brief aus dem Palast des Imperators: „Das Projekt Chor ist genehmigt. Es soll Jedi auf dem Schlachtfeld die Macht nehmen. Der Imperator erwartet jeden Monat einen Bericht.“ | A letter from the Emperor's palace: "Project Choir is approved. It is to take the Force from Jedi on the battlefield. The Emperor expects a report every month."
+~: Daneben liegt Thornes Antwort. Einen Satz hat sie durchgestrichen: „Der Chor unterscheidet nicht zwischen Jedi und Sith, und seine Reichweite hat keine Grenze.“ | Beside it is Thorne's reply. She has crossed out one sentence: "The Choir makes no distinction between Jedi and Sith, and its range has no limit."
+~: Der Imperator weiß also nicht, was er hier bezahlt. <<set m9.order>> | So the Emperor doesn't know what he is paying for here.
+
+$m9.isa.1 = Mama? Habe ich wieder etwas angezündet? | Mum? Did I set something on fire again?
+$m9.isa.2 = Nein, mein Schatz. Alles ist gut. Ich halte deine Hände. | No, sweetheart. Everything's all right. I'm holding your hands.
+$m9.isa.3 = Lass nicht los, wenn ich schlafe. | Don't let go when I'm asleep.
+$m9.isa.4 = Ich lasse nicht los. | I won't let go.
+$m9.isa.5 = Und wenn du auch einschläfst? | And what if you fall asleep too?
+$m9.isa.6 = ... Dann baue ich etwas, das auf dich aufpasst. | ... Then I'll build something that watches over you.
+
+# --- The cells.
+
+== m9.notes.hale
+~: Das Wachbuch: „Der Gefangene in Zelle 2 hat um Papier gebeten. Er schreibt jeden Tag denselben Satz.“ | The guard's log: "The prisoner in cell 2 asked for paper. He writes the same sentence every day."
+~: Das Blatt liegt dabei: „Sollte ich nicht mehr ansprechbar sein: Geben Sie mir einen Befehl. Darauf reagiere ich noch.“ <<set m9.notes>> | The sheet is lying next to it: "Should I stop responding: give me an order. I will still react to that."
+
+== m9.notes.stroud
+~: Das Wachbuch: „Der Gefangene in Zelle 2 weigert sich, sich hinzulegen. Er steht.“ Das steht dort elf Tage hintereinander. <<set m9.notes>> | The guard's log: "The prisoner in cell 2 refuses to lie down. He is standing." It says so eleven days in a row.
+
+== m9.found
+~: Hale sitzt auf der Pritsche, kerzengerade. Er sieht durch dich hindurch. Thorne hat auch ihn behandelt. | Hale is sitting on the bunk, bolt upright. He looks straight through you. Thorne has treated him, too. <<does hale upright>>
+hale: Guten Morgen. Danke, mir geht es ... | Good morning. Thank you, I'm ...
+* Hale, ich bin es. | Hale, it's me.
+* Corvan, hörst du mich? | Corvan, can you hear me?
+hale: ... gut. | ... fine. <<mood hale sad>>
+* [m9.notes] Lieutenant! Machen Sie Meldung! | Lieutenant! Report! -> order
+* [m9.drawing] (Ihm Elins Zeichnung geben.) | (Give him Elin's drawing.) -> drawing
+@order
+~: Er strafft sich. Auf einen Befehl reagiert er noch. | He pulls himself together. An order still gets through to him. <<does hale upright>>
+hale: Lieutenant Hale, Sicherheitsbüro. Man hat mir ... man hat mir dreimal etwas gespritzt. | Lieutenant Hale, Security Bureau. They gave me ... they gave me three injections.
+[m9.drawing] -> drawing
+hale: Elin. Wo ist Elin? | Elin. Where is Elin?
+-> elin
+@drawing
+~: Er sieht das Blatt lange an. Dann erkennt er die Handschrift seiner Tochter. | He looks at the sheet for a long time. Then he recognises his daughter's writing. <<does hale read:paper>>
+hale: Das hat Elin gemalt. Und der Mann mit der Aktentasche ... das bin ich. | Elin drew this. And the man with the briefcase ... that's me.
+hale: Sie hat mich mitgemalt. Nach allem, was ich getan habe. | She put me in the picture. After everything I've done.
+@elin
+~: Er wagt kaum zu fragen. | He hardly dares to ask. <<does hale look@down>>
+* [c2.taken.elin] Jorin hat sie mitgenommen. Wir holen sie zurück. | Jorin has taken her. We're going to get her back. -> taken
+* [!c2.taken.elin] Sie ist in Sicherheit und wartet am Hafen auf dich. | She's safe, and she's waiting for you at the harbour. -> safe
+@taken
+~: Er steht auf. Es fällt ihm schwer, aber er will keine Hilfe. | He gets up. It's hard for him, but he doesn't want any help.
+hale: Dann haben wir keine Zeit zu verlieren. <<mood hale plain; set c2.hale.found>> | Then we have no time to lose.
+-> END
+@safe
+hale: Hat sie nach mir gefragt? | Has she asked about me?
+* Sie zählt die Schritte bis zum Schiff. | She's counting the steps to the ship.
+* Frag sie selbst. | Ask her yourself.
+hale: ... Sie zählt immer, wenn sie Angst hat. Bitte bring mich zu ihr. <<set c2.hale.found>> | ... She always counts when she's scared. Please take me to her.
+
+== m9.lost
+~: Hale sitzt auf der Pritsche, kerzengerade. Er ist blass und atmet sehr flach. Thorne hat ihm zu viel gegeben. | Hale is sitting on the bunk, bolt upright. He's pale, and his breathing is very shallow. Thorne has given him too much. <<does hale upright>>
+hale: Ist es schon drei Uhr? | Is it three o'clock yet?
+* Es ist gleich vier. | It's nearly four.
+* Steh auf, Hale. Wir gehen. | Get up, Hale. We're leaving.
+hale: Sie haben gesagt, um drei schlafe ich ein und wache nicht mehr auf. | They told me that at three I'd fall asleep and not wake up again.
+* Elin lebt. Sie ist frei. | Elin's alive. She's free.
+* Bleib wach! | Stay awake!
+hale: Elin zählt immer die Stufen, wenn sie Angst hat. Zählst du mit mir? | Elin always counts the steps when she's scared. Will you count with me?
+* Eins. Zwei. Drei. | One. Two. Three.
+* Du schaffst das. Komm. | You can do this. Come on. -> dont
+~: Ihr zählt zusammen. Bei vierzehn verstummt er. Du zählst allein weiter. | You count together. At fourteen he falls silent. You go on alone. <<does hale look@down>>
+-> end
+@dont
+hale: Nein. Sag ihr, dass es mir leidtut. | No. Tell her I'm sorry.
+@end
+~: Hale ist tot. <<set c2.hale.dead; does hale upright>> | Hale is dead.
+
+== m9.stroud
+~: Captain Stroud, der Kommandant der Zollfeste. Er hat weder Hammer noch Schild, aber er steht so aufrecht wie immer. | Captain Stroud, the commander of the Customs Fort. He has neither hammer nor shield, but he stands as straight as ever. <<does stroud upright>>
+stroud: Captain Varrik Stroud. Entschuldigen Sie, dass ich nicht salutiere. Die Decke ist zu niedrig. | Captain Varrik Stroud. Forgive me for not saluting. The ceiling is too low. <<mood stroud plain>>
+* Warum sitzen Sie hier? | Why are you in here?
+* Sie haben ein Kind eingesperrt. | You locked up a child. -> child
+stroud: Ich sollte Kinder hierherbringen lassen. Ich habe mich geweigert. | I was supposed to have children brought here. I refused.
+-> warden
+@child
+stroud: Ja. Das habe ich getan. | Yes. I did that.
+~: Er versucht nicht, sich herauszureden. | He makes no attempt to excuse himself. <<does stroud upright>>
+stroud: Als noch mehr Kinder kommen sollten, habe ich mich geweigert. Zu spät, ich weiß. | When more children were to follow, I refused. Too late, I know.
+@warden
+stroud: Oben in der Halle wartet der Wärter, eine Wachmaschine. Er hängt an vier Ankern an der Decke. Zerstören Sie die Anker, dann fällt er herunter. | The Warden is waiting up in the hall, a guard machine. It hangs from four anchors on the ceiling. Destroy the anchors, and it will come down.
+* (Die Zelle öffnen.) | (Open the cell.) -> free <<set c2.stroud.free; do m9.cell>>
+* Bleiben Sie, wo Sie sind. | Stay where you are.
+stroud: Das kann ich Ihnen nicht verdenken. | I can't blame you for that.
+~: Er bleibt in der Zelle stehen und sieht dir nach. <<set m9.stroud; does stroud upright>> | He remains standing in his cell and watches you go.
+-> END
+@free
+stroud: Danke. Das hätten nicht viele getan. | Thank you. Not many would have done that.
+stroud: Von hier führt ein Tunnel zum Landefeld. Ich halte ihn für Sie offen. Sie werden ihn brauchen. <<set m9.stroud>> | There's a tunnel from here to the landing pad. I'll keep it open for you. You're going to need it.
+
+# --- The room with two chairs.
+
+== m9.thorne
+~: Zwei Stühle, ein Tisch, zwei Tassen Tee. Er ist noch heiß. Sie hat dich erwartet. | Two chairs, one table, two cups of tea. It's still hot. She has been expecting you. <<does thorne present@down>>
+thorne: Setzen Sie sich. Die Tür hinter Ihnen ist verriegelt. Es stört uns also niemand. | Sit down. The door behind you is locked. So nobody will disturb us. <<sound story.latch>>
+* (Hinsetzen.) | (Sit down.) <<do m9.sit>>
+* Ich bleibe stehen. | I'll stand. -> stand
+thorne: Vernünftig. Mit den meisten in diesem Raum musste ich anders sprechen. | Sensible. With most people in this room I had to talk differently.
+-> warden
+@stand
+thorne: Wie Sie möchten. Es ändert nichts. | As you wish. It changes nothing.
+@warden
+thorne: Sie haben meinen Wärter zerstört. In elf Jahren hat er niemanden verletzt. Er sollte nur verhindern, dass Kranke weglaufen. | You have destroyed my Warden. In eleven years it never hurt anybody. It was only there to stop patients running away.
+* Mich wollte er umbringen. | It tried to kill me.
+* Wo ist das Herz? | Where's the heart? -> heart
+* Das sind Gefangene, keine Kranken. | They're prisoners, not patients. -> inside
+thorne: Weil Sie sich gewehrt haben. Das tun alle, am Anfang. | Because you fought back. They all do, at first.
+-> sleep
+@heart
+thorne: Der Kern steht hinter Ihnen. Sie können ihn gleich haben. Hören Sie mir vorher nur zu. | The core is behind you. You can have it in a moment. Just hear me out first.
+-> sleep
+@inside
+~: Sie denkt darüber nach und nickt. | She thinks about it and nods. <<does thorne nod>>
+@sleep
+thorne: Schlafen Sie gut? | Do you sleep well?
+* Ja. | Yes.
+* Nein. | No.
+* Was geht Sie das an? | What business is that of yours?
+thorne: Alle Kinder aus dem Kaihaus schlafen schlecht. Corin hat einundzwanzig Jahre lang keine Nacht durchgeschlafen. Seit ich ihn behandelt habe, schläft er. | All the children from the Quay House sleep badly. For twenty-one years Corin never slept through a single night. Since I treated him, he does.
+* [m9.corin.tap] Er klopft immer noch das Lied. | He's still tapping the song. -> taps
+* Aber er ist nicht mehr er selbst. | But he isn't himself any more. -> gone
+* ... | ... -> ship
+@taps
+~: Sie stellt die Tasse ab, ohne getrunken zu haben. | She puts down her cup without having drunk. <<does thorne putdown:cup>>
+thorne: Das hat mir niemand gemeldet. Dafür wird sich jemand verantworten müssen. | Nobody reported that to me. Somebody will have to answer for it.
+* Dann wissen Sie es jetzt. | Well, now you know.
+* Vielleicht hatten Ihre Leute Angst vor Ihnen. | Perhaps your people were afraid of you. -> afraid
+thorne: Ja. Und morgen früh wird er auch das vergessen haben. | Yes. And by tomorrow morning he'll have forgotten that as well.
+-> ship
+@afraid
+thorne: Vor mir? | Of me?
+~: Sie meint die Frage ernst. | She means the question seriously. <<does thorne look@you>>
+-> ship
+@gone
+thorne: Er hat keine Schmerzen und keine Angst mehr. Den Preis dafür kenne ich. | He's no longer in pain, and he's no longer afraid. I know the price of that.
+@ship
+thorne: Sie haben die Tenebris zerstört. Auf dem Schiff waren siebenunddreißigtausend Menschen. Ich habe alle Namen gelesen. | You destroyed the Tenebris. There were thirty-seven thousand people aboard. I have read all their names.
+* Die haben Kinder gejagt. | They were hunting children.
+* Das wollte ich nicht. | I never wanted that. -> want
+* Ich auch. | So have I. -> too
+thorne: Einige von ihnen. Die meisten haben gekocht, geputzt oder Post sortiert. | Some of them. Most of them cooked, cleaned or sorted the mail.
+-> always
+@want
+thorne: Das glaube ich Ihnen. Niemand will es. Und trotzdem geschieht es immer wieder. | I believe you. Nobody wants it. And yet it keeps happening.
+-> always
+@too
+~: Zum ersten Mal sieht sie dich wirklich an. | For the first time she really looks at you. <<does thorne look@you>>
+@always
+thorne: Wo die Macht ist, gibt es früher oder später Tote. Mal sind die Jedi schuld, mal die Sith. Für die Toten macht das keinen Unterschied. | Where there is the Force, sooner or later people die. Sometimes the Jedi are to blame, sometimes the Sith. To the dead it makes no difference.
+* Und dagegen bauen Sie eine Waffe. | And so you're building a weapon.
+* Und wenn Sie recht haben? | And what if you're right? -> right
+* Wen haben Sie gefragt, ob er das will? | Did you ask anybody whether they want this? -> ask
+thorne: Keine Waffe. Der Chor soll die Macht zum Schweigen bringen, in der ganzen Galaxis. Ich baue eine ruhige Nacht. | Not a weapon. The Choir will silence the Force, all over the galaxy. I'm building a quiet night.
+-> isa
+@right
+thorne: Dann helfen Sie mir. Der Chor kann die Macht in der ganzen Galaxis zum Schweigen bringen. | Then help me. The Choir can silence the Force all over the galaxy.
+-> isa
+@ask
+thorne: Niemanden. Das werfe ich mir vor. Aber der Chor kann die Macht in der ganzen Galaxis zum Schweigen bringen. Das ist wichtiger. | Nobody. I do reproach myself for that. But the Choir can silence the Force all over the galaxy. That matters more.
+@isa
+thorne: Sie fragen sich, warum mir der Imperator dafür eine Station baut. Er glaubt, der Chor trifft nur Jedi. So steht es in meinen Berichten. | You're wondering why the Emperor built me a station for this. He believes the Choir only affects Jedi. That's what it says in my reports.
+thorne: Aber er benutzt die Macht selbst. Ich stand einmal mit ihm in einem Raum, und alle meine Messgeräte schlugen aus. Der Chor wird sie auch ihm nehmen. | But he uses the Force himself. I once stood in a room with him, and every one of my instruments went off the scale. The Choir will take it from him, too. <<does thorne look@you>>
+thorne: Danach gibt es keine Jedi mehr, keine Sith und keine Jäger. Und kein Kind, das im Schlaf sein Elternhaus anzündet und sich danach nicht mehr traut, die Augen ... | After that there will be no more Jedi, no more Sith and no more hunters. And no child who burns down her own home in her sleep, and after that doesn't dare to close her ...
+~: Sie bricht ab und sieht zu einem Bild hinüber. Es steht mit dem Gesicht zur Wand. | She breaks off and looks across at a picture. It has been turned to face the wall. <<does thorne look@aside>>
+* [m9.isa] Sie sprechen von Isa. | You're talking about Isa. -> name
+* [m9.photo] Das ist Ihre Tochter auf dem Bild. | That's your daughter in the picture. -> name
+* Das tut mir leid. | I'm sorry.
+* Das gibt Ihnen kein Recht dazu. | That doesn't give you the right. -> noright
+thorne: Das sagen alle. Die meisten meinen es sogar ehrlich. | Everybody says that. Most of them even mean it.
+-> light
+@noright
+thorne: Nein. Ein Recht habe ich nicht. Nur einen Grund. | No. I don't have the right. Only a reason.
+-> light
+@name
+~: Sie sagt lange nichts. | For a long time she says nothing. <<does thorne still>>
+thorne: Isa hatte Angst, im Schlaf wieder jemanden zu töten. Fünf Jahre lang hat sie kaum geschlafen. Daran ist sie gestorben. | Isa was afraid that she'd kill somebody in her sleep again. For five years she hardly slept. That's what she died of.
+@light
+thorne: Ich möchte Ihnen zeigen, was ich meine. Zünden Sie bitte Ihr Lichtschwert. | I'd like to show you what I mean. Please ignite your lightsaber.
+* Mein Lichtschwert? | My lightsaber?
+* Warum sollte ich? | Why should I?
+thorne: Ich schalte die Macht in diesem Raum ab. Nur für drei Sekunden. Dann wissen Sie, wie sich die Stille anfühlt. | I'm going to switch off the Force in this room. Just for three seconds. Then you'll know what the Silence feels like.
+
+$m9.count = Das war keine Bitte. Dann hören Sie eben ohne Lichtschwert hin. | That wasn't a request. Then listen without a lightsaber.
+
+== m9.after
+thorne: Das war die Stille. | That was the Silence. <<mood thorne low>>
+* Ich habe nichts mehr gespürt. | I couldn't feel anything any more.
+* (Deine Hand zittert.) | (Your hand is trembling.) -> hand
+* Noch einmal. | Once more. -> again
+thorne: Ja. Keine Stimmen und keine Angst. | Yes. No voices and no fear.
+-> sing
+@hand
+thorne: Das geht vorbei. Meine hat eine Woche lang gezittert. Vor Erleichterung. | It will pass. Mine trembled for a week. With relief.
+-> sing
+@again
+~: Du hast es gesagt, ohne nachzudenken. | You said it without thinking. <<does thorne still>>
+thorne: Sehen Sie? Das sagen mehr, als Sie glauben. | You see? More people say that than you'd think.
+@sing
+thorne: Die siebenundzwanzig Kinder aus dem Kaihaus kennen das Lied des Chors. Wenn sie es ein letztes Mal zusammen singen, verstummt die Macht. Überall und für immer. | The twenty-seven children from the Quay House know the Choir's song. If they sing it together one last time, the Force falls silent. Everywhere, and for good.
+* Und was wird aus den siebenundzwanzig? | And what becomes of the twenty-seven?
+* [m9.files] In Ihrer Tabelle bleibt von ihnen nichts übrig. | According to your table there's nothing left of them. -> rest
+~: Sie stellt ihre Tasse sehr sorgfältig ab. | She puts down her cup very carefully. <<does thorne putdown:cup>>
+thorne: Der Chor nimmt sich dafür ihre Kraft. Alle. Sie schlafen ein und wachen nicht mehr auf. Es tut nicht weh. | The Choir takes their strength for it. All of it. They'll fall asleep and never wake up. It won't hurt.
+-> burn
+@rest
+thorne: Sie haben gründlich gelesen. | You've read carefully.
+thorne: Es stimmt. Sie schlafen ein und wachen nicht mehr auf. Es tut nicht weh. | It's true. They'll fall asleep and never wake up. It won't hurt.
+@burn
+~: Sie rührt in ihrem Tee. | She stirs her tea. <<does thorne stir:spoon>>
+* Sie wollen siebenundzwanzig Menschen umbringen. | You want to kill twenty-seven people.
+* Weiß Jorin das? | Does Jorin know? -> he
+thorne: Ja. Siebenundzwanzig, damit danach nie wieder jemand durch die Macht stirbt. | Yes. Twenty-seven, so that nobody ever dies because of the Force again.
+~: Sie hat keine Sekunde gezögert. | She didn't hesitate for a second. <<does thorne look@you>>
+* Weiß Jorin das? | Does Jorin know?
+@he
+thorne: Nein. Er glaubt, dass seine Geschwister nach Hause kommen und dass danach alles gut wird. Ich habe ihm nicht widersprochen. | No. He believes that his brothers and sisters are coming home and that everything will be all right then. I haven't contradicted him.
+~: Auf dem Tisch leuchtet ein Funkgerät. Es ist eingeschaltet. Jemand hat das ganze Gespräch mitgehört. <<sound voyage.comm_in; music none; does thorne look@down>> | A comlink on the table is glowing. It's switched on. Somebody has been listening to the whole conversation.
+jorin^: Nein. | No.
+~: Ganz langsam legt sie den Löffel hin. | Very slowly she puts down her spoon. <<does thorne putdown:spoon>>
+thorne: Jorin. Wie lange hören Sie schon zu? | Jorin. How long have you been listening? <<mood thorne sad>>
+jorin^: Von Anfang an. | From the beginning.
+jorin^: Sie haben gesagt, sie kommen nach Hause. | You said they were coming home.
+thorne: Es wäre ein Zuhause geworden, Jorin. Eines, aus dem Sie niemand mehr holen kann. | It would have been a home, Jorin. One that nobody could ever take you from again.
+~: Eine Weile hörst du nur seinen Atem. | For a while all you can hear is his breathing. <<does thorne still>>
+jorin^: Kleines Licht. Bist du da? | Little light. Are you there?
+* Ich bin hier. | I'm here.
+* Lass deine Geschwister gehen, Jorin. | Let your brothers and sisters go, Jorin.
+jorin^: Komm nicht hierher. Ich bringe das allein zu Ende. | Don't come here. I'll finish this alone.
+~: Das Funkgerät geht aus. <<sound voyage.comm_out; does thorne look@down>> | The comlink goes dark.
+
+$m9.core.1 = Dann bringe ich den Kern eben selbst zum Chor. | Then I shall take the core to the Choir myself.
+$m9.core.2 = Keinen Schritt weiter! Unter uns liegt der Reaktor. | Not one step further! The reactor is right below us.
+$m9.core.2b = Wenn ich den Kern fallen lasse, sind wir alle tot. Auch meine Patienten. | If I drop the core, we all die. My patients too.
+$m9.core.2c = So ist es vernünftig. Leben Sie wohl. | That is sensible of you. Farewell.
+$m9.core.3 = Sie haben die Knoten abgeschaltet. Ohne den Kern kühlt den Reaktor jetzt nichts mehr. | You shut down the nodes. Without the core there's nothing left to cool the reactor.
+$m9.core.4 = In wenigen Minuten brennt die ganze Station. Lassen Sie meine Patienten nicht im Stich. | In a few minutes the whole station will be on fire. Don't abandon my patients.
+
+== m9.choice
+nurse^: Hier ist Station eins! Es wird heiß, und die Türen gehen nicht auf! Direktorin? | This is ward one! It's getting hot, and the doors won't open! Director?
+nurse^: Ist da jemand? | Is anyone there?
+~: Zwei Schalter. „Räumung“ öffnet alle Türen. „Verschluss“ riegelt die Station mit feuerfesten Schotten ab. | Two switches. "Evacuation" opens every door. "Containment" seals the station with fireproof shutters.
+* Was passiert bei Verschluss? | What happens with Containment?
+* Wie viele seid ihr? | How many of you are there? -> many
+nurse^: Dann schließen sich die Schotten. Hier drin sind wir vor dem Feuer sicher. Aber es kommt keiner mehr raus: wir nicht, Thornes Forscher nicht und ihre Akten auch nicht. | Then the shutters close. We'd be safe from the fire in here. But nobody gets out any more: not us, not Thorne's scientists, and not her files.
+-> decide
+@many
+nurse^: Zweiundsechzig Patienten und dreißig von uns. Und Thornes Forscher, die ihre Akten schon eingepackt haben. | Sixty-two patients and thirty of us. And Thorne's scientists, who have already packed up their files.
+nurse^: Bei „Räumung“ kommen alle raus, auch die Forscher mit ihren Akten. Bei „Verschluss“ bleiben alle hier, bis jemand sie holt. | With "Evacuation" everybody gets out, including the scientists and their files. With "Containment" everybody stays here until somebody comes for them.
+@decide
+~: Im Hintergrund hustet jemand. | Somebody is coughing in the background.
+* (Räumung) Alle raus, sofort! | (Evacuation) Everybody out, now! -> open
+* (Verschluss) Alle bleiben drin. Ich schicke Hilfe, und Thornes Forscher kommen vor Gericht. | (Containment) Everybody stays inside. I'll send help, and Thorne's scientists will stand trial. -> seal
+@open
+nurse^: Auch die Forscher mit den Akten? | The scientists with the files as well?
+* Ja, auch die. | Yes, them too.
+* Zuerst die Patienten. | The patients first. -> beds
+nurse^: Dann machen sie vielleicht woanders weiter. Aber gut. Danke! <<set c2.thorne.open>> | Then they may just carry on somewhere else. But all right. Thank you!
+-> END
+@beds
+nurse^: Zuerst die Patienten. Darauf können Sie sich verlassen! <<set c2.thorne.open>> | The patients first. You can count on it!
+-> END
+@seal
+nurse^: Und wenn keine Hilfe kommt? | And what if no help comes?
+* Sie kommt. Ich verspreche es. | It'll come. I promise.
+* Du hast die Patienten. Pass auf sie auf. | You have your patients. Look after them. -> alone
+nurse^: Gut. Ich sehe nach, ob die Decken reichen. Schließ die Schotten. <<set c2.thorne.seal>> | All right. I'll see whether there are enough blankets. Close the shutters.
+-> END
+@alone
+~: Einen Moment lang rauscht es nur. | For a moment there's nothing but static.
+nurse^: Das tue ich. Schließ die Schotten. <<set c2.thorne.seal>> | I will. Close the shutters.
+
+$m9.out.1 = Fehlt noch jemand? | Is anybody missing?
+$m9.out.2 = Nein, alle an Bord. Flieg! | No, everybody's on board. Go!
+$m9.out.3 = Es ist nach fünf. Müsste es nicht langsam hell werden? | It's past five. Shouldn't it be getting light by now?
+$m9.out.4 = ... Dax. Schau mal nach unten. | ... Dax. Look down there.
+
+== m9.picture
+~: Ein Mädchen von etwa acht Jahren auf einer Schaukel. Es lacht. Hinter ihm steht Thorne, viel jünger, und passt auf, dass es nicht fällt. | A girl of about eight on a swing. She's laughing. Behind her stands Thorne, much younger, making sure that she doesn't fall.
+
+# --- The way out.
+$m9.run.nurse.1 = Bett eins bis zwölf zuerst! Immer geradeaus! | Beds one to twelve first! Straight ahead!
+$m9.run.nurse.2 = Sechsundfünfzig, siebenundfünfzig ... Nicht drängeln, Herr Professor! | Fifty-six, fifty-seven ... No pushing, Professor!
+$m9.run.seal.1 = Die Schotten schließen sich. Hier drin sind wir sicher. Beeil dich! | The shutters are closing. We're safe in here. Hurry!
+$m9.run.seal.2 = Zweiundsechzig Decken. Es reicht für alle. | Sixty-two blankets. There's enough for everybody.
+$m9.run.corin = Ist schon Morgen? | Is it morning already?
+$m9.run.dax.1 = Überall ist Rauch! Ich sehe euch nicht! Wo seid ihr? | There's smoke everywhere! I can't see you! Where are you?
+$m9.run.dax.2 = Beeilt euch! In zwanzig Sekunden rutscht das Landefeld den Hang hinunter! | Hurry! In twenty seconds that landing pad's going to slide down the hill!
+$m9.run.dax.3 = Die Rampe ist unten! Lauf! | The ramp's down! Run!
+$m9.run.stroud = Der Tunnel ist offen, wie versprochen! Hier entlang! | The tunnel is open, as promised! This way!

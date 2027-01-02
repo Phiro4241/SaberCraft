@@ -1,0 +1,199 @@
+# Mission 2, first part: a morning without fog, and a speeder that has never run. (Phase 34)
+
+$goal.m2.morning = Sprich mit Dax am Schiff. | Talk to Dax at the ship.
+$goal.m2.juna = Bitte Juna in der Werkstatt um einen neuen Stabilisator. | Ask Juna in the workshop for a new stabiliser.
+$goal.m2.wires = Verbinde die Kabel in Junas Speeder. | Connect the cables in Juna's speeder.
+$goal.m2.slip = Fahr mit dem Speeder die alte Bootsrampe hinunter bis zu den Fahnen. | Ride the speeder down the old slipway to the flags.
+$goal.m2.test = Fahr zwei Runden um die Fahnen. | Do two laps round the flags.
+
+$use.m2.engine = Kabel verbinden | Connect the cables
+$use.m2.water = Gesicht waschen | Wash your face
+$use.m2.salt = Das Salz ansehen | Look at the salt
+
+$m2.title = Der Morgen danach | The morning after
+$m2.dax.call = Guten Morgen, {player}. Kannst du zum Schiff kommen? Wir haben ein Problem mit dem Stabilisator. | Good morning, {player}. Can you come down to the ship? We've got a problem with the stabiliser.
+$m2.thought.water = Das Wasser ist kalt und schmeckt leicht salzig. | The water's cold and tastes slightly salty.
+$m2.thought.salt = Der Nebel hat über Nacht frisches Salz zurückgelassen. Darin ist ein Pfotenabdruck, größer als deine Hand. | The fog left fresh salt behind overnight. There's a paw print in it, bigger than your hand.
+
+# Breakfast.
+== m2.marl
+[m2.marl] -> again
+marl: Guten Morgen. Gut geschlafen? | Good morning. Sleep well?
+* Ich habe wieder von diesem Lied geträumt. | I dreamt about that song again.
+* Ganz gut. Es war so still. | Quite well. It was so quiet. -> quiet
+~: Er gießt dir Kaffee ein und merkt nicht, dass die Tasse längst voll ist. | He pours you some coffee and doesn't notice the cup is already full. <<does marl pour>>
+marl: Oh. Entschuldige. Ich hole einen Lappen. | Oh. Sorry. I'll get a cloth.
+-> pip
+@quiet
+marl: Ja, sonst wird hier bis Mitternacht gesungen. Gestern sind ja alle früh gegangen. | Yes, usually they're singing till midnight. Only last night they all left early.
+@pip
+marl: Pip hat übrigens Hausarrest. Drei Tage. | Pip's grounded, by the way. Three days.
+~: Hinter Marl steht Pip draußen vor dem Fenster und winkt dir zu. <<set m2.marl; does pip wave>> | Behind Marl, Pip is standing outside the window, waving at you.
+* Ich glaube, er bereut es sehr. | I think he's very sorry.
+* (Unauffällig wegsehen.) | (Casually look away.) -> look
+marl: Er steht hinter mir, oder? | He's standing behind me, isn't he?
+-> END
+@look
+marl: Du musst nicht wegsehen. Ich weiß, dass er da steht. | You don't have to look away. I know he's there.
+-> END
+@again
+marl: Dein Pilot war heute früh um fünf hier. Er hat geklopft, und als ich aufgemacht habe, war er weg. Sag ihm, ich beiße nicht. | Your pilot was here at five this morning. He knocked, and when I opened the door he was gone. Tell him I don't bite.
+
+== m2.pip
+[m2.pip] -> again
+pip: Psst! Ich bin gar nicht hier! | Shh! I'm not here!
+* Wo bist du denn dann? | Where are you, then?
+* Ich dachte, du hast Hausarrest. | I thought you were grounded. -> three
+pip: In meinem Zimmer. Ich denke über mein Verhalten nach. | In my room. Thinking about what I did.
+-> end
+@three
+pip: Eigentlich war es eine Woche. Aber ich hab mit ihm verhandelt. | It was a week at first. But I talked him down.
+@end
+pip: Gehst du zu Juna? Drück da nicht auf den roten Knopf! Ich hab das mal gemacht, und dann hat es gebrannt. <<set m2.pip>> | Are you going to Juna's? Don't press the red button there! I did that once, and then things caught fire.
+-> END
+@again
+pip: Du hast mich nicht gesehen, ja? | You haven't seen me, all right?
+
+== m2.kestrel
+kestrel: Der Ton ist weg. Er war nur zu hören, solange der Nebel da war. | The note's gone. You could only hear it while the fog was here.
+* Du meinst, er hängt mit dem Nebel zusammen? | You mean it has to do with the fog?
+* Hast du überhaupt geschlafen? | Did you sleep at all? -> sleep
+kestrel: Sieht so aus. Abends kommt der Nebel, und mit ihm der Ton. Morgens verschwindet beides. | Looks like it. In the evening the fog comes, and the note comes with it. In the morning they're both gone.
+-> END
+@sleep
+kestrel: Kaum. Aber dafür weiß ich jetzt, dass der Ton mit dem Nebel kommt und geht. | Hardly. But at least I know now that the note comes and goes with the fog.
+
+== m2.mira
+mira: Uns bleiben noch zwei Tage. | We've got two days left.
+* Guten Morgen, Mira. | Good morning, Mira.
+* Was passiert nach den zwei Tagen? | What happens after those two days? -> fleet
+mira: Ja, entschuldige. Guten Morgen. | Yes, sorry. Good morning.
+-> END
+@fleet
+mira: Darum kümmere ich mich. Konzentriert ihr euch auf das Signal. | I'll take care of that. You concentrate on the signal.
+~: Ihr Funkgerät piept. Sie schaltet es schnell aus. | Her comlink beeps. She quickly switches it off. <<does mira pocket:comlink>>
+
+== m2.dax
+~: Unter dem Schiff liegen die Trümmer des Stabilisators. Rorrak hält das größte Stück im Arm. | The remains of the stabiliser are lying under the ship. Rorrak is cradling the biggest piece. <<does rorrak cradle:scrap>>
+dax: Schlechte Nachrichten. Der Stabilisator ist Schrott. | Bad news. The stabiliser's scrap metal.
+* Kommen wir ohne ihn hier weg? | Can we get out of here without it?
+* Kann Rorrak ihn reparieren? | Can Rorrak fix it? -> rorrak
+dax: Nein. Ohne ihn dreht sich der Falcon beim Start einmal um sich selbst und landet auf dem Dach. | No. Without it the Falcon would flip over on take-off and land on its roof.
+-> juna
+@rorrak
+rorrak: Hwuuu. | Hwooo.
+dax: Er sagt, da ist nichts mehr zu machen. | He says there's nothing to be done.
+@juna
+dax: Juna in der Werkstatt hat genau so einen. Er hängt bei ihr als Lampe an der Decke. Aber mir will sie ihn nicht geben. | Juna in the workshop has one exactly like it. She's got it hanging from the ceiling as a lamp. But she won't let me have it.
+* Warum nicht? | Why not?
+* Hast du nett gefragt? | Did you ask nicely? -> nice
+dax: Sie sagt, wer so landet wie ich, hat keinen neuen verdient. | She says anybody who lands like I do doesn't deserve a new one.
+-> song
+@nice
+dax: Sehr nett! Sie hat trotzdem eine Schraube nach mir geworfen. | Very nicely! She threw a bolt at me anyway.
+@song
+[m1.eve.sorry] dax: Und falls du Marl siehst: Ich war heute früh bei ihm. Also ... an seiner Tür. | And if you see Marl: I went round this morning. Well ... to his door.
+dax: Versuch du es mal bei ihr. Dich mögen die Leute. <<set m2.dax>> | You have a go. People like you.
+
+== m2.dax.again
+dax: Junas Werkstatt ist die mit der lauten Musik. Frag sie nach dem Stabilisator an der Decke. | Juna's workshop is the one with the loud music. Ask her about the stabiliser on the ceiling.
+
+== m2.rorrak
+rorrak: Hrrn. | Hrrn.
+~: Er versucht trotzdem noch, den alten Stabilisator zu retten. | He's still trying to save the old stabiliser. <<does rorrak present@down>>
+
+# The bargain.
+$m2.juna.hey = Vorsicht, nicht reinkommen! ... So. Jetzt kannst du! | Careful, don't come in! ... There. You can now!
+
+== m2.juna
+[m1.juna] juna: Ah, du bist das von gestern! | Ah, you're the one from yesterday!
+[!m1.juna] juna: Hallo! Ich bin Juna. Fass bitte nichts an, hier steht das meiste unter Strom. | Hi! I'm Juna. Please don't touch anything, most of it's live.
+~: Ihre rechte Hand ist verbunden. Auf den Verband hat sie einen Speeder mit Flammen gemalt. | Her right hand is bandaged. She has drawn a speeder with flames on the bandage. <<does juna showhand>>
+* Ich brauche einen Stabilisator. | I need a stabiliser.
+* Was ist mit deiner Hand passiert? | What happened to your hand? -> hand
+juna: Ich weiß, dein Pilot war schon hier. Er hängt da oben und macht ein sehr schönes Licht. | I know, your pilot's been here already. It's hanging up there, and it gives a very nice light.
+-> deal
+@hand
+juna: Eine Testfahrt. Ich kam vier Sekunden weit. | A test ride. I got four seconds into it.
+* Oh. Eigentlich bin ich wegen des Stabilisators hier. | Ouch. Actually, I'm here about the stabiliser.
+@deal
+juna: Ich mache dir einen Vorschlag. Kein Geld. Du hilfst mir, und dafür bekommst du ihn. | Here's my offer. No money. You help me, and you can have it.
+~: Sie zieht eine Plane weg. Darunter steht ein selbst gebauter Speeder. | She pulls off a tarpaulin. Under it stands a home-made speeder. <<does juna yank>>
+juna: Den habe ich selbst gebaut. Zwei Jahre Arbeit. Er läuft nur noch nicht. | I built that myself. Two years' work. It just doesn't run yet.
+* Woran liegt es? | What's the problem?
+* Woher hast du den Motor? | Where did you get the engine? -> engine
+juna: Der Strom vom Motor muss zu allen Teilen. Die Kabel kann man nur mit zwei Händen verbinden, und ich hab gerade nur eine. | The power from the engine has to get to every part. It takes two hands to connect the cables, and right now I've only got one.
+-> bargain
+@engine
+juna: Aus dem Boot von meinem Vater. | From my father's boat.
+~: Sie wischt über das Gehäuse. | She wipes the casing. <<does juna wipe:rag>>
+juna: Er ist eines Abends zu spät zurückgefahren und in den Nebel gekommen. Am Morgen haben sie nur noch das Boot gefunden. <<set m2.juna.father>> | One evening he set off for home too late and got caught in the fog. In the morning they only found the boat.
+* Das tut mir leid. | I'm sorry.
+* (Nichts sagen.) | (Say nothing.)
+juna: Danke. Ist schon eine Weile her. Also: Die Kabel kann man nur mit zwei Händen verbinden, und ich hab gerade nur eine. | Thanks. It's been a while. So: it takes two hands to connect the cables, and right now I've only got one.
+@bargain
+juna: Du verbindest die Kabel, und dann machst du draußen eine Testfahrt. Wenn er läuft, gehört der Stabilisator dir. | You connect the cables, and then you take it out for a test ride. If it runs, the stabiliser's yours.
+* Eine Testfahrt? Wie die mit deiner Hand? | A test ride? Like the one with your hand?
+* Abgemacht. | Deal. -> deal2
+juna: Den Fehler hab ich behoben! Glaube ich. <<set met.juna>> | I've fixed that! I think.
+-> END
+@deal2
+juna: Super! Dann mal los, der Motor ist vorne. <<set met.juna>> | Great! Off you go, then, the engine's at the front.
+
+== m2.juna.wires
+juna: Verbinde den Motor mit den anderen Teilen. Vorne am Speeder ist die Klappe offen. | Connect the engine to the other parts. The hatch at the front of the speeder is open.
+* Was macht der rote Knopf? | What does the red button do?
+* Mache ich. | Will do. -> do
+juna: Finger weg von dem roten Knopf! Hat Pip dir davon erzählt? <<set m2.button>> | Hands off that red button! Did Pip tell you about it?
+-> END
+@do
+juna: Danke! Und lass bloß die Finger von dem roten Knopf. <<set m2.button>> | Thanks! And whatever you do, hands off the red button.
+
+$game.m2.power.title = Junas Speeder | Juna's speeder
+$game.m2.power.goal = Dreh die Kabel, bis der Strom vom Motor alle Teile erreicht. | Turn the cables until the power from the engine reaches every part.
+
+$m2.start.1 = Komm schon, spring an ... bitte, bitte ... | Come on, start ... please, please ...
+$m2.start.2 = Er läuft! Papa, hörst du das? Er läuft! | It's running! Dad, do you hear that? It's running!
+
+$m2.slip.1 = Fahr die alte Bootsrampe hinunter auf die Salzfläche. Aber langsam, unten ist eine Kurve. | Ride down the old slipway on to the salt. Slowly, though, there's a bend at the bottom.
+$m2.slip.2 = Unten stehen Fahnen. Fahr eine Runde zum Üben und danach eine auf Zeit. | There are flags at the bottom. Do one lap for practice and then one against the clock.
+$m2.slip.3 = Er zieht ein bisschen zur Seite. Das ist normal. Glaube ich. | It pulls to the side a little. That's normal. I think.
+
+$m2.test.1 = Er fährt! Er FÄHRT! | It's moving! It's MOVING!
+$m2.test.2 = Jetzt kommt eine Gerade! Gib Gas! | There's a straight coming up! Step on it!
+$m2.test.3 = Probier mal, ob er springen kann! | See if it can jump!
+$m2.test.4 = Das da draußen auf dem Felsen ist der alte Leuchtturm. Aber guck lieber nach vorn! | That thing out there on the rock is the old lighthouse. But you'd better keep your eyes on the course!
+$m2.test.5 = Oh, schau mal nach rechts! | Oh, look to your right!
+$m2.test.6 = Das sind Salzläufer. Normalerweise rennen die vor Speedern weg! | Those are saltstriders. Normally they run away from speeders!
+$m2.hint.boost = {sprint} halten: Turbo | Hold {sprint}: boost
+$m2.hint.hop = {jump}: Springen | {jump}: jump
+$m2.test.7 = Gleich hast du es geschafft! | You're almost there!
+$m2.test.lap = Und jetzt noch eine Runde, diesmal auf Zeit! Los! | And now another lap, against the clock this time! Go!
+$m2.test.early = Halt, noch nicht! Erst, wenn die Lampen grün sind. | Stop, not yet! Wait until the lamps are green.
+$m2.test.missed = Das Tor hast du verpasst. Macht nichts, versuch das nächste. | You missed that gate. Never mind, go for the next one.
+
+# Afterwards, over the comlink.
+== m2.juna.after
+juna^: Moment, ich sehe mir gerade deine Zeit an ... | Hang on, I'm just looking at your time ...
+[m2.fast] juna^: Das gibt's nicht. Du warst schneller als ich! Mit MEINEM Speeder! | No way. You were faster than me! On MY speeder!
+[m2.fast] juna^: Ich bin nicht sauer. Ich bin nur ein ganz kleines bisschen sauer. | I'm not mad. I'm only a tiny little bit mad.
+[!m2.fast] juna^: Ein bisschen langsamer als ich. Puh! Den Rekord behalte ich also. | A bit slower than me. Phew! So I get to keep the record.
+* Er zieht wirklich zur Seite. | It really does pull to the side.
+* Du kannst ihn wieder abholen. | You can come and pick it up. -> fetch
+juna^: Ich weiß. Man gewöhnt sich dran. | I know. You get used to it.
+-> keep
+@fetch
+juna^: Nein, lass mal. | No, never mind.
+@keep
+juna^: Behalt ihn! Hier in der Werkstatt steht er nur herum. Ich hab ihn gebaut, damit ihn jemand fährt. | Keep it! It only stands around here in the workshop. I built it so that somebody would ride it.
+* Und der Motor von deinem Vater? | What about your father's engine?
+* Danke, Juna! | Thank you, Juna! -> thanks
+juna^: Dem hätte das gefallen. Er wollte immer, dass der Motor läuft und nicht herumsteht. <<set m2.keep>> | He'd have liked it. He always wanted that engine running, not standing around.
+-> stab
+@thanks
+juna^: Aber komm mal vorbei und erzähl mir, wie es da draußen war. Ich komme ja nie aus der Stadt raus. <<set m2.keep; set m2.juna.tell>> | But come by some time and tell me what it was like out there. I never get out of this town.
+@stab
+juna^: Den Stabilisator bringe ich gleich zu eurem Schiff. Dein Pilot heult vor Freude. | I'm taking the stabiliser over to your ship now. Your pilot's crying with joy.
+kestrel^: {player}, ich komme mit dem Signal nicht weiter. Aber es hat dieselbe Melodie wie das Lied von gestern Abend. | {player}, I'm getting nowhere with that signal. But it has the same tune as that song last night.
+* Also fragen wir nach dem Lied. | So we ask about the song.
+kestrel^: Genau. Irgendjemand in dieser Stadt weiß, woher es kommt. Frag möglichst viele. | Exactly. Somebody in this town knows where it comes from. Ask as many people as you can.

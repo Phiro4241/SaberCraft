@@ -2,7 +2,6 @@ package com.phiro.sabercraft.story;
 
 import java.util.List;
 
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
@@ -121,7 +120,7 @@ final class CellField {
 
 		// Sparks at the emitter, more and more as the field fails.
 		if (age % 3 == 0 && level.getRandom().nextFloat() < 0.35F + 0.6F * age / WORK_TICKS) {
-			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, emitter.x, emitter.y, emitter.z, 2 + age / 12, 0.08, 0.06, 0.08, 0.15);
+			Effects.electric(level, emitter.x, emitter.y, emitter.z, 2 + age / 12);
 		}
 
 		if (age == WORK_TICKS / 2) {
@@ -133,8 +132,8 @@ final class CellField {
 		}
 
 		s.flags.remove(WORKING);
-		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, emitter.x, emitter.y + 0.4, emitter.z, 18, 0.25, 0.5, 0.1, 0.3);
-		level.sendParticles(ParticleTypes.SMOKE, emitter.x, emitter.y + 0.1, emitter.z, 6, 0.1, 0.05, 0.1, 0.01);
+		Effects.electric(level, emitter.x, emitter.y + 0.4, emitter.z, 18);
+		Effects.smoke(level, emitter.x, emitter.y + 0.1, emitter.z, 0.35);
 		s.set("cell2.open");
 		Chapter1.field(s, 1, true);
 		Story.cue(s, Story.CUE_SOUND, "", "story.field_off", 0);

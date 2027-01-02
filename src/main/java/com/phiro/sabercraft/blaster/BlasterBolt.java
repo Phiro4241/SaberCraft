@@ -6,8 +6,6 @@ import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -36,6 +34,7 @@ import net.minecraft.world.phys.Vec3;
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.ability.AbilityConfig;
 import com.phiro.sabercraft.advancement.SaberAdvancements;
+import com.phiro.sabercraft.story.Effects;
 
 /**
  * A blaster bolt, on the server. It flies straight (no gravity, no drag), hurts what it hits and
@@ -206,17 +205,11 @@ public class BlasterBolt extends ThrowableItemProjectile {
 			int rgb = Blasters.boltRgb(this.type);
 			boolean ship = this.type.isShipLaser();
 			boolean heavy = this.type == BlasterType.TURBOLASER;
-			level.sendParticles(new DustParticleOptions(rgb, heavy ? 2.4F : 1.2F), at.x, at.y, at.z, heavy ? 14 : 8, 0.08, 0.08, 0.08, 0.02);
-			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, heavy ? 12 : 6, 0.05, 0.05, 0.05, 0.25);
+			Effects.show(level, "bolt", rgb, at, heavy ? 2.4 : ship ? 1.2 : 0.55);
 
-			if (hit.getType() == HitResult.Type.BLOCK) {
-				level.sendParticles(ParticleTypes.SMOKE, at.x, at.y, at.z, ship ? 6 : 3, 0.06, 0.06, 0.06, 0.01);
-
-				// Phase 13: a ship bolt leaves a short scorch: a puff of hot smoke and a few embers.
-				if (ship) {
-					level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, heavy ? 4 : 1, 0.1, 0.1, 0.1, 0.01);
-					level.sendParticles(ParticleTypes.SMALL_FLAME, at.x, at.y, at.z, heavy ? 6 : 2, 0.08, 0.08, 0.08, 0.02);
-				}
+			// Phase 13: a ship bolt leaves a short scorch: a puff of hot smoke and a few embers.
+			if (ship && hit.getType() == HitResult.Type.BLOCK) {
+				Effects.show(level, "embers", at, heavy ? 1.0 : 0.5);
 			}
 
 			// Phase 13: ship bolts have their own, heavier impact, and no two impact sounds pile up
@@ -265,9 +258,7 @@ public class BlasterBolt extends ThrowableItemProjectile {
 			// only that hit, never every shot, and not twice on one spot at once.
 			if (this.type.isShipLaser() && !living.isAlive()) {
 				Vec3 at = living.position().add(0.0, living.getBbHeight() * 0.5, 0.0);
-				level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
-				level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 6, 0.3, 0.3, 0.3, 0.02);
-				level.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 4, 0.2, 0.2, 0.2, 0.03);
+				Effects.show(level, "blast", at, Math.clamp(living.getBbHeight() * 0.6, 0.8, 2.0));
 
 				if (ImpactSounds.allow(level, at.add(0.0, 1000.0, 0.0), 10, 6.0)) {
 					level.playSound(null, at.x, at.y, at.z, Holder.direct(SoundEvent.createVariableRangeEvent(SaberCraft.id("ship.small_blast"))),

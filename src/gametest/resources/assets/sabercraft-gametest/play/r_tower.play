@@ -1,0 +1,12 @@
+# The bell tower comes down: seen from the first stone to the last word, then skipped, then loaded again: the same stones, ways and people.
+enter m8.falls c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,c2.infirmary,c2.town=7,done:s3
+reel tower 9; wait 40; stage m8.silence; hud off
+cam 284 98 231.5 50 10; wait 20; shot seen_a; cam 280 90 247.5 100 8; wait 20; shot seen_b; cam 268 96 230 0 25; wait 20; shot seen_c; cam off; audit
+enter m8.falls c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,c2.infirmary,c2.town=7,done:s3
+wait 15; skip; wait 60; stage m8.silence
+cam 284 98 231.5 50 10; wait 20; shot skipped_a; cam 280 90 247.5 100 8; wait 20; shot skipped_b; cam 268 96 230 0 25; wait 20; shot skipped_c; cam off
+reload; wait 60; stage m8.silence; hud off
+cam 284 98 231.5 50 10; wait 20; shot loaded_a; cam 280 90 247.5 100 8; wait 20; shot loaded_b; cam 268 96 230 0 25; wait 20; shot loaded_c; cam off
+# He is alone up there: the people on the square see it.
+enter m8.falls c2.lamps,c2.boats,c2.nets,c2.gate,c2.infirmary,c2.town=5
+hud on; reel alone 9; wait 40; audit

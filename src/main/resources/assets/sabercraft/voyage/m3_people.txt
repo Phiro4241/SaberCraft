@@ -1,0 +1,116 @@
+# Mission 3: the ones one meets. (Phase 34)
+
+# --- Tamsin, whom nobody let out ---
+
+== m3.tamsin
+tamsin: Nicht umdrehen. | Don't turn round.
+[!m3.tamsin.level] ~: Die Stimme kommt von oben. Du hörst, wie jemand ein Gewehr entsichert. | The voice is coming from above. You hear somebody click the safety off a rifle.
+[m3.tamsin.level] ~: Die Stimme kommt von hinten. Du hörst, wie jemand ein Gewehr entsichert. | The voice is coming from behind you. You hear somebody click the safety off a rifle.
+* Wer ist da? | Who's there?
+* Ich drehe mich jetzt um. | I'm going to turn round now. -> turn
+tamsin: Du kennst mich nicht. Aber ich kenne dich. | You don't know me. But I know you.
+-> cell
+@turn
+tamsin: Langsam. Und die Hände weg vom Gürtel. | Slowly. And keep your hands away from your belt.
+@cell
+tamsin: Der Sternzerstörer Tenebris, Zelle drei. Du bist vor meiner Tür stehen geblieben. Und dann bist du weitergegangen. | The Star Destroyer Tenebris, cell three. You stopped outside my door. And then you walked on.
+* Ich wusste nicht, dass da jemand ist. | I didn't know there was anybody in there. -> knew
+* Wir hatten keine Zeit. | There wasn't time. -> time
+* Es tut mir leid. | I'm sorry. <<add m3.tamsin.true>> -> sorry
+@knew
+tamsin: Ich habe gegen die Tür geklopft. | I was knocking on the door.
+* ... | ...
+* Ja. Das habe ich gehört. | Yes. I heard it. <<add m3.tamsin.true>>
+~: Sie lässt das Gewehr ein Stück sinken. | She lowers the rifle a little.
+-> out
+@time
+tamsin: Ich weiß. Überall war Alarm. Trotzdem. | I know. There were alarms going off everywhere. Even so.
+* Ich hätte die Tür öffnen müssen. | I should have opened that door. <<add m3.tamsin.true>>
+* Sie haben auf uns geschossen. | They were shooting at us.
+-> out
+@sorry
+tamsin: Das ist immerhin ein Anfang. | That's a start, at least.
+@out
+* Wie bist du da rausgekommen? | How did you get out?
+* Ich bin froh, dass du lebst. | I'm glad you're alive.
+tamsin: Als das Schiff auseinanderbrach, ist meine Zellentür aufgesprungen. Ich habe es gerade noch in eine Rettungskapsel geschafft. | When the ship broke apart, my cell door burst open. I only just made it to an escape pod.
+[m3.tamsin.level] ~: Sie kommt durch den Mittelgang auf dich zu und hält sich dabei die Seite. Sie ist verletzt. <<do m3.jump>> | She comes down the aisle towards you, holding her side. She's hurt.
+[!m3.tamsin.level] ~: Sie springt zu dir herunter und hält sich danach die Seite. Sie ist verletzt. <<do m3.jump>> | She jumps down to you and holds her side afterwards. She's hurt.
+tamsin: Ich bin Tamsin Rhee, Späherin der Graustaffel. Alle anderen aus meiner Staffel sind tot. | I'm Tamsin Rhee, scout with Grey Squadron. Everybody else in my squadron is dead.
+* Und warum bist du hier? | And why are you here?
+* Ich bin {player}. | I'm {player}.
+tamsin: Ich bin dir seit der Stadt gefolgt. Ich wollte wissen, was für ein Mensch du bist. | I've been following you since town. I wanted to know what sort of person you are.
+~: Sie sieht zum Wrack. | She looks at the wreck. <<does tamsin look@wreck.nave>>
+tamsin: Und jetzt sehe ich, dass du seit Stunden nach Spuren von verschwundenen Kindern suchst. | And now I see you've spent hours looking for traces of missing children.
+* Irgendwer muss es tun. | Somebody has to.
+* Ich habe das Gefühl, es hat etwas mit mir zu tun. | I have a feeling it has something to do with me. <<add m3.tamsin.true>>
+[wreck.log] tamsin: Den Logbuchkern hast du ja schon gefunden. Die Soldaten haben ihn damals vergeblich gesucht. | You've found the log core already, I see. The soldiers looked for it back then and never got it.
+[!wreck.log] tamsin: Der Logbuchkern fehlt übrigens im Cockpit. Vielleicht hat ihn jemand versteckt, bevor die Soldaten kamen. | The log core's missing from the cockpit, by the way. Maybe somebody hid it before the soldiers came.
+* Danke. | Thanks.
+* Heißt das, du hilfst mir? | Does that mean you're helping me?
+tamsin: Ich klettere aufs Dach und halte Wache. Such du weiter. Und danach sehen wir, ob ich dir traue. <<set m3.tamsin.met>> | I'll climb up on the roof and keep watch. You go on looking. And after that we'll see whether I trust you.
+
+== m3.tamsin.roof
+tamsin: Von hier oben sehe ich jeden, der kommt. Such ruhig weiter. | From up here I can see anybody who's coming. You go on looking.
+
+# At the end of the day.
+== m3.tamsin.end
+~: Tamsin hält mit ihrem Speeder neben dir an. | Tamsin stops her speeder beside you.
+tamsin: Du fährst furchtbar, weißt du das? | You're a terrible rider, do you know that?
+* Eingeholt habe ich ihn trotzdem. | I caught him anyway.
+* Danke für deine Hilfe. | Thanks for your help.
+[m3.tamsin.true>=2] -> stay
+tamsin: Ich bleibe noch eine Weile in der Gegend. Vielleicht sehen wir uns. | I'll be around for a while. Maybe I'll see you.
+-> END
+@stay
+tamsin: Du hast mir vorhin die Wahrheit gesagt, obwohl sie dich nicht gut aussehen lässt. Das können nicht viele. | You told me the truth earlier, even though it doesn't make you look good. Not many people can do that.
+* Auf dem Falcon ist noch ein Platz frei. | There's a seat free on the Falcon.
+* Komm mit uns. | Come with us.
+tamsin: Hat die Koje eine Tür, die man abschließen kann? | Does the bunk have a door that locks?
+* Nur einen Vorhang. | Just a curtain.
+* Nicht mehr, wenn du mitkommst. | Not any more, if you're coming.
+tamsin: Dann komme ich mit. <<set c2.tamsin>> | Then I'm coming with you.
+
+# --- The log ---
+
+== m3.log
+~: Kestrel hat den Logbuchkern aus der Ferne ausgelesen. | Kestrel has read out the log core remotely.
+kestrel^: {player}, ich hab die Passagierliste des Schiffs. Achtundzwanzig Kinder, mit Namen, Alter und Zielort. | {player}, I've got the ship's passenger list. Twenty-eight children, with their names, ages and destinations.
+* Dann haben sie es geschafft? | Then they made it?
+* Wie alt waren sie? | How old were they?
+kestrel^: Sechs bis zwölf Jahre. Hinter jedem Namen steht ein Haken und ein anderer Planet. Sie wurden alle in Sicherheit gebracht, jedes auf eine andere Welt. | Six to twelve years old. There's a tick and a different planet beside every name. They were all taken to safety, each of them to a different world.
+~: Sie redet nicht weiter. Du hörst sie hastig tippen. | She doesn't go on. You can hear her typing hurriedly.
+kestrel^: Moment mal. Ich hab die Liste gerade mit der von Nachtschatten verglichen. Mit den siebenundzwanzig Leuten, die das Imperium jagt. | Hang on. I've just compared the list with the one from Nightshade. With the twenty-seven people the Empire is hunting.
+* Und? | And?
+* Sag nicht, dass es dieselben sind. | Don't tell me they're the same. -> dont
+@number
+kestrel^: Fünfundzwanzig Namen stehen auf beiden Listen. Das Imperium jagt nicht irgendwelche Leute. Es jagt die Kinder aus dem Kaihaus. Sie sind heute erwachsen. | Twenty-five names are on both lists. The Empire isn't hunting just anybody. It's hunting the children from the Quay House. They're grown up now.
+-> last
+@dont
+kestrel^: Doch. Fast alle. | They are. Nearly all of them.
+-> number
+@last
+~: Fünfundzwanzig von achtundzwanzig. Drei fehlen noch. | Twenty-five out of twenty-eight. That leaves three.
+* Was ist mit den anderen dreien? | What about the other three?
+* Zwei sind wohl schon tot. Und das letzte? | I suppose two of them are dead. And the last one?
+kestrel^: Zwei sind schon gestorben. Beim dritten steht kein Name, nur: „Platz achtundzwanzig. Fünf Jahre alt. Gurt gekürzt.“ | Two have died. The third one has no name, it only says: "Seat twenty-eight. Five years old. Belt shortened."
+~: Du siehst zu dem Sitz mit dem kurzen Gurt hinüber. Vor zweiundzwanzig Jahren warst du fünf. | You look over at the seat with the short belt. Twenty-two years ago you were five.
+kestrel^: {player}? Bist du noch da? | {player}? Are you still there?
+* Ich war damals auch fünf. | I was five back then, too.
+* (Nichts sagen.) | (Say nothing.)
+kestrel^: Das muss nichts heißen. Aber es würde erklären, warum du das Lied kennst. | That doesn't have to mean anything. But it would explain why you know the song.
+kestrel^: Und da ist noch etwas. Auf der Liste des Imperiums steht ein Mädchen, das nie auf dem Schiff war: Elin, sechs Jahre alt. Den Nachnamen hat jemand geschwärzt. <<set c2.wreck.log>> | And there's something else. There's a girl on the Empire's list who was never on that ship: Elin, six years old. Somebody has blacked out her surname.
+* Wer macht so etwas? | Who would do that?
+* Ein sechsjähriges Kind? | A six-year-old child?
+kestrel^: Keine Ahnung. Aber jemand wollte nicht, dass man erfährt, zu wem sie gehört. | No idea. But somebody didn't want anyone to find out whose child she is.
+
+$m3.glint.t = {player}, nicht umdrehen. Auf dem Kamm im Südwesten beobachtet uns jemand mit einem Fernglas. | {player}, don't turn round. There's somebody on the ridge in the south-west, watching us through binoculars.
+$m3.glint.2 = Jetzt sieh mal hin. Aber unauffällig. | Now have a look. Don't make it obvious.
+$m3.glint.3 = Er haut ab! Hinterher! | He's running for it! After him!
+
+$m3.chase.1 = Der hat keine Uniform an und fährt einen gestohlenen Speeder. Wer ist das? | He's got no uniform, and that speeder's stolen. Who is he?
+$m3.chase.2 = Achtung, vor dir kommt heißer Dampf aus dem Boden! | Careful, there's hot steam coming out of the ground ahead!
+$m3.chase.3 = Salzläufer voraus! Fahr außen herum! | Saltstriders ahead! Go round them!
+$m3.chase.4 = Moment ... den kenne ich doch. | Wait ... I know him.
+$m3.chase.5 = Das ist Hale! | That's Hale!
+$m3.chase.6 = Da vorn ist die alte Eisenbahnbrücke. Die hört mitten in der Luft auf, da kommt er nicht weiter! | The old railway bridge is up ahead. It ends in mid-air, he can't get any further!

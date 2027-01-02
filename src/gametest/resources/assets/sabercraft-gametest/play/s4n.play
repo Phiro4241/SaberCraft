@@ -1,0 +1,8 @@
+# The night ride of side quest 4 alone: from the last flag to the boats.
+enter - falcon.landed,has.speeder,seen.ride.speeder,met.juna,credits=60
+done m1 m2 m3
+loose on; quick window; wait 40; hour 22; at 431 ~ 458 40 8; wait 40; run start s4
+stage s4.light; ride log 7; shot s4n_light1
+ride trail 1 60 504 738 520 737 536 739 552 740.5 564 741.5 575 742.6 585 740.5 593 736; shot s4n_light2
+ride trail 1 60 593 736 606 733 620 734 632 737 646 737.4 658 736.8 668 734.7 678 732.5 686.5 728.6 693.4 722.2 697 713.5 697.6 704 698 695.5; shot s4n_light3; reach s4.boats 20; wait 40; shot s4n_boats
+quit

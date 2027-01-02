@@ -1,0 +1,15 @@
+# Chapter 1, missions 3 and 4 as they are.
+lang de; frame 1440 810 3
+enter 2 m3.console; unseen; figures; wait 20; hud off
+at 40.5 20 -14 0 3; shot corr1; at 40.5 20 -3 180 3; shot corr2; at 41.5 20 -8 270 3; shot desk1
+at 40.5 20 4.8 180 3; shot lobby1; at 47 20 -1.2 60 3; shot lobby2
+enter 2 m3.armour; unseen; figures; wait 20; hud off
+at 46 20 -12.5 300 4; shot arm1; at 54.5 20 -3.8 120 4; shot arm2; at 50 20 -8 90 4; shot arm3
+cam @quartermaster 0.8 0.1 2.2; shot quarter; cam off
+enter 2 m3.hale m3.armour,m3.card,wear.armour; armour; unseen; figures; wait 30; shot hale0
+enter 3 m4.brief; unseen; armour; figures; wait 20; hud off; view front; shot armour1; view back; shot armour2; view first
+at 42.6 20 -3.5 0 3; shot check1
+enter 3 m4.lift; unseen; armour; wait 20; figures; hud off; at 40.5 20 11.5 0 8; shot cat1; at 33 20 17 300 20; shot cat2
+enter 3 m4.tech; unseen; armour; figures; wait 20; hud off; shot react0
+at 40.5 14 35 180 -12; shot react1; at 31 14 21 290 2; shot react2; at 50 14 30 110 0; shot react3; at 46 14 33 20 2; shot react4
+cam @tech 0.8 0.1 2.2; shot tech; cam off

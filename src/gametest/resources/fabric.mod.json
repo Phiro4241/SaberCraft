@@ -4,8 +4,12 @@
 	"version": "1.0.0",
 	"name": "SaberCraft Game Tests",
 	"environment": "*",
+	"mixins": [
+		"sabercraft-gametest.mixins.json"
+	],
 	"entrypoints": {
 		"fabric-client-gametest": [
+			"com.phiro.sabercraft.gametest.FirstMenuGameTest",
 			"com.phiro.sabercraft.gametest.BladeScreenshotGameTest",
 			"com.phiro.sabercraft.gametest.SaberAnimationGameTest",
 			"com.phiro.sabercraft.gametest.SaberVariantGameTest",
@@ -57,6 +61,13 @@
 			"com.phiro.sabercraft.gametest.Phase31GameTest",
 			"com.phiro.sabercraft.gametest.Phase32GameTest",
 			"com.phiro.sabercraft.gametest.Phase33GameTest",
+			"com.phiro.sabercraft.gametest.PlanetGameTest",
+			"com.phiro.sabercraft.gametest.ChapterMenuGameTest",
+			"com.phiro.sabercraft.gametest.FirstEntryGameTest",
+			"com.phiro.sabercraft.gametest.VoyageGameTest",
+			"com.phiro.sabercraft.gametest.VoyageServerGameTest",
+			"com.phiro.sabercraft.gametest.NightGameTest",
+			"com.phiro.sabercraft.gametest.MenuSavesGameTest",
 			"com.phiro.sabercraft.gametest.MediaGameTest"
 		]
 	},

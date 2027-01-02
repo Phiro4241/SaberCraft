@@ -44,11 +44,11 @@ public class GraphicsMenuScreen extends SaberMenuScreen {
 			CombatConfig.save();
 		});
 		ImmersionConfig immersion = ImmersionConfig.get();
-		this.cycle(1, 2, "sabercraft.option.space_sky_quality", List.of(0, 1, 2, 3), immersion.spaceSkyQuality,
-				v -> Component.translatable("sabercraft.option.quality." + v), v -> {
-					immersion.spaceSkyQuality = v;
-					ImmersionConfig.save();
-				});
+		// Phase 34: the lamps of the second chapter (the quality of the space sky is on the page of the sky).
+		this.toggle(1, 2, "sabercraft.option.lamp_light", immersion.lampLight, v -> {
+			immersion.lampLight = v;
+			ImmersionConfig.save();
+		});
 		this.toggle(0, 3, "sabercraft.option.shader_blade", combat.shaderBlade, v -> {
 			combat.shaderBlade = v;
 			CombatConfig.save();

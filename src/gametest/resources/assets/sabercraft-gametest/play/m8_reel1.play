@@ -1,0 +1,50 @@
+# The films of the eighth mission, shot by shot, with what leads to them.
+small
+lang de
+soft
+enter m8.dusk c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,m8.denn,c2.town=7,c2.hale.saved,c2.tamsin,c2.prisoners=3,skill.push,skill.pull,skill.echo,skill.leap,has.lamp,m8.elin.stone
+talking 20; wait 30; shot r1_dusk1; cam 336 89.5 270 160 14; wait 5; shot r1_dusk2; cam off
+through 1 1 1 1 1
+shots r1_speech 2
+wait 30
+enter m8.dark c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,m8.denn,c2.town=7,c2.hale.saved,c2.tamsin,c2.prisoners=3,skill.push,skill.pull,skill.echo,skill.leap,has.lamp,m8.elin.stone
+wait 40; shot r1_dark1
+wait 160; shot r1_dark2
+cam 276 91 246 -130 28; wait 4; shot r1_dark3; cam off
+wait 110; shot r1_dark4
+until m8.memory 20
+shots r1_memory 2
+wait 30; shot r1_dark5
+hold h; wait 50; shot r1_dark6; wait 60; release
+talking 20; wait 20; shot r1_dark7; through 1 1 1
+enter m8.seat c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,m8.denn,c2.town=7,c2.hale.saved,c2.tamsin,c2.prisoners=3,skill.push,skill.pull,skill.echo,skill.leap,has.lamp,m8.elin.stone
+wait 40; shot r1_seat1; cam 304 84 226 -60 18; wait 5; shot r1_seat2; cam off
+look @m8.boy; use m8.hand; talking 5; wait 10; shot r1_seat3; through 1 1 1
+shots r1_seatfilm 2
+until at:m8.hands 10
+talking 20; wait 10; shot r1_hands; through 2 1 1
+enter m8.falls c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,m8.denn,c2.town=7,c2.hale.saved,c2.tamsin,c2.prisoners=3,skill.push,skill.pull,skill.echo,skill.leap,has.lamp,m8.elin.stone
+shots r1_both 2
+enter m8.falls c2.lamps,c2.bell,skill.push,skill.pull,has.lamp
+shots r1_alone 2
+enter m8.silence c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,m8.denn,c2.town=7,c2.hale.saved,c2.tamsin,c2.prisoners=3,skill.push,skill.pull,skill.echo,skill.leap,has.lamp,m8.elin.stone
+wait 40; shot r1_silence1
+at 296 86 264.6 -90 5; wait 50; shot r1_silence2
+at 318 86 264.6 -90 5; wait 50; shot r1_silence3
+cam 312 92 256 -50 22; wait 5; shot r1_silence4; cam off
+at 329 86 264.6 -90 3; wait 40; shot r1_silence5
+at 333 86 264.6 -90 3
+until at:m8.comes 5
+shots r1_comes 2
+talking 10; wait 10; shot r1_comes_talk; through 1 1 1 1 1
+shots r1_goese 2
+until at:m8.heads 10
+wait 80; shot r1_heads1
+cam 326 90 274 -160 20; wait 5; shot r1_heads2; cam 306 89 268 160 20; wait 5; shot r1_heads3; cam 338 89 258 20 20; wait 5; shot r1_heads4; cam off
+enter m8.comes c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,m8.denn,c2.town=7,c2.hale.saved,c2.tamsin,c2.prisoners=3,skill.push,skill.pull,skill.echo,skill.leap,has.lamp,m8.elin.stone,m8.elin.aboard,c2.lamp.lit
+shots r1_comesw 1
+talking 10; wait 10; shot r1_comesw_talk; through 1 1 1 1 1
+shots r1_goesw 2
+wait 60; shot r1_headsw
+tally
+log

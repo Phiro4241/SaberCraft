@@ -1,0 +1,7 @@
+# Chapter 1: its films as they are.
+lang de; frame 1440 810 3
+enter 0 m1.cockpit tmp.docking; unseen; film 300; reel arrival 15
+enter 2 m3.hale m3.armour,m3.card,wear.armour; armour; unseen; film 400; reel hale 10
+enter 5 m6.saber; unseen; at 44.5 14 48.2 0 10; wait 10; figures
+enter 5 m6.duel saber.taken,droid.m31,droid.r2v7; saber; cmd effect give @a minecraft:resistance 100000 4 true; at 40.5 20 -21 180 0; film 400; reel duel 12
+enter 5 m6.jump; unseen; flags tmp.jump_go; film 200; reel escape 15

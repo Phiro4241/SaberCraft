@@ -365,9 +365,10 @@ public class Phase18GameTest implements FabricClientGameTest {
 		cases.add(new Object[] {new Vec3(16.5, y0, 32.4), new Vec3(16.0, y0 + 0.4, 30.4), "couch (front)"});
 		cases.add(new Object[] {new Vec3(14.8, y0, 32.2), new Vec3(14.9, y0 + 0.4, 29.9), "couch (side)"});
 		cases.add(new Object[] {new Vec3(18.8, y0, 32.4), new Vec3(17.4, y0 + 0.4, 30.3), "couch (other end)"});
-		cases.add(new Object[] {new Vec3(24.0, y0, 31.0), new Vec3(25.5, y0 + 0.4, 31.5), "engineer's seat"});
-		cases.add(new Object[] {new Vec3(23.5, y0, 31.0), new Vec3(26.4, y0 + 0.75, 30.5), "status desk"});
-		cases.add(new Object[] {new Vec3(24.3, y0, 32.5), new Vec3(27.05, y0 + 1.5, 31.5), "light switch"});
+		// (Phase 34: the engineering station follows the hold's round wall.)
+		cases.add(new Object[] {new Vec3(22.5, y0, 32.4), new Vec3(FalconInterior.STATION_X, y0 + 0.4, FalconInterior.STATION_Z), "engineer's seat"});
+		cases.add(new Object[] {new Vec3(23.6, y0, 32.1), new Vec3(24.94, y0 + 0.75, 33.39), "status desk"});
+		cases.add(new Object[] {new Vec3(22.6, y0, 32.4), new Vec3(24.88, y0 + 2.4, 34.58), "light switch"});
 		cases.add(new Object[] {new Vec3(20.5, FalconInterior.FLOOR + 6, 29.7), new Vec3(20.5, FalconInterior.FLOOR + 6.4, 28.5), "upper gunner's seat"});
 		cases.add(new Object[] {new Vec3(20.5, 1, 29.7), new Vec3(20.5, 1.4, 28.5), "lower gunner's seat"});
 

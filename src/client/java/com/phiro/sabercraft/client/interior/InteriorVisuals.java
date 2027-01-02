@@ -17,6 +17,10 @@ public interface InteriorVisuals {
 	/** Everything that stands still. */
 	void build(MeshBuilder b);
 
+	/** What stands still, but is not always there: a hatch that is shut in flight (Phase 34; for checks, it is drawn with what moves). */
+	default void shut(MeshBuilder b) {
+	}
+
 	/** Everything that moves, at that time in seconds. */
 	default void animate(MeshBuilder b, float seconds) {
 	}
@@ -32,6 +36,16 @@ public interface InteriorVisuals {
 
 	/** Roughly where the models are (plot space), to skip plots that are far away. */
 	AABB reach();
+
+	/** Phase 34: lamps besides the plan's light blocks (where the models draw one), for {@link InteriorBake}. */
+	default java.util.List<InteriorBake.Lamp> lamps() {
+		return java.util.List.of();
+	}
+
+	/** Phase 34: the light that comes from everywhere in a room. */
+	default InteriorBake.Ambience ambience() {
+		return InteriorBake.even(0.24F, 0.26F, 0.3F);
+	}
 
 	/** Machines and computers heard where they stand (plot space). */
 	default java.util.List<SoundSpot> sounds() {

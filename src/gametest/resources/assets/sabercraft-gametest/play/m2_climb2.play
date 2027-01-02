@@ -1,0 +1,77 @@
+# The way up the lighthouse rock once more: the film to its end, defeats at both places where one goes on from, falls, and jumps right in the gusts.
+# Only keys: the script puts nobody anywhere (but "die" and the login do, as in the game).
+quick window
+normal
+enter m2.foot has.lamp,falcon.landed,pip.saved
+wait 20; reel climb_film 45; wait 20; where; shot climb2_after_film
+# Straight on, without looking for anything: up the first flight.
+hold w; wait 50; release; where
+walk 452.6 61 235.5
+walk 454.5 61 236.6
+walk 454.5 65 240.4
+jump 454.5 65 244.5
+walk 454.5 67 247.6
+walk 456.0 67 249.5
+climb 458.8 78 249.5
+walk 461.0 78 249.2
+until at:m2.ledge 5
+die; wait 40; where
+expect at:m2.ledge
+walk 458.6 78 248.4
+walk 456.5 78 247.2
+jump 456.5 77.67 242.9
+jump 456.5 78 237.6
+quit; wait 40; again
+wait 40; where
+expect at:m2.ledge
+walk 458.6 78 248.4
+walk 456.5 78 247.2
+jump 456.5 77.67 242.9
+jump 456.5 78 237.6
+walk 456.0 78 232.0
+walk 453.0 78 224.2
+climb 453.0 82 220.6
+walk 455.0 82 220.6
+climb 455.0 86 223.4
+walk 453.0 86 223.4
+climb 453.0 91 220.6
+walk 457.9 91 221.2
+# Too short a jump off the gallery: down to the old landing, and up the ladders again.
+walk 458.0 91 223.4
+look 0 20; hold w; wait 22; release; wait 40; where; shot climb2_fell
+walk 453.0 78 224.2 20
+climb 453.0 82 220.6
+walk 455.0 82 220.6
+climb 455.0 86 223.4
+walk 453.0 86 223.4
+climb 453.0 91 220.6
+walk 457.9 91 222.2
+# Right in the gusts.
+walk 457.7 91 223.4; gust; vel; shot climb2_gust; jump 457.0 92 227.9
+walk 457.2 92 228.0
+gust; jump 456.4 91 234.9
+walk 456.4 91 234.6
+gust; jump 455.9 91 240.0
+walk 455.5 91 241.8
+walk 458.6 91 240.8
+until at:m2.last 5
+die; wait 40; where
+expect at:m2.last
+walk 455.5 91 241.8
+walk 454.9 92 245.0
+walk 455.3 92 249.5
+climb 458.4 104 249.5
+walk 460.3 104 249.5
+walk 458.5 104 248.0
+walk 458.5 108 242.9
+# Off the last stairs: the shelf below them.
+hold w; look 90 20; wait 24; release; wait 40; where; shot climb2_fell2
+walk 455.0 104 246.5 20
+walk 458.5 104 247.8 20
+walk 458.5 108 242.9
+gust; jump 458.5 109 239.3
+walk 458.5 109 239.2
+gust; jump 458.5 110 234.3
+walk 458.5 112 230.5
+until at:m2.door 5
+audit

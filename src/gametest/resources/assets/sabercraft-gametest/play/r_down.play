@@ -1,0 +1,8 @@
+# Down in the cage (whoever stands on it stands), and the core that changes hands: the helmet laid down, one hand held out, taken.
+lang de
+enter m10.down c2.taken.elin,m9.isa,skills,ch1.opt.prisoner,c2.hale.saved,c2.elin.saved
+reel down 8
+wait 30; shot down_after; audit
+enter m10.ring c2.taken.elin,m9.isa,skills
+reel awake 8
+wait 30; shot awake_after; talk jorin; wait 60; shot awake_talk; through 1 1 1 1 1 1; wait 10; audit

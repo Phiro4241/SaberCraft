@@ -5,12 +5,8 @@ import org.jspecify.annotations.Nullable;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.particle.Particle;
-import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -37,6 +33,7 @@ import com.phiro.sabercraft.client.saber.SaberHilts;
 import com.phiro.sabercraft.client.saber.SaberTracker;
 import com.phiro.sabercraft.client.sound.SaberSounds;
 import com.phiro.sabercraft.saber.SaberVariant;
+import com.phiro.sabercraft.client.story.StoryEffects;
 
 /**
  * Particles and the short sounds of saber hits, blocks and abilities. Client only.
@@ -251,12 +248,9 @@ public final class SaberEffects {
 
 		for (int i = 0; i < 4 * amount(); i++) {
 			double angle = i * Math.PI * 2.0 / (4 * amount());
-			level.addParticle(ParticleTypes.CRIT, entity.getX() + Math.cos(angle) * 0.4, top, entity.getZ() + Math.sin(angle) * 0.4,
-					-Math.sin(angle) * 0.1, 0.05, Math.cos(angle) * 0.1);
+			StoryEffects.mote(new Vec3(entity.getX() + Math.cos(angle) * 0.4, top, entity.getZ() + Math.sin(angle) * 0.4), new Vec3(-Math.sin(angle) * 0.06, 0.02, Math.cos(angle) * 0.06), 0.07, 0xFFD890);
 		}
 	}
-
-	private static final DustParticleOptions GRIP_DUST = new DustParticleOptions(0xD8E4FF, 0.7F);
 
 	/** Visual part of an ability. The sounds are played by the ability client. */
 	public static void onAbility(LivingEntity entity, SaberAbility ability) {
@@ -266,35 +260,20 @@ public final class SaberEffects {
 			return;
 		}
 
-		RandomSource random = entity.getRandom();
 		Vec3 forward = forward(entity);
 
 		switch (ability) {
 			case PUSH -> {
 				// A burst of air in a cone in front of the open hand.
-				Vec3 origin = entity.getEyePosition().add(forward.scale(0.8)).add(0.0, -0.3, 0.0);
-
-				for (int i = 0; i < 10 * amount(); i++) {
-					Vec3 direction = forward.add((random.nextDouble() - 0.5) * 0.8, (random.nextDouble() - 0.5) * 0.5, (random.nextDouble() - 0.5) * 0.8).normalize();
-					double speed = 0.35 + random.nextDouble() * 0.3;
-					level.addParticle(ParticleTypes.CLOUD, origin.x, origin.y, origin.z, direction.x * speed, direction.y * speed, direction.z * speed);
-				}
+				StoryEffects.gust(level, entity.getEyePosition().add(forward.scale(0.8)).add(0.0, -0.3, 0.0), forward, 8 * amount());
 			}
 			case DASH -> {
 				// Dust kicked up at the feet.
-				for (int i = 0; i < 5 * amount(); i++) {
-					double x = entity.getX() + (random.nextDouble() - 0.5) * 0.6;
-					double z = entity.getZ() + (random.nextDouble() - 0.5) * 0.6;
-					level.addParticle(ParticleTypes.POOF, x, entity.getY() + 0.1, z, -forward.x * 0.05, 0.02, -forward.z * 0.05);
-				}
+				StoryEffects.dust(level, entity.position().subtract(forward.scale(0.3)), 5 * amount(), 0.05, 0.4);
 			}
 			case JUMP -> {
 				// A ring of air pressed into the ground at the take-off.
-				for (int i = 0; i < 8 * amount(); i++) {
-					double angle = i * Math.PI * 2.0 / (8 * amount());
-					level.addParticle(ParticleTypes.POOF, entity.getX() + Math.cos(angle) * 0.4, entity.getY() + 0.05, entity.getZ() + Math.sin(angle) * 0.4,
-							Math.cos(angle) * 0.18, 0.01, Math.sin(angle) * 0.18);
-				}
+				StoryEffects.dust(level, entity.position(), 8 * amount(), 0.14, 0.45);
 			}
 			case GUARD, SPIN, GRIP, PULL -> {
 				// The stance and the spin are shown by the pose and the light trail; grip and pull
@@ -311,11 +290,7 @@ public final class SaberEffects {
 			return;
 		}
 
-		for (int i = 0; i < 6 * amount(); i++) {
-			double angle = i * Math.PI * 2.0 / (6 * amount());
-			level.addParticle(ParticleTypes.POOF, entity.getX() + Math.cos(angle) * 0.5, entity.getY() + 0.05, entity.getZ() + Math.sin(angle) * 0.5,
-					Math.cos(angle) * 0.12, 0.0, Math.sin(angle) * 0.12);
-		}
+		StoryEffects.dust(level, entity.position(), 7 * amount(), 0.1, 0.5);
 	}
 
 	/** While a target is held by the force grip: a faint shimmer swirling around it. */
@@ -329,8 +304,9 @@ public final class SaberEffects {
 		double angle = age * 0.7;
 		double radius = target.getBbWidth() * 0.5 + 0.35;
 		double y = target.getY() + target.getBbHeight() * (0.2 + 0.6 * ((age * 0.13) % 1.0));
-		level.addParticle(GRIP_DUST, target.getX() + Math.cos(angle) * radius, y, target.getZ() + Math.sin(angle) * radius, 0.0, 0.01, 0.0);
-		level.addParticle(GRIP_DUST, target.getX() - Math.cos(angle) * radius, y, target.getZ() - Math.sin(angle) * radius, 0.0, 0.01, 0.0);
+		Vec3 rise = new Vec3(0.0, 0.01, 0.0);
+		StoryEffects.mote(new Vec3(target.getX() + Math.cos(angle) * radius, y, target.getZ() + Math.sin(angle) * radius), rise, 0.09, 0xB8CCF0);
+		StoryEffects.mote(new Vec3(target.getX() - Math.cos(angle) * radius, y, target.getZ() - Math.sin(angle) * radius), rise, 0.09, 0xB8CCF0);
 	}
 
 	/** The force pull: a short stream of air from the target towards the open hand. */
@@ -347,7 +323,7 @@ public final class SaberEffects {
 
 		for (int i = 0; i < 6 * amount(); i++) {
 			Vec3 at = from.add(step.scale(i));
-			level.addParticle(ParticleTypes.CLOUD, at.x, at.y, at.z, step.x * 0.4, step.y * 0.4, step.z * 0.4);
+			StoryEffects.mote(at, step.scale(0.4), 0.12, 0xA8C0E0);
 		}
 	}
 
@@ -373,30 +349,12 @@ public final class SaberEffects {
 	 * @param bright mix in the white core color, for hits and clashes
 	 */
 	private static void sparks(ClientLevel level, Vec3 at, Vec3 normal, BladeStyle style, int count, double speed, boolean bright) {
-		Minecraft client = Minecraft.getInstance();
-		RandomSource random = level.getRandom();
-
-		for (int i = 0; i < count; i++) {
-			Vec3 direction = normal.add(random.nextGaussian() * 0.6, random.nextGaussian() * 0.6 + 0.2, random.nextGaussian() * 0.6).normalize();
-			double velocity = speed * (0.5 + random.nextDouble());
-			// The spark provider slows its particles down to a quarter, so start them faster.
-			Particle particle = client.particleEngine.createParticle(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z,
-					direction.x * velocity * 4.0, direction.y * velocity * 4.0, direction.z * velocity * 4.0);
-
-			if (particle instanceof SingleQuadParticle quad) {
-				int rgb = bright && random.nextInt(3) == 0 ? style.coreColor() : random.nextBoolean() ? style.bloomColor() : style.glowColor();
-				quad.setColor((rgb >> 16 & 0xFF) / 255.0F, (rgb >> 8 & 0xFF) / 255.0F, (rgb & 0xFF) / 255.0F);
-				quad.setLifetime(4 + random.nextInt(5));
-				quad.scale(1.4F + random.nextFloat() * 0.8F);
-			}
-		}
+		StoryEffects.streaks(level, at, normal, style.glowColor(), bright ? style.coreColor() : style.bloomColor(), count, speed * 0.5, bright ? 0.02 : 0.016);
 	}
 
 	private static void smoke(ClientLevel level, Vec3 at, int count) {
-		RandomSource random = level.getRandom();
-
 		for (int i = 0; i < count; i++) {
-			level.addParticle(ParticleTypes.SMOKE, at.x, at.y, at.z, (random.nextDouble() - 0.5) * 0.02, 0.03, (random.nextDouble() - 0.5) * 0.02);
+			StoryEffects.wisp(level, at, 0.4);
 		}
 	}
 

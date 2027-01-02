@@ -1,0 +1,54 @@
+# The fourth mission by the path under the wall; nobody is let out but the one it is about, and one goes when one is told to.
+quick window
+easy
+enter m4.watch c2.hale.cold,falcon.landed,has.lamp,has.speeder,skill.echo,skill.push,m4.saw.crane,m4.saw.gate,m4.saw.cliff,m4.saw.wall,m4.saw.pad,m4.saw.shed
+until at:m4.plan 10
+heard 10; through 2 1 1 1 1
+until at:m4.out 10
+tp fort.cliff
+until at:m4.cliff 10
+wait 20; hold shift; at 383 102 138.5 -90 5; wait 20; shot m4b_path; at 392 102 138.5 -90 5; wait 20; release
+at 396.2 102 138.5 -90 0; wait 10; die; wait 20; expect at:m4.cliff
+# (All of it on foot: the ledge, the ladder at its end, round to the cave, through the drain and up into the vaults.)
+walk 364.6 107 136.6 10; walk 370.5 102 137.0 20; walk 373 102 138.2 20; walk 396.5 102 138.5 90 sneak; look -110 35; wait 5; shot m4b_ladder
+walk 398.5 102 138.4 10; look 180 10; hold w; wait 7; release; wait 130; expect !film
+route fort.cliff.4 60; wait 20; shot m4b_cave; route fort.grate 60
+by m4.grate 1.2; use m4.grate; wait 10; expect w.open.fort.grate
+walk 394 88 123.5 60
+until at:m4.inside 10
+climb 392.5 99 120.3 20
+quit; wait 40; again; expect at:m4.inside
+tp fort.vaults; wait 10; tp fort.cell.4.door; until at:m4.cells 10
+by m4.code 1.2; use m4.code; wait 10; through 1; expect m4.code
+tp fort.elin.door -1.2 0 0; look fort.elin.door; wait 5; use m4.elin.door; wait 10; through 2 2 2 2 2
+expect m4.elin.trust
+use m4.elin.open; wait 10; skip; wait 10
+# leaves while she speaks
+quit; wait 40; again; expect at:m4.cells
+wait 10; by elin 2 0; talk elin; through 2 1
+until at:m4.up 10
+at 418.4 106 104 90 0
+until at:m4.stroud 10
+wait 10; skip; wait 10; through 2 2 2 2
+# (Whoever loses meets him again, a little more tired each time.)
+draw
+bot 240 at:m4.stroud2; tally; wait 60; bot 240 at:m4.stroud2; wait 60; bot 240 at:m4.stroud2; wait 60; bot 240 at:m4.stroud2; wait 60; bot 240 at:m4.stroud2; tally
+until at:m4.stroud2 5
+bot 300 at:m4.after; tally; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; tally
+until at:m4.after 20
+wait 20; by stroud 2.4 0; talk stroud; through 1
+until at:m4.gate 10
+wait 40; at 390 106 112.4 90 0; wait 10; at 383 106 112.4 90 0
+until at:m4.left 10
+wait 10; skip
+until at:m4.ride 20
+ride along 90 304 118 262 96 238 128 258 176 294 190 320 186 339.6 181.5
+until at:m4.halt 30
+heard 20; through 1 1 1 3 1
+until at:m4.home 20
+heard 20; quit; wait 40; again; expect at:m4.home
+heard 20; through 2
+wait 30; skip; until at:m4.night 10; wait 10; by kestrel 2 0; talk kestrel; through 2 1 1
+until done:m4 20
+expect c2.hale.left, !c2.hale.saved
+jumps

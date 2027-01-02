@@ -1,0 +1,17 @@
+# The way home in its other endings: nobody walks on the spot, not in the films and not when the morning begins (the first of them with the lamp lit long ago).
+lang de
+enter m10.dawn c2.taken.elin,c2.lamp.lit,c2.jorin.home,c2.tamsin,c2.corin,c2.hale.saved,skills,falcon.landed
+audit; trace dax; reel d2a 20
+until at:m10.morning 60
+at 338 86 266 -90 5; wait 40; look @dax; wait 10; shot d2_a; wait 80; shot d2_b
+audit
+enter m10.dawn c2.taken.wenna,c2.jorin.quay,c2.tamsin,c2.corin,skills,falcon.landed
+trace dax; reel d2q 20
+until at:m10.morning 60
+at 338 86 266 -90 5; wait 40; look @dax; wait 10; shot d2_c; wait 80; shot d2_d
+audit
+enter m10.dawn c2.taken.elin,c2.jorin.deep,c2.tamsin,c2.corin,skills,falcon.landed
+trace dax; reel d2d 20
+until at:m10.morning 60
+at 338 86 266 -90 5; wait 40; look @dax; wait 10; shot d2_e; wait 80; shot d2_f
+audit

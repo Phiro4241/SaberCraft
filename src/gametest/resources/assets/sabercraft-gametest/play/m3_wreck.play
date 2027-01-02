@@ -1,0 +1,28 @@
+# The great wreck on foot, only with keys, mouse and the use key: from where one gets off, through every part of it that is needed, and out again.
+quick window
+normal
+lang de
+enter m3.search ch1.opt.prisoner,falcon.landed,has.lamp,skill.echo
+wait 30; where; shot wreck_1_start
+# The marker leads to the ramp.
+route 372.4 52 550.5 25; look at 371.2 53.2 556; wait 10; aims m3.ramp; shot wreck_2_ramp; click; wait 30; expect wreck.ramp; shot wreck_3_found
+# Up the ramp, through the door, down the aisle.
+walk 371.5 52.5 554.5; walk 371.4 54.8 560.8; walk 372.4 55.1 565.2; look at 383 56.5 566; wait 60; shot wreck_4_room
+walk 378 55.5 565.3; walk 382.4 55.8 565.4; look at 383.5 56.6 567.5; wait 10; aims m3.belts; shot wreck_5_belts; click; wait 30; expect wreck.belts
+look at 383.25 56.7 570.4; wait 5; use m3.boat; wait 20; expect wreck.boat
+# Through the rear door to the ladder and up.
+walk 384.2 55.8 563.6; walk 386 55.8 563.6; shot wreck_6_ladder; walk 386.2 55.9 565.7; climb 384 60.2 565.4 14; where; shot wreck_7_upper
+walk 378 59.9 565; walk 370.6 59.5 564.7; look at 368.4 59.9 564.8; wait 10; aims m3.log; shot wreck_8_log; use m3.log; wait 30; expect wreck.log
+# Down again.
+walk 378 59.9 565; walk 383.6 60.2 565.4; walk 386 56 565.8 8; wait 20; where
+# Out at the torn end, over the salt, in at the other one.
+walk 386.6 55.8 563.6; walk 390 54.5 564; shot wreck_9_middle; route 420 53 573 40; walk 424.3 55.8 573.8; walk 427.6 57.1 574; shot wreck_10_galley
+walk 429 57.4 574.4; look at 430.4 58 576; wait 10; aims m3.cups; shot wreck_11_cups; click; wait 30; expect wreck.cups
+# Down through the ship's belly and outside to the holes in the plates.
+route 434.5 52 574.5 30; shot wreck_12_hold; route wreck.scorch 40; look at 443.3 57.1 583; wait 10; aims m3.scorch; shot wreck_13_shots; click; wait 40; expect wreck.scorch; shot wreck_14_enough
+until at:m3.board 20
+# Back to the seats: the marker leads there.
+route wreck.ramp 60; walk 371.5 52.5 554.5; walk 371.4 54.8 560.8; walk 371.6 55 563.5; wait 20; look at 373.5 55.7 565.3; wait 10; aims m3.board; shot wreck_15_floor; click; wait 30
+shot wreck_16_board; ui solve
+until at:m3.echo 20
+wait 20; shot wreck_17_echo

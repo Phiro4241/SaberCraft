@@ -1,0 +1,26 @@
+# Out: with everybody, and under the shutters.
+enter m9.run c2.mate.kestrel,c2.hale.left,c2.hale.found,c2.taken.elin,m9.corin,c2.thorne.open,skills
+lang de
+wait 40; shot m9o_1
+tp dusk.deck.2; wait 10; shot m9o_2
+at 652.6 140 49.4 -60 0; wait 20; shot m9o_3
+at 662 140 48 -90 0; wait 26; shot m9o_4
+at 668 140 58 0 0; wait 20; shot m9o_5
+at 668 140 84 0 0; wait 30; shot m9o_6
+at 668 140 93 0 0; wait 40; shot m9o_7
+at 668 140 108 -90 0; wait 30; shot m9o_8
+at 684 140 108 -80 0; wait 60; shot m9o_9
+at 694 140 106 -70 0; wait 40; shot m9o_10
+at 702.4 140 104 -90 0
+until at:m9.out 10
+shots m9_out 2
+until done:m9 10
+enter m9.run c2.mate.rorrak,c2.hale.saved,c2.taken.wenna,m9.corin,c2.thorne.seal,skills
+at 668 140 84 0 0; wait 30; shot m9p_1
+at 668 140 93 0 0; wait 40
+at 668 140 108.6 180 0; wait 14; shot m9p_2
+at 694 140 106 100 0; wait 40; shot m9p_3
+at 702.4 140 104 -90 0
+until at:m9.out 10
+shots m9_out2 2
+until done:m9 10

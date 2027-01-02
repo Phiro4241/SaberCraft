@@ -1,0 +1,32 @@
+# Phase 34: who lives in the dry sea, by day and by night.
+enter -
+hour 11
+at 282.5 86 262.5 0 5
+mark herd.91 283 86 285 0
+mark gulls.91 287 86 272 20
+mark cat.91 279 86 266 200
+mark crabs.91 276 86 274 0
+wait 40
+bring herd.91
+bring gulls.91
+bring cat.91
+bring crabs.91
+wait 60
+wild
+shot wild_day
+at 279 86 264.6 0 40
+wait 20
+use wild.cat.91.*
+wait 16
+shot wild_cat
+hour 22.5
+tide 1
+at 400.5 52 510.5 0 0
+mark rays.91 400 52 528 20
+mark jaws.91 402 52 538 180
+wait 20
+bring rays.91
+bring jaws.91
+wait 300
+wild
+shot wild_night

@@ -1,0 +1,26 @@
+# What comes of only running at them and clicking (no guard, no dodge, no Force), side by side with somebody who fights with some care; then the guards of the station, awake, and the people before the tower.
+# Read the log: PLAY mash, PLAY tally.
+normal; lang de; quick window
+enter - falcon.landed,c2.kind=2,skills
+at 282.5 86 262.5 0 5; draw; wait 40; bacta 9
+at 282.5 86 262.5 0 5; hp 20; foe storm 1; rouse; mash 45 tmp.cleared.test; run unset tmp.cleared.test; die; wait 10; draw
+at 282.5 86 262.5 0 5; hp 20; foe storm 1; rouse; fresh; bot 60; tally; run unset tmp.cleared.test; die; wait 10; draw
+at 282.5 86 262.5 0 5; hp 20; foe storm 3; rouse; mash 45 tmp.cleared.test; run unset tmp.cleared.test; die; wait 10; draw
+at 282.5 86 262.5 0 5; hp 20; foe storm 3; rouse; fresh; bot 60; tally; run unset tmp.cleared.test; die; wait 10; draw
+at 282.5 86 262.5 0 5; hp 20; foe shock 2; rouse; mash 45 tmp.cleared.test; run unset tmp.cleared.test; die; wait 10; draw
+at 282.5 86 262.5 0 5; hp 20; foe shock 2; rouse; fresh; bot 60; tally; run unset tmp.cleared.test; die; wait 10; draw
+at 282.5 86 262.5 0 5; hp 20; foe heavy 1; rouse; mash 45 tmp.cleared.test; run unset tmp.cleared.test; die; wait 10; draw
+at 282.5 86 262.5 0 5; hp 20; foe heavy 1; rouse; fresh; bot 60; tally; run unset tmp.cleared.test; die; wait 10; draw
+at 282.5 86 262.5 0 5; hp 20; foe elite 1; rouse; mash 45 tmp.cleared.test; run unset tmp.cleared.test; die; wait 10; draw
+at 282.5 86 262.5 0 5; hp 20; foe elite 1; rouse; fresh; bot 60; tally; run unset tmp.cleared.test; die; wait 10; draw
+at 282.5 86 262.5 0 5; hp 20; foe thug 3; rouse; mash 45 tmp.cleared.test; run unset tmp.cleared.test; die; wait 10; draw
+at 282.5 86 262.5 0 5; hp 20; foe thug 3; rouse; fresh; bot 60; tally; run unset tmp.cleared.test; die; wait 10; draw
+at 282.5 86 262.5 0 5; hp 20; foe storm 3; foe shock 1; foe officer 1; rouse; mash 45 tmp.cleared.test; run unset tmp.cleared.test; die; wait 10; draw
+at 282.5 86 262.5 0 5; hp 20; foe storm 3; foe shock 1; foe officer 1; rouse; fresh; bot 60; tally; run unset tmp.cleared.test; die; wait 10; draw
+enter m9.ward c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills
+wait 40; at 649 140 73 130 5; wait 20; draw; mash 60 tmp.cleared.house
+enter m9.archive c2.mate.hale,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,m9.corin,m9.woken
+wait 40; draw; mash 60 tmp.cleared.north
+enter m9.down c2.mate.hale,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,m9.corin,m9.woken
+draw; mash 60 tmp.cleared.ring
+quick off

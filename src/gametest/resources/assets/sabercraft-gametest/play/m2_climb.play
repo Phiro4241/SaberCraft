@@ -1,0 +1,49 @@
+# The way up the lighthouse rock with the keys alone: no "at", no "tp", nobody is put anywhere by the script.
+# First: the film skipped, up to the lantern in one go, holding on while it blows.
+quick window
+normal
+enter m2.foot has.lamp,falcon.landed,pip.saved
+wait 30; skip; wait 30; where; shot climb_start
+walk 445.0 56 235.5 4
+walk 452.6 61 235.5
+walk 454.5 61 236.6
+walk 454.5 65 240.4; shot climb_gap
+jump 454.5 65 244.5
+walk 454.5 67 247.6
+walk 456.0 67 249.5; shot climb_net
+climb 458.8 78 249.5
+walk 461.0 78 249.2
+until at:m2.ledge 5
+walk 458.6 78 248.4
+walk 456.5 78 247.2; look 180 10; shot climb_boat
+jump 456.5 77.67 242.9
+jump 456.5 78 237.6
+walk 456.0 78 232.0; look 160 -20; shot climb_tower
+walk 453.0 78 224.2
+climb 453.0 82 220.6
+walk 455.0 82 220.6
+climb 455.0 86 223.4
+walk 453.0 86 223.4
+climb 453.0 91 220.6
+walk 457.9 91 221.2; look 0 10; shot climb_gallery
+calm; jump 457.0 92 227.9
+walk 457.2 92 228.0
+calm; jump 456.4 91 234.9
+walk 456.4 91 234.6
+calm; jump 455.9 91 240.0
+walk 455.5 91 241.8
+walk 458.6 91 240.8
+until at:m2.last 5
+walk 455.5 91 241.8
+walk 454.9 92 245.0
+walk 455.3 92 249.5; look -90 -30; shot climb_net2
+climb 458.4 104 249.5
+walk 458.5 104 248.0; look 180 -25; shot climb_stairs
+walk 458.5 108 242.9
+calm; jump 458.5 109 239.3
+walk 458.5 109 239.2
+calm; jump 458.5 110 234.3
+walk 458.5 112 230.5
+until at:m2.door 5
+wait 20; shot climb_top
+audit

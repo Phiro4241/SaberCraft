@@ -1,0 +1,42 @@
+# Phase 34: the same views with and without the light of the lamps (Shine)
+enter -
+hud off
+wait 30
+hour 22.5
+weather 0
+tide 0
+at 317.5 86 268.5 32 6
+wait 50
+lamps off
+shot light_street_0
+lamps on
+shot light_street_1
+at 276 87 241 -139 4
+wait 40
+lamps off
+shot light_square_0
+lamps on
+shot light_square_1
+at 344.6 69 280.5 180 5
+wait 40
+lamps off
+shot light_pier_0
+lamps on
+shot light_pier_1
+tide 0.7
+wait 60
+lamps off
+shot light_fog_0
+lamps on
+shot light_fog_1
+tide 0
+at 317.5 86 268.5 32 6
+draw
+wait 40
+lamps off
+shot light_blade_0
+lamps on
+shot light_blade_1
+effect blast 1.5 6 0.5
+wait 2
+shot light_blast_1

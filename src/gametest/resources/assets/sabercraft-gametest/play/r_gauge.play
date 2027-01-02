@@ -1,0 +1,41 @@
+# The power of the station switched off and on again at every point (the goal, its marker and what happens must agree), saved and loaded in both states, the horn that speaks, the tank without holes.
+enter - falcon.landed,has.speeder,seen.ride.speeder,s5.oil,s5.air,s5.saw.note
+done m1 m2 m3
+quick window; lang de; wait 20; hour 19
+at 181 ~ 634 90 10; wait 20
+stage s5.hatch; wait 20; expect at:s5.hatch
+at 163.7 38 636 -5 5; wait 10; use s5.switch.nine; use s5.switch.light; wait 5
+at 162.2 38 635.4 90 5; use s5.wheel; wait 30; expect s5.runs
+# off and on again before she has even said good evening
+at 163.7 38 636 -5 5; use s5.switch.nine; wait 5; use s5.switch.nine; reach s5.nine 12
+wait 10; goal s5.nine 172.5 39 627.5
+# now it goes off at the lever: into the room next door, where nothing can happen yet, and the goal says so
+use s5.switch.nine; wait 20; expect !w.gauge.power; goal nine.board 164.2 39 638.6; shot gauge_1_off
+route gauge.core 20; wait 80; expect at:s5.nine; shot gauge_2_dark
+# (saved without power)
+quit; wait 30; again; wait 40; expect at:s5.nine; goal nine.board; where
+at 163.7 38 636 -5 5; wait 5; use s5.switch.light; wait 10; use s5.switch.nine; use s5.switch.light; wait 10; goal nine.wheel 160.6 39.2 635
+shot gauge_3_wheel
+at 162.2 38 635.4 90 5; use s5.wheel; wait 40; goal s5.nine 172.5 39 627.5
+# three at once: the fuse, and all of it again
+at 163.7 38 636 -5 5; use s5.switch.horns; wait 30; expect !s5.runs; goal nine.board; shot gauge_4_bang
+use s5.switch.nine; use s5.switch.light; wait 5; goal nine.wheel; at 162.2 38 635.4 90 5; use s5.wheel; wait 40; goal s5.nine
+# standing in the room already when it comes on again (done from there by command: as somebody else at the board would)
+route gauge.core 20; talking 10; wait 20; shot gauge_5_voice; next; wait 12; shot gauge_6_voice; cam 173.6 39.7 626.6 158 2; wait 4; shot gauge_7_horn; cam off
+through 1 1 1; wait 10; expect at:s5.tape; goal s5.tape 168.8 39.3 626
+# the same with the tape
+at 163.7 38 636 -5 5; use s5.switch.nine; wait 20; goal tape.board
+by s5.tape; use s5.tape; wait 60; expect at:s5.tape; shot gauge_8_tape_dark
+quit; wait 30; again; wait 40; expect at:s5.tape; goal tape.board
+at 163.7 38 636 -5 5; wait 10; use s5.switch.nine; wait 50; goal s5.tape
+quit; wait 30; again; wait 40; expect at:s5.tape; goal s5.tape
+by s5.tape; use s5.tape; heard 10; through 2 1; wait 10; expect at:s5.horns; goal s5.horns 164.2 39 638.6
+# the horns in the wrong order: the fuse goes
+at 163.7 38 636 -5 5; use s5.switch.horns; wait 30; expect !s5.runs; goal horns.board
+use s5.switch.horns; use s5.switch.nine; wait 5; goal horns.wheel 160.6 39.2 635
+quit; wait 30; again; wait 40; goal horns.wheel; where
+at 162.2 38 635.4 90 5; use s5.wheel; reach s5.steps 12
+# the tank: as one sees it from the bench, before and after loading
+stage s5.sea; wait 40
+at 164.4 32 635 90 6; wait 40; shot gauge_9_tank; at 161.9 32 635.8 90 12; wait 10; shot gauge_10_glass; at 161.9 32 633.2 90 12; wait 10; shot gauge_11_glass
+reload; wait 60; expect w.gauge.cellar.open; at 161.9 32 635.8 90 12; wait 20; shot gauge_12_again

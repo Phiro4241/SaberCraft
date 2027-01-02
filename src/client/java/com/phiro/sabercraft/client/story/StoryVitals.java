@@ -38,6 +38,11 @@ public final class StoryVitals {
 		HudElementRegistry.replaceElement(VanillaHudElements.INFO_BAR, StoryVitals::outsideOnly);
 		HudElementRegistry.replaceElement(VanillaHudElements.ARMOR_BAR, StoryVitals::outsideOnly);
 		HudElementRegistry.replaceElement(VanillaHudElements.HEALTH_BAR, vanilla -> (graphics, delta) -> {
+			if (StoryClient.ended() || com.phiro.sabercraft.client.voyage.flight.FlightClient.flying() || com.phiro.sabercraft.client.voyage.vehicle.Glass.on()) {
+				// (Phase 34: not behind the chapter's last card; what counts in a ship is how the ship is, which has its own; and nobody is hurt behind a field glass.)
+				return;
+			}
+
 			if (hidesVanilla()) {
 				condition(graphics, delta);
 			} else {
@@ -56,14 +61,14 @@ public final class StoryVitals {
 
 	/** Whether the story's HUD stands in for Minecraft's now (only while a story runs). */
 	public static boolean hidesVanilla() {
-		return StoryClient.active();
+		return StoryClient.active() || com.phiro.sabercraft.client.voyage.VoyageClient.active();
 	}
 
 	/** Once a tick: what a hit took fades out slowly. */
 	static void tick(Minecraft client) {
 		Player player = client.player;
 
-		if (player == null || !StoryClient.active()) {
+		if (player == null || !hidesVanilla()) {
 			shown = -1.0F;
 			lag = -1.0F;
 			return;

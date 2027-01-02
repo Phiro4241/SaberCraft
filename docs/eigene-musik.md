@@ -103,7 +103,7 @@ Nach jeder Änderung im Menü **Neu laden** drücken.
 
 | Schalter | Wirkung |
 | --- | --- |
-| Lautstärke Star Wars | eigene Lautstärke, zusätzlich zu Gesamt- und Musiklautstärke |
+| Star-Wars-Musik | eigene Lautstärke, zusätzlich zu Gesamt- und Musiklautstärke |
 | Überblenden | weiche Übergänge (Länge wie im SaberCraft-Modus) oder kurzer Schnitt |
 | Kampfmusik | Duelle, dramatische Begegnungen, Bosskämpfe und Siegmusik |
 | Erkundungsmusik | Erkunden und ruhige Momente |

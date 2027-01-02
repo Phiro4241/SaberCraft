@@ -1,0 +1,102 @@
+# What people say once the side quests four to six are over. (Phase 34)
+
+== r.sefa.counts
+[done:s5, s5.counts] <<about sefa 4>>
+sefa: Aus dem alten Funkgerät im Büro kommt jetzt jeden Abend eine Stimme. Sie zählt. | Every evening now there's a voice on the old radio in the office. It counts.
+* Stört dich das? | Does that bother you?
+* Schalt ihn doch aus. | Then switch it off. -> off
+sefa: Gestern haben sich zwei Boote im Nebel verirrt. Sie sind einfach dem Signal gefolgt und sicher nach Hause gekommen. | Yesterday two boats got lost in the fog. They simply followed the signal and got home safely.
+sefa: Wer auch immer das ist: Diese Stimme rettet Leben. Sie steht jetzt in meinem Hafenbuch. | Whoever it is, that voice is saving lives. It's in my harbour book now.
+-> END
+@off
+sefa: Auf keinen Fall. Gestern haben zwei verirrte Boote mit diesem Signal nach Hause gefunden. | Certainly not. Yesterday two lost boats found their way home by that signal.
+
+== r.hesk.sleeps
+[done:s5, s5.sleeps] <<about hesk 4>>
+hesk: Die zählende Stimme im Radio ist verstummt. Vier Leute haben mich schon gefragt, was mit ihr passiert ist. | That counting voice on the radio has gone quiet. Four people have already asked me what happened to it.
+* Sie hat ihre Arbeit getan. Jetzt schläft sie. | She's done her work. She's asleep now.
+* Und was hast du ihnen verkauft? | And what did you sell them?
+hesk: Das ist eine schöne Antwort. Die verkaufe ich für zwei Credits weiter. | That's a nice answer. I'll sell it on for two credits.
+
+== r.hesk.relief
+[done:s5, s5.relief] <<about hesk 4>>
+hesk: Du fährst abends oft nach Süden, zu Pegel neun. Mit einem Brettspiel. | You often ride south in the evenings, to Gauge Nine. With a board game.
+* Ich spiele Schach. | I play chess.
+* Beobachtest du mich? | Are you watching me?
+hesk: Ich beobachte jeden, das ist mein Beruf. Aber sag mal: Gewinnst du wenigstens? | I watch everybody, that's my job. But tell me: do you at least win?
+
+== r.nilo.crab
+[s6.c.done] <<about nilo 4>>
+nilo: Die Krabbe aus dem Brunnen kommt jetzt jeden Tag zu mir zum Essen. Und sie bezahlt sogar! | The crab from the well comes to me for its dinner every day now. And it even pays!
+* Womit? | With what?
+* Und Bexa? | And Bexa? -> bexa
+nilo: Mit den Münzen, die ich in neun Jahren in den Brunnen geworfen habe. Es ist also mein eigenes Geld. | With the coins I've thrown down the well in nine years. So it's my own money.
+-> END
+@bexa
+[!done:m8] nilo: Bexa füttert sie heimlich auch. Darum wird sie immer dicker. | Bexa's secretly feeding it, too. That's why it keeps getting fatter.
+[done:m8] nilo: Sie sagt, ich füttere sie zu viel. Dabei füttert sie sie selbst jeden Tag! | She says I feed it too much. But she feeds it every day herself!
+
+== r.bexa.bucket
+[s6.c.done, !s6.c.bucket] <<about bexa 4>>
+bexa: Unser Hochzeitseimer steht wieder bei mir. | Our wedding bucket's back with me.
+* Und? | And?
+* Was willst du damit machen? | What are you going to do with it? -> in
+bexa: Nichts „und“. Er ist alt und schief. ... Aber wegwerfen werde ich ihn nicht. | No "and". It's old and crooked. ... But I'm not throwing it away.
+-> END
+@in
+bexa: Das weiß ich noch nicht. Vielleicht frage ich Nilo, was er meint. Irgendwann. | I don't know yet. Perhaps I'll ask Nilo what he thinks. Some day.
+~: Sie hat den Eimer blank geputzt. | She has polished the bucket till it shines.
+
+== r.denn.greets
+[s6.d.loop] <<about denn 4>>
+denn: Ich grüße den Sondendroiden jetzt immer, morgens und abends. | I always say hello to that probe droid now, mornings and evenings.
+* Grüßt es zurück? | Does it say hello back?
+* Nach Vorschrift? | By the book?
+denn: Er sagt immer: „Keine besonderen Vorkommnisse.“ So nett war im Dienst noch nie jemand zu mir. | It always says: "Nothing to report." Nobody on duty's ever been that nice to me.
+
+# --- Overheard -------------------------------------------------------------------------------------------------------
+
+== x.counts
+[done:s5, s5.counts] <<chat any any - 18-23>>
+a: Machst du das Radio aus? | Are you switching the radio off?
+b: Gleich. Die Stimme ist erst bei vierzig. | In a minute. The voice is only up to forty.
+a: Und dann? | And then?
+b: Bei achtundvierzig fängt sie von vorn an. Dabei kann ich so gut einschlafen. | At forty-eight it starts again. It's so good for falling asleep to.
+
+== x.sleeps
+[done:s5, s5.sleeps] <<chat any any - 18-23>>
+a: Es ist so still im Radio. | It's so quiet on the radio.
+b: Die Stimme, die immer gezählt hat, ist weg. | The voice that used to count is gone.
+a: Hast du der etwa zugehört? | You didn't actually listen to that?
+b: Nein. ... Na gut, jeden Abend. | No. ... All right, every evening.
+
+== x.change
+[s6.c.done] <<chat any any quarter.market 7-20>>
+a: Hat der Brunnen dich gerade angefaucht? | Did the well just hiss at you?
+b: Nein, das ist die Krabbe. Sie gibt mir Wechselgeld. | No, that's the crab. It's giving me my change.
+
+== x.waves
+[done:s6, s6.a.dock] <<chat docker any quarter.quay,quarter.dock 7-20>>
+a: Der neue Einweiser am Dock winkt den ganzen Tag, auch wenn gar kein Schiff kommt. | The new marshaller at the dock waves all day long, even when no ship's coming.
+b: Gestern ist wirklich eins gelandet. | Yesterday one really did land.
+a: Und? | And?
+b: Er hat vor Freude geweint. | He cried for joy.
+
+== x.snores
+[s6.b.free] <<chat any any - ->>
+a: Im Rippental brummt nachts wieder etwas Riesiges. | There's something huge rumbling out in Rib Valley at night again.
+b: Das ist nur der Alte Zahn, der Nebelhund. Er schnarcht. | That's only Old Tooth, the fogjaw. He's snoring.
+
+== x.stopped
+[done:s4] <<chat any any quarter.quay,quarter.dock 7-20>>
+a: Auf der Rennstreckentafel steht jetzt ein Fahrer, der angehalten hat, um jemanden zu retten. | The race board now has a rider on it who stopped to save somebody.
+b: Und mit welcher Zeit? | With what time?
+a: Mit gar keiner. Darum geht es ja. | None at all. That's the whole point.
+b: Dann war er wohl der Beste von allen. | Then I suppose he was the best of them all.
+
+== x.lantern
+[s6.d.loop] <<chat any any - 7-22>>
+a: Der Droide neben der Laterne hat mit mir geredet. | The droid beside that lantern talked to me.
+b: Was hat er gesagt? | What did it say?
+a: Dass nichts los ist. | That nothing's going on.
+b: Vom Imperium? Das sind ja mal gute Nachrichten. | From the Empire? Well, that's good news for once.

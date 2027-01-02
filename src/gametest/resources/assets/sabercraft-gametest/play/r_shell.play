@@ -1,0 +1,10 @@
+# The boy's shell speaks when it is found, and again out of the book, line after line; put down, or with the book closed, it is silent.
+enter - falcon.landed,skill.echo,skill.push,hinted.skill.push,hinted.skill.echo
+lang de
+quick window; easy; hour 12; wait 40
+tp find.mist.1; wait 14; by find.shell.3 1.9 0; look @find.shell.3; wait 4; use find.shell.3; wait 12; expect got.shell.3
+voice shell.3.1 10; voice shell.3.2 25; voice shell.3.3 25; voice - 25; wait 20
+ui book finds; ui press shell.3; wait 10; voice - 1; ui press play; voice shell.3.1 6; shot shell_book; voice shell.3.2 25; voice shell.3.3 25; voice - 25; wait 40; voice - 1
+ui press play; voice shell.3.1 6; wait 20; ui press play; voice - 2; wait 60; voice - 1
+ui press play; voice shell.3.1 6; wait 10; ui close; voice - 2; wait 40; voice - 1
+lang en; ui book finds; ui press play; voice shell.3.1 6; voice shell.3.2 25; voice shell.3.3 25; voice - 25; ui close

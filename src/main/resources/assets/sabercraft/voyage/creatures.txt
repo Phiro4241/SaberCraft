@@ -1,0 +1,7 @@
+# The creatures of the dry sea: words on the screen.
+
+$use.pet = Streicheln | Stroke
+$who.crabmother = Die Klippenmutter | The Cliffmother
+$who.warden = Der Wärter | The Warden
+$who.oldtooth = Alter Zahn | Old Tooth
+$who.oldtooth.sub = Der älteste und gefährlichste Nebelhund der Küste | The oldest and most dangerous fogjaw on the coast

@@ -1,0 +1,110 @@
+# What those who go with the player call out. (Phase 34)
+
+$fail.companion = Niemand war rechtzeitig da. | Nobody got there in time.
+
+== ~mate.fight
+Bin bei dir! | I'm with you!
+Links von dir! | On your left!
+Da vorne, mehrere! | Up ahead, several!
+
+== ~mate.clear
+Das waren alle. | That's all of them.
+Bist du verletzt? Nein? Gut. | Are you hurt? No? Good.
+Weiter. | Moving on.
+
+== ~mate.down
+Mich hat's erwischt! | I'm hit!
+Ich brauch kurz Hilfe! | Could use a hand here!
+
+== ~mate.thanks
+Danke. | Thanks.
+Geht wieder. | I'm all right.
+
+== ~mate.hurt
+Du blutest. Deckung! | You're bleeding. Get to cover!
+Hol Luft, ich halte sie auf! | Catch your breath, I'll hold them off!
+
+== ~mate.come
+Bin dabei. | Right behind you.
+Nach dir. | After you.
+
+== ~mate.stay
+Ich bleib hier. | I'll stay here.
+
+== ~mate.kestrel.fight
+Ich nehm die hinten. | I'll take the ones at the back.
+Und ich hatte das Ding gerade geputzt. | And I'd just cleaned this thing.
+Deck mir den Rücken, ich deck dir deinen. | Cover my back, I'll cover yours.
+
+== ~mate.kestrel.clear
+Leise, hör mal ... Gut, da kommt keiner mehr. | Quiet, listen ... Good, nobody else is coming.
+Notiert: Das war knapp. | Noted: that was close.
+
+== ~mate.kestrel.idle
+Wollen wir weiter? Hier rumzustehen ist gefährlich. | Shall we go on? It's dangerous to stand around here.
+Hör mal, wie das hier brummt. Irgendwo in der Nähe läuft ein großer Generator. | Listen to that hum. There's a big generator running somewhere near here.
+Ich merke mir immer zuerst, wo es wieder rausgeht. | The first thing I do is remember the way out.
+
+== ~mate.kestrel.down
+Au! Mein Arm! | Ow! My arm!
+
+== ~mate.kestrel.thanks
+Bleibt unter uns. | That stays between us.
+Danke. Du hast was gut bei mir. | Thanks. I owe you one.
+
+== ~mate.tamsin.fight
+Ich hab sie im Blick. Geh du ran. | I've got eyes on them. You go in.
+Tief bleiben, ich schieß über dich! | Stay low, I'm shooting over you!
+
+== ~mate.tamsin.clear
+Die Luft ist rein. Weiter. | The coast is clear. Let's move on.
+Gut gemacht. Beim nächsten Mal etwas leiser. | Well done. A little quieter next time.
+
+== ~mate.tamsin.idle
+Trink mal was. Das vergisst du immer. | Have a drink of water. You always forget.
+Merk dir, wo wir hergekommen sind. Hier sieht alles gleich aus. | Remember where we came from. Everything looks the same out here.
+
+== ~mate.tamsin.thanks
+Danke. Gut, dass du da bist. | Thanks. I'm glad you're here.
+
+== ~mate.hale.fight
+Wenn Sie gestatten. | If you'll permit me.
+Bleiben Sie hinter mir. | Stay behind me.
+
+== ~mate.hale.clear
+Man wird diese Männer bald vermissen. Wir sollten gehen. | Those men will be missed soon. We should go.
+
+== ~mate.hale.idle
+Ich warte auf Ihr Zeichen. | I'm waiting for your signal.
+Wir sollten hier nicht lange stehen bleiben. | We shouldn't stay here long.
+
+== ~mate.hale.down
+Ich ... bin getroffen. | I'm ... hit.
+
+== ~mate.hale.thanks
+Ich danke Ihnen. Aufrichtig. | Thank you. I mean that.
+
+== ~mate.rorrak.fight
+Hraaaugh! | Hraaaugh!
+Grrrwaah! | Grrrwaah!
+
+== ~mate.rorrak.clear
+Mrrf. | Mrrf.
+
+== ~mate.rorrak.idle
+Rrruh? | Rrruh?
+
+== ~mate.rorrak.down
+Hrrnn ... | Hrrnn ...
+
+== ~mate.rorrak.thanks
+Wruff. | Wruff.
+
+== ~mate.rorrak.hurt
+Hrraa! Rraa! | Hrraa! Rraa!
+
+== ~mate.rorrak.come
+Wrrf. | Wrrf.
+
+== ~mate.rorrak.stay
+Hrm. | Hrm.

@@ -54,7 +54,7 @@ Pick up a sword, open the SaberCraft menu with **I** and turn it into a lightsab
 
 *For three weeks Kestrel, an agent hidden aboard the Star Destroyer* Tenebris, *sent data to the Rebellion. Then one last message: "Nightshade is not a ship. It is a hunt." You are smuggled aboard to find her, and to learn what Nightshade is.*
 
-Chapter 1 is a complete story of six missions, from a briefing on the Millennium Falcon to an escape from a ship that is tearing itself apart. Start it from the first tab of the menu (**I**); your own items and droids wait for you until you come back.
+Chapter 1 is a complete story of six missions, from a briefing on the Millennium Falcon to an escape from a ship that is tearing itself apart. Start it from the title screen or from the first page of the menu (**I**); your own items and droids wait for you until you come back.
 
 1. **In the Shadow of the Tenebris**: the briefing, the jump, sneaking aboard.
 2. **Kestrel**: find your contact in her hideout and help her with a dangerous errand.
@@ -66,6 +66,8 @@ Chapter 1 is a complete story of six missions, from a briefing on the Millennium
 **How it plays.** Stay in the dark and out of sight: the crew notices you in stages, from a wary glance to a full alarm, and troopers chase you, call for help and search where they last saw you. Crawl through ventilation shafts, take down an unaware guard from behind, send the mouse droid M-31 to make a noise or let the astromech R2-V7 open a lock. In stormtrooper armour you can walk among the troops, as long as you act like one. Characters speak to you by your own Minecraft name, a choice you make changes what comes later, and the finale throws you against troopers who open fire the moment they see you, and then against the *Shadowblade* and her spinning ring saber.
 
 Checkpoints, three difficulties (Easy, Normal, Hard), skippable cutscenes, its own music for every situation, and German and English texts. At the end of the chapter you keep a lightsaber.
+
+**Chapter 2** goes on where the first one ends, and it remembers what you decided there. This time you are not in corridors but on an open planet of its own: a harbour town whose people live their own days, open land under changing skies and tides, ruins, caves and wrecks, a speeder to cross it all. Ten main missions, six side stories, new Force abilities, traders, games, and many things nobody tells you about. What happens there you should find out for yourself. Choose the chapter on the title screen or in the menu; **M** opens your chart.
 
 <table>
   <tr>
@@ -79,6 +81,10 @@ Checkpoints, three difficulties (Easy, Normal, Hard), skippable cutscenes, its o
   <tr>
     <td width="50%"><img src="docs/media/screenshots/story-finale.jpg" alt="The player, in trooper armour, turns blaster bolts with a blue blade"><br><sub>The fight to the hangar.</sub></td>
     <td width="50%"><img src="docs/media/screenshots/story-escape.jpg" alt="The Star Destroyer breaking apart behind the escaping Falcon"><br><sub>The escape.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/media/screenshots/ch2-harbour.jpg" alt="A harbour town under a wide evening sky, roofs, stairs and cranes"><br><sub>Chapter 2: a town to walk around in.</sub></td>
+    <td width="50%"><img src="docs/media/screenshots/ch2-night.jpg" alt="Houses on stilts over glowing fog at night, two moons and northern lights above"><br><sub>Chapter 2: the same planet at night.</sub></td>
   </tr>
 </table>
 
@@ -158,7 +164,7 @@ SaberCraft works in single player and on servers. Challenge another player with 
   <tr>
     <td width="33%"><img src="docs/media/screenshots/gallery-vader.jpg" alt="Darth Vader raising his guard on Mustafar"></td>
     <td width="33%"><img src="docs/media/screenshots/gallery-hangar-menu.jpg" alt="The hangar menu with all five ships and a 3D X-Wing"></td>
-    <td width="33%"><img src="docs/media/screenshots/gallery-story-menu.jpg" alt="The story menu: start, missions, difficulty, language"></td>
+    <td width="33%"><img src="docs/media/screenshots/gallery-story-menu.jpg" alt="The chapters in the menu: begin or go on, missions, difficulty, language"></td>
   </tr>
 </table>
 
@@ -170,7 +176,7 @@ SaberCraft works in single player and on servers. Challenge another player with 
 
 1. Install Fabric Loader for 26.2 with the [Fabric installer](https://fabricmc.net/use/installer/).
 2. Put **Fabric API** and the **SaberCraft** JAR into your `mods` folder (Windows `%APPDATA%\.minecraft\mods`, macOS `~/Library/Application Support/minecraft/mods`, Linux `~/.minecraft/mods`). Use `sabercraft-<version>.jar`, not the `-sources.jar`, and remove older SaberCraft JARs.
-3. Start the **Fabric** profile, take a sword in your hand, press **I** and click **Make lightsaber**. The story is the first tab of the same menu.
+3. Start the **Fabric** profile, take a sword in your hand, press **I** and click **Make lightsaber**. The story is the first page of the same menu, and its language (German or English) changes at the foot of it.
 
 **On a server**, install SaberCraft and Fabric API on the server and on every client. A player without the mod on a SaberCraft server, or with the mod on a plain server, only gets part of it:
 
@@ -187,7 +193,7 @@ All keys can be changed under **Options → Controls → Key Binds → SaberCraf
 
 | Key | Action |
 | --- | --- |
-| **I** | SaberCraft menu: story, saber, blasters, droids, ships, combat, character, sky, music, graphics |
+| **I** | SaberCraft menu: both chapters, lightsaber, abilities, character, blasters, droids, ships, language, sky, music, sound, graphics |
 | Left mouse button | Attack; the move depends on your fighting style |
 | **R** (hold) | Guard; right after raising it, a parry |
 | **Z** | Spin attack |
@@ -207,6 +213,8 @@ All keys can be changed under **Options → Controls → Key Binds → SaberCraf
 | **Enter** / **Space** / click, **1**–**4**, arrow keys | Dialogs: go on, choose an answer, page back |
 | **Space** / **Esc** | Skip a cutscene |
 | **G** | The Focus: slows your enemies for a moment (once you have the lightsaber) |
+| **M** | Chapter 2: the chart with journal, travel and finds |
+| **C** · **X** | Chapter 2: hand lamp · call the speeder (once you have them) |
 | **W / S**, **A / D** | Ship: throttle and brake, turn |
 | **Jump / Sprint** | Ship: nose up and down |
 | **Attack** · **Sneak** | Ship: lasers · climb out |
@@ -239,7 +247,7 @@ Almost everything can be set in the menu (**I**), which saves JSON files in `con
 ## Good to know
 
 - SaberCraft runs on **Minecraft 26.2 with Fabric** only; there is no Forge, NeoForge or Quilt version.
-- The story's **Chapter 1** is complete; there are no further chapters yet. Texts are in English and German.
+- The story has **two complete chapters** so far. Texts are in English and German.
 - **Starships, droids and blasters** are the newest parts of the mod and have not been balanced with many players yet. Starships have a hull but no shields; hyperspace jumps happen only in the story.
 - A server full of real players at once has not been tried yet. If something goes wrong there, please tell us.
 - With shader packs the blades work; with some packs the planet skies look paler (with BSL, raise `SKYBOX_OPACITY` and turn off `SKY_DESATURATION`).
@@ -266,6 +274,7 @@ The JAR is then in `build/libs/`. Ideas, bug reports and pull requests are welco
 ## License and legal
 
 - SaberCraft's code and its own assets (models, textures, sounds, music, icon and banner, all generated by the scripts in [`tools/`](tools/)) are released under the [MIT License](LICENSE), © 2026 Phiro4241.
+- The spoken lines of the second story chapter (`sounds/voice/`) were made with ElevenLabs ([elevenlabs.io](https://elevenlabs.io)), most of them on a paid plan, the first ones on its free plan. They are **not** under the MIT License. Those from the free plan may be used and shared non-commercially only, with this attribution. Which is which: [docs/development/voices.md](docs/development/voices.md).
 - The license grants **no rights to Star Wars** or any other trademark, name, character or design owned by Lucasfilm Ltd. or The Walt Disney Company. Names such as Star Wars, Darth Vader, R2-D2 or X-Wing and character looks modelled after the films are used only to describe what the mod is about and remain subject to those rights. The story *Nightshade*, its characters and dialogs are original.
 - SaberCraft contains no film recordings, samples, music or artwork. The music mode only plays files the player adds on their own computer.
 - Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Screenshots show Minecraft's own textures, which the MIT License does not cover.

@@ -3,10 +3,12 @@ package com.phiro.sabercraft.client.combat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
+import org.joml.Quaternionf;
 import org.jspecify.annotations.Nullable;
 
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
@@ -17,6 +19,9 @@ import net.minecraft.world.entity.LivingEntity;
 
 import com.phiro.sabercraft.client.saber.SaberHandState;
 import com.phiro.sabercraft.client.saber.SaberTracker;
+import com.phiro.sabercraft.client.voyage.fight.FightClient;
+import com.phiro.sabercraft.client.voyage.fight.FilmPose;
+import com.phiro.sabercraft.client.voyage.fight.HeldBlades;
 
 /**
  * Connects the fighting animation with Minecraft's rendering. The mixins in
@@ -95,12 +100,23 @@ public final class SaberCombat {
 		float now = tracker.time(partialTick);
 		FirstPersonPose pose = state.firstPerson(now, new FirstPersonPose());
 		float weight = state.weight(now, partialTick);
-		return weight >= 1.0F ? pose : FirstPersonPose.REST.copy().lerpTo(pose, weight);
+		return FightClient.hand(weight >= 1.0F ? pose : FirstPersonPose.REST.copy().lerpTo(pose, weight), partialTick);
 	}
+
+	/** What the player's body does while their blade is held against another one in a film. */
+	private static @Nullable ThirdPersonData lockedData;
+	private static float lockedPartial;
 
 	/** The third-person data of an entity for this frame, or {@code null}. */
 	public static @Nullable ThirdPersonData thirdPerson(LivingEntity entity, float partialTick) {
 		SaberTracker tracker = SaberTracker.INSTANCE;
+		boolean own = entity == Minecraft.getInstance().player;
+		ThirdPersonPose staged = own ? FilmPose.now(partialTick) : null;
+
+		if (staged != null) {
+			return new ThirdPersonData(staged, 1.0F, entity.getMainArm(), true, false);
+		}
+
 		CombatState state = tracker.combat(entity);
 
 		if (state == null || state.style() == null) {
@@ -109,8 +125,9 @@ public final class SaberCombat {
 
 		float now = tracker.time(partialTick);
 		float weight = state.weight(now, partialTick);
+		boolean locked = own && HeldBlades.holds();
 
-		if (weight <= 0.0F) {
+		if (weight <= 0.0F && !locked) {
 			return null;
 		}
 
@@ -118,6 +135,13 @@ public final class SaberCombat {
 		HumanoidArm arm = hand == InteractionHand.MAIN_HAND ? entity.getMainArm() : entity.getMainArm().getOpposite();
 		InteractionHand other = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
 		ThirdPersonPose pose = state.thirdPerson(now, ThirdPersonPose.rest());
+
+		if (locked) {
+			lockedData = new ThirdPersonData(HeldBlades.lean(pose, partialTick), 1.0F, arm, true, false);
+			lockedPartial = partialTick;
+			return lockedData;
+		}
+
 		return new ThirdPersonData(pose, weight, arm, entity.getItemInHand(other).isEmpty(), state.move() != null);
 	}
 
@@ -265,6 +289,14 @@ public final class SaberCombat {
 
 		float mirror = arm == HumanoidArm.RIGHT ? 1.0F : -1.0F;
 		poseStack.translate(0.0F, TP_PIVOT_Y, TP_PIVOT_Z);
+
+		if (data == lockedData) {
+			Quaternionf held = Axis.YP.rotationDegrees(item[1] * mirror).mul(Axis.XP.rotationDegrees(item[0])).mul(Axis.ZP.rotationDegrees(item[2] * mirror));
+			HeldBlades.turn(poseStack, held, lockedPartial);
+			poseStack.translate(0.0F, -TP_PIVOT_Y, -TP_PIVOT_Z);
+			return;
+		}
+
 		poseStack.mulPose(Axis.YP.rotationDegrees(item[1] * mirror * weight));
 		poseStack.mulPose(Axis.XP.rotationDegrees(item[0] * weight));
 		poseStack.mulPose(Axis.ZP.rotationDegrees(item[2] * mirror * weight));

@@ -1,0 +1,84 @@
+# The open land between the places: what one reads and sees there. (Phase 34)
+
+# --- Views ---------------------------------------------------------------------------------------------------------------
+
+$view.w1 = Erste Reihe | Front Row
+$view.w1.about = Ein paar Stühle mit Blick auf das Becken. Jeden Abend kommt hier der Nebel herein. | A few chairs overlooking the basin. Every evening the fog rolls in here.
+$view.w2 = Auf der großen Boje | On the Great Buoy
+$view.w2.about = Die alte Boje hat den Schiffen früher den tiefen Teil des Hafens gezeigt. | The old buoy used to show ships where the harbour was deep.
+$view.w3 = Tisch auf dem Felsen | Table on the Rock
+$view.w3.about = Zwei Stühle und freie Sicht über das ganze Becken. | Two chairs and a clear view across the whole basin.
+$view.w4 = Am Ende der Stufen | Where the Steps End
+$view.w4.about = Hier hört die Treppe einfach auf. Mit ihren Steinen wurde oben eine Mauer gebaut. | The stairs simply stop here. Their stones were used to build a wall further up.
+$view.w5 = Die Südwache | The South Watch
+$view.w5.about = Von hier aus hat man früher nach Schiffen Ausschau gehalten. | This is where they used to look out for ships.
+
+# --- On the shelf --------------------------------------------------------------------------------------------------------
+
+$look.wilds.organ = Eine Orgel aus den Rohren von acht Schiffen. Der Wind spielt sie. | An organ made from the pipes of eight ships. The wind plays it.
+$look.wilds.amphitheatre = Sieben Feuerschalen mit sieben Zeichen. In einer brennt Feuer, und die Asche von gestern ist sauber zusammengekehrt. Hierher kommt also noch jemand. | Seven fire bowls with seven signs. One of them is burning, and yesterday's ash has been swept up neatly. So somebody still comes here.
+$look.wilds.mirror = Ein großer Hörspiegel aus Beton. Damit hat man Schiffe früher gehört, bevor man sie sehen konnte. | A big listening mirror made of concrete. They used it to hear ships before they could see them.
+$look.wilds.listeners = Im Wachbuch steht für jede Nacht dasselbe: „Schiffe in der Ferne gehört.“ Seit zweiundzwanzig Jahren steht da: „Nichts mehr.“ | The logbook says the same for every night: "Heard ships in the distance." For the last twenty-two years it has said: "Nothing any more."
+$look.wilds.graves = Zwei Grabsteine mit demselben Datum. Auf dem einen steht: „Sie wollte schwimmen.“ Auf dem anderen: „Er wollte sie retten.“ | Two gravestones with the same date. One says: "She wanted to swim." The other: "He tried to save her."
+$look.wilds.summit = Das Gipfelbuch. Letzter Eintrag: „Schöne Aussicht, aber das Meer fehlt.“ Darunter in einer anderen Schrift: „Ist mir auch schon aufgefallen.“ | The summit book. Last entry: "Lovely view, but the sea is missing." Below it in another hand: "I noticed that too."
+$look.wilds.fold = Der Kessel ist noch warm. Unter dem Boot liegen zwei Schlafmatten, eine davon voller Hundehaare. | The kettle is still warm. There are two bedrolls under the boat, one of them covered in dog hair.
+$look.wilds.giant = Jemand hat einen Riesen aus dem Fels gemeißelt, aber nur bis zu den Knien. Der Meißel liegt noch da. | Somebody has carved a giant out of the rock, but only down to the knees. The chisel is still lying there.
+
+# --- In the old harbour --------------------------------------------------------------------------------------------------
+
+$look.wilds.tideclock = Eine Uhr aus zehn Steinen, die früher Ebbe und Flut angezeigt hat. Jemand stellt sie immer noch jeden Morgen nach. | A clock made of ten stones that used to show high and low tide. Somebody still sets it right every morning.
+$look.wilds.anchor = Ein riesiger Anker, in dem jemand wohnt. Auf der Fußmatte steht: „Hier bleibe ich.“ | A giant anchor with somebody living inside it. The doormat says: "Here I stay."
+$look.wilds.anchor.shelf = Drei Romane über das Meer. In jedem steckt das Lesezeichen kurz vor dem Schluss. | Three novels about the sea. In each of them the bookmark is just before the end.
+$look.wilds.frontrow = Ein Schild: „Der Nebel kommt jeden Abend. Bitte bringen Sie Ihren eigenen Stuhl mit.“ | A sign: "The fog comes every evening. Please bring your own chair."
+$look.wilds.buoy = Eine Warnboje. Früher hat sie rot geblinkt. | A warning buoy. It used to flash red.
+$look.wilds.buoys = „Fahrwasser. Ankern verboten.“ Jetzt liegen alle Bojen auf dem Trockenen. | "Fairway. No anchoring." Now all the buoys are lying on dry ground.
+$look.wilds.hermit = Ein Schild über der Tür: „Bin zu Hause.“ Darunter steht kleiner: „Will aber keinen Besuch.“ | A sign above the door: "I'm at home." Below it, in smaller letters: "But no visitors, please."
+$look.wilds.hermit.table = Ein Kartenspiel, das nicht aufgehen kann. Die fehlende Karte liegt unter dem Stuhl. | A game of patience that can't be solved. The missing card is lying under the chair.
+$look.wilds.whale = Das Skelett eines jungen Tiers. Jemand gießt regelmäßig die Blumen, die daneben wachsen. | The skeleton of a young animal. Somebody regularly waters the flowers growing beside it.
+$look.wilds.swing = Eine Schaukel am Felsen. Das Brett ist alt, aber das Seil ist ganz neu. | A swing on the rock. The board is old, but the rope is brand new.
+$look.wilds.table = Der Tisch ist für zwei gedeckt. Eine Tasse ist benutzt, die andere steht noch umgedreht da. | The table is laid for two. One cup has been used, the other is still upside down.
+$look.wilds.chimney = Bis hier oben hat früher die Brandung gespritzt. An den Wänden klebt noch das Salz. | The surf used to spray all the way up here. The walls are still crusted with salt.
+$look.wilds.viaduct = Die alte Eisenbahnbrücke. Als das Meer verschwand, sind die Pfeiler eingestürzt. Seitdem ist hier kein Zug mehr gefahren. | The old railway bridge. When the sea disappeared, the pillars collapsed. No train has run here since.
+$look.wilds.ferry = Ein Schild: „Nächste Fähre: bei Flut.“ Die Wartebank ist trotzdem frisch geputzt. | A sign: "Next ferry: at high tide." The bench has just been cleaned all the same.
+$look.wilds.ferry.saloon = Die Fähre ist auf dem Trockenen liegen geblieben, als das Meer verschwand. Auf einem Sitz liegt noch eine Puppe mit einer Fahrkarte. | The ferry was stranded when the sea disappeared. There's still a doll with a ticket on one of the seats.
+
+# --- The north -----------------------------------------------------------------------------------------------------------
+
+$look.wilds.coldbox = Ein Kühlschrank voller Wasserflaschen. An der Tür steht: „Nimm dir eine, wenn du Durst hast. Wenn du eine übrig hast, stell sie rein.“ | A fridge full of water bottles. The door says: "Take one if you're thirsty. If you have one to spare, leave it here."
+$look.wilds.crash = Ein abgestürzter Jäger. In der offenen Luke brütet jetzt eine Möwe. | A crashed fighter. A gull is now nesting in the open hatch.
+$look.wilds.crash.helmet = Der Pilot hat Helm und Handschuhe ordentlich hingelegt. Seine Fußspuren führen weg, aber nicht in Richtung der Zollfeste. | The pilot put down the helmet and gloves neatly. The footprints lead away, but not towards the Customs Fort.
+$look.wilds.birds = „Möwenheim. Einwohner: genug.“ Jedes Vogelhaus hat eine Nummer. Haus sieben ist zu vermieten. | "Gullhaven. Population: enough." Every birdhouse has a number. Number seven is to let.
+$look.wilds.shells = Acht Stimmenmuscheln, im Kreis um einen Stuhl gelegt. Eine neunte fehlt. | Eight voice shells, laid in a circle around a chair. A ninth is missing.
+$look.wilds.skystair = Früher sind die Leute hier hinaufgestiegen, um an ihre Toten zu denken. | People used to climb up here to remember their dead.
+$look.wilds.barrier = Ein Schild: „Ende des Küstengebiets. Weitergehen verboten.“ | A sign: "End of the coastal zone. Do not go any further."
+
+# --- The south -----------------------------------------------------------------------------------------------------------
+
+$look.wilds.saltfall = Hier rieselt Salz herunter wie ein Wasserfall. Dahinter spürst du einen kühlen Luftzug. | Salt is pouring down here like a waterfall. You can feel a cool draught from behind it.
+$look.wilds.saltroom = Figuren aus Salz. Eine sieht aus wie der unfertige Riese aus dem Steinbruch, aber diese hier hat Beine. | Figures made of salt. One looks like the unfinished giant from the quarry, but this one has legs.
+$look.wilds.orchard = Ein Obstgarten, ganz von Salz überzogen. Neben der Leiter steht noch ein halb voller Korb. | An orchard, completely crusted with salt. There's still a half-full basket beside the ladder.
+$look.wilds.small = Jemand hat die ganze Stadt als Modell nachgebaut, so wie sie früher war, mit Wasser im Hafen und drei Schiffen. | Somebody has built a model of the whole town as it used to be, with water in the harbour and three ships.
+$look.wilds.labyrinth = Ein Schild: „Folge den Muscheln, dann findest du den Weg.“ Darunter: „Folge nicht den Knochen.“ | A sign: "Follow the shells and you'll find the way." Below it: "Don't follow the bones."
+$look.wilds.labyrinth.middle = In der Mitte steht noch ein wenig Wasser. Es bewegt sich, obwohl kein Wind weht. | There's still a little water in the middle. It's moving, although there's no wind.
+$look.wilds.caravan = Fünf Schlitten. Ihre Spuren führen weit hinaus ins Salz und wieder zurück. Die Fahrer haben sich wohl im Kreis bewegt, ohne es zu merken. | Five sledges. Their tracks lead far out into the salt and back again. The drivers must have gone round in a circle without noticing.
+$look.wilds.crater = Ein Krater. In der Mitte liegt ein faustgroßer Stein aus dem All, und der Sand ringsum ist zu Glas geschmolzen. | A crater. In the middle lies a stone from space, the size of a fist, and the sand all around it has melted into glass.
+$look.wilds.fishing = Eine Angel, deren Schnur senkrecht in den Nebel hängt. Sie ist straff gespannt. Irgendetwas zieht daran. | A fishing rod with its line hanging straight down into the fog. The line is taut. Something is pulling on it.
+$look.wilds.boats = Zwölf Liegeplätze, aber nur elf Boote. Am leeren Platz führt eine Schleifspur zum Graben. | Twelve berths, but only eleven boats. A drag mark leads from the empty one towards the Trench.
+$look.wilds.survey = Der Wasserstand, jeden Tag eingetragen, seit zweiundzwanzig Jahren: null, null, null. Hinter der letzten Null steht ein Fragezeichen. | The water level, entered every day for twenty-two years: zero, zero, zero. There's a question mark after the last zero.
+$look.wilds.watch = Ein Dienstplan mit nur einem Namen. Frühschicht, Spätschicht und Nachtschicht macht dieselbe Person. | A rota with only one name on it. The same person does the morning, evening and night shifts.
+
+# --- The west ------------------------------------------------------------------------------------------------------------
+
+$look.wilds.pod = Eine Rettungskapsel. Über dem Regal klebt ein Zettel: „Falls ihr mich doch noch sucht: Ich wohne jetzt nebenan.“ | An escape pod. There's a note stuck up above the shelf: "In case you're still looking for me: I live next door now."
+$look.wilds.pod.days = Siebzehn Steine, einer für jeden Tag des Wartens. Danach hat jemand aufgehört zu zählen und einen Garten angelegt. | Seventeen stones, one for each day of waiting. After that somebody stopped counting and planted a garden.
+$look.wilds.nose = Eine Ladeliste: „400 Stiefel, alle links“. | A cargo list: "400 boots, all left".
+$look.wilds.nose.trail = Auch diese Stiefel sind alle für den linken Fuß. Die rechten waren wohl auf einem anderen Schiff. | These boots are all for the left foot too. The right ones must have been on another ship.
+$look.wilds.boatcave = Ein wunderschönes, selbst gebautes Boot. Es ist vier Schritt breit. | A beautiful home-made boat. It's four paces wide.
+$look.wilds.boatcave.door = Auf dem Boden sind Kreidestriche. Jemand hat den Ausgang dreimal nachgemessen. Er ist nur drei Schritt breit. | There are chalk lines on the ground. Somebody measured the way out three times. It's only three paces wide.
+$look.wilds.boatcave.outside = In einen Stein neben dem Eingang ist geritzt: „Nächstes Mal erst messen.“ | Scratched into a stone beside the entrance: "Measure first next time."
+
+# --- The courses ---------------------------------------------------------------------------------------------------------
+
+$look.wilds.race.a = Hafenrunde. Auf der Tafel stehen Bestzeiten. Zwei Namen wechseln sich ständig ab. Darunter steht: „Mitfahren? Frag Juna.“ | Harbour Round. The board lists the best times. Two names keep taking turns at the top. Below them it says: "Want to race? Ask Juna."
+$look.wilds.race.b = Riffkante. Ein Warnschild: „Vorsicht! Rechts geht es in den Graben.“ Darunter steht: „Mitfahren? Frag Juna.“ | Reef Edge. A warning sign: "Careful! The Trench is on your right." Below it: "Want to race? Ask Juna."
+$look.wilds.race.c = Nachtfahrt. Auf der Tafel steht: „Gefahren wird ohne Licht. Mitfahren? Frag Juna.“ | Night Run. The board says: "Race with your lights off. Want to race? Ask Juna."

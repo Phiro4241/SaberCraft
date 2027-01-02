@@ -1,0 +1,73 @@
+# Phase 34: the small games. A place may have its own words: game.<id>.title and game.<id>.goal
+
+$game.router.title = Leitungen | Conduits
+$game.router.goal = Dreh die Leitungen so, dass der Strom vom Kern in der Mitte zu jeder Lampe fließt. | Turn the conduits so that the current flows from the core in the middle to every lamp.
+$game.gears.title = Spieluhr | Music box
+$game.gears.goal = Dreh die Räder, bis die Melodie stimmt. Der Streifen oben zeigt dir, wie sie klingen soll. | Turn the wheels until the tune is right. The strip at the top shows you how it should sound.
+$game.tuner.title = Empfänger | Receiver
+$game.tuner.goal = Dreh an beiden Reglern, bis deine Welle genau auf der anderen liegt. | Turn both dials until your wave lies exactly on top of the other one.
+$game.lens.title = Spiegel | Mirrors
+$game.lens.goal = Dreh die Spiegel, bis das Licht jedes Glas trifft. | Turn the mirrors until the light hits every glass.
+$game.board.title = Was wir wissen | What we know
+$game.board.goal = Welche zwei Dinge beantworten zusammen die Frage? | Which two things answer the question together?
+$game.slice.title = Schloss | Lock
+$game.slice.goal = Halte jeden Ring an, wenn seine Lücke genau im Licht steht. | Stop each ring when its gap is exactly in the light.
+$game.hook.title = Seil | Rope
+$game.hook.goal = Hol das Seil ein. Wenn es stark zieht, lass locker, sonst reißt es. | Wind in the rope. When it pulls hard, let go, or it will snap.
+
+$game.leave = Aufhören | Stop
+$game.turn = Drehen | Turn
+$game.space = LEERTASTE | SPACE
+$game.slice.go = Anhalten | Stop
+$game.tuner.pitch = Tonhöhe | Pitch
+$game.tuner.loud = Lautstärke | Volume
+$game.gears.play = Anhören | Listen
+$game.hook.wind = Gedrückt halten: einholen | Hold: wind in
+$game.board.number = Frage {0} von {1} | Question {0} of {1}
+$game.board.place = Spur {0} | Trace {0}
+$game.board.look = Klick auf eine Spur, die etwas über diese Frage verrät. | Click on a trace that tells you something about this question.
+$game.board.second = Gut. Und welche zweite Spur gehört dazu? | Good. And which second trace goes with it?
+$game.board.no.none = „{0}“ und „{1}“ helfen beide nicht bei dieser Frage. | Neither "{0}" nor "{1}" helps with this question.
+$game.board.no.half = „{0}“ passt zu dieser Frage, „{1}“ nicht. Such noch eine andere Spur. | "{0}" fits this question, "{1}" doesn't. Look for another trace.
+$game.board.no.both = Beide passen zur Frage, aber zusammen beantworten sie sie noch nicht. | Both fit the question, but together they don't answer it yet.
+$game.board.next = Weiter | Continue
+$game.board.end = Alles klar | Got it
+
+# The liner in the salt. The things on the table are those whose flag is set: wreck.belts, wreck.cups, wreck.log,
+# wreck.scorch, wreck.boat, wreck.ramp, wreck.crust
+$game.wreck.title = Die Spuren aus dem Wrack | The traces from the wreck
+$game.wreck.goal = Welche zwei Spuren beantworten zusammen die Frage? | Which two traces answer the question together?
+$board.wreck.card.belts = 28 Gurte | 28 belts
+$board.wreck.card.belts.fact = Keiner ist gerissen. Einer ist extra kurz. | None are torn. One is cut extra short.
+$board.wreck.card.belts.about = Alle 28 Gurte sind ordentlich geöffnet, keiner ist gerissen. Einer wurde gekürzt, damit er einem sehr kleinen Kind passt. | All 28 belts were opened properly, not one is torn. One was cut shorter to fit a very small child.
+$board.wreck.card.cups = Küchenbecher | Galley mugs
+$board.wreck.card.cups.fact = 28 kleine, ein großer. Alle noch heil. | 28 small ones, one big one. All unbroken.
+$board.wreck.card.cups.about = 28 kleine Becher und ein großer, abgewaschen und aufgehängt. Kein einziger ist zerbrochen. | 28 small mugs and a big one, washed and hung up. Not a single one is broken.
+$board.wreck.card.log = Logbuchkern | Log core
+$board.wreck.card.log.fact = „Sanft gelandet. Alle Kinder in Sicherheit.“ | "Landed softly. All children safe."
+$board.wreck.card.log.about = Der letzte Eintrag lautet: „Sanft gelandet. Alle Kinder sind in Sicherheit.“ Der Kern war in ein Kinderhemd gewickelt und versteckt. | The last entry reads: "Landed softly. All the children are safe." The core was wrapped in a child's shirt and hidden.
+$board.wreck.card.scorch = 3 Einschüsse | Three shots
+$board.wreck.card.scorch.fact = Von oben ins Heck, in gerader Reihe. | Into the stern from above, in a straight row.
+$board.wreck.card.scorch.about = Drei Löcher im Heck, von oben hineingeschossen, in einer schnurgeraden Reihe. So genau trifft man nur etwas, das sich nicht bewegt. | Three holes in the stern, shot from above, in a perfectly straight row. You only hit that precisely if your target isn't moving.
+$board.wreck.card.boat = Spielzeugboot | Toy boat
+$board.wreck.card.boat.fact = Aus Holz, mit einem geschnitzten J. | Made of wood, with a carved J.
+$board.wreck.card.boat.about = Ein kleines Holzboot, so lang wie eine Hand. In den Bug sind eine Lampe und ein J geschnitzt. | A little wooden boat, as long as a hand. A lamp and a J are carved into the bow.
+$board.wreck.card.ramp = Rampe | Ramp
+$board.wreck.card.ramp.fact = Von Hand gekurbelt, ganz in Ruhe. | Wound down by hand, without any hurry.
+$board.wreck.card.ramp.about = Die Rampe wurde von innen und von Hand heruntergekurbelt. Der Lack darunter hat keinen Kratzer. | The ramp was wound down from inside, by hand. The paint beneath it doesn't have a scratch.
+$board.wreck.card.crust = Glattes Salz | Smooth salt
+$board.wreck.card.crust.fact = Vor dem Bug kein Graben, keine Schleifspur. | No trench, no skid marks at the bow.
+$board.wreck.card.crust.about = Das Salz ist glatt bis an den Bug. Ein abstürzendes Schiff hätte einen tiefen Graben hinterlassen. | The salt is smooth right up to the bow. A crashing ship would have left a deep trench.
+$board.wreck.q.fall = Ist das Schiff wirklich abgestürzt? | Did the ship really crash?
+$board.wreck.q.fall.help = Tipp: Was wäre bei einem Absturz kaputtgegangen? Such zwei Spuren, die zeigen, dass alles heil geblieben ist. | Tip: what would a crash have broken? Look for two traces that show everything stayed in one piece.
+$board.wreck.q.fall.both = Beides spricht gegen einen Absturz, aber zusammen beweist es noch nichts. | Both speak against a crash, but together they don't prove it yet.
+$board.wreck.a.fall = Nein. Es ist sanft gelandet. Die Kinder waren da schon längst in Sicherheit. | No. It landed softly. By then the children had long been taken to safety.
+$board.wreck.q.shot = Wurde es im Flug abgeschossen? | Was it shot down in flight?
+$board.wreck.q.shot.help = Tipp: Nimm die Einschüsse und dazu eine Spur, die zeigt, dass das Schiff da schon gelandet war. | Tip: take the shots, and with them a trace that shows the ship had already landed by then.
+$board.wreck.q.shot.both = Beides zeigt, dass das Schiff heil gelandet ist. Aber welche Spur sagt etwas über die Schüsse? | Both show that the ship landed safely. But which trace tells you something about the shots?
+$board.wreck.a.shot = Nein. Es stand schon leer hier, als jemand darauf schoss. Es sollte nur wie ein Absturz aussehen. | No. It was already standing here, empty, when somebody shot at it. It was only meant to look like a crash.
+$board.wreck.q.who = Wer ist mit diesem Schiff geflogen? | Who flew on this ship?
+$board.wreck.q.who.help = Tipp: Wem gehören all die kleinen Sachen? | Tip: who do all the small things belong to?
+$board.wreck.q.who.both = Beides deutet auf Kinder hin. Es fehlt noch etwas, das sagt, wie viele es waren. | Both point to children. What's missing is something that says how many there were.
+$board.wreck.a.who = Achtundzwanzig Kinder und eine Erwachsene, die sich um sie gekümmert hat. | Twenty-eight children, and one grown-up who looked after them.
+$board.wreck.end = Jemand hat auf das leere Schiff geschossen, damit alle an einen Absturz glauben. Die Kinder waren aber gar nicht mehr an Bord. Sie haben überlebt. | Somebody shot at the empty ship so that everybody would believe in a crash. But the children weren't on board any more. They survived.

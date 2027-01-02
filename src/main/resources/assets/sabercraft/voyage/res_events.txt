@@ -1,0 +1,757 @@
+# Phase 34: small things that happen in the streets (voyage.folk.Happenings): who takes part, what they say.
+# Conversations == ev.<thing>.<name>, calls == ~ev.<thing>.<name>. An answer tells the code what was
+# decided with a flag tmp.ev.<decision>. What people say about it later stands in res_calls.txt.
+
+$who.evcarter = Fuhrmann | Carter
+$who.evdock1 = Lange Dockarbeiterin | Tall docker
+$who.evdock2 = Breiter Dockarbeiter | Broad docker
+$who.evlight = Lampenfrau | Lamp keeper
+$who.evfisher = Fischer | Fisherman
+$who.evpilot = Pilotin der „Gute Laune“ | Pilot of the Good Cheer
+$who.evkid = Kleines Mädchen | Little girl
+$who.evkid1 = Junge mit Zahnlücke | Boy with a missing tooth
+$who.evkid2 = Anführerin | Ringleader
+$who.evkid3 = Der Kleinste | The smallest one
+$who.evgran = Alte Frau mit Brief | Old woman with a letter
+$who.evlocked = Mann im Nachthemd | Man in a nightshirt
+$who.evwife = Stimme hinter der Tür | Voice behind the door
+$who.evsinger = Sänger | Singer
+$who.evporter = Träger | Porter
+$who.evtroop1 = Sturmtruppler | Stormtrooper
+$who.evtroop2 = Sturmtruppler | Stormtrooper
+$who.evguard = Sturmtruppler | Stormtrooper
+$who.evofficer = Offizier | Officer
+$who.evdocker = Dockarbeiter | Docker
+$who.evtrader = Kurzsichtiger Händler | Short-sighted trader
+$who.evthief = Kind mit Beutel | Child with a purse
+$who.evfencer = Frau mit Stab | Woman with a staff
+
+$use.ev.pick = Aufheben | Pick up
+$use.ev.lamp = Lampe anzünden | Light the lamp
+$use.ev.cut = Netz aufschneiden | Cut the net
+$use.ev.valve = Ventil zudrehen | Close the valve
+$use.ev.cat = Mitkommen, Katze | Come along, cat
+$use.ev.bottle = Flasche aufheben | Pick up the bottle
+$use.ev.knock = Anklopfen | Knock
+
+$ev.cat.follows = Die Katze kommt mit. Aus freien Stücken, versteht sich. | The cat is coming along. Entirely of its own accord, of course.
+$ev.hide.count = Achtzehn ... neunzehn ... zwanzig. | Eighteen ... nineteen ... twenty.
+$ev.hide.seek = Irgendwo kichert jemand. | Somebody is giggling somewhere.
+$ev.hide.back = Alle drei rennen zurück, wo es angefangen hat. | All three run back to where it began.
+$ev.thief.purse = Bring dem Händler den Beutel zurück. | Take the purse back to the trader.
+$ev.duel.1.0 = Treffer. Eins zu null. | Touch. One to nil.
+$ev.duel.2.0 = Treffer. Zwei zu null. | Touch. Two to nil.
+$ev.duel.3.0 = Drei zu null. Entschieden. | Three to nil. That settles it.
+$ev.duel.0.1 = Getroffen. Null zu eins. | You're hit. Nil to one.
+$ev.duel.0.2 = Getroffen. Null zu zwei. | You're hit. Nil to two.
+$ev.duel.0.3 = Null zu drei. Entschieden. | Nil to three. That settles it.
+$ev.duel.1.1 = Eins zu eins. | One all.
+$ev.duel.2.1 = Zwei zu eins. | Two to one.
+$ev.duel.1.2 = Eins zu zwei. | One to two.
+$ev.duel.2.2 = Zwei zu zwei. Der nächste zählt. | Two all. The next one counts.
+$ev.duel.3.1 = Drei zu eins. Entschieden. | Three to one. That settles it.
+$ev.duel.3.2 = Drei zu zwei. Entschieden. | Three to two. That settles it.
+$ev.duel.1.3 = Eins zu drei. Entschieden. | One to three. That settles it.
+$ev.duel.2.3 = Zwei zu drei. Entschieden. | Two to three. That settles it.
+
+# --- The barrow ----------------------------------------------------------------------------------------------------------------------------------------
+
+== ~ev.cart.broke
+Nein. Nein, nein, nein. NEIN. | No. No, no, no. NO.
+Das war's. Das war das Rad. | That's it. That was the wheel.
+Großartig. Und das mitten auf dem Weg! | Marvellous. And right in the middle of the road!
+== ~ev.cart.call
+He! Hast du zwei Hände frei? | Hey! Got two hands free?
+Tritt bitte nicht auf die Rüben! | Please don't step on the turnips!
+Könnte mir jemand beim Aufsammeln helfen? | Could somebody help me pick all this up?
+Drei Jahre hat das Rad gehalten. Und heute bricht es. | That wheel's held for three years. And today it breaks.
+== ~ev.cart.pick
+Leg es einfach in den Karren. Danke! | Just put it in the cart. Thanks!
+Danke. Vorsicht, das tropft. | Thanks. Careful, that one drips.
+Sehr gut, weiter so! | Very good, keep going!
+== ~ev.cart.busy
+Gleich, ich repariere erst das Rad. | In a minute, I'm fixing the wheel first.
+Lenk mich nicht ab, sonst haue ich mir auf den Daumen! | Don't distract me or I'll hit my thumb!
+
+== ev.cart.talk
+evcarter: Schau dir das an! Ich war auf vier Höfen, bergauf und bergab, im Nebel. Und hier, auf ebener Straße, bricht mir das Rad. | Look at that! I've been to four farms, uphill and down, in the fog. And here, on a flat road, my wheel breaks.
+* Ich helfe dir beim Aufsammeln. | I'll help you pick it all up. -> to1
+* Wem gehört die Ladung? | Whose load is it? -> to2
+* Ich hab es eilig. | I'm in a hurry. -> to3
+@to1
+evcarter: Wirklich? Dann sammel du die Rüben und Körbe auf, und ich repariere das Rad. | Really? Then you pick up the turnips and baskets, and I'll mend the wheel.
+-> END
+@to2
+evcarter: Allen, die heute auf dem Markt einkaufen wollen. Und ein Korb ist für meine Mutter. | Everybody who wants to shop at the market today. And one basket's for my mother.
+-> END
+@to3
+evcarter: Schade. Dann mache ich es allein. | Pity. I'll do it on my own, then. <<set tmp.ev.no>>
+
+== ev.cart.thanks
+evcarter: Alles wieder da, sogar der Korb für meine Mutter. Danke! | It's all there, even the basket for my mother. Thank you!
+evcarter: Hier, das ist für dich. | Here, this is for you. <<give 12>>
+* Danke. Halt das Rad fest. | Thanks. Hang on to that wheel. -> to1
+* Behalt es. Kauf ein neues Rad. <<give -12; add c2.kind 1>> | Keep it. Buy a new wheel. -> to2
+@to1
+evcarter: Das mache ich. Gute Reise! | I will. Safe travels!
+-> END
+@to2
+evcarter: ... Du bist nicht von hier, oder? Hier hat kaum jemand etwas zu verschenken. | ... You're not from here, are you? Hardly anybody here has anything to give away.
+evcarter: Danke. Das neue Rad nenne ich nach dir. | Thank you. I'll name the new wheel after you.
+
+# --- One crate, two dockers ------------------------------------------------------------------------------------------------------------------------------
+== ~ev.quarrel.one
+Ich hab die letzten drei getragen! | I carried the last three!
+Du bist dran! Das steht sogar an der Tafel! | It's your turn! It's even up on the board!
+Mein Rücken ist nicht dein Rücken! | My back isn't your back!
+Das war KEINE halbe Kiste, das war eine ganze! | That was NOT half a crate, that was a whole one!
+Dann bleibt sie eben stehen! Bis der Nebel sie holt! | Then it stays where it is! Until the fog gets it!
+Herumstehen ist keine Arbeit, Brocken! | Standing around isn't work, Boulder!
+== ~ev.quarrel.two
+Drei kleine! Das zählt eine halbe! | Three small ones! That counts as half!
+An der Tafel steht auch, dass du mir Suppe schuldest! | The board also says you owe me soup!
+Ich habe heute Morgen schon zwei getragen! | I've already carried two this morning!
+Ich hab's am Knie! Seit gestern! Vielleicht seit heute! | It's my knee! Since yesterday! Possibly today!
+Ich trage hier die Verantwortung! | I carry the responsibility round here!
+Schrei nicht so, die Leute gucken schon her! | Don't shout like that, people are staring!
+== ~ev.quarrel.gives
+Aua! Ist ja gut! Ich nehm sie! Aber ich nehm sie UNGERN! | Ow! All right! I'll take it! But I'm taking it UNDER PROTEST!
+== ~ev.quarrel.busy
+Nicht jetzt, wir streiten uns gerade. | Not now, we're having an argument.
+Platz da, die Kiste ist schwer! | Mind out, this crate's heavy!
+
+== ev.quarrel.talk
+evdock1: Du da! Du bist neutral, entscheide du! | You there! You're neutral, you decide!
+evdock2: Ja, gute Idee. | Yes, good idea.
+evdock1: Eine schwere Kiste, und wir sind zu zweit. Wer muss sie tragen? | One heavy crate, and there are two of us. Who has to carry it?
+* Werft eine Münze. | Toss a coin. -> to1
+* Tragt sie zusammen. | Carry it together. -> to2
+* Wer am lautesten schreit, trägt. | Whoever shouts loudest carries it. -> to3
+* Das macht mal unter euch aus. | Sort it out between yourselves. -> to4
+@to1
+~: Du wirfst die Münze. Alle drei beugt ihr euch darüber. | You toss the coin. All three of you bend over it. <<sound voyage.ui_coin; does evdock1 dice>>
+[tmp.ev.heads] -> heads
+evdock2: Zahl! Ich habe gewonnen! Du trägst! <<set tmp.ev.one>> | Tails! I win! You're carrying it!
+evdock1: Und das mit meiner eigenen Münze! | And with my own coin, too!
+-> END
+@to2
+~: Sie sehen erst die Kiste an, dann einander. | They look at the crate, then at each other. <<does evdock1 look@down*1.2, look@other*1.2, look@down>>
+evdock2: Zusammen. | Together.
+evdock1: Wir beide? | Both of us?
+evdock2: Darauf hätten wir auch selbst kommen können. Nimmst du links? | We could have thought of that ourselves. Will you take the left? <<set tmp.ev.both>>
+evdock1: Nein, ich nehme rechts. Also, ja. Du nimmst links. | No, I'll take the right. I mean, yes. You take the left.
+-> END
+@to3
+~: Plötzlich sind beide sehr leise. | Suddenly they are both very quiet. <<does evdock1 still>>
+evdock1: ... Schrei du zuerst. | ... You shout first.
+evdock2: Nein, nein, ich flüstere nur. <<set tmp.ev.two>> | No, no, I'm only whispering.
+evdock1: Das war laut! Ich habe es genau gehört! Du trägst! | That was loud! I heard it quite clearly! You're carrying it!
+-> END
+@to4
+evdock2: Na toll. Dann streiten wir eben weiter. | Great. Then we'll just go on arguing.
+-> END
+@heads
+evdock1: Kopf! Ha! Gewonnen! <<set tmp.ev.two>> | Heads! Ha! I win!
+evdock2: Wir werfen noch mal! | Let's toss it again!
+evdock1: Nein. Du trägst. | No. You're carrying it.
+
+# --- The lamp -----------------------------------------------------------------------------------------------------------------------------------------------
+== ~ev.lamp.call
+Entschuldige! Kannst du mir kurz helfen? Du bist größer als ich! | Excuse me! Could you help me a moment? You're taller than I am!
+Komm schon, du altes Ding. Brenn. Für mich. | Come on, you old thing. Burn. For me.
+Früher bin ich da noch hochgekommen. | I used to be able to reach that.
+Bei Nebel darf hier keine einzige Lampe ausgehen! | Not a single lamp here can be allowed to go out in the fog!
+== ~ev.lamp.alone
+Na also, jetzt brennt sie. | There we are, it's burning now.
+== ~ev.lamp.busy
+Ich muss heute noch sechs Lampen anzünden. | I've still got six lamps to light tonight.
+
+== ev.lamp.talk
+evlight: Diese Lampe ist einfach ausgegangen, und ich komme nicht dran. Dabei zünde ich hier seit vierzig Jahren jeden Abend die Lampen an. | This lamp just went out, and I can't reach it. And I've been lighting the lamps here every evening for forty years.
+* [has.lamp] Ich zünde sie an. | I'll light it. -> to1
+* [!has.lamp] Gib mir die Fackel. Ich komme ran. | Give me the torch. I can reach. -> to2
+* Was ist so schlimm an einer dunklen Lampe? | What's so bad about one dark lamp? -> to3
+@to1
+evlight: Das ist lieb von dir. Halt deine Lampe einfach daran. | That's kind of you. Just hold your lamp up to it.
+-> END
+@to2
+evlight: Danke! Aber vorsichtig, sie brennt gut. | Thank you! But be careful, it burns well.
+-> END
+@to3
+evlight: Im Nebel sieht man nichts, also gehen die Leute von Lampe zu Lampe nach Hause. Fehlt eine, laufen sie geradeaus weiter. Und da vorn ist die Kaikante. | You can't see anything in the fog, so people walk home from lamp to lamp. If one's missing they walk straight on. And the edge of the quay is just over there.
+~: Sie sieht zur dunklen Lampe hinauf. Sie kannte jemanden, dem das passiert ist. | She looks up at the dark lamp. She knew somebody it happened to. <<does evlight look@you>>
+
+== ev.lamp.thanks
+evlight: Da brennt sie ja wieder! Danke. | It's burning again! Thank you.
+[!ev.lamp.known] evlight: Weißt du, was wir Lampenfrauen jedes Mal sagen, wenn eine brennt? „Eine mehr.“ Das bedeutet: Einer mehr kommt heute sicher nach Hause. <<set ev.lamp.known; resonance 1>> | Do you know what we lamp keepers say every time one's burning? "One more." It means that one more person will get home safely tonight.
+~: Sie sieht dich erwartungsvoll an. | She looks at you expectantly. <<does evlight look@you>>
+* Eine mehr. | One more. -> to1
+* Gute Nacht. | Good night. -> to2
+@to1
+evlight: Genau so! Jetzt gehörst du auch zu uns. | Just like that! Now you're one of us, too. <<give 8>>
+-> END
+@to2
+evlight: Gute Nacht. Bleib auf dem Heimweg bei den Lampen. | Good night. Stay near the lamps on your way home. <<give 8>>
+
+# --- The gull ------------------------------------------------------------------------------------------------------------------------------------------------
+== ~ev.gull.call
+Vorsicht, die Möwe beißt! Mich hat sie schon zweimal erwischt! | Careful, that gull bites! It's got me twice already!
+Halt still, du Biest, ich will dir doch HELFEN! | Hold still, you beast, I'm trying to HELP you!
+Hast du etwas Scharfes, um das Netz aufzuschneiden? | Have you got something sharp to cut the net with?
+== ~ev.gull.bite
+Ha! Dich mag sie auch nicht! | Ha! It doesn't like you either!
+Noch eine Masche, dann ist sie frei! | One more loop and it's free!
+Autsch. Das hab sogar ich gespürt. | Ouch. Even I felt that.
+== ~ev.gull.free
+Und weg ist sie! Nicht einmal bedankt hat sie sich. | And off it goes! Didn't even say thank you.
+== ~ev.gull.alone
+Na bitte. ... Mein Messer! Sie hat mein Messer! | There we go. ... My knife! It's got my knife!
+== ~ev.gull.busy
+Ich brauch erst mal einen Verband. Oder zwei. | I need a bandage first. Or two.
+
+== ev.gull.talk
+evfisher: Die Möwe hat sich in meinem Netz verfangen. Seit einer Stunde versuche ich, sie zu befreien. | That gull's got itself tangled in my net. I've been trying to free it for an hour.
+* Warum lässt du sie nicht einfach drin? | Why don't you just leave it there? -> to1
+* Ich versuch es mal. | Let me have a go. -> to2
+* Redest du immer mit Vögeln? | Do you always talk to birds? -> to3
+@to1
+evfisher: Weil es Unglück bringt. Und weil sie mir leidtut. | Because it brings bad luck. And because I feel sorry for it.
+-> END
+@to2
+evfisher: Geh von hinten heran, ganz leise. Und pass auf den Schnabel auf! | Go up to it from behind, very quietly. And watch out for that beak!
+-> END
+@to3
+evfisher: Nur, wenn sonst niemand da ist. | Only when there's nobody else around.
+
+== ev.gull.free
+evfisher: Mein Großvater hat immer gesagt: Eine Möwe vergisst nie, wer sie befreit hat. | My grandfather always said a gull never forgets who set it free.
+* Schöner Gedanke. | That's a nice thought. -> to1
+* Und wer sie gefangen hat? | And who caught it? -> to2
+@to1
+evfisher: Na ja. Ihm ist eine dreißig Jahre lang überallhin gefolgt. | Well. One followed him everywhere for thirty years.
+-> END
+@to2
+~: Er sieht besorgt zum Himmel hinauf. | He looks up at the sky anxiously. <<does evfisher look@up>>
+evfisher: ... Ich glaube, ich nehme heute einen anderen Weg nach Hause. | ... I think I'll take a different way home today.
+
+# --- A ship in trouble ----------------------------------------------------------------------------------------------------------------------------------------
+== ~ev.ship.radio
+Dock, hier „Gute Laune“! Wir haben ein kleines Problem, bei uns zischt es! | Dock, this is the Good Cheer! We've got a small problem, something's hissing!
+„Gute Laune“ an Dock! Macht Platz, wir müssen notlanden! | Good Cheer to dock! Clear a space, we've got to make an emergency landing!
+== ~ev.ship.call
+Das Ventil! An der Seite! Ich komm nicht dran, es ist heiß! | The valve! On the side! I can't get near it, it's hot!
+Kann bitte jemand das Ventil zudrehen? | Can somebody please close that valve?
+Alles im Griff! ALLES IM GRIFF! ... Hilfe. | All under control! ALL UNDER CONTROL! ... Help.
+== ~ev.ship.alone
+Na gut, dann eben mit einem kräftigen Tritt! | All right, a good hard kick it is, then!
+== ~ev.ship.busy
+Moment, ich lese gerade die Anleitung. Zum ersten Mal, zugegeben. | One moment, I'm just reading the manual. For the first time, I admit.
+
+== ev.ship.talk
+evpilot: Bitte sag, dass du was von Schiffen verstehst. | Please tell me you know something about ships.
+* Ein bisschen. Was ist passiert? | A little. What happened? -> to1
+* Nein. Keine Ahnung. | No. No idea. -> to2
+@to1
+evpilot: Ein Rohr ist geplatzt, und jetzt strömt heißer Dampf aus. | A pipe's burst, and now there's hot steam coming out.
+evpilot: Links an der Seite ist ein Handrad. Zudrehen. Fest. Und das Gesicht wegdrehen. | There's a handwheel on the side. Turn it shut. Hard. And keep your face out of the way.
+-> END
+@to2
+evpilot: Ich auch nicht! Aber an der Seite ist ein Handrad. Kannst du daran drehen? | Neither do I! But there's a handwheel on the side. Can you turn it?
+
+== ev.ship.alone
+evpilot: Schon gut, es zischt nicht mehr. Ich habe dagegengetreten. Das steht so nicht im Handbuch. | It's all right, it's stopped hissing. I kicked it. That's not in the manual.
+
+== ev.ship.thanks
+evpilot: Endlich Ruhe! Du hast mein Schiff gerettet. | Quiet at last! You've saved my ship.
+evpilot: Hier, für dich. Und wenn dich jemand fragt: Die Landung war Absicht. <<give 20>> | Here, for you. And if anybody asks: the landing was deliberate.
+* Warum heißt sie „Gute Laune“? | Why's she called the Good Cheer? -> to1
+* Lass das Rohr tauschen. | Get that pipe replaced. -> to2
+@to1
+evpilot: Damit wenigstens einer an Bord welche hat. | So that at least one of us on board has some.
+-> END
+@to2
+evpilot: Mach ich. Sobald ich mir ein neues leisten kann. | I will. As soon as I can afford a new one.
+
+# --- The cat ----------------------------------------------------------------------------------------------------------------------------------------------------
+== ~ev.cat.call
+Admiral? Admiral! ... Hast du meine Katze gesehen? | Admiral? Admiral! ... Have you seen my cat?
+Sie ist SO groß. Und sie heißt Admiral. | She's THIS big. And her name's Admiral.
+Admiral! Es gibt Fisch! ... Es gibt keinen Fisch. Aber das weiß sie ja nicht. | Admiral! There's fish! ... There isn't any fish. But she doesn't know that.
+== ~ev.cat.itself
+Da bist du ja! Ich habe dich überall gesucht! | There you are! I've been looking for you everywhere!
+== ~ev.cat.busy
+Pst. Vielleicht hört man sie, wenn man leise ist. | Shh. Maybe you can hear her if you're quiet.
+Admiral mag keine Pfiffe. Und keine Umarmungen. Und keinen Dienstag. | Admiral doesn't like whistling. Or hugs. Or Tuesdays.
+
+== ev.cat.talk
+evkid: Meine Katze ist weggelaufen! Das hat sie noch nie gemacht. Außer gestern. Und vorgestern. | My cat's run away! She's never done that before. Except yesterday. And the day before.
+* Wie sieht sie denn aus? | What does she look like? -> to1
+* Ich finde sie. | I'll find her. -> to2
+* Katzen kommen von allein zurück. | Cats come back by themselves. -> to3
+@to1
+evkid: Sie ist getigert und guckt immer beleidigt. | She's a tabby and she always looks offended.
+evkid: Weit weg ist sie bestimmt nicht. Hör einfach hin, sie miaut ganz laut. | She can't be far away. Just listen, she miaows really loudly.
+-> END
+@to2
+evkid: Wirklich? Du musst nur auf ihr Miauen hören. Und nicht rennen, sonst erschrickt sie! | Really? You just have to listen for her miaowing. And don't run, or you'll scare her!
+-> END
+@to3
+~: Sie schnieft und sieht auf ihre Schuhe. <<set tmp.ev.no; does evkid clear>> | She sniffs and looks at her shoes.
+evkid: Das haben sie bei Papa auch gesagt. | That's what they said about Dad, too.
+
+== ev.cat.found
+evkid: ADMIRAL! | ADMIRAL!
+~: Die Katze lässt sich drücken. Begeistert sieht sie nicht aus. | The cat allows itself to be cuddled. It doesn't look thrilled. <<sound voyage.cat_purr; does evkid cradle:cat>>
+evkid: Hat sie dir erzählt, wo sie war? | Did she tell you where she was?
+* Kein Wort. | Not a word. -> to1
+* Sie sagt, sie hat dich auch gesucht. | She says she was looking for you, too. -> to2
+@to1
+evkid: Sie sagt es mir auch nie. | She never tells me either.
+-> gift
+@to2
+~: Das Mädchen strahlt über das ganze Gesicht. | The girl beams all over her face. <<resonance 1; does evkid smile>>
+evkid: Ich WUSSTE es. | I KNEW it.
+@gift
+evkid: Hier, die habe ich gefunden. Kauf dir etwas Schönes! | Here, I found these. Buy yourself something nice! <<give 5>>
+
+# --- Hide and seek --------------------------------------------------------------------------------------------------------------------------------------------------
+== ~ev.hide.call
+Duuu! Du hast doch gerade nichts zu tun! | Heyyy! You're not doing anything, are you!
+Wir brauchen jemanden, der sucht! Und der bis zwanzig zählen kann! | We need somebody to seek! Somebody who can count to twenty!
+Erwachsene haben nie Zeit zum Spielen. Du auch nicht? | Grown-ups never have time to play. Don't you either?
+== ~ev.hide.found
+Manno! Du hast geschummelt! Du hast GEGUCKT! | No fair! You cheated! You LOOKED!
+Hihi! Wie hast du mich gefunden? War's der Fuß? | Hihi! How did you find me? Was it my foot?
+Ich war gar nicht versteckt! Ich hab nur ... gehockt! | I wasn't hiding at all! I was just ... crouching!
+== ~ev.hide.giggle
+Pssst! | Shhh!
+Hihihi ... | Hihihi ...
+Ich bin nicht hier. | I'm not here.
+== ~ev.hide.back
+Hierher! Wir haben was für dich! | Over here! We've got something for you!
+Kommst du? Oder bist du noch beim Zählen? | Are you coming? Or are you still counting?
+== ~ev.hide.lost
+Gewonnen! Du hast uns nicht gefunden! | We win! You didn't find us!
+== ~ev.hide.busy
+Nicht mit mir reden, ich bin ein Fass! | Don't talk to me, I'm a barrel!
+Bin gleich da! | Coming!
+
+== ev.hide.talk
+evkid2: Also. Regeln. Du zählst, wir verstecken uns, du suchst. Nicht weiter als bis zur Treppe und nicht auf Dächern. | Right. Rules. You count, we hide, you seek. No further than the steps, and no roofs.
+evkid1: Letztes Mal war aber einer auf dem Dach. | But somebody was on the roof last time.
+evkid2: Und wer hat Ärger gekriegt? | And who got into trouble?
+evkid3: Ich! | Me!
+* Na gut. Ich zähle bis zwanzig. | All right. I'll count to twenty. -> to1
+* Heute nicht. | Not today. -> to2
+@to1
+evkid2: Augen zu! Richtig zu! <<set tmp.ev.yes>> | Close your eyes! Properly!
+-> END
+@to2
+evkid1: Siehst du? Erwachsene haben nie Zeit. | See? Grown-ups never have time.
+
+== ev.hide.won
+evkid2: Du hast uns alle drei gefunden! Das schafft sonst nur Pip. Und der schummelt. | You found all three of us! Normally only Pip manages that. And he cheats.
+evkid3: Du kannst richtig gut spielen! | You're really good at playing!
+evkid2: Hier, das ist aus unserem geheimen Schatz! <<give 6; resonance 1>> | Here, that's from our secret treasure!
+* Wo ist denn euer Schatz? | Where's your treasure, then? -> to1
+* Ich hab nichts gesehen. | I saw nothing. -> to2
+@to1
+~: Alle drei verschränken sofort die Arme. | All three fold their arms at once. <<does evkid2 crossed>>
+evkid3: Unter der ... MMPF! | Under the ... MMPH!
+evkid2: Das ist geheim! | That's a secret!
+-> END
+@to2
+evkid2: Du bist in Ordnung. | You're all right.
+
+# --- The letter ----------------------------------------------------------------------------------------------------------------------------------------------------------
+== ~ev.letter.call
+Junge Augen! Hast du einen Moment? | Young eyes! Have you got a moment?
+Kannst du mir bitte etwas vorlesen? | Could you read something to me, please?
+Drei Wochen trag ich den jetzt mit mir herum. | Three weeks I've been carrying this about.
+== ~ev.letter.busy
+Lass mich bitte einen Moment allein. | Please leave me alone for a moment.
+
+== ev.letter.talk
+evgran: Meine Brille ist ins Hafenbecken gefallen. Und ausgerechnet jetzt kommt ein Brief von meinem Sohn. | My glasses fell into the harbour basin. And now, of all times, there's a letter from my son.
+evgran: Er arbeitet auf einem Frachter, weit weg von hier. Würdest du ihn mir vorlesen? | He works on a freighter, a long way from here. Would you read it to me?
+* Natürlich. Gib her. | Of course. Give it here. -> to1
+* Ich kann gerade nicht. | I can't just now. -> to2
+@to1
+~: Die Schrift ist krumm und schwer zu lesen. | The writing is crooked and hard to read.
+~: „Liebe Mutter, bitte erschrick nicht über meine Schrift. Ich habe bei einem Unfall an der Seilwinde meine rechte Hand verloren und muss jetzt mit links schreiben. Ich komme erst nach Hause, wenn ich damit zurechtkomme.“ | "Dear Mother, please don't be alarmed by my handwriting. I lost my right hand in an accident with the winch, and now I have to write with my left. I won't come home until I've learned to live with it."
+-> read
+@to2
+evgran: Schon gut. Ich habe drei Wochen gewartet, da kommt es auf einen Tag nicht an. | That's all right. I've waited three weeks, another day won't matter.
+-> END
+@read
+evgran: Du bist so still. Was steht da? | You've gone very quiet. What does it say?
+* (Alles vorlesen, wie es dasteht.) | (Read it all out, just as it stands.) -> truth
+* (Die Hand weglassen.) | (Leave out the hand.) -> kind
+@truth
+~: Du liest ihr jedes Wort vor. Sie hört still zu. <<set tmp.ev.read; set ev.letter.truth; resonance 2; does evgran still>> | You read every word out to her. She listens in silence.
+evgran: ... Mein armer Junge. Er muss Stunden für diese paar Zeilen gebraucht haben, mit links. | ... My poor boy. Those few lines must have taken him hours, with his left hand.
+evgran: Und er denkt, er darf so nicht nach Hause kommen. Der Dummkopf! | And he thinks he can't come home like that. Silly boy!
+evgran: Ich schreibe ihm sofort zurück. Danke, dass du mir die Wahrheit vorgelesen hast. | I'm going to write back to him at once. Thank you for reading me the truth.
+-> END
+@kind
+~: „Ich habe viel Arbeit“, liest du ihr vor. „Ich komme erst später nach Hause.“ Den Unfall verschweigst du. <<set tmp.ev.read; set ev.letter.kind>> | "I've got a lot of work," you read to her. "I won't be home till later." You don't mention the accident.
+~: Sie nickt langsam und streicht den Brief glatt. | She nods slowly and smooths out the letter. <<does evgran nod*1.4, smoothe:letter>>
+evgran: Danke. ... Seltsam. Sonst schreibt er nie so schief. | Thank you. ... Strange. He doesn't usually write so crookedly.
+evgran: Ich lese ihn wohl selbst noch einmal, wenn ich meine Brille wiederhabe. | I think I'll read it again myself when I've got my glasses back.
+
+# --- The bottle -----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+$note.bottle1.title = Flaschenpost, die erste | Message in a bottle, the first
+$note.bottle1 = „An alle, die das finden: Ich heiße Wim und arbeite ganz allein auf einem Leuchtfeuer. Mir ist furchtbar langweilig. Bitte schreib mir zurück! Ich weiß, die Strömung geht nur in eine Richtung.“ | "To whoever finds this: my name is Wim, and I work all alone on a beacon. I'm terribly bored. Please write back! I know, the current only goes one way."
+$note.bottle2.title = Flaschenpost, die zweite | Message in a bottle, the second
+$note.bottle2 = „Hier ist wieder Wim. Bisher hat niemand geantwortet. Dafür habe ich eine Möwe gezähmt. Ich habe sie ‚Antwort‘ genannt. Jetzt habe ich wenigstens eine Antwort bekommen.“ | "Wim again. Nobody has replied so far. But I've tamed a gull. I've called it 'Reply'. So now at least I've had a reply."
+$note.bottle3.title = Flaschenpost, die dritte | Message in a bottle, the third
+$note.bottle3 = „Hier ist Wim. Heute hat mir ein Boot Vorräte gebracht. Die Bootsführerin heißt Jette. Sie hat gefragt, wo meine ganzen leeren Flaschen geblieben sind. Ich bin rot geworden.“ | "Wim here. A boat brought me supplies today. The skipper's name is Jette. She asked where all my empty bottles had gone. I went red."
+$note.bottle4.title = Flaschenpost, die letzte | Message in a bottle, the last
+$note.bottle4 = „Liebe Leute an der Küste, ihr braucht nicht mehr zu antworten. Jette und ich haben geheiratet, und mir ist nicht mehr langweilig. Wim.“ Darunter in anderer Schrift: „Danke, dass ihr seine Post aus dem Wasser gefischt habt. Jette.“ | "Dear people of the coast, you don't need to reply any more. Jette and I have got married, and I'm not bored any more. Wim." Below, in a different hand: "Thank you for fishing his letters out of the water. Jette."
+
+== ev.bottle.letter1
+~: In der grünen Flasche steckt ein Zettel. | There's a note in the green bottle.
+~: „An alle, die das finden: Ich heiße Wim und arbeite ganz allein auf einem Leuchtfeuer. Mir ist furchtbar langweilig. Bitte schreib mir zurück! Ich weiß, die Strömung geht nur in eine Richtung.“ | "To whoever finds this: my name is Wim, and I work all alone on a beacon. I'm terribly bored. Please write back! I know, the current only goes one way."
+* (Trotzdem eine Antwort hineinstecken und sie zurückwerfen.) <<set ev.bottle.back; resonance 1>> | (Put a reply in anyway and throw it back.) -> to1
+* (Den Zettel einstecken.) | (Keep the note.) -> to2
+@to1
+~: Die Flasche treibt ein Stück hinaus und kommt langsam wieder zurück. Die Strömung geht wirklich nur in eine Richtung. | The bottle drifts out a little way and slowly comes back. The current really does only go one way.
+-> END
+@to2
+~: Unten steht noch etwas, ganz klein: „PS: Bei Regen ist es auch langweilig.“ | At the bottom there is something else, very small. "PS: It's boring in the rain, too."
+
+== ev.bottle.letter2
+~: Noch eine Flasche, mit derselben Handschrift. | Another bottle, with the same handwriting.
+~: „Hier ist wieder Wim. Bisher hat niemand geantwortet. Dafür habe ich eine Möwe gezähmt. Ich habe sie ‚Antwort‘ genannt. Jetzt habe ich wenigstens eine Antwort bekommen.“ <<give 6>> | "Wim again. Nobody has replied so far. But I've tamed a gull. I've called it 'Reply'. So now at least I've had a reply."
+~: In der Flasche liegen ein paar Münzen: „Für deine Mühe.“ | There are a few coins in the bottle: "For your trouble."
+
+== ev.bottle.letter3
+~: Wieder eine Flasche von Wim. Diesmal riecht der Zettel nach Seife. | Another bottle from Wim. This time the note smells of soap.
+~: „Hier ist Wim. Heute hat mir ein Boot Vorräte gebracht. Die Bootsführerin heißt Jette. Sie hat gefragt, wo meine ganzen leeren Flaschen geblieben sind. Ich bin rot geworden.“ | "Wim here. A boat brought me supplies today. The skipper's name is Jette. She asked where all my empty bottles had gone. I went red."
+~: „Glaubst du, sie mag mich? Bitte antworte SCHNELL!“ <<resonance 1>> | "Do you think she likes me? Please reply QUICKLY!"
+
+== ev.bottle.letter4
+~: Die Flasche hat diesmal zwei verschiedene Handschriften. | This time there are two different kinds of handwriting in the bottle.
+~: „Liebe Leute an der Küste, ihr braucht nicht mehr zu antworten. Jette und ich haben geheiratet, und mir ist nicht mehr langweilig. Wim.“ | "Dear people of the coast, you don't need to reply any more. Jette and I have got married, and I'm not bored any more. Wim."
+~: „Danke, dass ihr seine Post aus dem Wasser gefischt habt. Jette.“ <<give 15; resonance 2>> | "Thank you for fishing his letters out of the water. Jette."
+
+# --- Papers, please --------------------------------------------------------------------------------------------------------------------------------------------------------------
+== ~ev.patrol.troop
+Und was ist DAS? | And what's THIS?
+Dieser Stempel ist von gestern. | This stamp is yesterday's.
+Wo willst du damit hin? Noch mal von vorn. | Where are you taking that? Start again from the beginning.
+Der Korb bleibt erst mal hier. | The basket stays here for now.
+== ~ev.patrol.porter
+Das ist Brot! Nur Brot! | It's bread! Just bread!
+Gestern war der Stempel noch gültig! | The stamp was still valid yesterday!
+Zu meiner Schwester, wie jeden Tag! | To my sister's, same as every day!
+Bitte. Die Kinder warten. | Please. The children are waiting.
+== ~ev.patrol.blade
+Klinge! KLINGE! Runter damit! | Blade! BLADE! Drop it!
+== ~ev.patrol.takes
+Der Korb ist beschlagnahmt. Noch ein Wort, und du kommst mit. | The basket is confiscated. One more word and you're coming with us.
+== ~ev.patrol.alone
+Es war doch nur Brot ... | It was only bread ...
+== ~ev.patrol.busy
+Weitergehen. Das ist eine Amtshandlung. | Move along. This is official business.
+
+== ev.patrol.talk
+evtroop1: Zurück! Noch ein Schritt, und du bist der Nächste. | Get back! One more step and you're next.
+evporter: Bitte! Es ist doch nur Brot! | Please! It's only bread!
+evtroop1: Das hat der Mann gestern auch gesagt. Den hat seitdem niemand mehr gesehen. | That's what the man yesterday said, too. Nobody's seen him since.
+* [credits>=15] Was kostet der Stempel von heute? (15 Credits) | How much is today's stamp? (15 credits) -> to2
+* Euer Hauptmann sucht euch! Er steht am Tor und schreit. | Your captain's looking for you! He's at the gate, shouting. -> to3
+* [c2.feared>=5] Ihr wisst, wer ich bin. | You know who I am. -> to4
+* (Die Klinge ziehen.) | (Draw your blade.) -> to5
+* Ich hab nichts gesehen. | I didn't see anything. -> to6
+@to2
+~: Die beiden Soldaten sehen sich an. Dann steckt einer das Geld ein. <<give -15; set tmp.ev.free; does evtroop1 look@other*1.4, pocket>> | The two soldiers look at each other. Then one of them pockets the money.
+evtroop1: Diesmal reicht das. Nächstes Mal nehmen wir ihn mit. | That'll do this time. Next time we're taking him with us.
+-> END
+@to3
+[ev.patrol.lied] -> again
+evtroop1: Er schreit? Warum funkt er uns nicht an? | He's shouting? Why doesn't he radio us?
+* Sein Funkgerät liegt im Hafenbecken. Er will eures. | His radio's at the bottom of the harbour. He wants yours. -> to1
+@to1
+~: Beide richten sich sofort kerzengerade auf. <<set tmp.ev.free; set ev.patrol.lied; does evtroop1 upright>> | Both of them snap bolt upright at once.
+evtroop1: Schon wieder! Schnell, zum Tor, sonst putzen wir die Latrinen! | Not again! Quick, to the gate, or we'll be scrubbing latrines!
+-> END
+@to4
+~: Der hintere Soldat weicht einen Schritt zurück. <<set tmp.ev.free; does evtroop1 stepback>> | The soldier at the back takes a step away from you.
+evtroop1: ... Wir gehen. Ganz ruhig. Wir gehen ja schon. | ... We're going. Easy now. We're going.
+-> END
+@to5
+evtroop1: Klinge! Schießt! <<set tmp.ev.fight>> | Blade! Open fire!
+-> END
+@to6
+~: Der Träger sieht dich enttäuscht an. Er hatte auf deine Hilfe gehofft. | The porter looks at you, disappointed. He'd been hoping for your help. <<does evporter look@you>>
+-> END
+@again
+evtroop1: Das hast du letztes Mal auch gesagt! Und am Tor war niemand! | That's what you said last time! And there was nobody at the gate!
+* [credits>=15] Dann vielleicht fünfzehn Credits? | Fifteen credits, then? -> to7
+* (Die Klinge ziehen.) | (Draw your blade.) -> to8
+* Einen Versuch war es wert. | Worth a try. -> to9
+@to7
+evtroop1: So lasse ich mit mir reden. <<give -15; set tmp.ev.free>> | Now you're talking.
+-> END
+@to8
+evtroop1: Klinge! Schießt! <<set tmp.ev.fight>> | Blade! Open fire!
+-> END
+@to9
+evtroop1: War es nicht. | It wasn't.
+
+== ev.patrol.thanks
+evporter: Danke! Hier traut sich sonst niemand, etwas gegen die Soldaten zu sagen. | Thank you! Nobody else here dares to say anything to the soldiers.
+evporter: Hier, nimm ein Brot. Und ein bisschen Geld, mehr habe ich nicht. <<give 10>> | Here, take a loaf. And a little money, it's all I have.
+* War es wirklich nur Brot? | Was it really only bread? -> to1
+* Pass auf dich auf. | Look after yourself. -> to2
+@to1
+~: Er lächelt und hebt das obere Brot an. Darunter liegen Verbände und Medikamente. | He smiles and lifts the top loaf. Underneath are bandages and medicine. <<does evporter smile*1.2, pat>>
+evporter: Nur oben. Der Rest ist für Ansas Krankenstation. | Only on top. The rest is for Ansa's infirmary.
+-> END
+@to2
+evporter: Mach ich. Und morgen gehe ich einen anderen Weg. | I will. And tomorrow I'll take a different way.
+
+# --- What is in the crate ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+== ~ev.inspection.officer
+Was ist in der Kiste? „Verschiedenes“ ist keine Antwort. | What's in the crate? "Miscellaneous" is not an answer.
+Sie brauchen Formular sieben B. Das hier ist sieben A! | You need form seven B. This one is seven A!
+Auf Schmuggel steht der Tod. Also überlegen Sie sich gut, was Sie mir erzählen. | Smuggling carries the death penalty. So think carefully about what you tell me.
+== ~ev.inspection.docker
+Da sind Schrauben drin, Herr Offizier. Und ... äh ... größere Schrauben. | There are screws in it, officer. And ... er ... bigger screws.
+Der Schlüssel? Den habe ich ... äh ... verlegt. | The key? I've ... er ... mislaid it.
+Sieben B, jawohl. Wo bekomme ich das? | Seven B, yes, sir. Where do I get that?
+== ~ev.inspection.opens
+Genug. Aufmachen. | Enough. Open it.
+== ~ev.inspection.caught
+Das ... Wie kommt denn das da rein? | That ... Now how did that get in there?
+== ~ev.inspection.free
+Danke! Du hast vielen Kranken geholfen! | Thank you! You've helped a lot of sick people!
+== ~ev.inspection.busy
+Treten Sie zurück. | Step back.
+Gleich! Die Kiste ist schwer. | In a minute! This crate's heavy.
+
+== ev.inspection.docker
+~: Er flüstert, damit der Offizier ihn nicht hört. | He whispers so that the officer can't hear him. <<does evdocker look@front>>
+evdocker: In der Kiste ist Verbandszeug für Ansas Krankenstation. Wenn er sie aufmacht, nimmt er uns alles weg. | There are bandages in that crate for Ansa's infirmary. If he opens it, he'll take the lot.
+* Was brauchst du? | What do you need? -> to1
+* Warum bringst du es nicht durchs Tor wie alle? | Why don't you take it through the gate like everybody else? -> to2
+@to1
+evdocker: Lenk ihn eine Minute lang ab. Am besten mit Formularen, die liebt er. | Distract him for a minute. Forms would be best, he loves them.
+-> END
+@to2
+evdocker: Weil das Imperium seit einem Monat alles Verbandszeug für sich selbst einzieht. | Because for a month now the Empire's been taking all the bandages for itself.
+
+== ev.inspection.officer
+evofficer: Sie stören eine Amtshandlung. | You are interrupting official business.
+* Verzeihung. Wo beantrage ich ein Formular sieben B? | My apologies. Where do I apply for a form seven B? -> to3
+* [credits>=25] Könnte die Kiste schon kontrolliert sein? (25 Credits) | Could that crate have been inspected already? (25 credits) -> to4
+* Nichts weiter. | Never mind. -> to5
+@to3
+~: Sein Gesicht hellt sich auf. Endlich interessiert sich jemand für seine Formulare. | His face lights up. At last somebody is interested in his forms. <<does evofficer sigh>>
+evofficer: Für das Formular sieben B brauchen Sie zuerst das Formular vier C, mit Durchschlag! Das weiß hier NIEMAND! | For form seven B you first need form four C, in duplicate! NOBODY here knows that!
+* Erzählen Sie mir mehr von der Vier C. | Tell me more about the four C. -> to1
+* Eigentlich interessiert mich das nicht. | Actually, I'm not interested. -> to2
+@to1
+evofficer: Sehr gern! Die Geschichte der Vier C beginnt mit dem alten Formular neun ... <<set tmp.ev.free>> | With pleasure! The story of the four C begins with the old form nine ...
+~: Hinter ihm trägt der Dockarbeiter leise die Kiste davon. | Behind him the docker quietly carries the crate away.
+-> END
+@to2
+evofficer: ... Natürlich nicht. Das interessiert nie jemanden. | ... Of course not. Nobody ever is.
+-> END
+@to4
+evofficer: Das ist Bestechung! ... Aber die Vorschrift dazu wird gerade überarbeitet. Also gut. <<give -25; set tmp.ev.free>> | That's bribery! ... But the regulation on that is just being revised. Very well.
+-> END
+@to5
+evofficer: Dann gehen Sie weiter. | Then move along.
+
+# --- The thief -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+== ~ev.thief.call
+Mein Beutel! HALTET DEN ... den Kleinen da! | My purse! STOP THAT ... that little one there!
+Dieb! Haltet den Dieb! | Thief! Stop thief!
+Lauf ihm nach, bitte! Ich bin nicht schnell genug! | Run after him, please! I'm not fast enough!
+== ~ev.thief.busy
+Hast du den Dieb gesehen? Ohne Brille erkenne ich nichts! | Did you see the thief? I can't make out a thing without my glasses!
+
+== ev.thief.caught
+evthief: Lass los! Ich hab gar nichts! Das ist ... das ist mein eigener Beutel! | Let go! I haven't got anything! It's ... it's my own purse!
+~: Auf dem Beutel steht groß der Name des Händlers. | The trader's name is written on the purse in large letters. <<does evthief look@hands>>
+* Warum hast du das gemacht? | Why did you do it? -> to4
+* Beutel her. Sofort. | The purse. Now. -> to5
+@to4
+evthief: ... Mein Bruder kann im Dock arbeiten. Aber ohne Schuhe nehmen sie ihn nicht. | ... My brother can get work at the dock. But they won't take him without shoes.
+~: Er sieht zu Boden. Er selbst hat auch keine Schuhe an. | He looks at the ground. He isn't wearing any shoes himself. <<does evthief look@down>>
+* [credits>=20] Hier sind zwanzig Credits für Schuhe. Den Beutel bringe ich zurück. <<give -20; add c2.kind 2; set tmp.ev.back; set ev.thief.shoes>> | Here's twenty credits for shoes. I'm taking the purse back. -> to1
+* Gib den Beutel her. | Hand over the purse. -> to2
+* Behalt ihn und lauf. Ich habe dich nicht gesehen. | Keep it, and run. I never saw you. -> to3
+@to1
+evthief: Zwanzig Credits? Für uns? | Twenty credits? For us?
+evthief: Danke! Vielen, vielen Dank! | Thank you! Thank you so much!
+-> END
+@to2
+evthief: Hier, nimm. Aber bitte hol nicht die Soldaten! <<set tmp.ev.back>> | Here, take it. But please don't call the soldiers!
+-> END
+@to3
+~: Er starrt dich ungläubig an. Dann rennt er davon. <<set tmp.ev.kind; does evthief look@left*0.8, look@right*0.8>> | He stares at you in disbelief. Then he runs off.
+-> END
+@to5
+evthief: Schon gut, hier! Tu mir nichts! <<set tmp.ev.back; add c2.feared 1>> | All right, here! Don't hurt me!
+
+== ev.thief.back
+evtrader: Mein Beutel! Und es ist noch alles drin! | My purse! And everything's still in it!
+evtrader: Hast du ihn erwischt? Wie sah er aus? | Did you catch him? What did he look like?
+* Groß, mit schwarzem Bart. | Tall, with a black beard. -> to1
+* Es war ein Kind. Ohne Schuhe. | It was a child. With no shoes. -> to2
+@to1
+evtrader: Wusste ich es doch! Hier, dein Finderlohn. <<give 14; add c2.kind 1>> | I knew it! Here, your reward.
+-> END
+@to2
+~: Der Händler hört auf zu zählen. | The trader stops counting. <<does evtrader still>>
+evtrader: ... Ein Kind ohne Schuhe? | ... A child with no shoes?
+evtrader: Ich habe hinten noch ein Paar Kinderschuhe. Wenn du ihn siehst, sag ihm, er soll sie sich abholen. Er kriegt keinen Ärger. <<give 14; resonance 1>> | I've still got a pair of children's shoes in the back. If you see him, tell him to come and get them. He won't be in any trouble.
+
+# --- Three touches ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+== ~ev.duel.call
+Du da. Du läufst wie jemand, der fechten kann. | You there. You walk like somebody who can fence.
+Lust auf einen Übungskampf? Wer zuerst drei Treffer hat, gewinnt. | Fancy a practice fight? First to three touches wins.
+Ich übe seit einem Jahr nur gegen Sandsäcke. Ich brauche einen echten Gegner! | I've been practising against sandbags for a year. I need a real opponent!
+== ~ev.duel.wait
+Hier oben! Oder hast du es dir anders überlegt? | Up here! Or have you changed your mind?
+== ~ev.duel.draw
+Na los, zieh dein Lichtschwert! | Go on, draw your lightsaber!
+Zieh dein Lichtschwert, dann fangen wir an. | Draw your lightsaber and we'll begin.
+== ~ev.duel.busy
+Wir kämpfen auf dem Übungsdeck, nicht hier. | We'll fight on the training deck, not here.
+
+== ev.duel.talk
+evfencer: Du bewegst dich wie jemand, der kämpfen kann. Ich suche einen Gegner zum Üben. | You move like somebody who can fight. I'm looking for an opponent to practise with.
+evfencer: Mein Großvater hat mir den Stabkampf beigebracht, und der hat ihn von einer Jedi gelernt. Drei Treffer, oben auf dem Übungsdeck? | My grandfather taught me to fight with the staff, and he learned it from a Jedi. Three touches, up on the training deck?
+* Einverstanden. Drei Treffer. | Agreed. Three touches. -> to1
+* [!done:m8] Und die Patrouillen? | What about the patrols? -> asks2
+* [done:m8] Woher weißt du, dass ich ein Lichtschwert habe? | How do you know I've got a lightsaber? -> asks2
+* Heute nicht. | Not today. -> to2
+@to1
+evfencer: Stell deine Klinge auf Übungsstärke. Blaue Flecken ja, Beine ab nein. <<set tmp.ev.yes>> | Turn your blade down to practice strength. Bruises yes, missing legs no.
+-> END
+@to2
+evfencer: Schade. Dann übe ich weiter mit den Sandsäcken. | Pity. Back to the sandbags, then.
+-> END
+@asks2
+[!done:m8] evfencer: Die Soldaten gehen da nie hinauf. Denen sind das zu viele Stufen. | The soldiers never go up there. Too many steps for them.
+[done:m8] evfencer: Ach komm. Die ganze Stadt hat gesehen, was du in der Hand hattest. | Oh, come on. The whole town's seen what you were holding.
+~: Der Stab geht einmal um ihre Hand, ohne dass sie hinsieht. | The staff goes once round her hand without her looking. <<does evfencer twiddle>>
+* Dann los. | Let's go, then. -> to3
+* Trotzdem nicht. | Still no. -> to4
+@to3
+evfencer: Übungsstärke. Blaue Flecken ja, Beine ab nein. <<set tmp.ev.yes>> | Practice strength. Bruises yes, missing legs no.
+-> END
+@to4
+evfencer: Schade. Dann übe ich weiter mit den Sandsäcken. | Pity. Back to the sandbags, then.
+
+== ev.duel.won
+evfencer: Du hast gewonnen! Das war großartig. Moment, ich muss erst wieder Luft holen. | You win! That was brilliant. Hang on, I've got to get my breath back.
+evfencer: Den dritten hab ich nicht mal kommen sehen. | I didn't even see the third one coming.
+* Du lässt die linke Schulter fallen. | You drop your left shoulder. -> to1
+* Du bist wirklich gut. | You're really good. -> to2
+@to1
+evfencer: Das hat mein Großvater auch immer gesagt! Hier, für die Lehrstunde. <<give 15; resonance 1>> | My grandfather always said that, too! Here, for the lesson.
+-> END
+@to2
+evfencer: Danke! Aber du bist besser. Hier, Wette ist Wette. <<give 15; resonance 1>> | Thank you! But you're better. Here, a bet's a bet.
+
+== ev.duel.lost
+evfencer: Drei Treffer! Ich habe gewonnen! Wenn das mein Großvater noch gesehen hätte! | Three touches! I win! If only my grandfather could have seen that!
+* Noch mal. Morgen. | Again. Tomorrow. -> to1
+* Du warst wirklich gut. | You were really good. -> to2
+@to1
+evfencer: Jederzeit! Und keine Sorge, ich erzähle es keinem. Na ja, fast keinem. <<resonance 1>> | Any time! And don't worry, I won't tell anyone. Well, hardly anyone.
+-> END
+@to2
+~: Sie wird ein bisschen rot. <<resonance 1; add c2.kind 1; does evfencer twist>> | She blushes a little.
+evfencer: ... Danke. Das hat noch nie jemand zu mir gesagt. | ... Thank you. Nobody's ever said that to me before.
+
+# --- Locked out ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+== ~ev.locked.call
+Psst! Bitte nicht lachen. | Psst! Please don't laugh.
+Schatz? Schaaatz? Ich bin's! | Darling? Daaarling? It's me!
+Ist das kalt hier draußen! | It's freezing out here!
+== ~ev.locked.wife1
+Hier wohnt niemand! | Nobody lives here!
+Wir geben nichts! | We're not giving anything!
+== ~ev.locked.wife2
+Wenn das wieder die Katze ist: Heute bleibt sie draußen! | If that's the cat again: she's staying out tonight!
+Ruhe da draußen! Ich will schlafen! | Quiet out there! I'm trying to sleep!
+== ~ev.locked.alone
+Sie hat aufgemacht! Schatz! Ich hab nie an dir gezweifelt! | She's opened up! Darling! I never doubted you!
+== ~ev.locked.busy
+Danke. Und erzähl es bitte niemandem. | Thank you. And please don't tell anyone.
+
+== ev.locked.talk
+evlocked: Ich wollte nur kurz nach dem Nebel sehen, und da ist die Tür hinter mir zugefallen. Meine Frau denkt, ich liege im Bett. | I only wanted to check on the fog for a moment, and the door shut behind me. My wife thinks I'm in bed.
+* Hast du geklopft? | Have you tried knocking? -> to1
+* Schönes Nachthemd. | Nice nightshirt. -> to2
+@to1
+evlocked: Ja, aber ganz leise, wegen der Nachbarn. Kannst du es mal versuchen? | Yes, but very quietly, because of the neighbours. Could you have a go?
+-> END
+@to2
+evlocked: Lach nicht! Das hat mir meine Schwiegermutter geschenkt! | Don't laugh! It was a present from my mother-in-law!
+
+== ev.locked.door
+~: Hinter der Tür poltert es. Dann wird ein Riegel nach dem anderen zurückgeschoben. | Something thumps behind the door. Then one bolt after another is drawn back.
+evwife: Es ist mitten in der ... Wer ist DAS? | It's the middle of the ... Who's THAT?
+* Ihr Mann hat sich ausgesperrt. | Your husband has locked himself out. -> to1
+* Ein Notfall. Er friert. | It's an emergency. He's freezing. -> to2
+@to1
+evwife: Mein Mann? Der liegt doch im Bett. | My husband? He's in bed.
+evlocked: Nein, ich stehe hier, Schatz. | No, I'm out here, darling.
+evwife: Ist das MEIN Nachthemd? | Is that MY nightshirt?
+~: Einen Moment lang sagt niemand etwas. | For a moment nobody says anything. <<does evwife still>>
+evlocked: ... Danke fürs Klopfen. Gute Nacht. <<give 8>> | ... Thanks for knocking. Good night.
+-> END
+@to2
+evwife: Osk! Was machst du denn da draußen? Komm rein und putz dir die Füße ab! | Osk! What are you doing out there? Come in, and wipe your feet!
+evwife: Und danke dir! Hier, das ist für deine Mühe. <<give 10>> | And thank you! Here, that's for your trouble.
+
+# --- The singer ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+== ~ev.singer.song
+♪ Der Nebel kam und nahm mein Boot, doch nicht mein Abendbrot! ♪ | ♪ The fog came in and took my boat, but left my evening bread! ♪
+♪ Und wer nicht kommt bis Mitternacht, den hat das Meer nach Haus gebracht! ♪ | ♪ And if you're not back by the bell, the sea has got you home as well! ♪
+♪ Oh Liese mit der Laterne, ich seh dich ... doppelt ... gerne! ♪ | ♪ Oh Lizzie with the lantern light, I see you ... twice ... tonight! ♪
+♪ La la la, den Teil kann ich nie, la la ... Knie! ♪ | ♪ La la la, I never know this bit, la la ... sit! ♪
+♪ Drei Lampen links, drei Lampen rechts, und in der Mitte geht's mir schlecht! ♪ | ♪ Three lamps to port, three lamps to lee, and in the middle, poor old me! ♪
+== ~ev.singer.wait
+Heee! Nicht so schnell! Mir dreht sich alles! | Heyyy! Not so fast! Everything's spinning!
+Warte! Ich muss mich kurz festhalten! | Wait! I've got to hold on to something for a moment!
+== ~ev.singer.busy
+Sch. Ich komponiere. | Shh. I'm composing.
+Da lang! ... Oder war es da lang? | That way! ... Or was it that way?
+
+== ev.singer.talk
+evsinger: Publikum! Endlich! Alle anderen haben die Läden zugemacht! | An audience! At last! Everybody else closed their shutters!
+* Soll ich dich nach Hause bringen? | Shall I take you home? -> to1
+* Sing weiter. (Mitsingen.) | Keep singing. (Sing along.) -> to2
+* Leise. Die Leute schlafen. | Quiet. People are asleep. -> to3
+@to1
+evsinger: Das würdest du tun? Es ist nicht weit, glaube ich. <<set tmp.ev.home>> | You'd do that? It isn't far, I think.
+-> END
+@to2
+~: Ihr singt zusammen, laut und falsch. Da geht irgendwo ein Fenster auf, und jemand singt mit. | You sing together, loudly and out of tune. Then a window opens somewhere, and somebody joins in.
+evsinger: Hörst du das? Da singt jemand mit! In dieser Stadt! | Hear that? Somebody's singing along! In this town!
+[!ev.singer.sung] ~: Dann geht das Fenster schnell wieder zu. Wer es war, habt ihr nicht gesehen. <<set ev.singer.sung; resonance 1>> | Then the window quickly shuts again. You didn't see who it was.
+-> END
+@to3
+evsinger: ... Oh. ... Entschuldigung. <<set tmp.ev.hush>> | ... Oh. ... Sorry.
+~: Er singt flüsternd weiter. Das klingt noch schlimmer. | He goes on singing in a whisper. It sounds even worse. <<does evsinger leanin>>
+
+== ev.singer.home
+evsinger: Da ist sie ja, meine Tür! | There it is, my door!
+* Schlaf gut. | Sleep well. -> to1
+* Was feierst du eigentlich? | What are you celebrating, anyway? -> to2
+@to1
+evsinger: Du auch. Du bist ein guter Mensch. Hier, nimm das. <<give 12>> | You too. You're a good person. Here, take this.
+-> END
+@to2
+~: Er wird plötzlich ganz ernst. | All at once he turns serious. <<does evsinger upright>>
+evsinger: Heute vor sechs Jahren ist unser Kutter nicht zurückgekommen. Alle fünf sind im Nebel geblieben. Ich hatte verschlafen und war nicht an Bord. | Six years ago today our cutter didn't come back. All five of them were lost in the fog. I'd overslept and wasn't on board.
+evsinger: Darum singe ich heute ihre Lieder. Gute Nacht. <<resonance 1; give 5>> | That's why I sing their songs tonight. Good night.

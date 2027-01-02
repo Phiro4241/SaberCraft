@@ -62,6 +62,13 @@ public final class ImmersionConfig {
 	@SerializedName("planet_transition_seconds")
 	public float planetTransitionSeconds = 2.0F;
 
+	/**
+	 * Phase 34: in the second chapter each lamp lights what is round it from where it hangs, with soft shadows and a gleam on metal. Without a shader pack only (packs do
+	 * this themselves).
+	 */
+	@SerializedName("lamp_light")
+	public boolean lampLight = true;
+
 	/** Background music of SaberCraft, instead of the vanilla music. */
 	@SerializedName("music")
 	public boolean music = true;
@@ -89,6 +96,9 @@ public final class ImmersionConfig {
 	/** Volume of the planet sounds, 0..1, on top of the master and the "Ambient/Environment" slider. */
 	@SerializedName("planet_ambient_volume")
 	public float planetAmbientVolume = 0.5F;
+	/** Phase 34: volume of the spoken lines of the second chapter, 0..1, on top of the master and the "Voice/Speech" slider (0: they are only written). */
+	@SerializedName("voice_volume")
+	public float voiceVolume = 1.0F;
 
 	/**
 	 * Which music plays (Phase 8): {@code sabercraft} for the SaberCraft music above, or
@@ -300,6 +310,7 @@ public final class ImmersionConfig {
 		this.planetTransitionSeconds = Mth.clamp(this.planetTransitionSeconds, 0.0F, 10.0F);
 		this.musicVolume = Mth.clamp(this.musicVolume, 0.0F, 1.0F);
 		this.planetAmbientVolume = Mth.clamp(this.planetAmbientVolume, 0.0F, 1.0F);
+		this.voiceVolume = Mth.clamp(this.voiceVolume, 0.0F, 1.0F);
 		this.musicCrossfadeSeconds = Mth.clamp(this.musicCrossfadeSeconds, 0.5F, 20.0F);
 		this.starWarsVolume = Mth.clamp(this.starWarsVolume, 0.0F, 1.0F);
 		this.saberVolume = Mth.clamp(this.saberVolume, 0.0F, 1.0F);

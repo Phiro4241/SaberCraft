@@ -6,7 +6,6 @@ import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -28,6 +27,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.ability.AbilityConfig;
+import com.phiro.sabercraft.story.Effects;
 
 /**
  * The droid abilities (Phase 11), on the server. Each returns whether it did something (only then
@@ -90,7 +90,7 @@ final class DroidAbilities {
 
 		int repaired = Math.min(stack.getDamageValue(), Math.max(1, Math.round(stack.getMaxDamage() * balance.strength)));
 		stack.setDamageValue(stack.getDamageValue() - repaired);
-		owner.level().sendParticles(ParticleTypes.ELECTRIC_SPARK, owner.getX(), owner.getY() + 1.0, owner.getZ(), 8, 0.3, 0.3, 0.3, 0.05);
+		Effects.electric(owner.level(), owner.getX(), owner.getY() + 1.0, owner.getZ(), 6);
 		return Result.used(Component.translatableWithFallback("sabercraft.droid.r2d2.repaired", "R2-D2 repaired wear: %s points.", repaired));
 	}
 
@@ -151,7 +151,7 @@ final class DroidAbilities {
 				entity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, slow, 1), droid);
 			}
 
-			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, entity.getX(), entity.getY() + entity.getBbHeight() * 0.5, entity.getZ(), 12, 0.25, 0.4, 0.25, 0.1);
+			Effects.electric(level, entity.getX(), entity.getY() + entity.getBbHeight() * 0.5, entity.getZ(), 16);
 		}
 
 		return Result.used(Component.translatableWithFallback("sabercraft.droid.chopper.zapped", "Chopper zapped hostile creatures: %s.", found.size()));

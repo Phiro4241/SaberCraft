@@ -56,20 +56,20 @@ public record ShipType(String id, String displayName, boolean available, float w
 
 	/** The X-Wing; its cannons are at the wing tips with the S-foils open (13 degrees). */
 	public static final ShipType XWING = new ShipType("xwing", "X-Wing", true, 3.0F, 1.6F, 1.8, 0.035, 3.5F, 4, false, 40, true, "xwing", List.of(
-			new Vec3(2.6, 1.85, 1.75), new Vec3(-2.6, 0.4, 1.75), new Vec3(-2.6, 1.85, 1.75), new Vec3(2.6, 0.4, 1.75)), Handling.fighter(300, 45, 6.0F));
+			new Vec3(2.83, 1.58, 1.5), new Vec3(-2.83, 0.35, 1.5), new Vec3(-2.83, 1.58, 1.5), new Vec3(2.83, 0.35, 1.5)), Handling.fighter(300, 45, 6.0F));
 	/**
 	 * Phase 12, the TIE Fighter: smaller, quicker to turn and to speed up than the X-Wing, but no
 	 * shields, so its hull is thinner. Two green cannons under the window fire together.
 	 */
 	public static final ShipType TIE_FIGHTER = new ShipType("tie_fighter", "TIE Fighter", true, 2.6F, 2.7F, 1.9, 0.045, 4.5F, 6, true, 24, false,
-			"tie", List.of(new Vec3(0.1625, 1.0375, 0.825), new Vec3(-0.1625, 1.0375, 0.825)), Handling.fighter(180, 30, 3.5F));
+			"tie", List.of(new Vec3(0.155, 0.966, 0.65), new Vec3(-0.155, 0.966, 0.65)), Handling.fighter(180, 30, 3.5F));
 	/**
 	 * Phase 12, the TIE Interceptor: the fastest and most agile ship, four cannons at the points of
 	 * its dagger wings firing one after the other, and the thinnest hull.
 	 */
 	public static final ShipType TIE_INTERCEPTOR = new ShipType("tie_interceptor", "TIE Interceptor", true, 2.6F, 2.7F, 2.0, 0.05, 5.0F, 3, false, 18,
-			false, "tie", List.of(new Vec3(1.168, 1.701, 1.775), new Vec3(-1.168, 1.049, 1.775), new Vec3(-1.168, 1.701, 1.775),
-					new Vec3(1.168, 1.049, 1.775)), Handling.fighter(150, 30, 3.5F));
+			false, "tie", List.of(new Vec3(0.636, 2.46, 1.58), new Vec3(-0.636, 0.29, 1.58), new Vec3(-0.636, 2.46, 1.58),
+					new Vec3(0.636, 0.29, 1.58)), Handling.fighter(150, 30, 3.5F));
 	/**
 	 * Phase 13, the Millennium Falcon: a light freighter about twice as wide as an X-Wing. Fast in
 	 * a straight line but heavy to turn and slow to speed up, with a strong hull and the longest
@@ -77,7 +77,7 @@ public record ShipType(String id, String displayName, boolean available, float w
 	 * turns and the landing legs come out near the ground (client only).
 	 */
 	public static final ShipType FALCON = new ShipType("falcon", "Millennium Falcon", true, 7.0F, 2.6F, 1.85, 0.022, 2.4F, 5, true, 90, false,
-			"xwing", List.of(new Vec3(0.0, 2.2, 1.8), new Vec3(0.0, 0.1, 1.8)),
+			"xwing", List.of(new Vec3(0.0, 2.85, 1.35), new Vec3(0.0, 0.9, 1.35)),
 			new Handling(false, 0.0F, 16.0F, 0.6F, 480, 60, 0.45, 1.6, 7.5F));
 	/**
 	 * Phase 13, the Star Destroyer: a capital ship many times the size of every other ship. It
@@ -87,8 +87,8 @@ public record ShipType(String id, String displayName, boolean available, float w
 	 * stuck everywhere); it keeps its height above the ground instead.
 	 */
 	public static final ShipType STAR_DESTROYER = new ShipType("star_destroyer", "Star Destroyer", true, 14.0F, 7.0F, 0.85, 0.006, 0.8F, 8, false,
-			400, false, "turbolaser", List.of(new Vec3(6.0, 4.8, 14.0), new Vec3(-6.0, 4.8, 14.0), new Vec3(10.2, 4.9, -2.0),
-					new Vec3(-10.2, 4.9, -2.0), new Vec3(1.8, 4.4, 30.0), new Vec3(-1.8, 4.4, 30.0)),
+			400, false, "turbolaser", List.of(new Vec3(6.0, 7.8, 14.0), new Vec3(-6.0, 7.8, 14.0), new Vec3(10.2, 8.4, -2.0),
+					new Vec3(-10.2, 8.4, -2.0), new Vec3(1.8, 8.0, 30.0), new Vec3(-1.8, 8.0, 30.0)),
 			new Handling(true, 14.0F, 72.0F, 0.0F, 900, 120, 0.4, 1.2, 40.0F));
 
 	public static final List<ShipType> ALL = List.of(XWING, TIE_FIGHTER, TIE_INTERCEPTOR, FALCON, STAR_DESTROYER);

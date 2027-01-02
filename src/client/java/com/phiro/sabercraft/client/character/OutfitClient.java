@@ -75,7 +75,16 @@ public final class OutfitClient {
 	 * The skin a player is drawn with, and how big the figure is drawn (1 = normal, Phase 9).
 	 * All characters and outfits are painted for the wide (Steve) model.
 	 */
-	public record Look(Identifier texture, float scale, @Nullable Identifier cape) {
+	public record Look(Identifier texture, float scale, @Nullable Identifier cape, @Nullable Identifier clothes) {
+		public Look(Identifier texture, float scale, @Nullable Identifier cape) {
+			this(texture, scale, cape, null);
+		}
+
+		/** Phase 34: clothes over the player's own skin. */
+		static Look dressed(Identifier clothes) {
+			return new Look(Clothes.texture(clothes), 1.0F, null, clothes);
+		}
+
 		public Look(Identifier texture) {
 			this(texture, 1.0F, null);
 		}
@@ -313,11 +322,18 @@ public final class OutfitClient {
 		return id == null ? Optional.empty() : Outfit.byId(id);
 	}
 
+	/** Phase 34: an outfit held in front of the mirror: while it is set, the player's own picture wears it ({@link Outfit#PLAIN}: none). */
+	public static @Nullable Identifier tryOn;
+
 	/** The look of a player, or null for the plain skin. */
 	public static @Nullable Look look(UUID player) {
 		Minecraft client = Minecraft.getInstance();
 
 		if (client.player != null && client.player.getUUID().equals(player)) {
+			if (tryOn != null) {
+				return Outfit.byAnyId(tryOn).map(OutfitClient::lookOf).orElse(null);
+			}
+
 			// Phase 19: the story's disguise (put on by the server) over one's own choice.
 			// Phase 23: before the disguise the story puts on the plain skin, so neither a chosen
 			// character nor a skin file of one's own carries into the story.
@@ -327,7 +343,8 @@ public final class OutfitClient {
 				return null;
 			}
 
-			if (forced != null && Outfit.STORY.stream().anyMatch(outfit -> outfit.id().equals(forced))) {
+			// (Phase 34: in the second chapter the server knows what is worn.)
+			if (forced != null && (com.phiro.sabercraft.client.voyage.VoyageClient.active() || Outfit.STORY.stream().anyMatch(outfit -> outfit.id().equals(forced)))) {
 				return Outfit.byAnyId(forced).map(OutfitClient::lookOf).orElse(null);
 			}
 
@@ -362,6 +379,10 @@ public final class OutfitClient {
 	}
 
 	public static Look lookOf(Outfit outfit) {
+		if (Outfit.CLOTHES.contains(outfit)) {
+			return Look.dressed(outfit.id().withPath(path -> path.substring("clothes_".length())));
+		}
+
 		Identifier own = outfit.character() ? characterSkin(outfit) : null;
 		float scale = CharacterConfig.get().characterSize ? outfit.scale() : 1.0F;
 		return new Look(own != null ? own : outfit.id().withPath(path -> "textures/outfit/" + path + ".png"), scale, capeOf(outfit));

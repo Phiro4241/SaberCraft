@@ -12,20 +12,24 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.story.StoryClient;
+import com.phiro.sabercraft.client.voyage.FilmPlayer;
+import com.phiro.sabercraft.client.voyage.VoyageClient;
+import com.phiro.sabercraft.client.voyage.VoyageHud;
+import com.phiro.sabercraft.client.voyage.flight.FlightClient;
+import com.phiro.sabercraft.client.voyage.ui.HudPlate;
+import com.phiro.sabercraft.client.voyage.vehicle.RideGame;
 
 /**
  * Phase 28: the card of the one-time hints ({@link Hints}). They were Minecraft's own toasts, at
  * the top right, where the story's mission panel stands, and covered it. Now SaberCraft draws the
- * card itself, with the toast's look (its frame, the yellow title, the white text), at the
+ * card itself, at the
  * <b>left</b>: under the place of the comlink line at the top left (lower still while a long
  * comlink line shows), never under the mission panel (on a narrow screen the card's text is
  * wrapped so it ends before the panel), and above the chat. It slides in from the left edge,
@@ -33,7 +37,6 @@ import com.phiro.sabercraft.client.story.StoryClient;
  * time stands still. Several hints come one after the other.
  */
 public final class HintCard implements HudElement {
-	private static final Identifier BACKGROUND = Identifier.withDefaultNamespace("toast/system");
 	/** As long as Minecraft's toast showed the hints. */
 	static final long SHOW_MS = 10_000L;
 	static final long SLIDE_MS = 350L;
@@ -116,9 +119,9 @@ public final class HintCard implements HudElement {
 		}
 
 		// A screen open (a dialog, a menu, the inventory), a film, a mission's title card or the HUD
-		// hidden: the card waits.
+		// hidden: the card waits. So it does in a starship, whose own keys stand there.
 		if (client.player == null || client.gui.screen() != null || client.gui.hud.isHidden() || com.phiro.sabercraft.client.story.StoryCinema.active()
-				|| StoryClient.titleShowing()) {
+				|| StoryClient.titleShowing() || com.phiro.sabercraft.client.ship.ShipClient.piloting(client) != null || busy()) {
 			last = null;
 			return;
 		}
@@ -133,7 +136,7 @@ public final class HintCard implements HudElement {
 
 		int width = graphics.guiWidth();
 		int height = graphics.guiHeight();
-		Layout layout = layout(client.font, current, width, height, StoryClient.objectivesLeftEdge(width), StoryClient.radioBottom(width));
+		Layout layout = layout(client.font, current, width, height, StoryClient.objectivesLeftEdge(width), Math.max(StoryClient.radioBottom(width), com.phiro.sabercraft.client.ship.ShipHud.bottom()));
 
 		if (drawnY < 0.0F) {
 			drawnY = layout.y();
@@ -149,18 +152,30 @@ public final class HintCard implements HudElement {
 		int y = Math.round(drawnY);
 		last = new Layout(x, y, layout.width(), layout.height(), layout.title(), layout.message());
 
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, x, y, layout.width(), layout.height());
+		// (Phase 34: in the look of both chapters' other words, no longer Minecraft's toast.)
+		HudPlate.left(graphics, x - LEFT, y, x + layout.width() + 14, y + layout.height(), 1.0F);
+		HudPlate.lamp(graphics, x + 6, y + 11, HudPlate.LAMP & 0xFFFFFF, 0.9F);
 		int ty = y + 7;
 
 		for (FormattedCharSequence line : layout.title()) {
-			graphics.text(client.font, line, x + 18, ty, 0xFFFFFF00, false);
+			graphics.text(client.font, line, x + 16, ty, HudPlate.LAMP, false);
 			ty += 12;
 		}
 
 		for (FormattedCharSequence line : layout.message()) {
-			graphics.text(client.font, line, x + 18, ty, 0xFFFFFFFF, false);
+			graphics.text(client.font, line, x + 16, ty, HudPlate.WORDS, false);
 			ty += 12;
 		}
+	}
+
+	/**
+	 * The second chapter: a film, a place's name in the middle of the picture, something found (its card stands at the same place),
+	 * hands that hold no blade (what the hints are about), a race or a flight, or lines of its own that reach up to where the card stands (in a small window).
+	 */
+	private static boolean busy() {
+		return VoyageClient.active() && (FilmPlayer.running() || VoyageHud.titled() || VoyageHud.toasted() || VoyageClient.has("tmp.bound") || VoyageClient.has("tmp.unarmed")
+				|| RideGame.on() || FlightClient.flying()
+				|| VoyageHud.lowest() > 0.0F && VoyageHud.lowest() < TOP + 2 * GAP + 44);
 	}
 
 	/**

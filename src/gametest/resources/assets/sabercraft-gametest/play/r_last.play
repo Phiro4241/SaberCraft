@@ -1,0 +1,13 @@
+# From the last note of the song to the edge: what the music does (one piece from the great one's coming up to the talk), and how long the last fight is.
+lang de
+enter m10.tide c2.taken.elin,m10.awake,skills,m10.notes=7
+wait 50; tough
+stone 694.39 18.05 372.48 695.78 19.3 376.76 tmp.w.choir.tone.3
+wait 60
+stone 680.31 18.05 367.91 676.67 19.3 370.55 m10.notes>=8
+wait 40; skip
+until at:m10.last 60; tough off
+shot last_begin; win 200 tmp.beaten.jorin; tally
+shot last_beaten; wait 20; shot last_beaten2; wait 20; shot last_beaten3
+until at:m10.edge 60
+wait 40; shot last_edge; speaks 5; audit

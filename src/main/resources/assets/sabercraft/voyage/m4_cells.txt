@@ -1,0 +1,248 @@
+# Mission 4: under the yard. (Phase 34)
+
+== m4.code
+~: Ein Zahlenfeld für die Zellentüren. Drei Tasten sind abgenutzt: die Eins, die Vier und die Sieben. | A keypad for the cell doors. Three keys are worn: the one, the four and the seven.
+* 7-1-4 | 7-1-4 -> right
+* 4-1-7 | 4-1-7
+* 1-7-4 | 1-7-4
+* (Nichts eingeben.) | (Don't enter anything.) -> END
+~: Rot. Das war der falsche Code. <<do m4.code.wrong>> | Red. That was the wrong code.
+-> END
+@right
+~: Grün. Alle Zellen im Gang sind jetzt entriegelt. <<do m4.code.right>> | Green. All the cells along the corridor are unlocked now.
+[ch1.trust.hale] ~: Diesmal hat Hale die Wahrheit gesagt. | This time, Hale told the truth.
+
+# --- Those who sit there ---
+
+$who.wim = Wim Karp | Wim Karp
+$who.jesk = Gefreiter Jesk | Private Jesk
+$who.brook = Brook | Brook
+$who.till = Till | Till
+$who.pell = Tobb | Tobb
+
+== m4.wim
+wim: Ist es schon Morgen? Morgens holen sie immer einen ab. | Is it morning already? They always come for somebody in the morning.
+* Noch nicht. | Not yet.
+* Nein. Aber du kannst gehen. | No. But you can go.
+wim: Ich hab auf dem Kai eine Lampe angezündet und die Lampensteuer nicht bezahlt. Vierzig Credits, oder Zelle. | I lit a lamp on the quay and didn't pay the lamp tax. Forty credits, or a cell.
+* Und du hattest keine vierzig. | And you didn't have forty.
+* Für eine Lampe? | For a lamp? -> lamp
+wim: Doch, vierzig hatte ich. Aber für Licht zahle ich nicht. | Oh, I had forty. But I won't pay for light.
+@cap
+~: Er sucht seine Mütze. Er hat sie auf. | He looks for his cap. He's wearing it. <<does wim search>>
+wim: Brennt sie denn noch, meine Lampe? | Is it still burning, my lamp?
+* Ja, ich hab sie gesehen. | Yes, I saw it. <<set m4.wim.yes>>
+* Ich weiß es nicht. | I don't know.
+[m4.wim.yes] wim: Das ist nett gelogen. Das Öl reicht nur für zwei Nächte. | That's a kind lie. There's only oil for two nights in it.
+[!m4.wim.yes] wim: Dann gehe ich besser nachsehen. | Then I'd better go and look.
+~: Er steht mühsam auf und lächelt zum ersten Mal. <<do m4.free.wim>> | He gets up with an effort and smiles for the first time.
+-> END
+@lamp
+wim: Für eine einzige! Das Geld hätte ich sogar gehabt. Aber für Licht zahle ich nicht. | For a single one! I even had the money. But I won't pay for light.
+-> cap
+
+== m4.jesk
+~: Ein junger Mann in Uniformhose. Die Jacke hat man ihm abgenommen. | A young man in uniform trousers. They've taken his jacket. <<does jesk look@you>>
+jesk: Ich bleibe hier. Ich hab einen Befehl missachtet. Morgen früh kommen sie von der Station und erschießen mich dafür. | I'm staying here. I disobeyed an order. Tomorrow morning they're coming from the station to shoot me for it. <<mood jesk low>>
+* Warum sitzt du hier? | What are you in for?
+* Du bist einer von ihnen. | You're one of them.
+jesk: Ich hatte Nachtwache bei der kleinen Elin. Ich hab ihr die Tür aufgemacht. | I was on night watch outside little Elin's cell. I opened her door.
+jesk: Nicht zum Weglaufen. Sie wollte nur einmal den Himmel sehen. Wir waren vier Minuten draußen. | Not so she could run away. She just wanted to see the sky once. We were outside for four minutes.
+* Und dafür sitzt du? | And they locked you up for that?
+* Komm mit. | Come with us.
+jesk: Ich hab einen Eid geschworen. Und wenn ich weglaufe, holen sie meinen Bruder. | I swore an oath. And if I run, they'll come for my brother.
+* Aufstehen, Gefreiter. Das ist ein Befehl. | On your feet, Private. That's an order. -> order
+* Hast du die vier Minuten bereut? | Are you sorry about those four minutes? -> sky
+* Gut. Dann bleib. | Fine. Stay, then.
+~: Du bist fast an der Tür. | You're almost at the door.
+jesk: Warte. Ist Elin noch da hinten? | Wait. Is Elin still back there?
+* Nicht mehr lange. | Not for long.
+jesk: Dann komme ich mit. Ich lasse sie nicht mit denen allein. <<do m4.free.jesk>> | Then I'm coming. I won't leave her alone with them.
+-> END
+@order
+~: Er steht, bevor er darüber nachdenken kann. | He's standing before he can think about it.
+jesk: ... Jawohl. | ... Yes, sir. <<do m4.free.jesk>>
+-> END
+@sky
+~: Er denkt nach. | He thinks about it. <<does jesk think>>
+jesk: Nein. Es war eine klare Nacht, und sie hat gelacht. ... Du hast recht. Ich komme mit. | No. It was a clear night, and she laughed. ... You're right. I'm coming. <<mood jesk warm; do m4.free.jesk>>
+
+== m4.dockers
+till: Ich hab gesagt: links! | I said left!
+brook: Du hast „rechts“ gesagt und nach links gezeigt. | You said right and pointed left.
+* Die Tür ist offen. | The door's open.
+* Soll ich später wiederkommen? | Should I come back later?
+till: Wir wollten eine Kiste Medizin am Zoll vorbeischmuggeln. | We were trying to smuggle a crate of medicine past customs.
+brook: Wir haben sie dem Zoll direkt vor die Füße getragen. | We carried it right to the customs men's feet.
+till: Weil jemand nicht zuhört. Jetzt kriegen wir zehn Jahre Strafmine. | Because somebody doesn't listen. Now we're getting ten years in the penal mines.
+* Wenn das Tor aufgeht, lauft geradeaus. | When the gate opens, run straight ahead.
+* Helft dem alten Wim beim Laufen. | Help old Wim along. <<set m4.wim.carried>>
+~: Sie sehen sich an. Diesmal sind sie sich einig. <<do m4.free.dockers; does till look@other; does brook look@till>> | They look at each other. This time they agree.
+
+== m4.pell
+[m4.pell.no] -> back
+pell: Mach die Tür zu, es zieht. | Shut the door, there's a draught. <<mood pell low>>
+* Du bist frei. | You're free.
+* Die Tür ist offen. | The door's open.
+pell: Ich will gar nicht raus. Hier ist es trocken, und um halb acht gibt es Suppe. | I don't want to get out. It's dry in here, and there's soup at half past seven.
+@ask
++ [m4.stew] Der Eintopf ist versalzen. | The stew's been ruined with salt. -> salt
++ Draußen gibt es auch Suppe. | There's soup outside, too. -> outside
++ Morgen um sechs kommt ein Transport. | There's a transport coming at six tomorrow. -> truck
+* Dann guten Appetit. | Enjoy your meal, then. <<set m4.pell.no>>
+pell: Danke. | Thanks.
+-> END
+@back
+pell: Es zieht immer noch. | There's still a draught.
+-> ask
+@salt
+~: Tobb legt entsetzt den Löffel hin. | Tobb puts down the spoon, horrified. <<does pell putdown:spoon>>
+pell: Versalzen? Was sind das nur für Menschen! | Ruined? What kind of people are they!
+-> free
+@outside
+pell: Wo? | Where?
+* Im „Letzten Anker“. | At the "Last Anchor".
+* Bei Marl. | At Marl's.
+pell: Marl kocht selbst? Dann bleibe ich lieber hier. | Marl's doing the cooking? Then I'd rather stay here.
+-> ask
+@truck
+pell: Und? | So?
+* Du stehst auf der Liste. | You're on the list.
+* Wo der hinfährt, gibt es keine Suppe. | There's no soup where it's going.
+~: Er denkt darüber nach. Dann steht er auf. | He thinks that over. Then he gets up. <<does pell eat:spoon>>
+pell: Nirgends hat man seine Ruhe. | You can't get any peace anywhere.
+@free
+~: Er nimmt die Decke mit. Und das Kissen. <<do m4.free.pell>> | He takes the blanket along. And the pillow.
+
+$m4.freed.wim = Ich warte hier, bis das Tor aufgeht. | I'll wait here until the gate opens.
+$m4.freed.jesk = Ich bringe die anderen zum Tor. | I'll get the others to the gate.
+$m4.freed.dockers = Geradeaus. Diesmal wirklich. | Straight ahead. For real this time.
+$m4.freed.pell = Hier draußen zieht es auch. | There's a draught out here as well.
+$m4.cell.empty = Leer. Auf dem Kissen liegt ein Zettel: „Bin gleich zurück.“ | Empty. There's a note on the pillow: "Back in a minute."
+
+# The fourth cell.
+$who.boy = Ein Junge | A boy
+$m4.boy.1 = Acht Tage. Neun Tage. | Eight days. Nine days.
+$m4.boy.2 = Sie holt mich hier raus. Sie hat es versprochen. | She'll get me out of here. She promised.
+$m4.boy.3 = Zehn. | Ten.
+
+== m4.lamp
+~: Jemand hat vor langer Zeit zehn kleine Lampen in die Wand geritzt und neun davon durchgestrichen. So zählt man Tage. | A long time ago, somebody scratched ten little lamps into the wall and crossed out nine of them. That's how you count days.
+~: Sie sind sehr niedrig eingeritzt. Es muss ein Kind gewesen sein. | They're scratched in very low down. It must have been a child.
+* (Die Hand darauflegen.) | (Put your hand on it.) <<do m4.lamp>>
+* (Weitergehen.) | (Move on.)
+
+# --- Elin ---
+
+== m4.door
+[m4.door.tried] -> again
+~: Hinter der Tür geht jemand mit kleinen Schritten auf und ab. Dann bleiben die Schritte stehen. | Behind the door, somebody is walking up and down with small steps. Then the steps stop.
+elin: Du bist Nummer elf. | You're number eleven.
+* Elf was? | Eleven what?
+* Und wer war Nummer zehn? | And who was number ten? -> ten
+elin: Bisher sind elf verschiedene Leute vor meiner Tür gewesen. Ich zähle mit. | Eleven different people have been outside my door so far. I'm keeping count.
+-> steps
+@ten
+elin: Der Mann mit dem roten Licht. Er ist nicht reingekommen. Er hat nur vor der Tür gestanden. | The man with the red light. He didn't come in. He only stood outside the door.
+@steps
+elin: Dich kenne ich nicht. Ich hab dich an den Schritten gehört. Die Soldaten gehen lauter. | I don't know you. I could tell by your steps. The soldiers walk louder.
+[m4.way.walk] elin: Papa war vorhin auf der Treppe. Seine Schritte kenne ich. Dann ist er wieder raufgegangen. | Daddy was on the stairs just now. I know his steps. Then he went back up.
+[m4.way.walk] ~: Ihre Stimme zittert ein bisschen. | Her voice trembles a little. <<does elin shrug>>
+@who
+elin: Wer hat dich geschickt? | Who sent you?
+* Dein Vater. | Your father.
+* Niemand. | Nobody. -> nobody
+elin: Das hat Nummer acht auch gesagt. Und das war gelogen. | Number eight said that, too. And it was a lie.
+-> stairs
+@nobody
+elin: Dann geh wieder. | Then go away again.
+* Doch, dein Vater. Er heißt Corvan Hale. | All right, your father did. His name's Corvan Hale.
+elin: Das steht an der Tür. Das kann jeder lesen. | It says that on the door. Anybody can read that.
+-> stairs
+@again
+elin: Nummer elf. Deine Antwort war falsch. | Number eleven. You gave the wrong answer.
+* Ich hab mich verzählt. | I lost count.
+* Frag mich noch mal. | Ask me again.
+~: Sie überlegt und geht dabei auf und ab. | She thinks about it, walking up and down.
+elin: Na gut. Jeder darf sich einmal verzählen. | All right. Everybody's allowed to lose count once.
+@stairs
+elin: Wie viele Stufen hat die Treppe bei uns zu Hause? | How many steps does the staircase at our house have?
+* Zwölf. | Twelve. -> wrong
+* Vierzehn. | Fourteen.
+* Elf. | Eleven. -> wrong
+elin: Und welche ist kaputt? | And which one's broken?
+* Die siebte. | The seventh. -> wrong
+* Die neunte. | The ninth.
+* Die letzte. | The last one. -> wrong
+~: Eine Weile ist es ganz still. | For a while it's completely quiet.
+elin: Man muss drüberspringen. | You have to jump over it.
+* Und „neun“ rufen. | And shout "nine".
+* Ich weiß. | I know.
+elin: Dann hat Papa dich wirklich geschickt! | Then Daddy really did send you!
+~: Etwas Schweres wird von der Tür weggeschoben. Sie hatte das Bett davorgestellt. <<set m4.elin.trust>> | Something heavy is being pushed away from the door. She'd put the bed against it.
+elin: Jetzt kannst du aufmachen. | You can open it now.
+-> END
+@wrong
+elin: Falsch. Papa hätte dir das gesagt. | Wrong. Daddy would have told you.
+~: Die kleinen Schritte gehen weg von der Tür. <<set m4.door.tried; do m4.steps.wrong>> | The small steps walk away from the door.
+
+$m4.room.1 = Ich hab die Schuhe schon an. | I've already got my shoes on.
+$m4.room.2 = Ich hab sie seit Dienstag nicht mehr ausgezogen. | I haven't taken them off since Tuesday.
+$m4.room.3 = Ich wusste, dass Papa jemanden schickt. | I knew Daddy would send somebody.
+
+== m4.elin
+elin: Rennen wir, oder schleichen wir? | Are we running or sneaking?
+* Schleichen. | Sneaking.
+* Kommt drauf an. | That depends. -> depends
+elin: Gut. Schleichen kann ich. Ich bin schon zweimal allein bis zur Treppe gekommen. | Good. I can sneak. I got as far as the stairs twice, on my own.
+-> stones
+@depends
+elin: Worauf? | On what?
+* Ob uns jemand hört. | On whether anybody hears us.
+elin: Dann schleichen wir erst und rennen dann. | Then first we sneak and then we run.
+@stones
+[!m4.pebbles] -> hand
+~: Sie sieht die Schachtel mit den Kieselsteinen in deiner Hand. | She sees the box of pebbles in your hand.
+* Die gehört dir. | This is yours.
+~: Sie macht die Schachtel auf und zählt leise nach. | She opens the box and counts under her breath. <<does elin openbox:box>>
+elin: Dreizehn. Alle da. | Thirteen. All there.
+* Fehlt nicht einer? | Isn't one missing?
+elin: Die Neun hat Papa. Er bekommt sie, bis er die Stufe repariert hat. <<set m4.pebbles.given>> | Daddy has the nine. He gets to keep it until he's fixed the step.
+@hand
+~: Sie hält sich an deinem Ärmel fest. | She takes hold of your sleeve. <<does elin tug>>
+elin: Ich höre, wo die Soldaten sind. Wenn ich ziehe, bleib stehen. <<set m4.elin.goes>> | I can hear where the soldiers are. When I pull, you have to stop.
+
+# Elin on the way up: she hears them.
+== ~m4.elin.left
+Links ist einer. | There's one on the left.
+Da links. Er schlurft beim Gehen. | There, on the left. He's shuffling.
+Links. Ein großer. | On the left. A big one.
+
+== ~m4.elin.right
+Rechts ist einer. | There's one on the right.
+Rechts. Er bleibt immer an derselben Stelle stehen. | On the right. He always stops at the same spot.
+Da rechts hustet einer. | There's one coughing, on the right.
+
+== ~m4.elin.ahead
+Da vorn ist einer. Warte. | There's one up ahead. Wait.
+Vorn. Er dreht sich gleich um. | Up ahead. He'll turn round in a second.
+
+== ~m4.elin.behind
+Hinter uns ist einer. | There's one behind us.
+Hinter uns kommt einer. Nicht rennen. | One's coming up behind us. Don't run.
+
+$m4.up.1 = Einundzwanzig Stufen, und keine ist kaputt. | Twenty-one steps, and none of them's broken.
+$m4.up.2 = Es ist so still. Hier ist sonst nie jemand still. | It's so quiet. It's never quiet here.
+
+# --- Elsewhere in the house ---
+
+$item.m4.pebbles = Kieselsteine, dreizehn Stück | Pebbles, thirteen of them
+$note.m4.log.title = Dienstbuch Capt. Stroud | Log of Capt. Stroud
+$note.m4.log = Tag 1.104. Nebel. Keine besonderen Vorkommnisse. Das Mädchen in Zelle E hat dem Sanitäter gesagt, dass seine linke Schuhsohle locker ist. Sie hört so etwas. Tag 1.105. Nebel. Mein neuntes Versetzungsgesuch wurde abgelehnt, ohne Begründung. Der Transport für das Mädchen ist bestätigt: morgen, sechs Uhr. Ich habe gefragt, was Direktorin Thorne mit einem sechsjährigen Kind will. Man hat mir gesagt, ich soll nicht fragen. | Day 1,104. Fog. Nothing special to report. The girl in cell E told the medic that his left sole is loose. She can hear things like that. Day 1,105. Fog. My ninth request for a transfer has been denied, no reason given. Transport for the girl confirmed: tomorrow, six o'clock. I asked what Director Thorne wants with a six-year-old child. I was told not to ask.
+$m4.lists.1 = Steuerlisten. Vier Jahre lang hat jeder in Kielhafen für Lampenöl, Netze und Regenwasser bezahlt. | Tax lists. For four years, everybody in Keelhaven has been paying for lamp oil, nets and rainwater.
+$m4.lists.2 = Es brennt gut. Jetzt weiß niemand mehr, wer dem Zoll noch Geld schuldet. | It burns well. Now nobody can tell who still owes customs any money.
+$m4.stew.1 = Eine ganze Kelle Salz. Den Eintopf isst heute keiner gern. | A whole ladle of salt. Nobody's going to enjoy that stew tonight.
+$m4.power.1 = In der ganzen Feste geht das Licht aus. | The lights go out all over the fort.
+$m4.shed.1 = Der Riegel ist zu. Die Sondendroiden kommen nicht mehr heraus. | The bolt is shut. The probe droids can't get out any more.
+$m4.pebbles.1 = Elins Kieselsteine, der Größe nach sortiert und nummeriert von eins bis vierzehn. Die Neun fehlt. | Elin's pebbles, sorted by size and numbered from one to fourteen. The nine is missing.
+$hint.m4.locked = Verriegelt. Das Zahlenfeld ist weiter vorn im Gang. | Locked. The keypad is further up the corridor.

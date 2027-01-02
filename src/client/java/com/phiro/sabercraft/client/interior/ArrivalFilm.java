@@ -1,26 +1,20 @@
 package com.phiro.sabercraft.client.interior;
 
 import java.util.List;
-import java.util.Random;
 
 import org.joml.Vector3f;
-import org.jspecify.annotations.Nullable;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
-import com.phiro.sabercraft.client.ship.ShipModels;
-import com.phiro.sabercraft.ship.ShipType;
+import com.phiro.sabercraft.client.interior.tiles.EffectsTiles;
+import com.phiro.sabercraft.client.interior.tiles.ShipsTiles;
+import com.phiro.sabercraft.client.voyage.flight.Blaze;
+import com.phiro.sabercraft.client.voyage.flight.SpaceSky;
 
 /**
  * Phase 20: the Falcon's arrival at the Tenebris as a short film (played by
@@ -37,8 +31,7 @@ import com.phiro.sabercraft.ship.ShipType;
  * green; then black.</li>
  * </ol>
  *
- * <p>Everything here is in scene space: the Tenebris at its origin (the flyable model, drawn
- * {@value #SD_SCALE} times as large), its bow to -z. The film is drawn far from every ship's plot
+ * <p>Everything here is in scene space: the Tenebris at its origin ({@link FilmShips}), its bow to -z. The film is drawn far from every ship's plot
  * (see {@code StoryCinema}), and only on this client: the player stays where they were in the
  * Falcon meanwhile.
  */
@@ -47,8 +40,6 @@ public final class ArrivalFilm {
 	public static final int LENGTH = 460;
 	/** When each shot starts (ticks). */
 	public static final int[] CUTS = {0, 115, 235, 350};
-	/** How much larger than the flyable model the Tenebris is drawn. */
-	static final float SD_SCALE = 4.0F;
 
 	// The film's moments (ticks).
 	static final int COLLAR_OUT = 358;
@@ -56,43 +47,35 @@ public final class ArrivalFilm {
 	static final int CLAMPED = 390;
 	static final int GREEN = 398;
 
+	/** The place where the Falcon hangs at the lock. */
+	private static final Vec3 DOCK = FilmShips.port(FilmShips.HOUSING + 1.35F + FilmShips.SIDE, -1.125F, 0.0F);
+	private static final Vec3 BEFORE = FilmShips.port(FilmShips.HOUSING + 4.4F + FilmShips.SIDE, -1.6F, 0.6F);
+	private static final float TURNED = 360.0F + FilmShips.PORT_TURN;
+
 	/** Where the Falcon's model stands (time, x, y, z): out of hyperspace, under the hull, round, docked. */
 	private static final float[][] FALCON = {
-			{0, 60, 4, -222}, {10, 54, 3.5F, -200}, {40, 47, 3, -168}, {115, 38, 0, -110}, {175, 30, -2, -48}, {235, 37, -1, 0},
-			{265, 48, 0.5F, 14}, {300, 57, 2.5F, 25}, {330, 53, 3.3F, 24.4F}, {350, 50.9F, 3.475F, 24.0F}, {460, 50.9F, 3.475F, 24.0F}};
+			{0, 60, 4, -222}, {10, 54, 3.5F, -200}, {40, 47, 3, -168}, {115, 38, -1, -110}, {175, 33, -6, -48}, {235, 44, -5.5F, 0},
+			{268, 60, -1.0F, 14}, {300, 72, 4.0F, 24}, at(328, BEFORE), at(350, DOCK), at(460, DOCK)};
 	/** Which way it points (degrees round y; 180 = nose to +z, 360 = nose to -z), and how it banks. */
-	private static final float[][] HEADING = {{0, 180}, {235, 182}, {255, 195}, {300, 350}, {320, 360}, {460, 360}};
+	private static final float[][] HEADING = {{0, 180}, {235, 182}, {258, 205}, {300, 352}, {325, TURNED}, {460, TURNED}};
 	private static final float[][] ROLL = {{0, 0}, {110, 0}, {150, -8}, {200, 6}, {235, 0}, {262, -20}, {292, 14}, {325, 0}, {460, 0}};
 
-	/** The camera of each shot: where it is, and what it looks at (null: follows the Falcon). */
+	/** The camera of each shot: where it is (the second and the third: beside the Falcon). */
 	private static final float[][][] CAMERA = {
-			{{0, 66, 20, -252}, {115, 56, 15, -196}},
-			{{115, 52, -9, -142}, {235, 44, -8, -40}},
-			{{235, 92, 1, 46}, {350, 86, 2.5F, 40}},
-			{{350, 49.0F, -2.0F, 6.0F}, {460, 48.5F, -1.5F, 9.0F}}};
-	private static final float[][] LOOK_FIRST = {{0, 52, 2, -190}, {60, 30, 6, -140}, {115, 20, 8, -110}};
-	private static final float[][] LOOK_LAST = {{350, 45.2F, 4.4F, 24.75F}, {460, 45.1F, 4.6F, 24.75F}};
+			{{0, 74, 11.0F, -216}, {20, 69, 9.5F, -210}, {115, 52, 3.0F, -166}},
+			{{115, 9, -5.5F, -21}, {235, 13, -7.5F, -17}},
+			{{235, 18, -4.5F, 7}, {300, 21, -3.0F, 12}, {350, 18, -0.5F, 13}},
+			{at(350, FilmShips.port(5.4F, -6.0F, -17.5F)), at(460, FilmShips.port(5.0F, -5.2F, -14.0F))}};
+	private static final float[][] LOOK_FIRST = {{0, 52, 3, -190}, {30, 46, 4, -165}, {75, 36, 6, -120}, {115, 30, 8, -90}};
+	private static final float[][] LOOK_LAST = {at(350, FilmShips.port(1.6F, -0.2F, 0.0F)), at(460, FilmShips.port(1.5F, 0.0F, 0.0F))};
 
-	/** The airlock: the side of the hull's dark lower band there, its middle (scene space). */
-	static final float WALL_X = 44.06F;
-	static final float PORT_Y = 4.6F;
-	static final float PORT_Z = 24.75F;
-	/** The Falcon's side the collar reaches, its saucer's middle above the model's ground. */
-	static final float FALCON_SIDE = 45.9F;
+	/** The Falcon's saucer's middle above the model's ground. */
 	static final float FALCON_MIDDLE = 1.125F;
-	/** The Falcon's nose (model z), the streak out of hyperspace grows behind it. */
-	private static final float NOSE = -5.9F;
-
-	static final Mesh STARS = new Mesh();
-	static final Mesh HULL_LIGHTS = new Mesh();
-	private static final Mesh MOVING = new Mesh();
-	private static final Mesh ENGINES = new Mesh();
-	private static final Mesh MOVING_HOLO = new Mesh();
-	private static final Mesh MOVING_SOLID = new Mesh();
-	private static @Nullable List<ItemStackRenderState> destroyer;
-	private static @Nullable List<ItemStackRenderState> falcon;
-	private static boolean built;
 	private static int drawn;
+
+	private static float[] at(float time, Vec3 place) {
+		return new float[] {time, (float) place.x, (float) place.y, (float) place.z};
+	}
 
 	private ArrivalFilm() {
 	}
@@ -112,13 +95,19 @@ public final class ArrivalFilm {
 		switch (shot) {
 			case 0 -> look = track(LOOK_FIRST, t, new float[3]);
 			case 1 -> {
+				// Under the hull with it: a little lower, looking up past it at the belly of the Tenebris.
 				Vec3 f = falcon(t);
-				look = new float[] {(float) f.x - 8.0F, (float) f.y + 10.0F, (float) f.z + 28.0F};
+				beside(at, f);
+				look = new float[] {(float) f.x - 4.0F, (float) f.y + 5.0F, (float) f.z + 12.0F};
 			}
 			case 2 -> {
+				// Outside, beside it, as it swings round and slides up to the lock.
 				Vec3 f = falcon(t);
-				float k = Mth.clamp((t - 300.0F) / 50.0F, 0.0F, 1.0F);
-				look = new float[] {Mth.lerp(k, (float) f.x - 4.0F, 47.0F), Mth.lerp(k, (float) f.y + 1.5F, PORT_Y), Mth.lerp(k, (float) f.z - 1.0F, PORT_Z)};
+				beside(at, f);
+				float k = Mth.clamp((t - 296.0F) / 44.0F, 0.0F, 1.0F);
+				k = k * k * (3.0F - 2.0F * k);
+				Vec3 lock = FilmShips.port(5.0F, 0.6F, 0.0F);
+				look = new float[] {Mth.lerp(k, (float) f.x - 2.0F, (float) lock.x), Mth.lerp(k, (float) f.y + 2.5F, (float) lock.y), Mth.lerp(k, (float) f.z, (float) lock.z)};
 			}
 			default -> look = track(LOOK_LAST, t, new float[3]);
 		}
@@ -138,6 +127,12 @@ public final class ArrivalFilm {
 		float yaw = (float) (Mth.atan2(-dx, dz) * Mth.RAD_TO_DEG);
 		float pitch = (float) (-Mth.atan2(dy, Math.sqrt(dx * dx + dz * dz)) * Mth.RAD_TO_DEG);
 		return new Shot(new Vec3(at[0], at[1], at[2]), yaw, pitch);
+	}
+
+	private static void beside(float[] at, Vec3 f) {
+		at[0] += (float) f.x;
+		at[1] += (float) f.y;
+		at[2] += (float) f.z;
 	}
 
 	/** Which shot runs at that time. */
@@ -227,260 +222,143 @@ public final class ArrivalFilm {
 	 * the camera (the pose stack is the camera's).
 	 */
 	public static void submit(PoseStack poseStack, SubmitNodeCollector collector, Vec3 scene, float t) {
-		build();
-		Minecraft client = Minecraft.getInstance();
-		ShipType sd = ShipType.byId("star_destroyer").orElse(null);
-		ShipType freighter = ShipType.byId("falcon").orElse(null);
-
-		if (sd == null || freighter == null) {
-			return;
-		}
-
-		destroyer = ShipModels.resolve(sd, destroyer, client.level, null, 1313);
-		falcon = ShipModels.resolve(freighter, falcon, client.level, null, 1977);
-		int light = LightCoordsUtil.pack(13, 15);
-
-		// The stars round the camera, as far as the sky.
-		submit(collector, poseStack, Layer.GLOW, STARS);
-
-		poseStack.pushPose();
-		poseStack.translate(scene.x, scene.y, scene.z);
-
-		// The Tenebris, its windows and engines.
-		poseStack.pushPose();
-		poseStack.scale(SD_SCALE, SD_SCALE, SD_SCALE);
-		ShipModels.submit(poseStack, collector, sd, ShipModels.Pose.FLYING, destroyer, light, 0);
-		poseStack.popPose();
-		submit(collector, poseStack, Layer.GLOW, HULL_LIGHTS);
-
-		// The Falcon: a streak of light at first, then the ship, its engines glowing.
-		Vec3 at = falcon(t);
-		float heading = track(HEADING, t, new float[1])[0];
-		float roll = track(ROLL, t, new float[1])[0];
-		poseStack.pushPose();
-		poseStack.translate(at.x, at.y, at.z);
-		poseStack.mulPose(Axis.YP.rotationDegrees(heading));
-		poseStack.translate(0.0F, FALCON_MIDDLE, 0.0F);
-		poseStack.mulPose(Axis.ZP.rotationDegrees(roll));
-		poseStack.translate(0.0F, -FALCON_MIDDLE, 0.0F);
-		float stretch = t < 10.0F ? 1.0F + 36.0F * (float) Math.pow(1.0F - t / 10.0F, 3.0) : 1.0F;
-
-		if (stretch > 1.0F) {
-			poseStack.translate(0.0F, 0.0F, NOSE);
-			poseStack.scale(1.0F, 1.0F, stretch);
-			poseStack.translate(0.0F, 0.0F, -NOSE);
-		}
-
-		ShipModels.submit(poseStack, collector, freighter, ShipModels.Pose.FLYING, falcon, light, 0);
-		// (Each mesh is emitted later in the frame: one mesh per submission.)
-		ENGINES.clear();
-		MeshBuilder glow = builder(ENGINES);
-		glow.layer(Layer.GLOW).fullBright().twoSided(true);
-		engines(glow, t);
-		submit(collector, poseStack, Layer.GLOW, ENGINES);
-		poseStack.popPose();
-
-		// Scene-space things: the flash, the airlock, the collar, the vapour.
-		MOVING.clear();
-		MOVING_HOLO.clear();
-		MOVING_SOLID.clear();
-		MeshBuilder scenery = builder(MOVING);
-		scenery.layer(Layer.GLOW).fullBright().twoSided(true);
-		flash(scenery, at, t);
-		airlockLights(scenery, t);
-		MeshBuilder solid = builder(MOVING_SOLID);
-		solid.layer(Layer.SOLID).fixedLight(11, 15);
-		MeshBuilder holo = builder(MOVING_HOLO);
-		holo.layer(Layer.HOLO).fullBright().twoSided(true);
-		collar(solid, scenery, holo, t);
-		submit(collector, poseStack, Layer.SOLID, MOVING_SOLID);
-		submit(collector, poseStack, Layer.GLOW, MOVING);
-		submit(collector, poseStack, Layer.HOLO, MOVING_HOLO);
-		poseStack.popPose();
+		FilmStage.Level stage = new FilmStage.Level(poseStack, collector, scene, camera(t), t / 20.0F);
+		paint(stage, t);
+		stage.end();
 		drawn++;
 	}
 
-	/** Engine glow along the back of the saucer, bright while it flies, low once docked. */
-	private static void engines(MeshBuilder b, float t) {
-		float power = t < 300.0F ? 1.0F : t < 350.0F ? Mth.lerp((t - 300.0F) / 50.0F, 1.0F, 0.4F) : Math.max(0.06F, 0.4F - (t - 350.0F) / 90.0F);
-		int colour = argb(1.0F, 0.55F * power, 0.78F * power, 1.0F * power);
-		float y = FALCON_MIDDLE;
+	/** Phase 34: the scene at that time. */
+	public static void paint(FilmStage stage, float t) {
+		FilmShips.sky(stage);
+		FilmShips.tenebris(stage);
+		Shot eye = stage.eye();
+		MeshBuilder b = stage.pen();
+		Blaze blaze = new Blaze(b, eye.position().toVector3f(), eye.yaw(), eye.pitch());
 
-		for (float angle = -54.0F; angle <= 54.0F; angle += 9.0F) {
-			float a0 = (angle - 4.5F) * Mth.DEG_TO_RAD;
-			float a1 = (angle + 4.5F) * Mth.DEG_TO_RAD;
-			float r = 5.06F;
-			Vector3f p0 = new Vector3f(r * Mth.sin(a0), y - 0.2F, 0.75F + r * Mth.cos(a0));
-			Vector3f p1 = new Vector3f(r * Mth.sin(a1), y - 0.2F, 0.75F + r * Mth.cos(a1));
-			b.colour(colour).rect(p0, new Vector3f(p1).sub(p0), new Vector3f(0.0F, 0.42F, 0.0F));
+		// The Falcon: a streak of light at first, then the ship.
+		Vec3 at = falcon(t);
+		float stretch = t < 9.0F ? 1.0F + 9.0F * (float) Math.pow(1.0F - t / 9.0F, 2.0) : 1.0F;
+		float power = t < 300.0F ? 1.0F : t < 350.0F ? Mth.lerp((t - 300.0F) / 50.0F, 1.0F, 0.45F) : Math.max(0.05F, 0.45F - (t - 350.0F) / 90.0F);
+
+		if (t > 2.5F) {
+			FilmShips.falcon(b, at, track(HEADING, t, new float[1])[0], 0.0F, track(ROLL, t, new float[1])[0], stretch, 1.0F, power, t / 20.0F);
 		}
+
+		flash(b, blaze, at, t);
+		lock(b, blaze, t);
+		blaze.end();
 	}
 
-	/** Out of hyperspace: a white flash round the Falcon and a fading line of light behind it. */
-	private static void flash(MeshBuilder b, Vec3 at, float t) {
-		if (t >= 12.0F) {
+	/** Out of hyperspace: a flash round the Falcon and a fading line of light behind it. */
+	private static void flash(MeshBuilder b, Blaze blaze, Vec3 at, float t) {
+		if (t >= 16.0F) {
 			return;
 		}
 
-		float k = 1.0F - t / 12.0F;
+		float k = 1.0F - t / 16.0F;
 		Vector3f middle = new Vector3f((float) at.x, (float) at.y + FALCON_MIDDLE, (float) at.z);
-
-		if (t < 7.0F) {
-			float f = 1.0F - t / 7.0F;
-			b.colour(argb(1.0F, 0.7F * f, 0.82F * f, 1.0F * f)).sphere(middle, 1.5F + 5.0F * (1.0F - f), 10, 6);
-		}
-
+		blaze.flare(middle, 9.0F + t * 0.6F, 0xE8F2FF, k * k, 20.0F);
+		blaze.shine(middle, 22.0F, 0x7FB0FF, k * k);
 		// The line it came along (from the far side, behind it).
 		float length = 260.0F * k * k;
-		b.colour(argb(1.0F, 0.55F * k, 0.75F * k, 1.0F * k));
-		b.rect(new Vector3f(middle).add(-0.35F, 0.0F, 0.0F), new Vector3f(0.7F, 0.0F, 0.0F), new Vector3f(0.0F, 0.0F, -length));
-		b.rect(new Vector3f(middle).add(0.0F, -0.35F, 0.0F), new Vector3f(0.0F, 0.7F, 0.0F), new Vector3f(0.0F, 0.0F, -length));
-	}
+		b.layer(Layer.LIGHT).fullBright().twoSided(true).fit(EffectsTiles.STREAK).colour(Blaze.shade(0x9CC6FF, k));
 
-	/** The lights round the airlock: amber, blinking while the Falcon comes, then green. */
-	private static void airlockLights(MeshBuilder b, float t) {
-		boolean green = t >= GREEN;
-		boolean on = green || (int) (t / 6.0F) % 2 == 0;
-		int colour = green ? argb(1.0F, 0.35F, 1.0F, 0.45F) : on ? argb(1.0F, 1.0F, 0.62F, 0.18F) : argb(1.0F, 0.25F, 0.15F, 0.05F);
-		float x = WALL_X - 0.03F;
-
-		for (float dz : new float[] {-1.7F, 1.7F}) {
-			b.colour(colour).rect(new Vector3f(x, PORT_Y + 1.7F, PORT_Z + dz - 0.18F), new Vector3f(0.0F, 0.0F, 0.36F), new Vector3f(0.0F, 0.26F, 0.0F));
+		for (int i = 0; i < 2; i++) {
+			Vector3f side = i == 0 ? new Vector3f(3.4F, 0.0F, 0.0F) : new Vector3f(0.0F, 1.5F, 0.0F);
+			Vector3f end = new Vector3f(middle).add(0.0F, 0.0F, -length);
+			b.quad(new Vector3f(end).add(side), new Vector3f(middle).add(side), new Vector3f(middle).sub(side), new Vector3f(end).sub(side), 0.0F, 0.0F, 1.0F, 1.0F, i == 0 ? new Vector3f(0.0F, 1.0F, 0.0F) : new Vector3f(1.0F, 0.0F, 0.0F));
 		}
 
-		// The frame's edge, faint.
-		int edge = argb(1.0F, 0.28F, 0.32F, 0.38F);
-		b.colour(edge).rect(new Vector3f(x, PORT_Y - 1.5F, PORT_Z - 1.5F), new Vector3f(0.0F, 0.0F, 3.0F), new Vector3f(0.0F, 0.08F, 0.0F));
-		b.colour(edge).rect(new Vector3f(x, PORT_Y + 1.42F, PORT_Z - 1.5F), new Vector3f(0.0F, 0.0F, 3.0F), new Vector3f(0.0F, 0.08F, 0.0F));
+		b.twoSided(false);
 	}
 
-	/** The docking collar: it reaches out from the airlock to the Falcon, clamps, and lets off steam. */
-	private static void collar(MeshBuilder solid, MeshBuilder glow, MeshBuilder holo, float t) {
+	/**
+	 * At the old lock: its lamps (amber, blinking while the Falcon comes, then green), the collar that reaches out from
+	 * it to the Falcon and is clamped there, and the steam it lets off.
+	 */
+	private static void lock(MeshBuilder b, Blaze blaze, float t) {
+		float face = FilmShips.HOUSING;
+		float gap = 1.35F;
 		float out = Mth.clamp((t - COLLAR_OUT) / (float) (COLLAR_IN - COLLAR_OUT), 0.0F, 1.0F);
 		out = out * out * (3.0F - 2.0F * out);
-		float reach = (FALCON_SIDE + 0.3F - WALL_X) * out;
-		Vector3f base = new Vector3f(WALL_X - 0.2F, PORT_Y, PORT_Z);
+		boolean green = t >= GREEN;
+		boolean on = green || (int) (t / 6.0F) % 2 == 0;
+		int lamp = green ? 0x5CFF7C : on ? 0xFFA032 : 0x4A2C10;
+		b.space(SpaceSky.SUN, 0.34F);
+		b.push().translate(FilmShips.PORT.x, FilmShips.PORT.y, FilmShips.PORT.z).rotateY(FilmShips.PORT_TURN);
+		b.layer(Layer.SOLID).worldLight();
+		// The ring round the opening, its bolts, the door behind it.
+		b.colour(0x6E747E).fit(ShipsTiles.PLATE).can(new Vector3f(face - 0.05F, 0.0F, 0.0F), new Vector3f(0.34F, 0.0F, 0.0F), 1.36F, 1.30F, 20, 6.0F, false, false);
+		b.colour(0x9298A2).fit(ShipsTiles.PLATE);
+		hoop(b, face + 0.29F, 1.04F, 1.30F, 20);
+		b.colour(0x3A3E46).fit(ShipsTiles.CAPITAL_TRENCH).cylinder(new Vector3f(face + 0.02F, 0.0F, 0.0F), new Vector3f(0.02F, 0.0F, 0.0F), 1.05F, 1.05F, 20, 1.0F, false, true);
 
-		// The ring round the airlock, then the collar itself.
-		solid.colour(0xFF3A3F47).cylinder(new Vector3f(base), new Vector3f(0.45F, 0.0F, 0.0F), 1.45F, 1.45F, 16, 1.0F, false, true);
-
-		if (reach > 0.05F) {
-			solid.colour(0xFF545A63).cylinder(new Vector3f(base).add(0.45F, 0.0F, 0.0F), new Vector3f(Math.max(0.05F, reach - 0.25F), 0.0F, 0.0F), 1.05F,
-					1.05F, 16, 1.0F, false, true);
-			// Light rings along it, amber until it holds.
-			int colour = t >= GREEN ? argb(1.0F, 0.35F, 1.0F, 0.45F) : argb(1.0F, 1.0F, 0.6F, 0.2F);
-			glow.colour(colour).cylinder(new Vector3f(base).add(0.45F + reach * 0.5F, 0.0F, 0.0F), new Vector3f(0.12F, 0.0F, 0.0F), 1.09F, 1.09F, 16,
-					1.0F, false, false);
+		for (int i = 0; i < 10; i++) {
+			double a = Math.PI * 2.0 * (i + 0.5) / 10.0;
+			float y = (float) Math.sin(a) * 1.17F;
+			float z = (float) Math.cos(a) * 1.17F;
+			b.colour(0x454A52).fit(ShipsTiles.PLATE).box(face + 0.28, y - 0.07, z - 0.07, face + 0.36, y + 0.07, z + 0.07);
 		}
 
-		// Steam where the clamps closed.
-		if (t >= CLAMPED && t < CLAMPED + 36) {
-			float k = (t - CLAMPED) / 36.0F;
-			int alpha = Math.round((1.0F - k) * 150.0F);
+		float reach = gap * out;
 
-			for (int i = 0; i < 5; i++) {
-				float angle = i * 1.256F + 0.4F;
-				Vector3f puff = new Vector3f(FALCON_SIDE - 0.2F, PORT_Y + Mth.sin(angle) * (1.1F + k * 1.6F), PORT_Z + Mth.cos(angle) * (1.1F + k * 1.6F));
-				holo.colourAlpha(alpha << 24 | 0xDCE4EC).sphere(puff, 0.35F + k * 0.9F, 8, 5);
+		if (reach > 0.04F) {
+			// The collar in two parts, one sliding out of the other, folds between its rings.
+			float half = reach * 0.55F;
+			b.colour(0x7C828C).tile(ShipsTiles.CAPITAL_TRENCH, 1.0F).can(new Vector3f(face + 0.25F, 0.0F, 0.0F), new Vector3f(half, 0.0F, 0.0F), 1.00F, 1.00F, 20, 6.0F, false, false);
+			b.colour(0x565B64).tile(ShipsTiles.PLATE, 1.0F).can(new Vector3f(face + 0.25F + half, 0.0F, 0.0F), new Vector3f(Math.max(0.03F, reach - half - 0.25F), 0.0F, 0.0F), 0.90F, 0.90F, 20, 6.0F, false, false);
+
+			for (int i = 0; i < 3; i++) {
+				b.colour(0x9AA0AA).fit(ShipsTiles.PLATE).can(new Vector3f(face + 0.22F + (reach - 0.10F) * (i + 1) / 3.0F, 0.0F, 0.0F), new Vector3f(0.10F, 0.0F, 0.0F), 1.07F, 1.07F, 20, 6.0F, true, true);
 			}
+
+			b.layer(Layer.GLOW).fullBright().fit(InteriorAtlas.WHITE).colour(lamp).can(new Vector3f(face + 0.25F + reach * 0.5F, 0.0F, 0.0F), new Vector3f(0.07F, 0.0F, 0.0F), 1.085F, 1.085F, 20, 1.0F, false, false);
+			b.layer(Layer.SOLID).worldLight();
+			// Four claws that close over the Falcon's own ring.
+			float shut = Mth.clamp((t - COLLAR_IN + 4.0F) / (CLAMPED - COLLAR_IN + 4.0F), 0.0F, 1.0F);
+
+			for (int i = 0; i < 4; i++) {
+				b.push().rotateX(45.0F + i * 90.0F).translate(face + 0.2 + reach, 1.10, 0.0).rotateZ(-38.0F * (1.0F - shut) + 4.0F);
+				b.colour(0xC88A2C).fit(ShipsTiles.PLATE_PAINT).box(-0.34, -0.04, -0.17, 0.26, 0.12, 0.17);
+				b.colour(0x40444C).box(0.18, -0.22, -0.13, 0.28, 0.06, 0.13);
+				b.pop();
+			}
+		}
+
+		for (int i = 0; i < 4; i++) {
+			float y = i < 2 ? 1.28F : -1.28F;
+			float z = i % 2 == 0 ? -1.72F : 1.72F;
+			b.layer(Layer.SOLID).worldLight().colour(0x3C4048).fit(ShipsTiles.PLATE).box(face, y - 0.15, z - 0.26, face + 0.08, y + 0.15, z + 0.26);
+			b.layer(Layer.GLOW).fullBright().fit(InteriorAtlas.WHITE).colour(lamp).box(face + 0.05, y - 0.09, z - 0.19, face + 0.13, y + 0.09, z + 0.19);
+		}
+
+		b.layer(Layer.SOLID).worldLight().white();
+		b.pop();
+
+		if (on) {
+			for (int i = 0; i < 4; i++) {
+				Vec3 at = FilmShips.port(face + 0.25F, i < 2 ? 1.28F : -1.28F, i % 2 == 0 ? -1.72F : 1.72F);
+				blaze.shine(at.toVector3f(), 0.95F, lamp, 0.55F);
+			}
+		}
+
+		for (int i = 0; i < 5; i++) {
+			float angle = i * 1.256F + 0.4F;
+			Vector3f way = new Vector3f(FilmShips.PORT_ON).mul(Mth.cos(angle)).add(0.0F, Mth.sin(angle), 0.0F);
+			Vec3 at = FilmShips.port(face + 0.25F + gap, Mth.sin(angle) * 1.05F, Mth.cos(angle) * 1.05F);
+			blaze.steam(at.toVector3f(), way, 0.95F, t - CLAMPED - i % 2, 34.0F, 11L + i);
+			blaze.steam(at.toVector3f(), way, 0.4F, t - COLLAR_OUT - i * 2, 14.0F, 31L + i);
 		}
 	}
 
-	// --- Built once ------------------------------------------------------------------------------
-
-	static void build() {
-		if (built) {
-			return;
-		}
-
-		built = true;
-		Random random = new Random(1313L);
-		MeshBuilder stars = builder(STARS);
-		stars.layer(Layer.GLOW).fullBright().twoSided(true);
-
-		for (int i = 0; i < 900; i++) {
-			// Evenly over the sphere, a little denser in a band (the galaxy).
-			float y = random.nextFloat() * 2.0F - 1.0F;
-			float lon = random.nextFloat() * Mth.TWO_PI;
-
-			if (i % 3 == 0) {
-				y = (random.nextFloat() - 0.5F) * 0.35F;
-			}
-
-			float r = Mth.sqrt(1.0F - y * y);
-			Vector3f dir = new Vector3f(r * Mth.cos(lon), y, r * Mth.sin(lon));
-			float distance = 620.0F;
-			float size = (0.9F + random.nextFloat() * random.nextFloat() * 2.6F) * distance / 620.0F;
-			float bright = 0.35F + random.nextFloat() * 0.65F;
-			float warm = random.nextFloat();
-			int colour = argb(1.0F, bright * (warm < 0.2F ? 1.0F : 0.82F), bright * 0.88F, bright * (warm > 0.75F ? 1.0F : 0.86F));
-			Vector3f side = Math.abs(dir.y) < 0.9F ? new Vector3f(0.0F, 1.0F, 0.0F).cross(dir).normalize() : new Vector3f(1.0F, 0.0F, 0.0F).cross(dir).normalize();
-			Vector3f up = new Vector3f(dir).cross(side).normalize();
-			Vector3f centre = new Vector3f(dir).mul(distance);
-			stars.colour(colour).rect(new Vector3f(centre).sub(new Vector3f(side).mul(size / 2.0F)).sub(new Vector3f(up).mul(size / 2.0F)),
-					new Vector3f(side).mul(size), new Vector3f(up).mul(size));
-		}
-
-		// A far, bright sun.
-		Vector3f sun = new Vector3f(-0.55F, 0.32F, 0.77F).normalize();
-		Vector3f side = new Vector3f(0.0F, 1.0F, 0.0F).cross(sun).normalize();
-		Vector3f up = new Vector3f(sun).cross(side).normalize();
-
-		Vector3f sunCentre = new Vector3f(sun).mul(600.0F);
-		stars.colour(argb(1.0F, 1.0F, 0.95F, 0.82F)).rect(new Vector3f(sunCentre).sub(new Vector3f(side).mul(4.0F)).sub(new Vector3f(up).mul(4.0F)),
-				new Vector3f(side).mul(8.0F), new Vector3f(up).mul(8.0F));
-
-		// The Tenebris' windows along its flanks (tiny: the ship is huge), its bridge and engines.
-		MeshBuilder lights = builder(HULL_LIGHTS);
-		lights.layer(Layer.GLOW).fullBright().twoSided(true);
-		float s = SD_SCALE;
-
-		for (float z = -36.0F; z < 31.0F; z += 0.9F) {
-			float zb = z < 0.0F ? Math.min(0.0F, -40.0F + (float) Math.ceil((z + 40.0F) / 2.4F) * 2.4F) : Math.min(32.0F, (float) Math.ceil(z / 2.4F) * 2.4F);
-			float half = 21.0F * (Math.max(zb, z + 0.01F) - -40.0F) / 72.0F;
-			float k = 0.35F + 0.65F * (zb - -40.0F) / 72.0F;
-
-			for (int row = 0; row < 2; row++) {
-				if (random.nextFloat() < 0.45F) {
-					continue;
-				}
-
-				float y = (3.6F - (row == 0 ? 0.7F : 1.5F) * k) * s;
-				int colour = random.nextFloat() < 0.15F ? argb(1.0F, 0.6F, 0.75F, 1.0F) : argb(1.0F, 0.95F, 0.9F, 0.72F);
-
-				for (int sideSign = -1; sideSign <= 1; sideSign += 2) {
-					float x = sideSign * (half * s + 0.04F);
-					lights.colour(colour).rect(new Vector3f(x, y, z * s), new Vector3f(0.0F, 0.0F, 0.9F), new Vector3f(0.0F, 0.32F, 0.0F));
-				}
-			}
-		}
-
-		// The bridge's long window.
-		lights.colour(argb(1.0F, 0.95F, 0.88F, 0.66F)).rect(new Vector3f(-8.0F * s, 13.6F * s, 21.88F * s), new Vector3f(16.0F * s, 0.0F, 0.0F),
-				new Vector3f(0.0F, 0.6F * s, 0.0F));
-
-		// The engines: three big, four small, glowing blue out of the stern.
-		for (float[] engine : new float[][] {{0.0F, 3.0F, 2.9F}, {-7.0F, 3.0F, 2.4F}, {7.0F, 3.0F, 2.4F}, {-3.6F, 1.0F, 1.1F}, {3.6F, 1.0F, 1.1F},
-				{-11.5F, 2.6F, 1.1F}, {11.5F, 2.6F, 1.1F}}) {
-			float z = (engine[2] > 2.0F ? 33.95F : 33.25F) * s;
-			Vector3f centre = new Vector3f(engine[0] * s, engine[1] * s, z);
-			float r = engine[2] * 0.82F * s;
-			lights.colour(argb(1.0F, 0.55F, 0.78F, 1.0F)).cylinder(centre, new Vector3f(0.0F, 0.0F, 0.05F), r, r, 16, 1.0F, true, true);
-			lights.colour(argb(1.0F, 0.18F, 0.3F, 0.55F)).cylinder(new Vector3f(centre).add(0.0F, 0.0F, 0.1F), new Vector3f(0.0F, 0.0F, 0.05F), r * 1.35F,
-					r * 1.35F, 16, 1.0F, true, true);
-		}
-
-		// The hangar's light under the bow, and a few beacons along the edges.
-		lights.colour(argb(1.0F, 0.7F, 0.8F, 0.95F)).rect(new Vector3f(-3.0F * s, 0.98F * s, -12.0F * s), new Vector3f(6.0F * s, 0.0F, 0.0F),
-				new Vector3f(0.0F, 0.0F, 10.0F * s));
-
-		for (float z : new float[] {-38.0F, -20.0F, 0.0F, 20.0F, 31.0F}) {
-			float half = 21.0F * (z + 40.0F) / 72.0F;
-
-			for (int sideSign = -1; sideSign <= 1; sideSign += 2) {
-				int colour = sideSign < 0 ? argb(1.0F, 1.0F, 0.25F, 0.2F) : argb(1.0F, 0.35F, 1.0F, 0.4F);
-				lights.colour(colour).sphere(new Vector3f(sideSign * half * s, 3.6F * s + 0.3F, z * s), 0.55F, 8, 4);
-			}
+	/** A flat ring that faces out of the lock. */
+	private static void hoop(MeshBuilder b, float x, float inner, float outer, int parts) {
+		for (int i = 0; i < parts; i++) {
+			double a0 = Math.PI * 2.0 * i / parts;
+			double a1 = Math.PI * 2.0 * (i + 1) / parts;
+			b.polyFacing(List.of(new Vector3f(x, (float) Math.sin(a0) * inner, (float) Math.cos(a0) * inner), new Vector3f(x, (float) Math.sin(a1) * inner, (float) Math.cos(a1) * inner),
+					new Vector3f(x, (float) Math.sin(a1) * outer, (float) Math.cos(a1) * outer), new Vector3f(x, (float) Math.sin(a0) * outer, (float) Math.cos(a0) * outer)), new Vector3f(1.0F, 0.0F, 0.0F));
 		}
 	}
 
@@ -497,18 +375,7 @@ public final class ArrivalFilm {
 		}
 
 		boolean alpha = layer == Layer.GLASS || layer == Layer.HOLO;
-		collector.submitCustomGeometry(poseStack, renderType(layer), (pose, buffer) -> mesh.emit(pose, buffer, (anim, quad) -> 1.0F, alpha));
-	}
-
-	private static RenderType renderType(Layer layer) {
-		return switch (layer) {
-			case SOLID -> RenderTypes.entityCutoutCull(InteriorScene.ATLAS);
-			case GLOW -> RenderTypes.eyes(InteriorScene.ATLAS);
-			case GLASS -> RenderTypes.bannerPattern(InteriorScene.ATLAS);
-			case HOLO -> RenderTypes.entityTranslucentEmissive(InteriorScene.ATLAS);
-			// Phase 25: added light (see InteriorLight).
-			case LIGHT -> InteriorLight.TYPE;
-		};
+		collector.submitCustomGeometry(poseStack, InteriorScene.renderType(layer), (pose, buffer) -> mesh.emit(pose, buffer, (anim, quad) -> 1.0F, alpha));
 	}
 
 	static int argb(float a, float r, float g, float b) {

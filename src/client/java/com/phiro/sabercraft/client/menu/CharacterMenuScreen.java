@@ -40,12 +40,17 @@ import com.phiro.sabercraft.saber.SaberVariant;
  * of the Force, hilt, color, style) under the preview.
  */
 public class CharacterMenuScreen extends SaberMenuScreen {
-	private static final int CARD_WIDTH = 95;
-	private static final int CARD_HEIGHT = 22;
 	private static final int CARD_GAP = 2;
-	private static final int GRID_WIDTH = 2 * CARD_WIDTH + CARD_GAP;
+	/** How many rows of cards there are at most. */
+	private static final int CARD_ROWS = 6;
+	/** How large the cards are, and how much higher than the smallest the page is: as there is room. */
+	private int cardWide;
+	private int cardHigh;
+	private int gridWide;
+	private int more;
 	/** Phase 26: the width of the random button beside the two lists. */
 	private static final int RANDOM_WIDTH = 42;
+	private static final int DONE_WIDTH = 92;
 	/** Which list is shown: the film characters (Phase 8) or the original outfits. Kept while the game runs. */
 	private static boolean showCharacters = true;
 	private final List<Choice> choices = new ArrayList<>();
@@ -70,8 +75,12 @@ public class CharacterMenuScreen extends SaberMenuScreen {
 		this.choices.clear();
 		OutfitClient.reloadCharacterSkins();
 		CustomProfiles.reload();
+		this.cardWide = Math.clamp(Math.round(this.wide * 0.29F), 95, 150);
+		this.more = Math.max(0, this.high - 236);
+		this.cardHigh = Math.clamp(22 + this.more / CARD_ROWS, 22, 30);
+		this.gridWide = 2 * this.cardWide + CARD_GAP;
 		// Phase 26: the two lists and, beside them, a random pick from the list shown.
-		int half = (GRID_WIDTH - RANDOM_WIDTH - 4) / 2;
+		int half = (this.gridWide - RANDOM_WIDTH - 4) / 2;
 		Button charactersTab = this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.menu.character.characters"), b -> this.showList(true))
 				.bounds(this.left + 10, this.top + 20, half, 20)
 				.tooltip(Tooltip.create(Component.translatable("sabercraft.menu.character.characters.description")))
@@ -81,12 +90,13 @@ public class CharacterMenuScreen extends SaberMenuScreen {
 				.tooltip(Tooltip.create(Component.translatable("sabercraft.menu.character.outfits.description")))
 				.build());
 		this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.menu.random"), b -> this.randomPick(RandomSource.create()))
-				.bounds(this.left + 10 + GRID_WIDTH - RANDOM_WIDTH, this.top + 20, RANDOM_WIDTH, 20)
+				.bounds(this.left + 10 + this.gridWide - RANDOM_WIDTH, this.top + 20, RANDOM_WIDTH, 20)
 				.tooltip(Tooltip.create(Component.translatable(showCharacters ? "sabercraft.menu.character.random.description"
 						: "sabercraft.menu.character.random_outfit.description")))
 				.build());
 		charactersTab.active = !showCharacters;
 		outfitsTab.active = showCharacters;
+		this.look.choose(showCharacters ? charactersTab : outfitsTab, true);
 
 		int slot = 0;
 		this.addCard(null, "", Component.translatable("sabercraft.outfit.none"), Component.translatable("sabercraft.outfit.none.description"), slot++);
@@ -105,49 +115,49 @@ public class CharacterMenuScreen extends SaberMenuScreen {
 		int right = this.rightX();
 		int rightWidth = this.rightWidth();
 		this.suggestButton = this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.menu.character.take_saber"), b -> this.takeSaber())
-				.bounds(right, this.top + 184, rightWidth, 20)
+				.bounds(right, this.top + 184 + this.more, rightWidth, 20)
 				.tooltip(Tooltip.create(Component.translatable("sabercraft.menu.character.take_saber.description")))
 				.build());
 		// Only for small characters (Yoda): drawn at their size or at the normal size.
-		this.sizeButton = this.addRenderableWidget(CycleButton.onOffBuilder(CharacterConfig.get().characterSize)
+		this.sizeButton = this.addRenderableWidget(CycleButton.booleanBuilder(Component.translatable("sabercraft.menu.on"), Component.translatable("sabercraft.menu.off"), CharacterConfig.get().characterSize)
 				.withTooltip(v -> Tooltip.create(Component.translatable("sabercraft.option.character_size.description")))
-				.create(right, this.top + 162, rightWidth, 20, Component.translatable("sabercraft.option.character_size"), (button, v) -> {
+				.create(right, this.top + 162 + this.more, rightWidth, 20, Component.translatable("sabercraft.option.character_size"), (button, v) -> {
 					CharacterConfig.get().characterSize = v;
 					CharacterConfig.save();
 				}));
 
-		int bottom = this.top + PANEL_HEIGHT - 26;
-		this.addRenderableWidget(CycleButton.onOffBuilder(CharacterConfig.get().showOtherOutfits)
+		int bottom = this.top + this.high - 26;
+		this.addRenderableWidget(CycleButton.booleanBuilder(Component.translatable("sabercraft.menu.on"), Component.translatable("sabercraft.menu.off"), CharacterConfig.get().showOtherOutfits)
 				.withTooltip(v -> Tooltip.create(Component.translatable("sabercraft.option.show_other_outfits.description")))
-				.create(this.left + 10, bottom, 150, 20, Component.translatable("sabercraft.option.show_other_outfits"), (button, v) -> {
+				.create(this.left + 10, bottom, this.wide - 20 - 80 - DONE_WIDTH - 4, 20, Component.translatable("sabercraft.option.show_other_outfits"), (button, v) -> {
 					CharacterConfig.get().showOtherOutfits = v;
 					CharacterConfig.save();
 				}));
 		// The folder for your own files: character skins or outfit files, matching the list.
 		this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.menu.character.folder"),
 						b -> Util.getPlatform().openPath(showCharacters ? OutfitClient.characterFolder() : OutfitClient.folder()))
-				.bounds(this.left + 166, bottom, 76, 20)
+				.bounds(this.left + this.wide - 10 - DONE_WIDTH - 4 - 76, bottom, 76, 20)
 				.tooltip(Tooltip.create(Component.translatable(showCharacters ? "sabercraft.menu.character.folder.characters" : "sabercraft.outfit.file.description")))
 				.build());
-		this.addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> this.onClose())
-				.bounds(this.left + 246, bottom, 74, 20)
+		this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.menu.done"), b -> this.onClose())
+				.bounds(this.left + this.wide - 10 - DONE_WIDTH, bottom, DONE_WIDTH, 20)
 				.build());
 	}
 
 	private int cardX(int slot) {
-		return this.left + 10 + slot % 2 * (CARD_WIDTH + CARD_GAP);
+		return this.left + 10 + slot % 2 * (this.cardWide + CARD_GAP);
 	}
 
 	private int cardY(int slot) {
-		return this.top + 44 + slot / 2 * (CARD_HEIGHT + CARD_GAP);
+		return this.top + 44 + slot / 2 * (this.cardHigh + CARD_GAP);
 	}
 
 	private int rightX() {
-		return this.left + 10 + GRID_WIDTH + 8;
+		return this.left + 10 + this.gridWide + 8;
 	}
 
 	private int rightWidth() {
-		return this.left + PANEL_WIDTH - 10 - this.rightX();
+		return this.left + this.wide - 10 - this.rightX();
 	}
 
 	private void showList(boolean characters) {
@@ -162,7 +172,7 @@ public class CharacterMenuScreen extends SaberMenuScreen {
 
 		if (files.isEmpty()) {
 			Button none = this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.outfit.file.none"), b -> {})
-					.bounds(x, y, CARD_WIDTH, CARD_HEIGHT)
+					.bounds(x, y, this.cardWide, this.cardHigh)
 					.tooltip(Tooltip.create(Component.translatable("sabercraft.outfit.file.description")))
 					.build());
 			none.active = false;
@@ -173,7 +183,7 @@ public class CharacterMenuScreen extends SaberMenuScreen {
 					.withValues(files)
 					.withTooltip(v -> Tooltip.create(Component.translatable("sabercraft.outfit.file.description")))
 					.displayOnlyValue()
-					.create(x, y, CARD_WIDTH, CARD_HEIGHT, Component.translatable("sabercraft.outfit.file"),
+					.create(x, y, this.cardWide, this.cardHigh, Component.translatable("sabercraft.outfit.file"),
 							(button, name) -> OutfitClient.choose(OutfitClient.FILE_PREFIX + name)));
 			this.choices.add(new Choice(OutfitClient.FILE_PREFIX, fileButton));
 		}
@@ -188,7 +198,7 @@ public class CharacterMenuScreen extends SaberMenuScreen {
 
 		if (profiles.isEmpty()) {
 			Button none = this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.profile.none"), b -> {})
-					.bounds(x, y, CARD_WIDTH, CARD_HEIGHT)
+					.bounds(x, y, this.cardWide, this.cardHigh)
 					.tooltip(Tooltip.create(Component.translatable("sabercraft.profile.description")))
 					.build());
 			none.active = false;
@@ -202,7 +212,7 @@ public class CharacterMenuScreen extends SaberMenuScreen {
 						.withValues(profiles)
 						.withTooltip(v -> Tooltip.create(Component.translatable("sabercraft.profile.description")))
 						.displayOnlyValue()
-						.create(x, y, CARD_WIDTH, CARD_HEIGHT, Component.translatable("sabercraft.profile"), (b, profile) -> this.chooseProfile(profile)));
+						.create(x, y, this.cardWide, this.cardHigh, Component.translatable("sabercraft.profile"), (b, profile) -> this.chooseProfile(profile)));
 		this.choices.add(new Choice(OutfitClient.PROFILE_PREFIX, button));
 	}
 
@@ -217,7 +227,7 @@ public class CharacterMenuScreen extends SaberMenuScreen {
 	}
 
 	private void addCard(@Nullable Outfit outfit, String value, Component name, Component description, int slot) {
-		Button button = this.addRenderableWidget(new Card(this.cardX(slot), this.cardY(slot), name, outfit, b -> {
+		Button button = this.addRenderableWidget(new Card(this.cardX(slot), this.cardY(slot), this.cardWide, this.cardHigh, name, outfit, b -> {
 			OutfitClient.choose(value);
 			this.status = Component.empty();
 
@@ -303,7 +313,7 @@ public class CharacterMenuScreen extends SaberMenuScreen {
 
 			if (selected) {
 				AbstractWidget button = choice.button();
-				graphics.outline(button.getX() - 1, button.getY() - 1, button.getWidth() + 2, button.getHeight() + 2, 0xFFFFFFFF);
+				this.look.round(button);
 			}
 		}
 
@@ -311,12 +321,12 @@ public class CharacterMenuScreen extends SaberMenuScreen {
 		int right = this.rightX();
 		int rightWidth = this.rightWidth();
 		int previewTop = this.top + 20;
-		int previewBottom = this.top + 104;
-		graphics.fill(right, previewTop, right + rightWidth, previewBottom, 0x60000000);
+		int previewBottom = this.top + 104 + this.more;
+		this.look.well(right, previewTop, right + rightWidth, previewBottom);
 
 		if (this.minecraft.player != null) {
-			InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, right, previewTop, right + rightWidth, previewBottom, 36, 0.0625F,
-					mouseX, mouseY, this.minecraft.player);
+			InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, this.real(right), this.real(previewTop), this.real(right + rightWidth), this.real(previewBottom),
+					this.real(Math.min(36.0 + this.more * 0.42, rightWidth * 0.5)), 0.0625F, this.real(mouseX), this.real(mouseY), this.minecraft.player);
 		}
 
 		// The profile of the chosen character or outfit.
@@ -326,7 +336,7 @@ public class CharacterMenuScreen extends SaberMenuScreen {
 				.or(() -> profile.map(p -> Component.literal(p.name())))
 				.orElse(current.startsWith(OutfitClient.FILE_PREFIX) ? Component.literal(current.substring(OutfitClient.FILE_PREFIX.length()))
 						: Component.translatable("sabercraft.outfit.none"));
-		graphics.centeredText(this.font, name, right + rightWidth / 2, previewBottom + 4, 0xFFFFFFFF);
+		graphics.centeredText(this.font, name, right + rightWidth / 2, previewBottom + 4, TITLE);
 		int y = previewBottom + 16;
 
 		if (outfit.isPresent()) {
@@ -334,55 +344,68 @@ public class CharacterMenuScreen extends SaberMenuScreen {
 			SaberVariant saber = chosen.suggested();
 
 			if (chosen.side() != Outfit.Side.NONE) {
-				graphics.text(this.font, Component.translatable(chosen.side().translationKey()), right, y, sideColor(chosen.side()));
+				this.look.words(Component.translatable(chosen.side().translationKey()), right, y, rightWidth, sideColor(chosen.side()));
 				y += 11;
 			}
 
-			graphics.text(this.font, Component.translatable("sabercraft.menu.character.hilt", SaberHilts.get(saber.hilt()).displayName()), right, y, 0xFFB0B0B8);
+			this.look.words(Component.translatable("sabercraft.menu.character.hilt", SaberHilts.get(saber.hilt()).displayName()), right, y, rightWidth, QUIET);
 			y += 11;
 			graphics.fill(right, y + 1, right + 7, y + 8, 0xFF000000 | BladeStyles.get(saber.color()).glowColor());
-			graphics.text(this.font, Component.translatable("sabercraft.color." + saber.color().getPath()), right + 10, y, 0xFFB0B0B8);
+			this.look.words(Component.translatable("sabercraft.color." + saber.color().getPath()), right + 10, y, rightWidth - 10, QUIET);
 			y += 11;
 
 			if (chosen.scale() == 1.0F) {
-				graphics.text(this.font, Component.translatable("sabercraft.menu.character.style",
-						Component.translatable("sabercraft.style." + saber.style().getPath())), right, y, 0xFFB0B0B8);
+				this.look.words(Component.translatable("sabercraft.menu.character.style", Component.translatable("sabercraft.style." + saber.style().getPath())), right, y, rightWidth, QUIET);
 			}
 
 			if (chosen.character() && OutfitClient.hasOwnSkin(chosen)) {
-				graphics.textWithWordWrap(this.font, Component.translatable("sabercraft.menu.character.own_skin", chosen.id().getPath() + ".png"),
-						this.left + 10, this.top + 189, this.rightX() - this.left - 16, 0xFF80D080);
+				this.look.block(Component.translatable("sabercraft.menu.character.own_skin", chosen.id().getPath() + ".png"), this.left + 10, this.underCards(), this.rightX() - this.left - 16,
+						this.top + this.high - 30 - this.underCards(), FINE);
 			}
 		} else if (profile.isPresent()) {
 			// A profile of your own (Phase 10): its side and saber, like a character.
 			CustomProfiles.Profile chosen = profile.get();
 
 			if (chosen.side() != Outfit.Side.NONE) {
-				graphics.text(this.font, Component.translatable(chosen.side().translationKey()), right, y, sideColor(chosen.side()));
+				this.look.words(Component.translatable(chosen.side().translationKey()), right, y, rightWidth, sideColor(chosen.side()));
 				y += 11;
 			}
 
 			if (chosen.saber() != null) {
 				SaberVariant saber = chosen.saber();
-				graphics.text(this.font, Component.translatable("sabercraft.menu.character.hilt", SaberHilts.get(saber.hilt()).displayName()), right, y, 0xFFB0B0B8);
+				this.look.words(Component.translatable("sabercraft.menu.character.hilt", SaberHilts.get(saber.hilt()).displayName()), right, y, rightWidth, QUIET);
 				y += 11;
 				graphics.fill(right, y + 1, right + 7, y + 8, 0xFF000000 | BladeStyles.get(saber.color()).glowColor());
-				graphics.text(this.font, Component.translatable("sabercraft.color." + saber.color().getPath()), right + 10, y, 0xFFB0B0B8);
+				this.look.words(Component.translatable("sabercraft.color." + saber.color().getPath()), right + 10, y, rightWidth - 10, QUIET);
 				y += 11;
-				graphics.text(this.font, Component.translatable("sabercraft.menu.character.style",
-						Component.translatable("sabercraft.style." + saber.style().getPath())), right, y, 0xFFB0B0B8);
+				this.look.words(Component.translatable("sabercraft.menu.character.style", Component.translatable("sabercraft.style." + saber.style().getPath())), right, y, rightWidth, QUIET);
 			} else {
-				graphics.textWithWordWrap(this.font, Component.translatable("sabercraft.profile.no_saber"), right, y, rightWidth, 0xFFB0B0B8);
+				this.look.block(Component.translatable("sabercraft.profile.no_saber"), right, y, rightWidth, this.top + 181 + this.more - y, QUIET);
 			}
 		} else {
-			graphics.textWithWordWrap(this.font, Component.translatable(current.startsWith(OutfitClient.FILE_PREFIX)
-					? "sabercraft.outfit.file.description" : "sabercraft.outfit.none.description"), right, y, rightWidth, 0xFFB0B0B8);
+			this.look.block(Component.translatable(current.startsWith(OutfitClient.FILE_PREFIX) ? "sabercraft.outfit.file.description" : "sabercraft.outfit.none.description"), right, y, rightWidth,
+					this.top + 181 + this.more - y, QUIET);
 		}
 
 		if (!this.status.getString().isEmpty()) {
 			// Under the cards only, so it never runs into the buttons of the right column.
-			graphics.textWithWordWrap(this.font, this.status, this.left + 10, this.top + 189, this.rightX() - this.left - 16, 0xFFFFD060);
+			this.look.block(this.status, this.left + 10, this.underCards(), this.rightX() - this.left - 16, this.top + this.high - 30 - this.underCards(), WARM);
 		}
+	}
+
+	@Override
+	public boolean chooseForTest(int number) {
+		if (number >= this.choices.size()) {
+			return false;
+		}
+
+		CharacterConfig.get().outfit = this.choices.get(number).value();
+		return true;
+	}
+
+	/** Where the cards end. */
+	private int underCards() {
+		return this.top + 45 + CARD_ROWS * (this.cardHigh + CARD_GAP);
 	}
 
 	private static int sideColor(Outfit.Side side) {
@@ -390,7 +413,7 @@ public class CharacterMenuScreen extends SaberMenuScreen {
 			case LIGHT -> 0xFF80B8FF;
 			case DARK -> 0xFFFF6A5A;
 			case GREY -> 0xFFD8D8D8;
-			case NONE -> 0xFFB0B0B8;
+			case NONE -> QUIET;
 		};
 	}
 
@@ -401,29 +424,32 @@ public class CharacterMenuScreen extends SaberMenuScreen {
 	private static final class Card extends Button {
 		private final @Nullable Outfit outfit;
 
-		private Card(int x, int y, Component name, @Nullable Outfit outfit, OnPress onPress) {
-			super(x, y, CARD_WIDTH, CARD_HEIGHT, name, onPress, DEFAULT_NARRATION);
+		private Card(int x, int y, int wide, int high, Component name, @Nullable Outfit outfit, OnPress onPress) {
+			super(x, y, wide, high, name, onPress, DEFAULT_NARRATION);
 			this.outfit = outfit;
 		}
 
 		@Override
 		protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 			this.extractDefaultSprite(graphics);
-			Font font = Minecraft.getInstance().font;
+			MenuLook look = MenuLook.now();
 			int x = this.getX() + 4;
-			String name = font.plainSubstrByWidth(this.getMessage().getString(), this.getWidth() - 8);
 
-			if (this.outfit == null) {
-				graphics.text(font, name, x, this.getY() + (this.getHeight() - 8) / 2, 0xFFFFFFFF);
+			if (look == null) {
 				return;
 			}
 
-			graphics.text(font, name, x, this.getY() + 2, 0xFFFFFFFF);
+			if (this.outfit == null) {
+				look.words(this.getMessage(), x, this.getY() + (this.getHeight() - 8) / 2, this.getWidth() - 7, TITLE);
+				return;
+			}
+
+			int y = this.getY() + (this.getHeight() - 20) / 2;
+			look.words(this.getMessage(), x, y + 1, this.getWidth() - 7, TITLE);
 			SaberVariant saber = this.outfit.suggested();
 			int swatch = 0xFF000000 | BladeStyles.get(saber.color()).glowColor();
-			graphics.fill(x, this.getY() + 13, x + 6, this.getY() + 19, swatch);
-			String style = font.plainSubstrByWidth(Component.translatable("sabercraft.style." + saber.style().getPath()).getString(), this.getWidth() - 18);
-			graphics.text(font, style, x + 9, this.getY() + 12, 0xFFB8B8C0);
+			graphics.fill(x, y + 12, x + 6, y + 18, swatch);
+			look.words(Component.translatable("sabercraft.style." + saber.style().getPath()), x + 9, y + 11, this.getWidth() - 16, QUIET);
 		}
 	}
 }

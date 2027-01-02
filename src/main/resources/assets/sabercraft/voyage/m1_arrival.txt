@@ -1,0 +1,93 @@
+# Mission 1, first part: aboard, over the planet, down to the harbour. (Phase 34)
+
+$goal.m1.front = Geh nach vorn ins Cockpit. | Go up front to the cockpit.
+$goal.m1.guns = Steig im Aufenthaltsraum die Leiter hinauf zum Geschütz. | Climb the ladder in the main hold up to the guns.
+$goal.m1.turret = Halt die Jäger vom Schiff fern. | Keep the fighters off the ship.
+$who.control = Verkehrskontrolle | Traffic control
+
+# Small things aboard.
+$use.m1.coffee = Hinter den Verbandskasten sehen | Look behind the medkit
+$use.m1.seat = Den leeren Platz ansehen | Look at the empty seat
+$use.m1.scratch = Die Kratzer an der Koje ansehen | Look at the scratches by the bunk
+$use.m1.guns = Hinauf ans Geschütz | Up to the guns
+$use.m1.gunseat = Ans Geschütz setzen | Sit down at the guns
+$use.m1.pipe = Ventil zudrehen | Close the valve
+$m1.thought.coffee = Der Kaffee ist kalt, aber stark. Auf die Dose hat jemand „Finger weg, Dax“ geschrieben. | The coffee's cold, but strong. Somebody has written "Hands off, Dax" on the tin.
+$m1.coffee.told = Ich hab genau gehört, dass da eine Dose aufging! | I heard that! Somebody just opened a tin!
+$m1.thought.seat = Auf dem Platz liegt eine gefaltete Decke. Sie war für die Gefangene vom Zerstörer gedacht. Aber ihre Zelle hat niemand geöffnet. | There's a folded blanket on the seat. It was meant for the prisoner from the destroyer. But nobody opened her cell.
+$m1.thought.scratch = Neun Striche, in die Wand gekratzt. Der letzte ist ganz frisch, und unter deinen Fingernägeln ist Farbe. Das warst du, im Schlaf. | Nine lines, scratched into the wall. The last one is quite fresh, and there's paint under your fingernails. You did that, in your sleep.
+
+$m1.front.1 = Wir sind gleich da. Komm nach vorn ins Cockpit, das willst du sehen. | We're nearly there. Come up front to the cockpit, you'll want to see this.
+$m1.front.near = Bleib hier vorn, es geht gleich los. | Stay up here, it's about to start.
+
+== m1.front.dax
+dax: Setz dich, wir springen gleich aus dem Hyperraum. | Have a seat, we're about to drop out of hyperspace.
+
+# Out of the jump.
+$m1.arrive.title = OSMARA | OSMARA
+$m1.arrive.under = Zweiundzwanzig Jahre, nachdem das Meer verschwand | Twenty-two years after the sea disappeared
+$m1.arrive.1 = Da ist es: Osmara. Hübsch, oder? | There it is: Osmara. Pretty, huh?
+$m1.arrive.2 = Auf meiner Karte ist da überall Wasser. | On my chart there's water all over it.
+$m1.arrive.3 = Dann ist deine Karte über zwanzig Jahre alt. | Then your chart is more than twenty years old.
+$m1.arrive.4 = Frachter, hier imperiale Kontrolle. Dieser Raum ist gesperrt. Kennung und Ladung! | Freighter, this is Imperial Control. This space is closed. Identify yourself!
+
+== m1.hail
+~: Dax schaut erst das Funkgerät an, dann dich. Dann schiebt er dir das Mikrofon hin. | Dax looks at the radio, then at you. Then he slides the microphone over. <<does dax look@front*1.3, look@you*1.2, slide>>
+dax: Mach du das. Meine Stimme kennen die hier. | You do it. They know my voice around here.
+control^: Frachter, letzte Aufforderung. Kennung und Ladung! | Freighter, last warning. Identification and cargo!
+* Wir haben Salz geladen. | We're carrying salt. -> salt
+* Wir bringen Medizin. Es ist dringend. | We're bringing medicine. It's urgent. -> medicine
+* (Die Taste drücken und nichts sagen.) | (Press the key and say nothing.) -> silent
+@salt
+~: Vier Sekunden lang rauscht es nur. | Four seconds of static.
+control^: Sie bringen Salz. Auf einen Planeten, der aus Salz besteht. | You're bringing salt. To a planet made of salt.
+* Es ist sehr gutes Salz. | It's very good salt.
+* Das klang im Kopf besser. | That sounded better in my head.
+control^: Halten Sie Ihre Position. Unsere Jäger sind unterwegs. | Hold your position. Our fighters are on their way.
+dax: Salz! Nach Osmara! Das erzähle ich noch meinen Enkeln. <<set m1.hail.salt>> | Salt! To Osmara! I'll be telling my grandchildren about this.
+-> guns
+@medicine
+control^: Medizin für wen? | Medicine for whom?
+* Für die Leute in Kielhafen. | For the people in Keelhaven.
+* Fragen Sie in zehn Minuten noch mal. | Ask me again in ten minutes.
+control^: Uns ist keine Lieferung gemeldet. Unsere Jäger sind unterwegs. | We have no record of a delivery. Our fighters are on their way.
+dax: War einen Versuch wert. <<set m1.hail.medicine>> | It was worth a try.
+-> guns
+@silent
+~: Du drückst die Taste. Vier Sekunden lang hört das Imperium nur deinen Atem. | You press the key. For four seconds all the Empire hears is your breathing.
+control^: ... Frachter, wir können Sie atmen hören. Unsere Jäger sind unterwegs. | ... Freighter, we can hear you breathing. Our fighters are on their way.
+dax: Na toll. Du hättest wenigstens auflegen können. <<set m1.hail.silent>> | Oh, great. You could at least have hung up.
+@guns
+dax: Wir bekommen Gesellschaft! Geh ans obere Geschütz und halt sie uns vom Leib. Die Leiter ist im Aufenthaltsraum. Nimm nicht das untere, da klemmt der Sitz. | We're about to have company! Get to the upper guns and keep them off us. The ladder's in the main hold. Don't use the lower ones, the seat's stuck down there.
+* Und wenn ich nicht treffe? | And if I miss?
+* Bin schon unterwegs. | On my way. -> END
+dax: Dann schieß wenigstens in ihre Richtung. Das macht sie nervös. | Then at least shoot in their direction. That makes them nervous.
+
+# To the guns.
+$m1.guns.1 = Sie kommen! Beeil dich da hinten! | Here they come! Hurry up back there!
+$m1.guns.2 = Im Aufenthaltsraum ist ein Rohr undicht. Falls jemand vorbeikommt: Dreht bitte das Ventil zu! | There's a leaking pipe in the main hold. If anybody's passing: please close the valve!
+$m1.guns.pipe = Wruff! | Wruff!
+$m1.guns.pipe.dax = Rorrak sagt danke. Das Rohr wollte er schon seit Tagen reparieren. | Rorrak says thank you. He's been meaning to fix that pipe for days.
+$m1.guns.down = Falsche Richtung! Unten klemmt der Sitz. Die Leiter hinauf, ganz nach oben! | Wrong way! The seat's stuck down there. Up the ladder, all the way!
+$m1.guns.hurry = Die Leiter ist mitten im Aufenthaltsraum! Klettere nach oben und setz dich ans Geschütz! | The ladder's in the middle of the main hold! Climb up and sit down at the guns!
+$m1.guns.hurry2 = Ich will ja nicht drängeln, aber sie schießen schon auf uns! | I don't mean to rush you, but they're already shooting at us!
+
+$m1.turret.wave1 = Drei Jäger von links! Schieß! | Three fighters from the left! Shoot!
+$m1.turret.first = Getroffen! Du musst ein Stück vor sie zielen, nicht direkt auf sie. | Got him! Aim a little ahead of them, not right at them.
+$m1.turret.wave2 = Die Nächsten kommen von rechts, und gleich noch zwei von oben! | The next ones are coming from the right, and two more from above in a moment!
+$m1.turret.wave3 = Der hintere wird immer schneller! Was hat der vor? | The one at the back keeps getting faster! What's he up to?
+$m1.turret.wave4 = Hinter uns! Sie sind hinter uns! | Behind us! They're behind us!
+$m1.turret.ram = Der will uns rammen! Schieß ihn ab, schnell! | He's going to ram us! Shoot him down, quick!
+$m1.turret.ram2 = Noch einer, der uns rammen will! | Another one trying to ram us!
+$m1.turret.rammed = Hrraaaugh! | Hrraaaugh!
+$m1.turret.low = Die Schilde sind gleich weg! | The shields are almost gone!
+$m1.turret.again = Noch mal von vorn. Ganz ruhig, du schaffst das. | Once more from the top. Stay calm, you can do this.
+$m1.turret.again2 = Schieß in kurzen Stößen, dann überhitzt das Geschütz nicht. Einen nach dem anderen. | Fire in short bursts, that way the guns don't overheat. One at a time.
+
+# Down.
+$m1.hit.1 = Das war der letzte! Haben wir es ... | That was the last one! Did we ...
+$m1.hit.2 = Der Stabilisator ist weg! Haltet euch fest, das wird hart! | We've lost the stabiliser! Hold on, this will be rough!
+$m1.dive.1 = Hier unten war früher Wasser! Wo soll ich denn jetzt landen? | There used to be water down here! Where am I supposed to land now?
+$m1.dive.2 = Hört ihr die Glocke? Da vorn ist der Hafen! | Do you hear that bell? There's the harbour up ahead!
+$m1.dock.title = KIELHAFEN | KEELHAVEN
+$m1.dock.under = Hafenstadt auf Osmara. Bald kommt der Nebel. | Harbour town on Osmara. The fog will be here soon.

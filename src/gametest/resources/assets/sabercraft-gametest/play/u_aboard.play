@@ -1,0 +1,4 @@
+# Somebody who took a break aboard goes on there: what their mission has laid out ashore can be used all the same.
+quick on
+enter m8.bell m8.list,m8.met.bell,m8.on.bell,c2.lamps,c2.nets
+at 269.4 87 250.2 170 20; wait 30; meet m8.coil 30; wait 5; expect m8.r.coil

@@ -1,0 +1,9 @@
+# A boat without a light comes to the quay; whoever goes with him goes on board of it: feet, bodies, ground, with the fog and without.
+lang de
+enter m8.silence c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,c2.infirmary,c2.town=7,c2.hale.saved,m8.elin.stone,done:s3
+wait 40; shot silence; at 300 86 265 -90 5; wait 60; shot sits
+at 331 86 265; until at:m8.comes 20
+reel comes 9
+talking 20; wait 20; shot talk_a; through 1 1 1 1 1 1; reel child 9; wait 30; audit
+enter m8.comes c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,c2.infirmary,c2.town=7,m8.elin.aboard,done:s3
+wait 10; skip; talking 20; wait 20; shot talk_b; through 1 1 1 1 1 1; reel woman 9; wait 30; audit

@@ -104,7 +104,7 @@ public final class CrewTalk {
 		}
 
 		// Phase 19: in a story's ship the people are the story's (spoken to through the story).
-		if (com.phiro.sabercraft.story.Story.at(origin) != null) {
+		if (com.phiro.sabercraft.story.Stories.holds(origin) || com.phiro.sabercraft.voyage.Voyage.playing(player)) {
 			return false;
 		}
 
@@ -201,7 +201,8 @@ public final class CrewTalk {
 		long now = level.getGameTime();
 
 		for (ServerPlayer player : level.players()) {
-			if (player.isSpectator()) {
+			// (In the second chapter the ship has a crew of its own.)
+			if (player.isSpectator() || com.phiro.sabercraft.voyage.Voyage.playing(player)) {
 				continue;
 			}
 

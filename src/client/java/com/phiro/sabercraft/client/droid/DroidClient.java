@@ -28,6 +28,12 @@ public final class DroidClient {
 	private static long statusTime;
 	private static int eventsSeen;
 
+	/** What a droid does ({@code Droids.EVENT_*}). */
+	public static final byte TALK = 1;
+	public static final byte ABILITY = 2;
+	/** Phase 26: at work on something in front of it (M-31 at the cell's field emitter). */
+	public static final byte WORK = 4;
+
 	private DroidClient() {
 	}
 
@@ -35,9 +41,9 @@ public final class DroidClient {
 	public record Event(byte event, long start) {
 		long duration() {
 			return switch (this.event) {
-				case DroidPose.TALK -> 1200L;
-				case DroidPose.ABILITY -> 1400L;
-				case DroidPose.WORK -> 2600L;
+				case TALK -> 1200L;
+				case ABILITY -> 2200L;
+				case WORK -> 2600L;
 				default -> 600L;
 			};
 		}

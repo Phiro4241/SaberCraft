@@ -33,7 +33,7 @@ public final class SaberSwords {
 	public static void init() {
 		ServerPlayNetworking.registerGlobalReceiver(ConvertSaberPayload.TYPE, (payload, context) -> {
 			// Phase 22: not while a story runs.
-			if (com.phiro.sabercraft.story.Story.refuse(context.player())) {
+			if (com.phiro.sabercraft.story.Stories.refuse(context.player())) {
 				return;
 			}
 

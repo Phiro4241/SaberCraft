@@ -1,0 +1,17 @@
+# The races once the story is over: from the start by the course, the count, driven to its end by hand, the best time on the chart; once more, begun anew, given up; nothing of the story begins again.
+normal; lang de
+enter - c2.lamp.lit,c2.jorin.home,skills,m10.book,m10.frame,falcon.landed,has.speeder,seen.ride.speeder,seen.ride.free,hinted.speeder,hinted.chart,hinted.menu,hinted.journal,hinted.travel,hinted.lamp,chapter2.done,free.told
+done m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 s4
+loose on; wait 40; hour 12; tide 0
+tp wilds.race.a; wait 30; shot race4_board; use s4.board.ride.a
+ride until intro 20; wait 60; shot race4_intro; key space 3; ride until count 3; wait 20; shot race4_count; ride until on 12
+ride pictures race4_a 4; ride hand 150 boost; ride pictures off
+ride until none 30; wait 30; shot race4_done; wait 60; shot race4_after
+expect done:s4
+ui found keelhaven; ui book chart; wait 20; ui press race.a; wait 10; shot race4_chart; ui close; wait 10
+tp wilds.race.a; wait 30; use s4.board.ride.a
+ride until count 20; ride until on 12; ride hand 6 calm
+key shift 3; wait 8; ui is RaceSheet; shot race4_menu; ui press again; wait 20; ride state count
+ride until on 12; ride hand 4 calm; key shift 3; wait 8; ui press quit; wait 40; shot race4_quit; ride state none
+expect done:s4
+tp wilds.race.b; wait 20; tide 1; wait 60; use s4.board.fog.b; wait 6; shot race4_fog; tide 0

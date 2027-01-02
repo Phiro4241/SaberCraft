@@ -1,0 +1,129 @@
+# What happened so far, in plain words: on the page of every mission and in one piece. (Phase 34)
+# A line is there as soon as its condition holds, so nothing is told before it was seen.
+# past:m3.log = the stage "log" of mission 3 is over (or the whole mission).
+
+$ui.story = Die Geschichte bisher | The story so far
+$ui.story.kind = Zusammenfassung | Summary
+$ui.story.recap = Was bisher geschah | What has happened
+$ui.story.open = Offene Fragen | Open questions
+$ui.story.now = Jetzt | Now
+$hint.story = Nachlesen, was bisher passiert ist: Karte öffnen ({chart}), Seite „Journal“, „Die Geschichte bisher“. | To read up on what has happened so far: open the chart ({chart}), page “Journal”, “The story so far”.
+
+# --- Mission by mission ---------------------------------------------------------------------------
+
+== ~recap.m1
+[past:m1.front] Der Kristall in deinem Lichtschwert gibt einen leisen Ton von sich. Genau diesen Ton hat Kestrel vom Planeten Osmara aufgefangen. Deshalb seid ihr hergeflogen. | The crystal in your lightsaber gives off a faint note. Kestrel picked up the very same note from the planet Osmara. That is why you flew here.
+[past:m1.turret] Beim Anflug haben euch imperiale Jäger angegriffen. Der Falke wurde beschädigt und ist in der Hafenstadt Kielhafen gelandet. | Imperial fighters attacked you on the way in. The Falcon was damaged and came down in the harbour town of Keelhaven.
+[past:m1.landed] Vor zweiundzwanzig Jahren ist das Meer von Osmara in einer einzigen Nacht verschwunden. Seitdem steigt jeden Abend Nebel aus dem Graben. Darin leben Nebelhunde. Sie fürchten nur das Licht. | Twenty-two years ago Osmara's sea vanished in a single night. Ever since, fog has risen from the Trench every evening. Fogjaws live in it. Light is the only thing they fear.
+[past:m1.lift] Du hast den Jungen Pip aus dem Nebel gerettet. Er lebt bei Marl, dem Wirt der Bar. | You rescued a boy called Pip from the fog. He lives with Marl, who runs the bar.
+[past:m1.tone] In der Bar hast du ein Schlaflied gespielt, das du seit deiner Kindheit kennst. Alle Gäste verstummten. Es ist dieselbe Melodie wie die des Signals. | In the bar you played a lullaby you have known since you were a child. Every guest fell silent. It is the same tune as the signal.
+
+== ~recap.m2
+[past:m2.ask] Die Leute in Kielhafen kennen das Lied. Es wurde nur an einem Ort gesungen: im Kaihaus, dem Kinderheim am Alten Kai. | The people of Keelhaven know the song. It was only ever sung in one place: the Quay House, the children's home at the Old Quay.
+[past:m2.tower] In der Nacht, als das Meer verschwand, hat ein Schiff alle Kinder aus dem Heim fortgebracht. Es hieß „Zweites Versprechen“. In der Stadt glaubt man, dass es abgestürzt ist und alle Kinder tot sind. | On the night the sea vanished, a ship took all the children away from the home. She was called the Second Promise. The town believes she crashed and all the children died.
+[past:m2.lesson] Im blinden Leuchtturm wohnt Wenna, eine blinde alte Frau. Sie kennt das Lied auch und spürt wie du die Macht. | Wenna, an old blind woman, lives in the blind lighthouse. She knows the song too, and she can feel the Force, as you can.
+[past:m2.echo] Manche Orte bewahren einen Moment von früher auf, einen Nachhall. Du kannst ihn hören. Im Leuchtturm hast du eine Frau gehört, die achtundzwanzig Kinder zählt. Eines fehlte. | Some places hold on to a moment from the past, an echo. You can hear it. In the lighthouse you heard a woman counting twenty-eight children. One was missing.
+[past:m2.after] Das Schiff liegt draußen in den Salzebenen. Dort könnt ihr herausfinden, was mit den Kindern passiert ist. | The ship lies out on the salt flats. That is where you can find out what happened to the children.
+
+== ~recap.m3
+[past:m3.board] Das Schiff ist nicht abgestürzt. Es ist sanft gelandet, und erst als es leer war, hat jemand darauf geschossen. Es sollte wie ein Absturz aussehen, damit niemand nach den Kindern sucht. | The ship did not crash. She landed softly, and somebody fired at her only when she was empty. It was meant to look like a crash, so that nobody would search for the children.
+[past:m3.log] Die Kinder haben überlebt und kamen auf verschiedene Welten. Fünfundzwanzig von ihnen stehen auf der Nightshade-Liste des Imperiums. Das ist die Liste, auf der auch du stehst. | The children survived and were taken to different worlds. Twenty-five of them are on the Empire's Nightshade list. That is the list you are on, too.
+[past:m3.log] Auf Platz achtundzwanzig saß ein fünfjähriges Kind. So alt warst du damals. Du warst also wahrscheinlich eines der Kinder auf diesem Schiff. | In seat twenty-eight sat a five-year-old child. That is how old you were then. So you were probably one of the children on that ship.
+[past:m3.hale] Am Wrack hast du Lieutenant Hale gestellt. Direktorin Thorne wollte seine sechsjährige Tochter Elin haben, weil Elin die Macht spürt. Um sie zu schützen, hat er Kestrel und dich an das Imperium verraten. Thorne hat Elin trotzdem holen lassen. | At the wreck you caught Lieutenant Hale. Director Thorne wanted his six-year-old daughter Elin, because Elin can feel the Force. To protect her, he betrayed Kestrel and you to the Empire. Thorne had Elin taken all the same.
+[past:m3.legs] Hale hat das Imperium verlassen. Elin sitzt in der Zollfeste und soll am nächsten Morgen zu Thorne gebracht werden. | Hale has left the Empire. Elin is locked up in the Customs Fort and is to be taken to Thorne the next morning.
+[c2.tamsin] Die Kopfgeldjägerin Tamsin hat dich am Wrack aufgespürt. Jetzt arbeitet sie mit euch zusammen. | The bounty hunter Tamsin tracked you down at the wreck. Now she is working with you.
+
+== ~recap.m4
+[past:m4.cells] Du hast Elin in den Zellen unter der Zollfeste gefunden und befreit. | You found Elin in the cells below the Customs Fort and freed her.
+[past:m4.stroud2] Im Hof hast du Captain Stroud besiegt, den Kommandanten der Feste. | In the yard you defeated Captain Stroud, who commands the fort.
+[past:m4.gate, c2.hale.saved] Hale wollte zurückbleiben und das Tor offen halten. Du hast ihn mit hinausgebracht. Er ist verletzt, aber er lebt. | Hale meant to stay behind and hold the gate open. You brought him out with you. He is hurt, but alive.
+[past:m4.gate, c2.hale.left] Hale hat das Tor offen gehalten, damit du mit Elin fliehen konntest. Er selbst wurde gefangen genommen. | Hale held the gate open so that you could get away with Elin. He himself was captured.
+[past:m4.halt] Elin hört das Schlaflied im Kopf, seit sie auf Osmara ist. Der Mann mit dem roten Lichtschwert singt es auch, sagt sie, aber ohne den Schluss. Er wird Schattenklinge genannt und arbeitet für Thorne. | Elin has been hearing the lullaby in her head ever since she came to Osmara. The man with the red lightsaber sings it too, she says, but without the ending. They call him the Shadowblade, and he works for Thorne.
+
+== ~recap.m5
+[past:m5.legend] Elin hört das Lied aus einem Kreis singender Steine tief unter dem Graben. Die alten Leute nennen ihn den Chor. | Elin hears the song coming from a ring of singing stones deep below the Trench. The old people call it the Choir.
+[past:m5.hold] In den Ruinen hast du den Taucher Rusk unter einem Stein hervorgeholt. | In the ruins you freed Rusk the diver from under a fallen stone.
+[past:m5.mercy, c2.mother.spared] Du hast die Klippenmutter besiegt, eine riesige Krabbe, und sie am Leben gelassen. Sie hat nur ihre Eier beschützt. | You beat the Cliffmother, a giant crab, and let her live. She was only protecting her eggs.
+[past:m5.mercy, c2.mother.killed] Du hast die Klippenmutter getötet, eine riesige Krabbe, die ihre Eier beschützt hat. | You killed the Cliffmother, a giant crab that was protecting her eggs.
+[past:m5.ring] Am Chor wartete die Schattenklinge auf dich. Er kennt dich: Ihr habt als Kinder zusammen im Kaihaus gelebt. Damals hat er dir seinen Platz auf dem Schiff gegeben. Er selbst blieb zurück, und das Imperium hat ihn geholt. | At the Choir the Shadowblade was waiting for you. He knows you: as children you lived in the Quay House together. Back then he gave you his seat on the ship. He stayed behind, and the Empire took him.
+[past:m5.ring] Jetzt will er alle Kinder von damals am Chor zusammenbringen. Thorne hat ihm gesagt, dass der Chor sie braucht. Wozu, weiß er nicht genau. | Now he wants to bring all the children from back then together at the Choir. Thorne told him the Choir needs them. He doesn't know exactly what for.
+[past:m5.rise] Der Nebel stieg zwei Stunden zu früh. Das war kein Zufall: Thorne kann die Flut steuern. | The fog rose two hours early. That was no accident: Thorne can control the tide.
+
+== ~recap.m6
+[past:m6.stairs] Die Schattenklinge heißt Jorin. Er war elf, als das Imperium kam, um die Kinder aus dem Kaihaus zu holen. Sie waren neunundzwanzig, aber das Schiff hatte nur achtundzwanzig Sitze. Jorin gab dir seinen Platz und wartete am Kai. | The Shadowblade's name is Jorin. He was eleven when the Empire came for the children of the Quay House. There were twenty-nine of them, but the ship had only twenty-eight seats. Jorin gave you his seat and waited on the quay.
+[past:m6.stairs] Wenna heißt in Wirklichkeit Ilyra Voss. Sie ist die Jedi, deren Lichtschwert du trägst, und hat das Kaihaus geleitet. Alle Kinder dort spürten die Macht. Darum hat sie sie vor dem Imperium versteckt. | Wenna's real name is Ilyra Voss. She is the Jedi whose lightsaber you carry, and she ran the Quay House. All the children there could feel the Force. That is why she hid them from the Empire.
+[past:m6.stairs] Sie hat euch die Erinnerung an das Kaihaus genommen, damit euch niemand findet. Deshalb wusstest du nichts davon. | She took your memories of the Quay House, yours and everyone's, so that nobody could find you. That is why you knew nothing about it.
+[past:m6.lamp] Sie wollte Jorin holen, kam aber erst nach neunzehn Stunden zurück. Kurz vorher hatten ihn die Soldaten gefunden. Er glaubt bis heute, dass ihn alle vergessen haben. | She meant to fetch Jorin, but it took her nineteen hours to get back. Shortly before that the soldiers had found him. To this day he believes everyone forgot him.
+[past:m6.lamp, c2.ilyra.forgive] Du hast ihr verziehen. | You forgave her.
+[past:m6.lamp, c2.ilyra.blame] Du machst ihr deswegen Vorwürfe. | You hold it against her.
+[past:m6.lamp, c2.lamp.lit] Am Alten Kai brennt wieder die Lampe, unter der er gewartet hat. | The lamp he waited under is burning again at the Old Quay.
+[past:m6.lamp, !c2.lamp.lit] Die Lampe, unter der er gewartet hat, ist dunkel geblieben. | The lamp he waited under has stayed dark.
+
+== ~recap.m7
+[past:m7.wake] Mira hat euch etwas verschwiegen: Ihre Flotte hat den Befehl, um zwölf Uhr den Graben zu beschießen und so den Chor zu zerstören. Kielhafen läge mitten im Feuer. | Mira had kept something from you: her fleet has orders to bombard the Trench at noon and destroy the Choir. Keelhaven would be right in the line of fire.
+[past:m7.hold] Miras Berichte an die Flotte kamen nie an. Das Ohr, eine Abhörstation des Imperiums im Orbit, hat jeden Funkspruch gestört. | Mira's reports never reached the fleet. The Ear, an Imperial listening station in orbit, jammed every message.
+[past:m7.sortie] Mit Junas Schiff, der „Sturmvogel“, hast du Boote voller Menschen durch die Sperre gebracht und das Ohr zerstört. | In Juna's ship, the Petrel, you got boats full of people through the blockade and destroyed the Ear.
+[past:m7.vane, c2.fleet.wait] Kommodore Vane wartet mit dem Beschuss bis zum nächsten Tag um zwölf Uhr. Bis dahin müsst ihr Thorne selbst aufhalten. | Commodore Vane will hold his fire until noon the next day. By then you have to stop Thorne yourselves.
+[past:m7.vane, c2.fleet.station] Kommodore Vane schießt auf Thornes Station statt auf den Graben. Der erste Schuss hat nur die Stege von Nebelsteg getroffen. Einen zweiten hat er euch versprochen. | Commodore Vane is firing on Thorne's station instead of the Trench. His first shot only hit the piers of Mistwharf. He has promised you a second one.
+[past:m7.vane, c2.fleet.refuse] Kommodore Vane blieb bei seinem Befehl. Mira hat deshalb die Flotte verlassen. Nur Thornes Nebel hat den Beschuss verhindert, und das auch nur bis zum nächsten Tag um zwölf Uhr. | Commodore Vane stood by his orders. Because of that, Mira left the fleet. Only Thorne's fog stopped the bombardment, and only until noon the next day.
+[past:m7.voice] Ohne das Ohr kann auch Thorne wieder funken. Sie hat angekündigt, dass die Flut in der Nacht über die Häuser steigt. | With the Ear gone, Thorne can use the radio again, too. She has announced that the tide will rise over the houses that night.
+
+== ~recap.m8
+[past:m8.dusk] Weil niemand mehr fliehen konnte, hat sich ganz Kielhafen auf die Flut vorbereitet. | As nobody could get away any more, all of Keelhaven prepared for the tide.
+[past:m8.tower] In der Nacht kamen Nebelhunde und imperiale Soldaten in die Stadt. Ihr habt den Kai, den Markt und den Glockenturm gehalten. | During the night fogjaws and Imperial soldiers came into the town. You held the quay, the market and the bell tower.
+[past:m8.eight, !c2.oswin.dead] Du hast die letzten sieben Boote mit der Glocke nach Hause geläutet. Oswin hat die Nacht überlebt. | You rang the bell and brought the last seven boats home. Oswin survived the night.
+[past:m8.eight, c2.oswin.dead] Du hast die letzten sieben Boote mit der Glocke nach Hause geläutet. Oswin ist in dieser Nacht im Turm gestorben. | You rang the bell and brought the last seven boats home. Oswin died in the tower that night.
+[c2.taken.elin] Dann kam Jorin selbst. Er bot an, alle Tiere abzuziehen, wenn eine weitere Stimme mit ihm zum Chor geht. Elin ist freiwillig mitgegangen, um die Stadt zu retten. | Then Jorin came in person. He offered to take all the creatures away if one more voice went to the Choir with him. Elin went of her own accord, to save the town.
+[c2.taken.wenna] Dann kam Jorin selbst und wollte Elin zum Chor mitnehmen. Wenna ist an ihrer Stelle gegangen. Dafür hat er alle Tiere abgezogen. | Then Jorin came in person and wanted to take Elin to the Choir. Wenna went in her place. In return he took all the creatures away.
+
+== ~recap.m9
+[past:m9.archive] In Thornes Station liegen Menschen, die die Macht spüren. Sie hat ihnen dieses Gespür genommen. Seitdem haben sie keine Angst mehr, aber auch sonst kaum noch Gefühle. | Thorne's station holds people who can feel the Force. She has taken that sense away from them. Since then they are no longer afraid, but they hardly feel anything else, either.
+[c2.hale.found, !c2.hale.dead] In einer Zelle hast du Hale gefunden und befreit. | You found Hale in one of the cells and freed him.
+[c2.hale.dead] In einer Zelle hast du Hale gefunden. Für ihn kam jede Hilfe zu spät. | You found Hale in one of the cells. It was too late to save him.
+[past:m9.chairs] Thorne hatte eine Tochter, Isa. Isa hat als kleines Kind im Schlaf mit der Macht ein Feuer ausgelöst, bei dem zwei Menschen starben. Sie traute sich danach kaum noch zu schlafen und starb mit neun Jahren. | Thorne had a daughter, Isa. As a small child, asleep, Isa started a fire with the Force, and two people died. After that she hardly dared to sleep, and she died at the age of nine.
+[past:m9.light] Seitdem will Thorne die Macht in der ganzen Galaxis zum Schweigen bringen. Dazu sollen die siebenundzwanzig Kinder aus dem Kaihaus am Chor ein letztes Mal zusammen singen. Sie würden dabei sterben. | Ever since, Thorne has wanted to silence the Force in the whole galaxy. For that, the twenty-seven children of the Quay House are to sing together at the Choir one last time. It would kill them.
+[past:m9.light] Jorin wusste davon nichts. Er hat über Funk alles mitgehört und will jetzt allein handeln. | Jorin knew nothing about that. He heard it all over the radio and now means to act on his own.
+[past:m9.choice, c2.thorne.open] Thorne ist mit dem Kern der Station zum Chor geflohen. Du hast alle Türen der brennenden Station geöffnet. Alle sind entkommen, auch Thornes Forscher mit ihren Akten. | Thorne fled to the Choir with the station's core. You opened every door in the burning station. Everyone got out, Thorne's researchers and their files included.
+[past:m9.choice, c2.thorne.seal] Thorne ist mit dem Kern der Station zum Chor geflohen. Du hast die brennende Station versiegelt. Alle darin sind sicher, bis Hilfe kommt, und Thornes Forscher kommen vor Gericht. | Thorne fled to the Choir with the station's core. You sealed the burning station. Everyone inside is safe until help arrives, and Thorne's researchers will stand trial.
+
+== ~recap.m10
+[past:m10.ring] Jorin hat Thorne den Kern abgenommen. Er wollte das Lied allein für alle siebenundzwanzig singen. Dann wäre nur er gestorben, aber die Macht wäre trotzdem für immer verstummt. | Jorin took the core from Thorne. He meant to sing the song on his own, for all twenty-seven. Then only he would have died, but the Force would still have fallen silent for ever.
+[past:m10.hush] Thorne ist am Chor gestorben. | Thorne died at the Choir.
+[past:m10.tide] Pips Muschel hat euch gezeigt, wie das Lied weitergeht. Du hast es auf den Steinen zu Ende gespielt. Damit war der Chor frei, und das Meer kam zurück. | Pip's shell showed you how the song goes on. You played it to the end on the stones. That set the Choir free, and the sea came back.
+[past:m10.edge, c2.jorin.home] Jorin ist mit dir nach Hause gekommen. | Jorin came home with you.
+[past:m10.edge, c2.jorin.quay] Jorin ist am Chor geblieben und hat ihn offen gehalten, bis alle oben waren. Sein Helm lag später am Kai. | Jorin stayed at the Choir and held it open until everyone was out. Later his helmet was lying on the quay.
+[past:m10.edge, c2.jorin.deep] Jorin ist mit den Tiefsängern im Meer verschwunden. Seine Stimme gehört jetzt zum Lied. | Jorin vanished into the sea with the deepsingers. His voice is part of the song now.
+
+# --- All of it in one piece: what one has to know, a paragraph for each mission ---------------------
+
+== ~recap.story
+Du trägst das Lichtschwert der Jedi Ilyra Voss. In einer Botschaft hat sie es dem Menschen hinterlassen, den der Kristall ruft: dir. Weil du die Macht spürst, jagt dich das Imperium. Mit Dax, Kestrel und Rorrak bist du von dem Sternzerstörer „Tenebris“ entkommen. | You carry the lightsaber of the Jedi Ilyra Voss. In a message she left it to whoever the crystal calls: you. Because you can feel the Force, the Empire is hunting you. With Dax, Kestrel and Rorrak you escaped from the Star Destroyer Tenebris.
+[past:m1.landed] Ein Signal hat euch nach Osmara geführt: derselbe Ton, den auch der Kristall in deinem Lichtschwert von sich gibt. Dort ist vor zweiundzwanzig Jahren in einer Nacht das Meer verschwunden. | A signal led you to Osmara: the same note the crystal in your lightsaber gives off. Twenty-two years ago, the sea there vanished in a single night.
+[past:m2.tower] In derselben Nacht wurden die Kinder aus dem Kaihaus mit einem Schiff fortgebracht. Dort sang man ihnen jeden Abend ein Schlaflied vor. Es hat dieselbe Melodie wie das Signal. | That same night a ship took away the children of the Quay House. Every night they were sung a lullaby there. It has the same tune as the signal.
+[past:m3.log, !past:m5.ring] Die Kinder haben überlebt. Das Imperium sucht sie, weil sie die Macht spüren. Du bist wahrscheinlich eines von ihnen. | The children survived. The Empire is looking for them because they can feel the Force. You are probably one of them.
+[past:m5.ring] Die Kinder haben überlebt. Das Imperium sucht sie, weil sie die Macht spüren. Du bist eines von ihnen. | The children survived. The Empire is looking for them because they can feel the Force. You are one of them.
+[past:m4.home] Elin, die Tochter von Lieutenant Hale, spürt die Macht auch. Du hast sie aus der Zollfeste befreit, bevor Direktorin Thorne sie bekommen konnte. | Elin, Lieutenant Hale's daughter, can feel the Force too. You freed her from the Customs Fort before Director Thorne could get her.
+[past:m5.ring] Das Signal kommt vom Chor, einem Kreis singender Steine unter dem Graben. Thorne braucht dafür die Kinder von damals. Die Schattenklinge soll sie ihr bringen. | The signal comes from the Choir, a ring of singing stones below the Trench. Thorne needs the children from back then for it. The Shadowblade is to bring them to her.
+[past:m6.lamp] Die Schattenklinge ist Jorin. Er gab dir damals seinen Platz auf dem Schiff und blieb allein zurück. Wenna, die das Kaihaus geleitet hat, kam zu spät, um ihn zu holen. | The Shadowblade is Jorin. Back then he gave you his seat on the ship and was left behind alone. Wenna, who ran the Quay House, came too late to fetch him.
+[past:m7.voice] Miras Flotte wollte den Chor beschießen und hätte dabei Kielhafen getroffen. Du hast Zeit gewonnen. Darauf drohte Thorne, die Stadt in der Flut untergehen zu lassen. | Mira's fleet wanted to bombard the Choir and would have hit Keelhaven. You gained some time. Then Thorne threatened to drown the town in the tide.
+[done:m8, c2.taken.elin] Kielhafen hat die Nacht überstanden. Dafür ist Elin mit Jorin zum Chor gegangen. | Keelhaven made it through the night. The price was that Elin went to the Choir with Jorin.
+[done:m8, c2.taken.wenna] Kielhafen hat die Nacht überstanden. Dafür ist Wenna mit Jorin zum Chor gegangen. | Keelhaven made it through the night. The price was that Wenna went to the Choir with Jorin.
+[done:m9] Thorne will mit dem Chor die Macht überall zum Schweigen bringen. Die Kinder aus dem Kaihaus würden dabei sterben. Sie ist mit dem Kern ihrer Station zum Chor geflohen, und Jorin will sie allein aufhalten. | Thorne wants to use the Choir to silence the Force everywhere. The children of the Quay House would die. She fled to the Choir with her station's core, and Jorin means to stop her on his own.
+[past:m10.end] Am Chor hast du das Lied zu Ende gespielt. Die Kinder leben, die Macht ist geblieben, und das Meer ist zurück. | At the Choir you played the song to its end. The children are alive, the Force is still there, and the sea is back.
+
+# --- What is not known yet: a question stands until its answer was heard ----------------------------
+
+== ~recap.open
+[past:m1.front, !past:m5.legend] Woher kommt der Ton, den auch dein Kristall von sich gibt? | Where does the note come from that your crystal gives off, too?
+[past:m1.tone, !past:m2.ask] Warum will in Kielhafen niemand über das Lied reden? | Why does nobody in Keelhaven want to talk about the song?
+[past:m2.tower, !past:m3.board] Ist das Schiff mit den Kindern wirklich abgestürzt? | Did the ship with the children really crash?
+[past:m2.echo, !past:m6.stairs] Wer ist das Kind, das beim Zählen fehlte? | Who is the child that was missing from the count?
+[past:m3.log, !past:m6.stairs] Wer hat für das fünfjährige Kind den Gurt an Platz achtundzwanzig gekürzt? | Who shortened the belt of seat twenty-eight for the five-year-old child?
+[past:m3.hale, !past:m9.light] Wozu braucht Direktorin Thorne Kinder, die die Macht spüren? | What does Director Thorne need children for who can feel the Force?
+[past:m2.tea, !past:m6.stairs] Was verschweigt Wenna? | What is Wenna not telling you?
+[past:m4.halt, !past:m5.ring] Woher kennt die Schattenklinge das Schlaflied? | How does the Shadowblade know the lullaby?
+[past:m4.gate, c2.hale.left, !past:m9.cell] Lebt Hale noch, und wo ist er? | Is Hale still alive, and where is he?
+[past:m5.ring, !past:m9.light] Was passiert, wenn alle Kinder von damals am Chor singen? | What happens if all the children from back then sing at the Choir?
+[past:m6.lamp, !past:m10.edge] Kann Jorin noch nach Hause kommen? | Can Jorin still come home?
+[done:m8, !past:m10.tide] Wie bekommt ihr die Geisel vom Chor zurück? | How do you get the hostage back from the Choir?
+[past:m10.pages] Sieben andere Chöre haben geantwortet. Wo sind sie, und wer singt dort? | Seven other Choirs have answered. Where are they, and who is singing there?

@@ -1,0 +1,130 @@
+# Mission 1. (Phase 34)
+
+$quest.m1 = Kielwasser | Wake
+$quest.m1.about = Kestrel hat ein Signal vom Planeten Osmara aufgefangen: denselben Ton, den auch der Kristall in deinem Lichtschwert von sich gibt. Finde heraus, wer oder was dort unten diesen Ton erzeugt. | Kestrel has picked up a signal from the planet Osmara: the very note that the crystal in your lightsaber gives off. Find out who or what is making that note down there.
+$goal.m1.crew = Sprich mit der Crew. | Talk to the crew.
+$goal.m1.crew.kestrel = Kestrel am Technikplatz | Kestrel at the engineering station
+$goal.m1.crew.mira = Mira im Aufenthaltsraum | Mira in the main hold
+$goal.m1.crew.dax = Dax im Cockpit | Dax in the cockpit
+
+# The dream.
+$m1.dream.1 = Zähl die Lampen. Bei zehn sind wir da. | Count the lamps. At ten we're there.
+$m1.dream.2 = Und wenn ich mich verzähle? | And if I lose count?
+$m1.dream.3 = Dann fangen wir von vorn an. | Then we start again.
+$m1.dream.4 = Nicht umdrehen. Geh schon vor. | Don't look back. You go first.
+$m1.dream.5 = Acht. Neun. | Eight. Nine.
+$m1.wake.1 = {player}? Bist du wach? Komm mal zu mir an den Technikplatz. Ich hab etwas gefunden. | {player}? Are you awake? Come and see me at the engineering station. I've found something.
+
+== m1.kestrel
+[m1.kestrel] -> again
+kestrel: Du hast im Schlaf geredet. | You were talking in your sleep.
+* Was hab ich gesagt? | What did I say?
+* Und du hörst mir dabei zu? | And you were listening? -> spy
+kestrel: Du hast gezählt. Bis neun, dann hast du aufgehört. | You were counting. Up to nine, then you stopped.
+-> tracker
+@spy
+kestrel: Die Koje ist drei Meter weg. Das war schwer zu überhören. | Your bunk's three metres away. It was hard not to.
+kestrel: Du hast gezählt. Bis neun, dann hast du aufgehört. | You were counting. Up to nine, then you stopped.
+@tracker
+~: Auf dem Tisch liegt der Peilsender aus dem Sternzerstörer, zerlegt in seine Einzelteile. | On the desk lies the tracker from the Star Destroyer, taken apart. <<does kestrel present@down>>
+kestrel: Mit diesem Gerät hat Nachtschatten dich gesucht. Ich dachte, es sucht nach Menschen. Aber es sucht nach einem Ton. | This is the device Nightshade used to look for you. I thought it was looking for people. But it's looking for a note.
+* Nach einem Ton? | A note?
+* Was hat das mit mir zu tun? | What does that have to do with me? -> sing
+kestrel: Der Kristall von Ilyra Voss, der in deinem Lichtschwert, gibt einen Ton ab. Ganz leise. Hör mal. <<sound voyage.tone_near>> | Ilyra Voss's crystal, the one in your lightsaber, gives off a note. Very quietly. Listen.
+-> second
+@sing
+kestrel: Es geht um den Kristall von Ilyra Voss, den in deinem Lichtschwert. Er gibt einen Ton ab, ganz leise. Hör mal. <<sound voyage.tone_near>> | It's Ilyra Voss's crystal, the one in your lightsaber. It gives off a note, very quietly. Listen.
+@second
+kestrel: Und den hier hab ich heute Nacht empfangen. Der kommt nicht von dir. <<sound voyage.tone_far>> | And I picked this one up last night. It isn't coming from you.
+~: Es ist genau derselbe Ton, nur viel weiter weg. | It's exactly the same note, only much further away. <<does kestrel hark>>
+* Woher kommt er? | Where's it coming from?
+kestrel: Von Osmara. Das ist ein Planet am Rand der Galaxis. Vor zweiundzwanzig Jahren ist dort in einer einzigen Nacht das Meer verschwunden. | From Osmara. It's a planet on the edge of the galaxy. Twenty-two years ago its sea disappeared in a single night.
+kestrel: Niemand weiß, warum. Und jetzt kommt von genau dort dein Ton. Das ist doch kein Zufall. | Nobody knows why. And now your note is coming from that very place. That can't be a coincidence.
+* Kann das Imperium den Ton auch hören? | Can the Empire hear it too?
+kestrel: Nachtschatten haben wir zerstört. Aber die Leute, die es gebaut haben, können bestimmt auch ein neues bauen. Ich will vor ihnen da sein. | We've destroyed Nightshade. But whoever built it can surely build another one. I want to get there before they do.
+[ch1.trust.hale] kestrel: Und bevor du fragst: Von Hale gibt es immer noch keine Spur. Er hat uns verraten, und wenn ich ihn finde, soll er mir das erklären. | And before you ask: there's still no trace of Hale. He betrayed us, and when I find him, he can explain that to me.
+[!ch1.trust.hale] kestrel: Und bevor du fragst: Von Hale gibt es immer noch keine Spur. Es war richtig, dass du ihm nicht getraut hast. | And before you ask: there's still no trace of Hale. You were right not to trust him.
+kestrel: Sprich ruhig noch mit den anderen. Dax ist schon auf dem Weg nach Osmara. <<set m1.kestrel>> | Go and talk to the others. Dax is already on the way to Osmara.
+-> END
+@again
+kestrel: Osmara. Da kommt der Ton her. Sobald wir gelandet sind, kann ich ihn genauer anpeilen. | Osmara. That's where the note is coming from. Once we've landed I can get a better fix on it.
+
+== m1.mira
+[m1.mira] -> again
+mira: Du siehst müde aus. Setz dich. | You look tired. Sit down.
+* Danke, dir auch einen guten Morgen. | Good morning to you, too. -> nice
+* Was sagt die Flotte? | What does the fleet say?
+@fleet
+mira: Sie gibt uns drei Tage. So lange dürfen wir uns auf Osmara umsehen und die Quelle des Tons suchen. | They're giving us three days. That's how long we have to look around on Osmara and find where the note is coming from.
+* Und danach? | And after that?
+* Drei Tage sind viel für die Flotte. | Three days is a lot, for the fleet. -> much
+~: Sie zögert und schiebt die Datenchips auf dem Tisch zurecht. | She hesitates and straightens the data chips on the table. <<does mira arrange>>
+mira: Danach entscheidet das Oberkommando. Mehr kann ich dir dazu nicht sagen. | After that, High Command decides. I can't tell you more than that.
+-> close
+@nice
+mira: Entschuldige. Ich habe die halbe Nacht mit der Flotte gesprochen. | Sorry. I've been on the comm with the fleet half the night.
+-> fleet
+@much
+mira: Ja. Das fand ich auch. | Yes. I thought so too.
+~: Sie weicht deinem Blick aus. Irgendetwas verschweigt sie dir. | She won't meet your eye. There's something she isn't telling you. <<does mira look@down>>
+@close
+mira: Wir suchen die Quelle, wir finden sie, und wir verschwinden wieder. Und niemand spielt den Helden, verstanden? <<set m1.mira>> | We look for the source, we find it, and we leave again. And nobody plays the hero, understood?
+-> END
+@again
+mira: Iss etwas, bevor wir landen. Das ist ein Befehl. | Eat something before we land. That's an order.
+
+== m1.dax
+[m1.dax] -> again
+dax: Ah, guten Morgen! Setz dich, aber fass nichts an. Vor allem nicht den roten Hebel. | Ah, good morning! Have a seat, but don't touch anything. Especially not the red lever.
+* Was macht der rote Hebel? | What does the red lever do?
+* Kennst du Osmara? | Do you know Osmara? -> osmara
+dax: Keine Ahnung. Deswegen fasse ich ihn ja auch nicht an. | No idea. That's why I don't touch it either.
+@osmara
+dax: Auf Osmara war ich früher oft. In Kielhafen, das ist die einzige richtige Stadt dort. Tagsüber ganz nett. Aber jeden Abend steigt dichter Nebel auf, und dann geht niemand mehr vor die Tür. | I used to be on Osmara a lot. In Keelhaven, that's the only proper town there. Nice enough by day. But every evening a thick fog comes up, and then nobody goes outside any more.
+* Warum warst du so lange nicht mehr da? | Why haven't you been back for so long?
+* Wem schuldest du dort Geld? | Who do you owe money there? -> money
+dax: Na ja, es gab Streit. Mit einem alten Freund. Reden wir über was anderes. | Well, there was a falling-out. With an old friend. Let's talk about something else.
+-> rorrak
+@money
+dax: Wie kommst du denn darauf, dass ich jemandem Geld schulde? | What makes you think I owe anybody money?
+dax: ... Marl, dem Wirt. Vierhundert Credits. Und eine Entschuldigung, die ist schwieriger. | ... Marl, the landlord. Four hundred credits. And an apology, which is harder.
+@rorrak
+~: Aus dem Maschinenraum brummt es laut durch den Gang. | A loud growl comes down the corridor from the engine room.
+rorrak: Hrrraugh. Wruff. | Hrrraugh. Wruff.
+dax: Rorrak freut sich auf einen Tag am Meer. Ich hab ihm noch nicht gesagt, dass es dort keins mehr gibt. <<set m1.dax>> | Rorrak's looking forward to a day at the seaside. I haven't told him yet that there's no sea left.
+-> END
+@again
+dax: Noch vier Minuten, dann sind wir da. | Four more minutes and we're there.
+
+== m1.tamsin
+[m1.tamsin] -> again
+tamsin: Morgen. Es gibt Kaffee. Ich hab ihn vor Dax versteckt. | Morning. There's coffee. I hid it from Dax.
+* Wie geht es dir? | How are you?
+* Du hättest zur Flotte gehen können. | You could have gone to the fleet. -> fleet
+tamsin: Besser. Ich wache morgens immer noch auf und denke, ich bin in der Zelle. Und dann ist da keine Zellentür. Das ist jedes Mal ein schöner Moment. | Better. I still wake up in the morning thinking I'm in that cell. And then there's no cell door. That's a lovely moment, every time.
+-> close
+@fleet
+tamsin: Hätte ich. Aber ihr habt mich da rausgeholt. Also helfe ich jetzt euch. | I could have. But you're the ones who got me out. So now I'm helping you.
+@close
+tamsin: Du hättest auf dem Zerstörer an meiner Zelle vorbeigehen können, {player}. Hast du aber nicht. Das vergesse ich dir nie. <<set m1.tamsin>> | You could have walked past my cell on that destroyer, {player}. But you didn't. I'll never forget that.
+-> END
+@again
+tamsin: Der Kaffee steht hinter dem Verbandskasten. Aber das hast du nicht von mir. | The coffee's behind the medkit. But you didn't hear that from me.
+
+== m1.rorrak
+~: Rorrak repariert gerade etwas. Er hat in jeder Hand ein Kabel und ein drittes zwischen den Zähnen. | Rorrak is busy with a repair. He's holding a cable in each hand and a third between his teeth. <<does rorrak work>>
+rorrak: Mrrf. | Mrrf.
+* Kann ich helfen? | Can I help?
+* Ich will nicht stören. | Don't let me disturb you.
+~: Er schüttelt freundlich den Kopf. | He gives you a friendly shake of the head. <<does rorrak look@you*1.1, look@hands*1.1, look@you*0.9, shakehead>>
+
+== m1.r2v7
+r2v7: Bwiip. Diiuu ... diiuu. | Bweep. Deeoo ... deeoo.
+~: Er spielt Kestrels Ton nach und macht eine kleine Melodie daraus. Sie kommt dir bekannt vor, aber du weißt nicht, woher. | He plays Kestrel's note back and turns it into a little tune. It sounds familiar, but you can't tell where from. <<does r2v7 chirp>>
+* Woher kennst du diese Melodie? | Where do you know that tune from?
+* Hör bitte auf damit. | Please stop that. -> stop
+r2v7: Bwuup. | Bwoop.
+~: Er dreht seinen Kopf zu dir. Er hat sie von dir. Du musst sie im Schlaf gesummt haben. | He turns his head to you. He's got it from you. You must have been humming it in your sleep. <<does r2v7 look@you>>
+-> END
+@stop
+~: Er hört auf. Aber die Melodie geht dir nicht mehr aus dem Kopf. | He stops. But you can't get the tune out of your head. <<does r2v7 still>>

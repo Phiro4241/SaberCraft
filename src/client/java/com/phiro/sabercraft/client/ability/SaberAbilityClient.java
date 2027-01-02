@@ -235,6 +235,22 @@ public final class SaberAbilityClient {
 			setGuarding(player, false);
 		}
 
+		// Phase 34: in the second chapter the Force and the thrown blade are its own (it tells the server).
+		if (com.phiro.sabercraft.client.voyage.fight.FightClient.takesKeys()) {
+			com.phiro.sabercraft.client.voyage.fight.FightClient.keys(client, player, guardSent);
+
+			if (lit || !com.phiro.sabercraft.client.voyage.fight.FightClient.fists()) {
+				trigger(client, player, DASH_KEY, SaberAbility.DASH, lit);
+			} else if (DASH_KEY.consumeClick()) {
+				com.phiro.sabercraft.client.voyage.fight.FightClient.slip(client, player);
+			}
+
+			while (GUARD_KEY.consumeClick()) {
+			}
+
+			return;
+		}
+
 		// The grip is held like the stance; the server picks the target and starts the animation.
 		boolean wantGrip = GRIP_KEY.isDown() && lit && !screenOpen && player.isAlive() && !guardSent;
 

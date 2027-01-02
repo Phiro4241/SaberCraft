@@ -5,7 +5,7 @@ import java.util.Optional;
 
 /**
  * The droids a player can call (Phase 11). Their sizes are the boxes the server collides with and
- * the client picks; their models are made by tools/gen_droids.py.
+ * the client picks; they are drawn by the chapters' figures (client: figure/Companions).
  *
  * <p>Every droid has one ability (the menu button, or {@code /sabercraft droid ability}):
  * <ul>

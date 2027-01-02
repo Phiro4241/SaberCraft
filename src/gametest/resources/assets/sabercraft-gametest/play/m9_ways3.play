@@ -1,0 +1,22 @@
+# The doorbell, twice: let in, and not.
+enter m9.coat c2.mate.hale,c2.hale.saved,c2.taken.elin,skills
+lang de
+wait 60; look @hale; shot m9c_1
+until tmp.m9.rung 30
+at 715 140 39.4 90 0; wait 20; shot m9c_2
+until tmp.m9.asked 10
+wait 40; shot m9c_3
+through 2 1 2
+expect m9.coat.in
+wait 40; shot m9c_4
+go dusk.staff 6
+until at:m9.ward 20
+enter m9.coat c2.mate.hale,c2.hale.saved,c2.taken.elin,skills
+until tmp.m9.rung 30
+at 715 140 39.4 90 0
+until tmp.m9.asked 10
+through 3 2 1
+expect m9.coat.fight
+wait 20; shot m9c_5
+win 60 at:m9.ward
+until at:m9.ward 20

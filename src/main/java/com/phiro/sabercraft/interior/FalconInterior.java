@@ -93,8 +93,9 @@ public final class FalconInterior extends InteriorPlan {
 		// table as drawn, no invisible floors and caps, a floor in the lower turret. 7: the crew
 		// (they stand in their places), a cap over the galley's barrel. 8 (Phase 19): nobody of the
 		// crew collides, the table, the couch and the gun controls as drawn, the upper dome without
-		// a flat invisible ceiling under it.
-		return 8;
+		// a flat invisible ceiling under it. 9 (Phase 34): the engineering station along the hold's round
+		// wall, the doorway from the hold to the ramp open.
+		return 9;
 	}
 
 	@Override
@@ -203,14 +204,46 @@ public final class FalconInterior extends InteriorPlan {
 
 	/** Phase 18: the height of the couch's cushion over the floor, and where its back begins (radius from the table). */
 	public static final double COUCH_SEAT = 0.45;
+	/** Where in the couch's depth its back begins, 0 (the edge at the table) to 1. */
+	public static final double COUCH_LEAN = 0.5;
 	/** Phase 19: the height of the couch's back and of the game table's top (as drawn). */
 	public static final double COUCH_TOP = 1.15;
 	public static final double TABLE_TOP = 0.77;
-	public static final double COUCH_BACK = COUCH_IN + (COUCH_OUT - COUCH_IN) * 0.72;
+	public static final double COUCH_BACK = COUCH_IN + (COUCH_OUT - COUCH_IN) * COUCH_LEAN;
 
 	/** Phase 18: whether a point (plot space) is in the couch's back, seen from above. */
 	public static boolean inCouchBack(double x, double z) {
 		return inCouch(x, z) && Math.hypot(x - TABLE_X, z - TABLE_Z) >= COUCH_BACK;
+	}
+
+	/**
+	 * Phase 34: the engineering station follows the hold's round wall, south of the doorway to the ramp (angles as in
+	 * {@link #couchAt}, but round the hold's middle; radius where the desk and the bank of instruments behind it begin).
+	 * It used to stand right before that doorway: out of the hold one had to go round half the ship to the ramp.
+	 */
+	public static final double STATION_A0 = 22.0;
+	public static final double STATION_A1 = 64.0;
+	public static final double STATION_DESK_A0 = 25.0;
+	public static final double STATION_DESK_A1 = 61.0;
+	public static final double STATION_DESK_R = 5.0;
+	public static final double STATION_BANK_R = 5.9;
+	public static final double STATION_X = 23.7;
+	public static final double STATION_Z = 33.5;
+	public static final float STATION_YAW = -47.0F;
+
+	/** Whether a point (plot space, seen from above) is in the station's desk, or in the bank behind it. */
+	public static boolean inStationDesk(double x, double z) {
+		return inStation(x, z, STATION_DESK_R, STATION_BANK_R, STATION_DESK_A0, STATION_DESK_A1);
+	}
+
+	public static boolean inStationBank(double x, double z) {
+		return inStation(x, z, STATION_BANK_R, HOLD_WALL, STATION_A0, STATION_A1);
+	}
+
+	private static boolean inStation(double x, double z, double from, double to, double a0, double a1) {
+		double d = Math.hypot(x - CX, z - CZ);
+		double angle = Math.toDegrees(Math.atan2(z - CZ, x - CX));
+		return d >= from && d <= to && angle >= a0 && angle <= a1;
 	}
 
 	/** Phase 17: whether a point (plot space) is in the couch, seen from above. */
@@ -415,7 +448,7 @@ public final class FalconInterior extends InteriorPlan {
 			new Seat(new BlockPos(45, FLOOR + 1, 21), new Vec3(45.5, FLOOR + 1.575, 21.7), 180.0F, Seat.COPILOT),
 			Seat.chair(42, FLOOR + 1, 24, 0.575, 180.0F, Seat.CHAIR),
 			Seat.chair(45, FLOOR + 1, 24, 0.575, 180.0F, Seat.CHAIR),
-			Seat.chair(25, FLOOR + 1, 31, 0.5, -90.0F, Seat.CHAIR),
+			new Seat(new BlockPos(23, FLOOR + 1, 33), new Vec3(STATION_X, FLOOR + 1.5, STATION_Z), STATION_YAW, Seat.CHAIR),
 			Seat.chair(20, FLOOR + 6, 28, 0.5, 180.0F, Seat.GUNNER),
 			Seat.chair(20, 1, 28, 0.5, 180.0F, Seat.GUNNER),
 			couch(80.0F), couch(105.0F), couch(130.0F));
@@ -453,22 +486,41 @@ public final class FalconInterior extends InteriorPlan {
 	 * The hyperdrive lever on the dashboard (co-pilot's side; Phase 31: a click on it is taken and
 	 * does nothing, the jump is the story's), the engineering station's desk and bank.
 	 */
-	public static final List<Console> CONSOLES = List.of(
-			new Console(new BlockPos(44, FLOOR + 1, COCKPIT_FRONT + 1), Console.HYPERSPACE),
-			new Console(new BlockPos(45, FLOOR + 1, COCKPIT_FRONT + 1), Console.HYPERSPACE),
-			// Phase 17: the caps over the dashboard and the engineering desk (one cannot climb onto them).
-			new Console(new BlockPos(44, FLOOR + 2, COCKPIT_FRONT + 1), Console.HYPERSPACE),
-			new Console(new BlockPos(45, FLOOR + 2, COCKPIT_FRONT + 1), Console.HYPERSPACE),
-			new Console(new BlockPos(26, FLOOR + 2, 30), Console.STATUS),
-			new Console(new BlockPos(26, FLOOR + 2, 31), Console.STATUS),
-			new Console(new BlockPos(26, FLOOR + 2, 32), Console.STATUS),
-			new Console(new BlockPos(26, FLOOR + 1, 29), Console.STATUS),
-			new Console(new BlockPos(26, FLOOR + 1, 30), Console.STATUS),
-			new Console(new BlockPos(26, FLOOR + 1, 31), Console.STATUS),
-			new Console(new BlockPos(26, FLOOR + 1, 32), Console.STATUS),
-			new Console(new BlockPos(26, FLOOR + 1, 33), Console.STATUS),
-			new Console(new BlockPos(27, FLOOR + 2, 31), Console.LIGHTS),
-			new Console(new BlockPos(27, FLOOR + 1, 31), Console.LIGHTS));
+	public static final List<Console> CONSOLES = makeConsoles();
+
+	private static List<Console> makeConsoles() {
+		// Phase 17: the caps over the dashboard and the engineering desk too (one cannot climb onto them).
+		List<Console> list = new java.util.ArrayList<>(List.of(
+				new Console(new BlockPos(44, FLOOR + 1, COCKPIT_FRONT + 1), Console.HYPERSPACE),
+				new Console(new BlockPos(45, FLOOR + 1, COCKPIT_FRONT + 1), Console.HYPERSPACE),
+				new Console(new BlockPos(44, FLOOR + 2, COCKPIT_FRONT + 1), Console.HYPERSPACE),
+				new Console(new BlockPos(45, FLOOR + 2, COCKPIT_FRONT + 1), Console.HYPERSPACE)));
+		double middle = (STATION_A0 + STATION_A1) / 2.0;
+
+		for (int x = 21; x <= 28; x++) {
+			for (int z = 31; z <= 38; z++) {
+				boolean desk = false;
+				boolean lamps = false;
+
+				for (int i = 0; i < 64; i++) {
+					double px = x + (i % 8 + 0.5) / 8.0;
+					double pz = z + (i / 8 + 0.5) / 8.0;
+					desk |= inStationDesk(px, pz);
+					lamps |= inStationBank(px, pz) && Math.abs(Math.toDegrees(Math.atan2(pz - CZ, px - CX)) - middle) < 6.0;
+				}
+
+				for (int y = FLOOR + 1; y <= FLOOR + 3; y++) {
+					if (desk && y < FLOOR + 3) {
+						list.add(new Console(new BlockPos(x, y, z), Console.STATUS));
+					} else if (lamps) {
+						list.add(new Console(new BlockPos(x, y, z), Console.LIGHTS));
+					}
+				}
+			}
+		}
+
+		return List.copyOf(list);
+	}
 
 	@Override
 	public List<Console> consoles() {
@@ -652,8 +704,10 @@ public final class FalconInterior extends InteriorPlan {
 			cap(b, x, y0 + 1, COCKPIT_FRONT + 1, (px, pz) -> true, 1.0);
 		}
 
-		for (int z = 29; z <= 33; z++) {
-			cap(b, 26, y0 + 1, z, (px, pz) -> true, 1.0);
+		// Phase 34: the engineering station along the round wall: the desk with the cap over it, the bank three high.
+		for (int y = y0; y <= y0 + 2; y++) {
+			boolean desk = y < y0 + 2;
+			b.spans(21, 31, 28, 38, y, (px, pz) -> inStationBank(px, pz) || desk && inStationDesk(px, pz) ? new double[] {0.0, 1.0} : null, java.util.Set.of());
 		}
 
 		// (and over the barrel beside it: from its top one walked into the counter's cap).
@@ -910,10 +964,8 @@ public final class FalconInterior extends InteriorPlan {
 			b.set(20, y, 30, "ladder[facing=north]");
 		}
 
-		// The engineering station on the right: a bank of consoles (proxies) and its seat.
-		b.box(26, FLOOR + 1, 29, 26, FLOOR + 1, 33, PROXY);
-		b.box(27, FLOOR + 1, 28, 27, FLOOR + 3, 34, PROXY);
-		b.shaped(25, FLOOR + 1, 31, Shapes.box(0.2, 0.0, 0.2, 0.8, 0.5, 0.8), false);
+		// The engineering station's seat (its desk and bank collide as drawn, see solids()).
+		b.shaped(23, FLOOR + 1, 33, Shapes.box(STATION_X - 23.3, 0.0, STATION_Z - 33.3, STATION_X - 22.7, 0.5, STATION_Z - 32.7), false);
 		// A locker and a barrel by the corridor door.
 		b.set(24, FLOOR + 1, 25, PROXY);
 		b.set(24, FLOOR + 2, 25, PROXY);

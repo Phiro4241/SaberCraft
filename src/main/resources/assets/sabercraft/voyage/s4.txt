@@ -1,0 +1,510 @@
+# Side quest 4: three races on the salt, and one ride that was never finished. (Phase 34)
+
+$quest.s4 = Salzrausch | Salt Rush
+$quest.s4.about = Juna veranstaltet auf der Salzebene drei Speederrennen und lädt dich ein. Die Bestzeit der letzten Strecke stammt von ihrem Vater, der seit einer Nacht im Nebel vermisst wird. Seit ihrem zwölften Lebensjahr versucht sie, diese Zeit zu schlagen. | Juna is holding three speeder races out on the salt flats, and she's invited you. The best time on the last course is her father's, who has been missing since a night in the fog. Juna has been trying to beat it since she was twelve.
+
+$goal.s4.a = Rennen 1, Hafenrunde: Sprich mit Juna am Start. Er ist unten auf dem Salz neben dem Dock. | Race 1, Harbour Round: talk to Juna at the start. It's down on the salt beside the dock.
+$goal.s4.arace = Drei Runden, durch jedes Tor. Werde Erster oder Zweiter, um weiterzukommen. | Three laps, through every gate. Finish first or second to go through.
+$goal.s4.afin = Hafenrunde geschafft. Sprich mit Juna. | Harbour Round finished. Talk to Juna.
+$goal.s4.b = Rennen 2, Riffkante: Sprich mit Juna am Start. Er ist draußen auf dem Riff, gleich hinter Nebelsteg. | Race 2, Reef Edge: talk to Juna at the start. It's out on the reef, just past Mistwharf.
+$goal.s4.b.other = Freiwillig: Such an der Strecke nach dem zweiten Zwilling. Die beiden schummeln. | Optional: look for the second twin along the course. The two of them are cheating.
+$goal.s4.brace = Zwei Runden, durch jedes Tor. Werde Erster oder Zweiter, um weiterzukommen. | Two laps, through every gate. Finish first or second to go through.
+$goal.s4.bfin = Riffkante geschafft. Sprich mit Juna. | Reef Edge finished. Talk to Juna.
+$goal.s4.c = Rennen 3, Nachtfahrt: Komm vor Einbruch der Dunkelheit zu Juna. Sie wartet unter den Steinbögen am Rand der Salzebene. | Race 3, Night Run: get to Juna before dark. She's waiting under the stone arches at the edge of the salt flats.
+$goal.s4.cdusk = Es ist dunkel genug für die Nachtfahrt. Sprich mit Juna, wenn du startklar bist. | It's dark enough for the Night Run. Talk to Juna when you're ready to start.
+$goal.s4.crace = Zwei Runden gegen Juna. Das Licht vor dir zeigt, wie ihr Vater gefahren ist. | Two laps against Juna. The light ahead of you shows how her father rode.
+$goal.s4.cfin = Nachtfahrt geschafft. Sprich mit Juna. | Night Run finished. Talk to Juna.
+$goal.s4.clater = Das Licht von Junas Vater ist mitten im Rennen abgebogen. Sprich tagsüber mit Juna am Start der Nachtfahrt, um ihm zu folgen. | The light of Juna's father turned off in the middle of the race. Talk to Juna by day at the start of the Night Run to follow it.
+$goal.s4.light = Fahr langsam hinter dem Licht her. Es zeigt, wohin Junas Vater damals gefahren ist. | Ride slowly behind the light. It shows where Juna's father went that night.
+$goal.s4.boats = Hier hat Junas Vater angehalten. Sieh dich zwischen den Booten um und finde heraus, warum. | This is where Juna's father stopped. Look around among the boats and find out why.
+$goal.s4.boats.place = Sieh dir die Lücke zwischen den Booten an | Look at the gap between the boats
+$goal.s4.boats.lamp = Sieh dir die Laterne an | Look at the lantern
+$goal.s4.boats.can = Sieh hinter der Bank nach | Look behind the bench
+$goal.s4.tell = Geh hinauf zu Juna beim Speeder und erzähl ihr, was du erfahren hast. | Go up to Juna by the speeder and tell her what you've found out.
+$goal.s4.board = Triff Juna am Morgen an der Anzeigetafel der Nachtfahrt. | Meet Juna in the morning at the Night Run scoreboard.
+
+$who.s4.sign = Anzeigetafel | Scoreboard
+$who.s4.fan = Zuschauer | Spectator
+$use.s4.board = Bestzeiten lesen | Read the best times
+$use.s4.again = Ein Rennen fahren | Ride a race
+$use.s4.wait = Hier bis zum Abend warten | Wait here until evening
+$use.s4.look = Ansehen | Look
+
+$s4.fog = Hier ist niemand. An der Tafel hängt ein Zettel: „Bei Nebel fällt das Rennen aus. Das gilt auch für dich. Juna“ | Nobody's here. There's a note on the board: "No racing in the fog. That includes you. Juna"
+$s4.dusk = Ihr setzt euch auf die Felskante, esst Salzfisch und wartet, bis es dunkel wird. | You sit down on the ledge, eat salt fish and wait for it to get dark.
+$s4.morning = Am nächsten Morgen | The next morning
+$s4.night = In derselben Nacht | That same night
+
+# --- The boards ------------------------------------------------------------------------------------------------------------
+
+$s4.board.a = Die letzten fünf Sieger: Falk, Kesh, Falk, Kesh, Falk. Darunter ist noch Platz. | The last five winners: Falk, Kesh, Falk, Kesh, Falk. There's still room underneath.
+$s4.board.b = Viele Zeiten, viele Namen. Siebenmal steht da „Ono“, aber in zwei verschiedenen Handschriften. | A lot of times, a lot of names. "Ono" is there seven times, but in two different hands.
+$s4.board.c = Hier steht nur eine einzige Zeile: „B. Falk, 49 Sekunden.“ Das Holz drumherum ist ganz glatt, so oft hat es jemand angefasst. | There's only a single line here: "B. Falk, 49 seconds." The wood around it is worn smooth. Somebody has touched it very often.
+$s4.board.c.new = Jetzt steht da: „B. Falk. Hat an Tor 19 angehalten, um zu helfen.“ Die 49 Sekunden sind durchgestrichen. | Now it says: "B. Falk. Stopped at gate 19 to help." The 49 seconds have been crossed out.
+
+# --- Harbour Round -----------------------------------------------------------------------------------------------------------
+
+== s4.a.juna
+~: Bunte Fähnchen, Thermoskannen, Zuschauer auf Kisten. Für ein verbotenes Rennen ist ganz schön viel los. | Little flags, thermos flasks, spectators sitting on crates. For an illegal race it's rather well attended. <<does juna look@away>>
+[!done:m10] juna: Da bist du ja! Sefa hat das Rennen verboten, also sind natürlich alle gekommen. | There you are! Sefa banned the race, so of course everybody came.
+[done:m10] juna: Da bist du ja! Im Dock steht wieder Wasser, eine Handbreit hoch. Das feiern wir mit einem Rennen. | There you are! There's water in the dock again, a hand's breadth of it. We're celebrating with a race.
+juna: Die Regeln: Drei Runden, durch jedes Tor. Die ersten beiden kommen ins nächste Rennen. Wer absteigt oder herunterfällt, ist raus. | The rules: three laps, through every gate. The first two go on to the next race. Get off or fall off and you're out.
+@ask
++ Wie fährt Kesh? | How does Kesh ride? -> kesh
++ Und wer ist der andere? | And who's the other one? -> twin
+* Los geht's. | Let's go. -> go
+* Einen Moment noch. | Give me a minute. -> wait
+@kesh
+juna: Sauberer als wir alle. Häng dich nur nicht direkt hinter ihn, sonst wirbelt er dir mit Absicht Salzstaub ins Gesicht. | Cleaner than any of us. Just don't tuck in right behind him, or he'll kick salt dust in your face on purpose.
+-> ask
+@twin
+juna: Das ist Ono. Oder sein Zwillingsbruder. Sie behaupten, sie wären nur einer. Beweisen konnte ich ihnen noch nichts. | That's Ono. Or his twin brother. They claim there's only one of them. I've never been able to prove otherwise.
+-> ask
+@wait
+juna: Klar. Sag Bescheid, wenn du so weit bist. <<set s4.met>> | Sure. Tell me when you're ready.
+-> END
+@go
+juna: Ich begleite dich über Funk. Wenn ich schreie, bremst du! <<set s4.met>> | I'll be with you over the radio. If I shout, brake!
+<<do s4.go>>
+
+== s4.a.again
+juna: Und? Bist du so weit? | Well? Are you ready?
+* Los geht's. | Let's go. <<do s4.go>>
+* Einen Moment noch. | Give me a minute.
+
+== s4.a.kesh
+<<set s4.kesh.a>>
+kesh: Dich kenne ich. Du bist mit Junas Speeder durchs Becken gerast. Das hat man bis zum Leuchtturm gehört. | I know you. You went tearing round the basin on Juna's speeder. You could hear it all the way out at the lighthouse.
+~: Er zieht seine Handschuhe an, einen Finger nach dem anderen. | He puts his gloves on, one finger at a time. <<does kesh gloves>>
+kesh: Ein guter Rat: Schneide die letzte Kurve vor dem Ziel nicht. Da liegt ein Stein. Der hat schon drei Leute vom Speeder geholt. | A word of advice: don't cut the last bend before the line. There's a rock there. It's already had three people off their speeders.
+* Warum hilfst du mir? | Why are you helping me? -> why
+* Danke. | Thanks.
+kesh: Dank mir im Ziel. | Thank me at the finish.
+-> END
+@why
+kesh: Weil ich möchte, dass alle heil ankommen. Das ist mir wichtiger als der Sieg. | Because I want everybody to get there in one piece. That matters more to me than winning.
+
+== s4.a.kesh2
+kesh: Trink vorher noch etwas. Das Salz in der Luft macht müde. | Have a drink before we start. The salt in the air makes you tired.
+
+== s4.a.twin
+<<set s4.ono>>
+twin: Hallo. Ich bin Ono. | Hello. I'm Ono.
+* Und wo ist dein Zwilling? | And where's your twin?
+* Viel Glück, Ono. | Good luck, Ono. -> END
+twin: Ich habe keinen Zwilling. | I haven't got a twin.
+~: Hinter einer Kiste niest jemand. | Somebody sneezes behind a crate.
+twin: Das war ... ein Echo. | That was ... an echo.
+
+== s4.a.twin2
+twin: Ich bin immer noch Ono. Und immer noch allein. | I'm still Ono. And I'm still on my own.
+
+== s4.nilo
+[!s4.nilo] nilo: Wetten auf das Rennen! Kleine Einsätze, doppelter Gewinn! | Bets on the race! Small stakes, double your money!
+[s4.nilo] nilo: Du schon wieder. Möchtest du noch einmal wetten? | You again. Fancy another bet?
+<<set s4.nilo>>
+[s4.bet>=1] -> has
+nilo: Du kannst auf dich selbst setzen. Wirst du Erster, bekommst du das Doppelte. Sonst behalte ich das Geld. | You can bet on yourself. Come first and you get double. Otherwise I keep the money.
+* [credits>=10] Zehn Credits auf mich. | Ten credits on me. <<do s4.bet10>>
+* [credits>=20] Zwanzig Credits auf mich. | Twenty credits on me. <<do s4.bet20>>
+* [credits>=40] Vierzig Credits auf mich. | Forty credits on me. <<do s4.bet40>>
+* Lieber nicht. | I'd rather not. -> no
+nilo: Abgemacht. Viel Glück. Wobei, für mich wäre es besser, du verlierst. | Done. Good luck. Although it'd be better for me if you lost.
+-> END
+@no
+nilo: Sehr vernünftig. Zum Glück sind die anderen das nicht. | Very sensible. Luckily the others aren't.
+-> END
+@has
+nilo: Deine Wette steht. Jetzt musst du nur noch gewinnen. | Your bet's on. Now all you have to do is win.
+
+$s4.nilo.pays = Erster Platz! Hier ist dein Gewinn, das Doppelte. Zähl ruhig nach. | First place! Here are your winnings, double your stake. Go ahead and count it.
+$s4.nilo.keeps = Schade. Den Einsatz behalte ich, wie abgemacht. | Bad luck. I keep the stake, as agreed.
+
+== ~s4.fans
+Gib Gas! | Step on it!
+Nimm die Kurve enger! | Take the bend tighter!
+Gleich kommen sie wieder vorbei! | They'll be round again in a moment!
+Schneller! Ich habe Geld auf dich gesetzt! | Faster! I've got money on you!
+[night] Haltet die Lampen hoch! | Hold your lamps up!
+Das war knapp! | That was close!
+Wer fährt da gerade vorn? | Who's that in front?
+
+# Over the radio.
+$s4.a.go = Und los! Achtung, die erste Kurve kommt schneller, als du denkst! | And they're off! Careful, the first bend comes sooner than you think!
+$s4.a.lap2 = Runde zwei! Jetzt kennst du die Strecke. | Lap two! You know the course now.
+$s4.a.lap3 = Letzte Runde! Sefa steht oben am Geländer. Sie tut so, als würde sie uns nicht sehen. | Last lap! Sefa's up at the railing. She's pretending she can't see us.
+$s4.a.tower = Jetzt um den Leuchtturm! Enger, enger! | Now round the lighthouse! Tighter, tighter!
+$s4.took.kesh = Du hast Kesh überholt! | You've overtaken Kesh!
+$s4.took.twin = Du hast den Zwilling überholt! | You've overtaken the twin!
+$s4.lost.kesh = Kesh hat dich überholt. Er winkt sogar! | Kesh has overtaken you. He's even waving!
+$s4.lost.twin = Der Zwilling ist an dir vorbei! Hol ihn dir zurück! | The twin's got past you! Go and get him!
+$s4.first = Du führst! Nicht umdrehen, einfach weiterfahren! | You're in the lead! Don't look round, just keep going!
+$s4.missed = Du hast ein Tor verpasst! Dreh um und fahr hindurch! | You missed a gate! Turn round and go through it!
+$s4.last = Du bist Letzter. Nutz den Schub auf den geraden Stücken! | You're last. Use your boost on the straights!
+$s4.dust = Kesh wirbelt gleich Staub auf! Raus aus seiner Spur! | Kesh is about to kick up dust! Get out of his line!
+$s4.dusted = Das war Keshs Staub. Fahr nicht direkt hinter ihm! | That was Kesh's dust. Don't ride right behind him!
+$s4.dodged = Gut ausgewichen! | Nicely dodged!
+$s4.brakes = Kesh geht vom Gas. Das macht er immer kurz vor dem Ziel. | Kesh is easing off. He always does that just before the line.
+$s4.a.kesh1 = Fahr nicht so dicht auf. Gleich staubt es. | Don't ride so close. It's about to get dusty.
+$s4.b.go = Los! Und schau nicht nach unten! | Go! And don't look down!
+$s4.b.lap2 = Zweite Runde! Rechts sind Rampen, darüber geht es schneller. | Second lap! There are ramps on the right, they're quicker.
+$s4.b.swap = Moment mal. Der Zwilling war doch gerade noch HINTER dir! | Hang on. The twin was BEHIND you a second ago!
+$s4.b.swap2 = Der ist überhaupt nicht müde. Und er hat Brotkrümel am Kinn! | He isn't tired at all. And he's got breadcrumbs on his chin!
+$s4.b.call = Ono? ... Ono, wo bist du? ... ONO! | Ono? ... Ono, where are you? ... ONO!
+$s4.b.call2 = Hat Ono da gerade nach Ono gerufen? | Did Ono just call out for Ono?
+$s4.b.out = Der Zwilling ist ausgeschieden. Er steht am Rand und tritt gegen seinen Speeder. | The twin's out of the race. He's standing at the side, kicking his speeder.
+$s4.b.wharf = Oben in Nebelsteg stehen sie alle am Geländer und schauen zu. Winken! | They're all up at the railings in Mistwharf, watching. Give them a wave!
+
+== s4.a.first
+~: Jemand klopft dir auf die Schulter, dann noch jemand. Alle reden gleichzeitig. | Somebody slaps you on the back, then somebody else. Everyone is talking at once.
+juna: Erster Platz! Auf meinem Speeder! Na gut, auf deinem. Aber ich habe ihn gebaut! | First place! On my speeder! All right, on yours. But I built it!
+* [s4.kesh.braked] Kesh hat kurz vor dem Ziel gebremst. | Kesh braked just before the line.
+* Und wo ist der Zwilling? | And where's the twin? -> twin
+[!s4.kesh.braked] -> next
+~: Sie sieht zu Kesh hinüber. Er putzt seine Schutzbrille. | She glances over at Kesh. He is cleaning his goggles. <<does juna look@kesh>>
+juna: Das macht er immer. Er könnte gewinnen, aber kurz vor dem Ziel nimmt er das Gas weg. Seit Jahren. <<set s4.brakes>> | He always does that. He could win, but just before the line he eases off. He's done it for years.
+juna: Ich habe deswegen schon seinen ganzen Motor auseinandergebaut. Kaputt ist da nichts. | I even took his whole engine apart because of it. There's nothing wrong with it.
+-> next
+@twin
+juna: Einer ist im Ziel. Und vom anderen will hier keiner je gehört haben. | One of them finished. And nobody here has ever heard of the other one, or so they say.
+@next
+juna: Das nächste Rennen ist an der Riffkante. Da geht es auf beiden Seiten steil hinunter. Wir sehen uns dort! | The next race is at Reef Edge. There's a steep drop on both sides. See you there!
+<<next>>
+
+== s4.a.second
+juna: Zweiter Platz! Das reicht, du bist weiter. | Second place! That's good enough, you're through.
+[s4.kesh.braked] juna: Kesh hat übrigens wieder gebremst, obwohl er vorn lag. Er macht das seit Jahren, immer kurz vor dem Ziel, und sagt keinem, warum. <<set s4.brakes>> | Kesh braked again, by the way, even though he was in front. He's done it for years, always just before the line, and he won't tell anyone why.
+juna: Das nächste Rennen ist an der Riffkante. Komm dorthin, wenn du so weit bist. | The next race is at Reef Edge. Come out there when you're ready.
+<<next>>
+
+== s4.a.third
+[s4.a.tries>=2] -> twin
+juna: Dritter von dreien. Das reicht leider nicht. Aber du darfst es noch einmal versuchen. | Third out of three. That's not enough, I'm afraid. But you can have another go.
+* Noch mal. | Again. <<do s4.go>>
+* Später. | Later.
+-> END
+@twin
+juna: Gute Nachricht: Ich habe den Zwilling disqualifiziert. | Good news: I've disqualified the twin.
+* Weswegen? | What for?
+* Gut. | Good.
+juna: Sie sind zu zweit gefahren und haben sich unterwegs abgewechselt. Damit bist du Zweiter und kommst weiter. Wir sehen uns an der Riffkante! | There were two of them riding, taking turns along the way. That makes you second, so you're through. See you at Reef Edge!
+<<next>>
+
+# --- Reef Edge ---------------------------------------------------------------------------------------------------------------
+
+== s4.b.juna
+juna: Das ist die Riffkante. Links und rechts geht es steil hinunter. Bleib einfach dazwischen. | This is Reef Edge. There's a steep drop on the left and on the right. Just stay in between.
+@ask
++ Irgendein Tipp? | Any tips? -> tip
++ Wo ist der andere Zwilling? | Where's the other twin? -> other
+* Los geht's. | Let's go. <<set s4.met.b; do s4.go>>
+* Einen Moment noch. | Give me a minute. <<set s4.met.b>>
+-> END
+@tip
+juna: Nimm die Rampen, aber nur mit Schub. Dann sparst du jedes Mal eine Sekunde. Ohne Schub springst du zu kurz. | Take the ramps, but only with boost. You'll save a second each time. Without boost you won't make the jump.
+-> ask
+@other
+juna: Ich glaube, er versteckt sich irgendwo an der Strecke, und sie tauschen heimlich. Fahr sie vorher langsam ab und schau hinter die Felsen. Vielleicht erwischst du ihn. <<set s4.hint.twin>> | I think he hides somewhere along the course and they swap in secret. Ride it slowly beforehand and look behind the rocks. Maybe you'll catch him.
+-> ask
+
+== s4.b.kesh
+<<set s4.kesh.b>>
+kesh: Der Rand bröckelt. Bleib auf dem hellen Streifen, der trägt. | The edge is crumbling. Stay on the pale strip, that'll hold you.
+* Du fährst hier schon lange. | You've been riding here for a long time.
+* Danke. | Thanks. -> END
+kesh: Fast mein ganzes Leben. Früher bin ich gefahren, um zu gewinnen. Einmal war ich dabei zu schnell. | Nearly all my life. I used to ride to win. One time I was too fast.
+~: Er wartet, ob du nachfragst. Dann wendet er sich ab, bevor du es tun kannst. | He waits to see if you'll ask. Then he turns away before you can. <<does kesh look@you>>
+
+== s4.b.kesh2
+kesh: Denk daran: Bleib auf dem hellen Streifen. | Remember: stay on the pale strip.
+
+== s4.b.twin
+twin: Ich bin Ono. Falls du fragen wolltest. | I'm Ono. In case you were going to ask.
+[s4.twin.key] twin: Hast du zufällig einen Zündschlüssel gefunden? Nein? Ach, nur so. | You haven't by any chance found an ignition key? No? Oh, just asking.
+[!s4.twin.key] twin: Ich halte heute länger durch als sonst. Du wirst schon sehen. | I'll last longer than usual today. You'll see.
+
+== s4.twin2
+~: Hinter dem Felsen steht ein zweiter Speeder mit laufendem Motor. Daneben sitzt jemand, der genauso aussieht wie Ono, und isst ein Brot. | Behind the rock stands a second speeder with its engine running. Beside it sits somebody who looks exactly like Ono, eating a sandwich.
+twin2: Äh. Du hast mich nicht gesehen. <<set s4.twin.seen>> | Er. You didn't see me.
+* Ono? | Ono?
+* Hier tauscht ihr also. | So this is where you swap. -> swap
+twin2: Ja. Also, ich auch. | Yes. Well, me too.
+@swap
+twin2: Na gut. In der Mitte des Rennens löse ich ihn ab. Dann bin ich ausgeruht, und keiner merkt es. Zusammen sind wir ein sehr guter Fahrer. | All right, all right. Halfway through the race I take over from him. I'm fresh, and nobody notices. Together we make one very good rider.
+* (Den Zündschlüssel einstecken.) | (Pocket the ignition key.) -> key
+* Gib mir fünfundzwanzig Credits, und ich habe nichts gesehen. | Give me twenty-five credits and I saw nothing. -> pay
+* Guten Appetit. | Enjoy your sandwich.
+twin2: Danke! Du verrätst uns doch nicht? | Thanks! You won't tell on us, will you?
+-> END
+@key
+~: Er sucht den Schlüssel, erst in der Jacke, dann im Brot. Jetzt kann er seinen Bruder nicht mehr ablösen. <<set s4.twin.key; does twin2 search>> | He looks for the key, first in his jacket, then in the sandwich. Now he can't take over from his brother.
+twin2: Das ist unfair! | That's not fair!
+* Schummeln auch. | Neither is cheating.
+twin2: ... Stimmt. | ... True.
+-> END
+@pay
+~: Er zählt dir das Geld in die Hand. Eine Münze klebt vor Butter. <<give 25; set s4.twin.paid; does twin2 countout:coins>> | He counts the money into your hand. One coin is sticky with butter.
+twin2: Abgemacht. Du hast nichts gesehen. | Deal. You saw nothing.
+
+== s4.twin2.again
+[s4.twin.key] twin2: Falls du einen kleinen Schlüssel findest: Das ist meiner. | If you find a small key: it's mine.
+[!s4.twin.key] twin2: Du hast mich immer noch nicht gesehen, ja? | You still haven't seen me, right?
+
+== s4.b.after
+[s4.place>=3] -> third
+[s4.place<=1] juna: Erster Platz! Hast du den Jubel aus Nebelsteg gehört? Einer hat vor Begeisterung seinen Hut heruntergeworfen! | First place! Did you hear them cheering up in Mistwharf? One of them got so excited he threw his hat down!
+[s4.place=2] juna: Zweiter Platz, und dein Speeder ist noch ganz. An der Riffkante schaffen das nicht viele. | Second place, and your speeder's still in one piece. Not many manage that at Reef Edge.
+[!s4.twin.key] -> falk
+~: Zwei Onos stehen nebeneinander und zeigen aufeinander. | Two Onos are standing side by side, pointing at each other. <<does juna look@twin>>
+twin: Du hast meinem Bruder den Schlüssel weggenommen. | You took my brother's key.
+twin2: Deswegen mussten wir ehrlich fahren. | So we had to ride honestly.
+twin: Du hast uns erwischt. Hier, das ist der Rest von unserem Lack. Für deinen Speeder. <<do s4.paint>> | You caught us. Here, this is what's left of our paint. For your speeder.
+-> falk
+@falk
+~: Juna steht vor der Tafel, schaut aber nicht hin. | Juna is standing in front of the board, but she isn't looking at it. <<does juna look@down>>
+juna: Jetzt fehlt nur noch die Nachtfahrt. Da steht nur eine einzige Zeit auf der Tafel: neunundvierzig Sekunden. Die ist von meinem Vater. In der Nacht damals ist er im Nebel verschwunden. | Now there's only the Night Run left. There's just one time on that board: forty-nine seconds. It's my father's. That was the night he disappeared in the fog.
+* Und du willst sie schlagen. | And you want to beat it.
+* Neunundvierzig Sekunden? Das ist doch unmöglich. | Forty-nine seconds? But that's impossible. -> cant
+juna: Seit ich zwölf bin. Am Anfang war ich vierzig Sekunden langsamer als er. Jetzt sind es noch neunzehn. | Since I was twelve. At first I was forty seconds slower than him. Now it's nineteen.
+-> end
+@cant
+juna: Das sagen alle. Aber die Zeit steht da. Also muss es irgendwie gehen. | That's what everybody says. But the time's up there. So there must be a way.
+@end
+juna: Der Start ist bei den Steinbögen. Nur wir beide, ohne die anderen. Komm, bevor es dunkel wird. | The start's at the stone arches. Just the two of us, without the others. Come before it gets dark.
+<<next>>
+-> END
+@third
+[s4.b.tries>=2] -> hat
+juna: Dritter Platz. Aber du bist nicht abgestürzt, das ist hier schon etwas. Versuch es noch einmal! | Third place. But you didn't go over the edge, and that's something round here. Have another go!
+* Noch mal. | Again. <<do s4.go>>
+* Später. | Later.
+-> END
+@hat
+juna: Weißt du was? Die Leute in Nebelsteg wollen dich im letzten Rennen sehen. Sie haben abgestimmt. Du bist weiter! | You know what? The people up in Mistwharf want to see you in the last race. They took a vote. You're through!
+-> falk
+
+# --- Night Run ---------------------------------------------------------------------------------------------------------------
+
+== s4.c.early
+juna: Du bist früh dran. Die Nachtfahrt fahren wir erst, wenn es dunkel ist. | You're early. We don't ride the Night Run till it's dark.
+juna: Heute kommt der Nebel erst nach Mitternacht. Das passiert nur einmal im Monat. Sefa hat es mir ausgerechnet. Wofür ich das wissen will, hat sie lieber nicht gefragt. | The fog won't come till after midnight tonight. That only happens once a month. Sefa worked it out for me. She thought it best not to ask why I wanted to know.
+* Ich warte hier mit dir. | I'll wait here with you. <<next>>
+* Dann bis später. | See you later, then.
+
+== s4.c.juna
+juna: Heute fahren nur wir beide. Und in gewisser Weise mein Vater. | It's just the two of us tonight. And my father, in a way.
+~: Sie klemmt ein verbeultes Kästchen an deinen Lenker. | She clamps a dented little box to your handlebars. <<does juna stow>>
+juna: Das ist der Fahrtenschreiber aus seinem Speeder. Er hat aufgezeichnet, wie mein Vater in jener Nacht gefahren ist, und zeigt dir den Weg als Licht. Ich habe das noch nie jemandem gezeigt. | This is the ride recorder from his speeder. It recorded how my father rode that night, and it shows you his line as a light. I've never shown it to anyone.
+* Danke, dass du es mir zeigst. | Thank you for showing me.
+* Was war das für eine Fahrt? | What kind of ride was it? -> which
+juna: Schon gut. Verlier es nur nicht. | It's all right. Just don't lose it.
+-> gate
+@which
+juna: Seine letzte. Am nächsten Morgen haben sie den Speeder gefunden. Ihn nicht. | His last. The next morning they found the speeder. They didn't find him.
+~: Sie pustet Staub vom Kästchen, obwohl keiner da ist. | She blows dust off the box, though there isn't any. <<does juna blow>>
+@gate
+juna: Eins noch: In der zweiten Runde biegt das Licht an Tor neunzehn falsch ab. Da ist die Aufzeichnung kaputt. Fahr dann einfach ohne das Licht weiter. <<set s4.met.c>> | One more thing: on the second lap the light turns the wrong way at gate nineteen. The recording's broken there. Just ride on without it.
+* Los geht's. | Let's go. -> go
+* Einen Moment noch. | Give me a minute. -> END
+@go
+juna: Und mach deine Lampe aus, sonst siehst du sein Licht nicht. <<do s4.go>> | And switch your lamp off, or you won't see his light.
+
+$s4.c.go = Test, Test. Hört ihr mich? Hier ist Dax. Ich kommentiere heute das Rennen! | Testing, testing. Can you hear me? Dax here. I'm your commentator tonight!
+$s4.c.off = Dax, geh aus der Leitung! | Dax, get off the line!
+$s4.c.mine = Das ist mein Funkgerät! | It's my radio!
+$s4.c.way = Siehst du, wie ruhig er die Kurve nimmt? Als hätte er alle Zeit der Welt. | See how calmly he takes that bend? As if he had all the time in the world.
+$s4.c.never = Mein Vater hat den Motor nie voll ausgefahren. Ich habe lange gedacht, das sei ein Fehler. | My father never ran the engine flat out. For a long time I thought that was a mistake.
+$s4.c.lamps = Da draußen stehen Leute mit Lampen an der Strecke. Könnte sein, dass ich irgendwem davon erzählt habe. | There are people with lamps along the course. I may have mentioned it to somebody.
+$s4.c.lap2 = Zweite Runde. Pass jetzt auf das Licht auf. Bis Tor neunzehn stimmt der Weg. | Second lap. Watch the light now. It's right as far as gate nineteen.
+$s4.c.sums = Sag mal, neunundvierzig Sekunden? Ich habe das gerade nachgerechnet. So schnell fährt kein Speeder der Welt. | Hey, forty-nine seconds? I've just done the sums. No speeder in the galaxy is that fast.
+$s4.c.line = Dax. Raus aus der Leitung. | Dax. Off the line.
+$s4.c.stop = Da, Tor neunzehn! Siehst du? Erst bleibt er vier Sekunden stehen. Dann biegt er falsch ab. | There, gate nineteen! See? First he stops for four seconds. Then he turns the wrong way.
+$s4.c.broken = Die Aufzeichnung ist kaputt, wie ich gesagt habe. Fahr weiter! | The recording's broken, just like I told you. Keep going!
+$s4.c.took = Hey! Warte! | Hey! Wait!
+$s4.c.lost = Tschüss! Wir sehen uns im Ziel! | Bye! See you at the finish!
+
+== s4.c.after
+[s4.place<=1] juna: Du hast mich geschlagen! Mit einem Speeder, den ich gebaut habe. Das ist gemein. | You beat me! On a speeder that I built. That's just mean.
+[s4.place>=2] juna: Gewonnen! Zweimal hätte ich fast gebremst. Aber nur fast! | I won! I nearly braked twice. But only nearly!
+~: Sie schaut auf ihre Uhr, dann auf die Tafel. Ihr Lächeln verschwindet. | She looks at her watch, then at the board. Her smile fades. <<does juna look@hands*1.4, look@aside>>
+juna: Wieder neunzehn Sekunden zu langsam. | Nineteen seconds too slow again.
+@ask
++ Ich glaube nicht, dass die Aufzeichnung kaputt ist. | I don't think the recording's broken. -> not
++ Wohin führt das Licht an Tor neunzehn? | Where does the light go at gate nineteen? -> where
+* Ich will dem Licht folgen. | I want to follow the light. -> after
+* Lass uns eine Nacht darüber schlafen. | Let's sleep on it. <<go s4.clater>>
+-> END
+@not
+~: Sie schweigt. Das kommt bei ihr nicht oft vor. | She says nothing. That doesn't happen often with her. <<does juna still>>
+juna: Doch, sie muss kaputt sein. Wenn nicht, dann ist er dort absichtlich abgebogen. Und dann will ich wissen, warum. | It has to be broken. Because if it isn't, he turned off there on purpose. And then I want to know why.
+-> ask
+@where
+juna: Hinaus in den Nebel. Da draußen ist nichts, wohin man fahren könnte. | Out into the fog. There's nothing out there to ride to.
+[done:m10] juna: Jedenfalls war da damals nichts als Nebel. | At least there was nothing but fog back then.
+-> ask
+@after
+juna: ... Gut. Aber nicht allein. Ich komme mit. | ... All right. But not on your own. I'm coming too.
+~: Sie setzt sich hinter dich auf den Speeder. | She gets on the speeder behind you. <<does juna still>>
+<<go s4.light>>
+
+== s4.c.again
+juna: Ich habe nachgedacht. Das Kästchen läuft noch. Wir könnten nachsehen, wohin mein Vater damals gefahren ist. | I've been thinking. The recorder's still running. We could find out where my father went that night.
+* Ja, folgen wir dem Licht. | Yes, let's follow the light. -> after
+* Lass uns die Nachtfahrt noch einmal fahren. | Let's do the Night Run again. <<do s4.go>>
+* Noch nicht. | Not yet. -> END
+-> END
+@after
+juna: ... Gut. Ich komme mit. Du fährst. | ... All right. I'm coming with you. You do the driving.
+~: Sie setzt sich hinter dich auf den Speeder. | She gets on the speeder behind you. <<does juna still>>
+<<go s4.light>>
+
+# --- After the light ------------------------------------------------------------------------------------------------------------
+
+$s4.l.0 = Fahr langsam. Er ist hier auch langsam gefahren. | Go slowly. He went slowly here, too.
+$s4.l.1 = Halt ein bisschen Abstand, sonst verlieren wir das Licht. | Keep back a little, or we'll lose the light.
+$s4.l.2 = So weit draußen war ich noch nie. Ich bin immer an Tor neunzehn umgekehrt. | I've never been out this far. I always turned back at gate nineteen.
+$s4.l.3 = Das ist gar nicht weit von zu Hause. Zwanzig Minuten vielleicht. | This isn't even far from home. Twenty minutes, maybe.
+$s4.l.4 = Schau, da vorn brennt eine Laterne. | Look, there's a lantern burning up ahead.
+$s4.l.5 = Die kenne ich! Die sehe ich abends von unserem Dach aus. Ich dachte immer, das wäre ein Stern. | I know that one! I can see it from our roof in the evenings. I always thought it was a star.
+$s4.l.6 = Halt hier an. Bitte. | Stop here. Please.
+$s4.l.far = Das Licht wartet auf uns. Fahr ihm nach. | The light's waiting for us. Follow it.
+
+== s4.boats.juna
+<<set s4.met.edge>>
+juna: Geh du hinunter. Ich passe hier oben auf den Speeder auf. | You go down. I'll stay up here and keep an eye on the speeder.
+* Kommst du nicht mit? | Aren't you coming?
+* Ist gut. | All right. -> END
+juna: Ich kann nicht. Vielleicht liegt er da unten. Bitte sieh du zuerst nach. | I can't. He might be lying down there. Please, you look first.
+~: Sie schaut auf ihre Schuhe. | She looks at her shoes. <<does juna look@down>>
+
+== s4.boats.juna2
+juna: Und? Hast du etwas gefunden? | Well? Did you find anything?
+* Ich bin noch nicht fertig. | I'm not done yet.
+juna: Lass dir Zeit. | Take your time.
+
+$s4.look.place = Rettungsboote für den Nebel, jedes für eine Person. Es gibt zwölf Plätze, aber nur elf Boote. Am leeren Platz steht ein Schild: „Falk & Tochter“. | Rescue boats for the fog, each of them for one person. There are twelve places but only eleven boats. There's a sign at the empty one: "Falk & Daughter".
+$s4.look.place2 = Eine tiefe Schleifspur führt vom leeren Platz in Richtung Nebel. Junas Vater hat hier sein Boot geholt und allein hinausgeschoben. | A deep drag mark leads from the empty place towards the fog. Juna's father fetched his boat from here and pushed it out on his own.
+$s4.look.lamp = Die Laterne ist voll und das Glas ist frisch geputzt. Jemand kommt regelmäßig her und kümmert sich darum. | The lantern is full and the glass has just been cleaned. Somebody comes here regularly to look after it.
+$s4.look.can = Eine leere Kanne Rennöl. Am Henkel klebt roter Lack, wie auf Keshs Speeder. | An empty can of racing oil. There's red paint on the handle, like the paint on Kesh's speeder.
+$s4.look.cans = Hinter der Bank liegen noch Dutzende davon. Kesh kommt offenbar seit Jahren hierher. | There are dozens more behind the bench. It looks as if Kesh has been coming here for years.
+$s4.comes = Da kommt ein Speeder. Er fährt ohne Licht. | There's a speeder coming. It's riding without lights.
+
+== s4.kesh
+~: Kesh steigt ab. Er trägt eine volle Kanne Öl und einen Lappen. Er sieht dich, zögert kurz und kommt trotzdem näher. | Kesh gets off. He is carrying a full can of oil and a rag. He sees you, hesitates, and comes closer all the same. <<does kesh look@you>>
+kesh: Sonst ist montags nie jemand hier. | There's never anyone else here on Mondays.
+* Du bist es, der die Laterne füllt. | You're the one who fills the lantern.
+* Das da hinten sind deine Ölkannen. | Those oil cans back there are yours.
+kesh: Ja. Jede Woche. Falls er doch noch zurückfindet. | Yes. Every week. In case he finds his way back after all.
+~: Er füllt die Laterne auf. Seine Hände wissen genau, was zu tun ist. | He tops up the lantern. His hands know exactly what to do. <<does kesh pour:can>>
+* Du warst in jener Nacht dabei. | You were there that night.
+* Was ist an Tor neunzehn passiert? | What happened at gate nineteen?
+kesh: Es war die zweite Runde der Nachtfahrt. Junas Vater lag vorn. Ich wollte ihn unbedingt überholen und war viel zu schnell. An Tor neunzehn habe ich die Kurve verpasst. | It was the second lap of the Night Run. Juna's father was in front. I was desperate to get past him and I was going far too fast. At gate nineteen I missed the bend.
+kesh: Ich bin geradeaus in den Nebel gefahren und gestürzt. Die Nebelhunde waren schon ganz nah. Ich habe um Hilfe gerufen. | I went straight on into the fog and crashed. The fogjaws were already close. I shouted for help.
+~: Er putzt das Glas der Laterne. | He polishes the lantern glass. <<does kesh wipe:rag>>
+kesh: Er hätte gewonnen. Aber er hat angehalten und gelauscht, bis er wusste, wo ich bin. Dann hat er sein Rettungsboot geholt. | He'd have won. But he stopped and listened until he knew where I was. Then he went to fetch his rescue boat.
+* Die vier Sekunden in der Aufzeichnung. | The four seconds in the recording.
+* (Warten, bis er weiterspricht.) | (Wait for him to go on.)
+kesh: Er hat mich an der Kapuze ins Boot gezogen. „Rutsch rüber“, hat er gesagt, als wäre noch Platz für ihn. | He pulled me into the boat by my hood. "Shove over," he said, as if there were room for him.
+kesh: Aber es trägt nur eine Person. Er hat mich angeschoben und ist selbst im Nebel geblieben. | But it only carries one person. He gave me a push and stayed behind in the fog himself.
+~: Das Glas ist längst sauber. Er putzt trotzdem weiter. | The glass has been clean for a while. He keeps polishing. <<does kesh wipe:rag>>
+kesh: Am Morgen haben mich alle nur gefragt, wie er gefahren ist. Und ich war zu feige, die Wahrheit zu sagen: Er ist gestorben, weil ich unbedingt gewinnen wollte. | In the morning all anybody asked was how he'd ridden. And I was too much of a coward to tell the truth: he died because I had to win.
+* Also hast du eine Zeit erfunden. | So you made up a time.
+* Die neunundvierzig Sekunden sind von dir. | The forty-nine seconds came from you.
+kesh: Ja. Ich wollte, dass er für immer der Schnellste bleibt. Darum habe ich eine Zeit genommen, die niemand schlagen kann. | Yes. I wanted him to be the fastest for ever. So I picked a time that nobody could beat.
+kesh: Und dann kam Juna, zwölf Jahre alt, auf einem selbst gebauten Speeder. Seitdem jagt sie jede Nacht eine Zeit, die es nie gegeben hat. | And then along came Juna, twelve years old, on a speeder she'd built herself. Every night since then she's been chasing a time that never existed.
+kesh: Jeden Montag nehme ich mir vor, es ihr zu sagen. Und dann fülle ich nur die Laterne und fahre nach Hause. <<set s4.truth>> | Every Monday I make up my mind to tell her. And then I just fill the lantern and go home.
+* Juna steht da oben. Sag es ihr selbst. | Juna's standing up there. Tell her yourself. -> you
+* Ich sage es ihr. | I'll tell her. -> me
+* Sie muss es nicht erfahren. | She doesn't have to know. -> none
+@you
+kesh: Jetzt gleich? | Right now?
+* Heute ist Montag. | It's Monday.
+~: Er stellt die Kanne ab, nimmt sie wieder und stellt sie dann endgültig hin. Er nickt. <<set s4.by.kesh; does kesh putdown:can*1.6, pickup:can*1.4, putdown:can>> | He puts the can down, picks it up again, then puts it down for good. He nods.
+-> END
+@me
+kesh: Danke. Und erzähl ihr auch, was er gesagt hat: „Rutsch rüber.“ | Thank you. And tell her what he said, too: "Shove over."
+~: Er setzt sich zwischen die Boote und wartet. <<set s4.by.me; does kesh look@down>> | He sits down among the boats and waits.
+-> END
+@none
+kesh: Das rede ich mir auch ein. Jeden Montag. | That's what I tell myself, too. Every Monday.
+
+== s4.heard
+juna: Doch. Ich muss es wissen. | Yes, I do. I have to know.
+~: Juna steht hinter dir. Sie hat alles gehört. | Juna is standing behind you. She has heard everything. <<does kesh startle>>
+juna: Hier draußen ist es so still, dass man jedes Wort versteht. Ihr wolltet mir das wirklich verschweigen? <<set s4.by.none>> | It's so quiet out here that you can hear every word. You were really going to keep that from me?
+kesh: Juna, es tut mir leid. | Juna, I'm sorry.
+juna: Nicht jetzt, Kesh. | Not now, Kesh.
+~: Sie nimmt ihm die Ölkanne aus der Hand. | She takes the oil can out of his hand. <<does juna take:can>>
+juna: Und du gehst zu Fuß nach Hause. | And you can walk home.
+~: Sie steigt auf deinen Speeder und fährt davon. | She gets on your speeder and rides off.
+<<do s4.leaves>>
+
+== s4.tell
+juna: Und? Was ist da unten? | Well? What's down there?
+* Dein Vater hat angehalten, weil jemand um Hilfe gerufen hat. | Your father stopped because somebody was shouting for help.
+* Die Aufzeichnung war nie kaputt. | The recording was never broken. -> turn
+-> who
+@turn
+juna: Dann ist er wirklich hierhergefahren? Warum? | So he really did come here? Why?
+* Um sein Rettungsboot zu holen. Kesh lag draußen im Nebel. | To fetch his rescue boat. Kesh was lying out there in the fog. -> knows
+@who
+juna: Wer hat gerufen? | Who was shouting?
+* Kesh. Er war gestürzt und lag im Nebel. | Kesh. He'd crashed and was lying in the fog.
+@knows
+~: Sie sagt nichts. Du siehst, wie sie alles zusammensetzt: Tor neunzehn, das leere Boot, Keshs Bremsen vor jedem Ziel. | She says nothing. You can see her putting it all together: gate nineteen, the missing boat, Kesh braking before every finish line. <<does juna tally>>
+* Er hat Kesh ins Boot gezogen und gesagt: „Rutsch rüber.“ Dann blieb er selbst zurück. | He pulled Kesh into the boat and said: "Shove over." Then he stayed behind himself.
+* Die neunundvierzig Sekunden hat Kesh erfunden. | Kesh made up the forty-nine seconds. -> time
+juna: ... Das hat er immer gesagt. An der Werkbank, beim Frühstück, überall. „Rutsch rüber, Juna.“ | ... He always said that. At the workbench, at breakfast, everywhere. "Shove over, Juna."
+~: Sie rückt auf dem Sitz ein Stück zur Seite, als käme gleich jemand dazu. | She moves over a little on the seat, as if somebody were about to join her. <<does juna shift>>
+-> end
+@time
+juna: Erfunden? Ich jage diese Zeit seit sieben Jahren! | Made up? I've been chasing that time for seven years!
+* Er hat sich nicht getraut, dir die Wahrheit zu sagen. | He didn't dare tell you the truth.
+juna: Mein Vater war also gar nicht der Schnellste. Er hat angehalten. | So my father wasn't the fastest at all. He stopped.
+@end
+juna: Bring mich nach Hause. Und bitte sag jetzt nichts. | Take me home. And please don't say anything now.
+<<do s4.leaves>>
+
+# --- The board -------------------------------------------------------------------------------------------------------------------
+
+$s4.film.1 = Neunundvierzig Sekunden. Warum ausgerechnet neunundvierzig? | Forty-nine seconds. Why forty-nine, of all things?
+$s4.film.2 = Ich wollte eine Zeit, die niemand schlagen kann. | I wanted a time nobody could beat.
+$s4.film.3 = Das hat geklappt. Aber sie ist gelogen. Er hat etwas Besseres verdient. | It worked. But it's a lie. He deserves something better.
+$s4.film.4 = „B. Falk. Hat an Tor 19 angehalten, um zu helfen.“ | "B. Falk. Stopped at gate 19 to help."
+
+== s4.board
+juna: So. Jetzt steht da die Wahrheit. | There. Now it says what really happened.
+* Darauf kann er stolz sein. Und du auch. | He can be proud of that. And so can you.
+* (Nichts sagen.) | (Say nothing.) -> quiet
+juna: Er hätte gewinnen können, und er hat angehalten. | He could have won, and he stopped.
+* Das ist mehr wert als jede Bestzeit. | That's worth more than any best time.
+~: Sie lächelt ein wenig. Zum ersten Mal seit gestern. | She smiles a little. For the first time since yesterday. <<does juna almost*1.6, still>>
+@quiet
+[!s4.by.none] juna: Du hättest mich da draußen anlügen können. Danke, dass du es nicht getan hast. | You could have lied to me out there. Thank you for not doing it.
+[s4.by.none] juna: Du wolltest mich schonen, ich weiß. Aber ich will die Wahrheit lieber hören, auch wenn sie wehtut. | You wanted to spare me, I know. But I'd rather hear the truth, even if it hurts.
+~: Kesh steht ein paar Schritte entfernt. Er traut sich nicht näher. | Kesh is standing a few steps away. He doesn't dare come any closer. <<does kesh look@down>>
+juna: Kesh. Dienstags fege ich immer den Hof der Werkstatt. | Kesh. I always sweep the workshop yard on Tuesdays.
+kesh: ... Ja? | ... Yes?
+juna: Du kannst mir helfen. Und dabei erzählst du mir von ihm. Alles, was du noch weißt. | You can help me. And while you're at it, you can tell me about him. Everything you remember.
+kesh: Das mache ich. Solange du willst. | I will. For as long as you want.
+juna: Ich bin noch wütend auf dich. Aber komm. | I'm still angry with you. But come.
+~: Sie drückt dir eine blank geschliffene Schwinge und eine Dose Lack in die Hand. | She presses a brightly polished fin and a tin of paint into your hands. <<does juna give:fin>>
+juna: Die hat mein Vater gebaut. Er hat immer zwei gemacht, falls eine kaputtgeht. Damit fährt dein Speeder schneller. | My father built that. He always made two, in case one broke. It'll make your speeder faster.
+juna: Und dein Name kommt auch auf die Tafel. Mit einer echten Zeit. | And your name's going up on the board, too. With a real time.
+[done:m10] juna: Nächste Woche fahren wir ums Dock, solange man da noch stehen kann. | Next week we'll race round the dock, while the water's still shallow enough.
+
+$toast.paint.7 = Lack: Kohle und Glut | Paint: Coal and ember
+$toast.paint.6 = Lack: Segelweiß | Paint: Sail white
+$toast.up.speeder.fin = Falks zweite Schwinge | Falk's second fin
+$ware.paint.6 = Lack: Segelweiß | Paint: Sail white
+$ware.paint.6.about = Weiß wie ein Segel, mit roten Streifen, so wie Junas Vater sie früher fuhr. | White as a sail, with red stripes, the way Juna's father used to have it.
+$ware.paint.7 = Lack: Kohle und Glut | Paint: Coal and ember
+$ware.paint.7.about = Der Lack der Zwillinge. | The twins' paint.
+
+# --- Whenever one likes --------------------------------------------------------------------------------------------------------
+
+$s4.free.kesh = Diesmal bremse ich nicht. Versprochen. | I won't brake this time. I promise.
+$s4.free.juna = Diesmal ohne das Licht. Nur du und ich. | Without the light this time. Just you and me.
+$s4.free.better = Schneller als beim letzten Mal! Hier, das haben die Zuschauer für dich gesammelt. | Faster than last time! Here, the spectators had a collection for you.
+$s4.free.first = Schönes Rennen! Das ist jetzt deine Bestzeit auf dieser Strecke. | Nice race! That's your best time on this course now.
+$s4.free.not = Schönes Rennen! Aber deine Bestzeit hast du nicht geschlagen. | Nice race! But you didn't beat your best time.

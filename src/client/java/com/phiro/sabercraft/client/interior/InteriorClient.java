@@ -166,7 +166,8 @@ public final class InteriorClient {
 		BlockPos origin = ShipInteriors.originAt(client.player.getX(), client.player.getZ());
 
 		// Phase 19: in a story's ship its people are the story's (StoryInput speaks to them).
-		if (plan == null || origin == null || plan.crew().isEmpty() || com.phiro.sabercraft.client.story.StoryClient.storyPlot(origin)) {
+		if (plan == null || origin == null || plan.crew().isEmpty() || com.phiro.sabercraft.client.story.StoryClient.storyPlot(origin)
+				|| com.phiro.sabercraft.client.voyage.VoyageClient.active()) {
 			return false;
 		}
 
