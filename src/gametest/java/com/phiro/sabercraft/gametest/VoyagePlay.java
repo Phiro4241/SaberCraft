@@ -1245,13 +1245,23 @@ public final class VoyagePlay {
 					client.options.enableVsync().set(false);
 				});
 				StringBuilder each = new StringBuilder();
+				Spent spent = words.length > 3 ? new Spent() : null;
+				int seconds = (int) number(words, 2, 10);
+				int frames = 0;
+				long start = System.nanoTime();
 
-				for (int i = 0; i < (int) number(words, 2, 10); i++) {
+				for (int i = 0; i < seconds; i++) {
 					this.context.waitTicks(20);
-					each.append(String.format(Locale.ROOT, " %.0f", 1000.0 / Math.max(1, this.context.computeOnClient(Minecraft::getFps))));
+					int fps = this.context.computeOnClient(Minecraft::getFps);
+					frames += fps;
+					each.append(String.format(Locale.ROOT, " %.0f", 1000.0 / Math.max(1, fps)));
 				}
 
-				SaberCraft.LOGGER.info("PLAY pulse {}:{} ms", first, each);
+				SaberCraft.LOGGER.info("PLAY pulse {}:{} ms; in the middle {} ms, a tick {} ms", first, each, 1000 * seconds / Math.max(1, frames), (System.nanoTime() - start) / 1_000_000L / (20L * seconds));
+
+				if (spent != null) {
+					spent.tell(first);
+				}
 			}
 			case "fps" -> SaberCraft.LOGGER.info("PLAY fps {} actors drawn {}", this.context.computeOnClient(Minecraft::getFps), ActorScene.drawnForTest());
 			case "perf" -> {
@@ -4051,5 +4061,55 @@ public final class VoyagePlay {
 					s.pos().y, s.pos().z, s.hour(), VoyageSession.tideHeight(s.tide()), s.progress().quests, s.progress().flags, s.progress().counts, s.actors().stream().map(a -> a.brain != null
 							? String.format(Locale.ROOT, "%s(%.0f %.0f %.0f %s%s)", a.key, a.x, a.y, a.z, a.act, a.down() ? " down" : "") : a.key).toList());
 		});
+	}
+
+	/** What the picture's thread is busy with, looked at every few milliseconds: for a scene that takes longer than it should ({@code pulse name seconds why}). */
+	private static final class Spent extends Thread {
+		private final java.util.Map<String, Integer> ours = new java.util.HashMap<>();
+		private final java.util.Map<String, Integer> tops = new java.util.HashMap<>();
+		private final Thread render = Thread.getAllStackTraces().keySet().stream().filter(thread -> thread.getName().equals("Render thread")).findFirst().orElseThrow();
+		private volatile boolean over;
+		private int looks;
+
+		Spent() {
+			super("spent");
+			this.setDaemon(true);
+			this.start();
+		}
+
+		@Override
+		public void run() {
+			while (!this.over) {
+				StackTraceElement[] stack = this.render.getStackTrace();
+				this.looks++;
+
+				if (stack.length > 0) {
+					this.tops.merge(name(stack[0]), 1, Integer::sum);
+				}
+
+				java.util.Set<String> seen = new java.util.HashSet<>();
+
+				for (StackTraceElement at : stack) {
+					if ((at.getClassName().startsWith("com.phiro") || at.getClassName().startsWith("net.minecraft.client")) && seen.add(name(at))) {
+						this.ours.merge(name(at), 1, Integer::sum);
+					}
+				}
+
+				java.util.concurrent.locks.LockSupport.parkNanos(6_000_000L);
+			}
+		}
+
+		private static String name(StackTraceElement at) {
+			return at.getClassName().substring(at.getClassName().lastIndexOf('.') + 1) + "." + at.getMethodName();
+		}
+
+		void tell(String what) {
+			this.over = true;
+
+			for (var map : List.of(this.tops, this.ours)) {
+				SaberCraft.LOGGER.info("PLAY spent {} ({} looks): {}", what, this.looks, map.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(map == this.tops ? 18 : 70)
+						.map(e -> e.getKey() + " " + Math.round(100.0 * e.getValue() / this.looks) + "%").toList());
+			}
+		}
 	}
 }

@@ -91,6 +91,12 @@ vec2 surges(vec2 p) {
 		vec4 ring = Surges[i * 3 + 2];
 		vec2 off = p - line.xy;
 		float d = length(off - line.zw * clamp(dot(off, line.zw), -hump.x, hump.x));
+
+		// (Out of its reach: most of the sea, and for nothing.)
+		if (d > max(hump.z, ring.x + ring.y) + 2.6 * max(hump.z, ring.y)) {
+			continue;
+		}
+
 		float a = d / hump.z;
 		float b = (d - ring.x) / ring.y;
 		a = exp(-min(a * a, 30.0));

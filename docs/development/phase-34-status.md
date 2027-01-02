@@ -194,6 +194,8 @@ After the main story had been finished by hand, the order was 14 sections, for b
 
 Of the rooms and of whoever is in them only what the eye can see is worked out for a picture (`InteriorScene`, `Mesh.Sight`); with a shader pack, whose shadows need the rest, all of it.
 
+**Performance of the two scenes with the new water**, measured in the same way, the version before against this one: where something great comes up in a cave, 56 to 111 before and 53 to 100 now; where it comes up in the open fog beside the player, about 100 to 107 before and 130 to 140 now, at a quarter of the pixels 78 and 98. What is added there is painting (spray, froth and waves, `pulse <name> <seconds> why` in the scripts tells what a picture's time goes into), not the game's own work; a graphics card does that, this computer has none. Minecraft's setting for particles makes it less.
+
 `NightGameTest` plays scripts in chapter 1 (`NIGHT_PLAY`, commands in `NightPlay`), as `VoyageGameTest` does in chapter 2. Without the game, `PlanetPreview` draws its ships, its films (`--escape`), droids and menu pictures (`--icons`).
 
 ## 8. Not tested, and known limits
