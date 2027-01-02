@@ -185,7 +185,7 @@ public final class StoryCard extends Glass {
 		Ink ink = this.ink;
 		float gone = this.away < 0.0F ? 1.0F : Math.clamp(1.0F - (this.time - this.away) / 0.2F, 0.0F, 1.0F);
 		float cx = ink.width / 2.0F;
-		float wide = Math.min(368.0F, ink.width - 36.0F);
+		float wide = Math.min(392.0F, ink.width - 36.0F);
 		List<String> about = even(ink, Words.of(open.isEmpty() ? "card.free.all" : "card.free.about"), Math.min(320.0F, wide));
 		List<String> last = even(ink, Words.of(this.race ? "card.free.race" : "card.free.map"), Math.min(320.0F, wide));
 		float high = 38.0F + about.size() * 12.0F + (open.isEmpty() ? 0.0F : 8.0F + open.size() * 14.0F) + 8.0F + last.size() * 12.0F;
@@ -215,8 +215,11 @@ public final class StoryCard extends Glass {
 			String place = where.isEmpty() || one.getStringOr("who", "").isEmpty() && !one.getBooleanOr("begun", false) ? "" : "  \u00b7  " + Words.of("place." + where);
 			float x0 = cx - wide / 2.0F;
 			Icons.draw(ink, "side", x0, y - 1.0F, 9.0F, Ink.tone(TEAL, at), this.time);
-			ink.text(ink.fit(Words.of("quest." + one.getStringOr("quest", "")), wide * 0.38F, BODY), x0 + 14.0F, y, Ink.tone(0xFFE7BF, at), BODY);
-			ink.right(ink.fit(asks + place, wide * 0.56F, BODY), cx + wide / 2.0F, y, Ink.tone(0xBFE9DF, at), BODY);
+			String name = ink.fit(Words.of("quest." + one.getStringOr("quest", "")), wide * 0.38F, BODY);
+			// (Where there is no room for the place as well, it is on the chart.)
+			float room = wide - 24.0F - ink.width(name, BODY);
+			ink.text(name, x0 + 14.0F, y, Ink.tone(0xFFE7BF, at), BODY);
+			ink.right(ink.width(asks + place, BODY) <= room ? asks + place : ink.fit(asks, room, BODY), cx + wide / 2.0F, y, Ink.tone(0xBFE9DF, at), BODY);
 			y += 14.0F;
 		}
 

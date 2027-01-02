@@ -53,34 +53,52 @@ public final class Home {
 
 				// (He limps up to it first.)
 				if (hale.distance(beside.at()) > 1.6) {
-					s.walk(hale, ground(beside.at().x, beside.at().z, beside.yaw()), 2.6, () -> sits(s));
+					s.walk(hale, ground(beside.at().x, beside.at().z, beside.yaw()), 2.6, () -> {
+						sits(s);
+
+						if (s.has("tmp.goes")) {
+							goes(s);
+						}
+					});
 				} else {
 					sits(s);
 				}
 			}
 		});
 		Hooks.on("m4.kestrel.goes", s -> {
-			sits(s);
+			Actor hale = s.actor("hale");
 
-			for (String key : List.of("m4.speeder.kestrel", "kestrel", "hale")) {
-				Actor actor = s.actor(key);
-
-				if (actor != null) {
-					Vec3 at = actor.pos();
-					// (It stands: it gathers speed first.)
-					Track track = Track.from(at.x, at.y, at.z).rest(1);
-
-					for (double[] leg : new double[][] {{26.0, 310.0, 152.0}, {30.0, 270.0, 168.0}, {30.0, 230.0, 190.0}}) {
-						Where to = ground(leg[1], leg[2], 0.0);
-						track.to((int) leg[0], to.at().x, to.at().y + 0.4, to.at().z);
-					}
-
-					actor.ride(track, () -> s.dismiss(key));
-				}
+			if (hale != null && hale.pose != Actor.Pose.RIDE && hale.walking()) {
+				// (Whoever has clicked the words away is faster than a man who limps: she waits for him.)
+				s.set("tmp.goes");
+			} else {
+				goes(s);
 			}
-
-			s.sound("voyage.speeder_boost", s.pos(), 1.0F, 1.0F);
 		});
+	}
+
+	/** Off they go, both on her speeder. */
+	private static void goes(VoyageSession s) {
+		sits(s);
+
+		for (String key : List.of("m4.speeder.kestrel", "kestrel", "hale")) {
+			Actor actor = s.actor(key);
+
+			if (actor != null) {
+				Vec3 at = actor.pos();
+				// (It stands: it gathers speed first.)
+				Track track = Track.from(at.x, at.y, at.z).rest(1);
+
+				for (double[] leg : new double[][] {{26.0, 310.0, 152.0}, {30.0, 270.0, 168.0}, {30.0, 230.0, 190.0}}) {
+					Where to = ground(leg[1], leg[2], 0.0);
+					track.to((int) leg[0], to.at().x, to.at().y + 0.4, to.at().z);
+				}
+
+				actor.ride(track, () -> s.dismiss(key));
+			}
+		}
+
+		s.sound("voyage.speeder_boost", s.pos(), 1.0F, 1.0F);
 	}
 
 	/** Behind her on the speeder. */
