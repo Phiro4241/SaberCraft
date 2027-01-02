@@ -11,4 +11,7 @@ import net.minecraft.network.chat.Component;
 public interface CycleButtonAccessor {
 	@Accessor("name")
 	Component sabercraft$name();
+
+	@Accessor("values")
+	CycleButton.ValueListSupplier<?> sabercraft$values();
 }

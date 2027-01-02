@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.client.menu;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -9,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 
+import com.phiro.sabercraft.character.Outfit;
 import com.phiro.sabercraft.client.ImmersionConfig;
 import com.phiro.sabercraft.client.music.SaberMusic;
 import com.phiro.sabercraft.client.music.StarWarsMusic;
@@ -138,7 +140,7 @@ public class MusicMenuScreen extends SaberMenuScreen {
 	@Override
 	protected void extractPanel(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 		if (ImmersionConfig.get().starWarsMode()) {
-			this.extractStarWars(graphics);
+			this.extractStarWars();
 			return;
 		}
 
@@ -157,21 +159,34 @@ public class MusicMenuScreen extends SaberMenuScreen {
 	 * What plays now and where it comes from, how many tracks each situation has (or that they
 	 * are missing), which planets and characters have their own files, and problems.
 	 */
-	private void extractStarWars(GuiGraphicsExtractor graphics) {
-		int y = this.row(5);
-		Optional<StarWarsMusic.Track> track = StarWarsMusic.currentTrack();
-		StarWarsMusic.Situation situation = StarWarsMusic.situation();
-		Component now = track.isEmpty() || situation == null
-				? Component.translatable(StarWarsMusic.total() == 0 ? "sabercraft.menu.music.starwars.empty" : "sabercraft.menu.music.silent")
-				: Component.translatable("sabercraft.menu.music.now", Component.translatable("sabercraft.music.situation." + situation.folder()),
-						Component.literal(track.get().name()));
+	private void extractStarWars() {
+		int x0 = this.left + 10;
+		int across = this.wide - 20;
+		float y = this.row(5);
+		List<String> problems = StarWarsMusic.problems();
+		Component trouble = Component.translatable("sabercraft.menu.music.starwars.problems", String.join(", ", problems));
 
-		if (track.isPresent() && situation != null) {
-			now = Component.empty().append(now).append(" ").append(source(StarWarsMusic.currentSource()));
+		if (StarWarsMusic.total() == 0) {
+			// (Nothing there yet: how to begin, instead of a list of everything that is missing.)
+			y = this.look.block(Component.translatable("sabercraft.menu.music.starwars.empty"), x0, y, across, 36.0F, BAD) + 3.0F;
+
+			if (!problems.isEmpty()) {
+				this.look.words(trouble, x0, y, across, BAD);
+			}
+
+			return;
 		}
 
-		graphics.text(this.font, this.font.substrByWidth(now, this.wide - 20).getString(), this.left + 10, y,
-				StarWarsMusic.total() == 0 ? BAD : WARM);
+		Optional<StarWarsMusic.Track> track = StarWarsMusic.currentTrack();
+		StarWarsMusic.Situation situation = StarWarsMusic.situation();
+		Component now = Component.translatable("sabercraft.menu.music.silent");
+
+		if (track.isPresent() && situation != null) {
+			now = Component.empty().append(Component.translatable("sabercraft.menu.music.now", Component.translatable("sabercraft.music.situation." + situation.folder()),
+					Component.literal(track.get().name()))).append(" ").append(source(StarWarsMusic.currentSource()));
+		}
+
+		this.look.words(now, x0, y, across, WARM);
 		y += 11;
 		int index = 0;
 
@@ -179,19 +194,16 @@ public class MusicMenuScreen extends SaberMenuScreen {
 		for (StarWarsMusic.Situation each : StarWarsMusic.Situation.values()) {
 			List<StarWarsMusic.Track> tracks = StarWarsMusic.tracks(each);
 			Component name = Component.translatable("sabercraft.music.situation." + each.folder());
-			Component line = tracks.isEmpty()
-					? Component.translatable("sabercraft.menu.music.starwars.missing", name, each.folder() + "/")
+			Component line = tracks.isEmpty() ? Component.translatable("sabercraft.menu.music.starwars.missing", name)
 					: Component.translatable("sabercraft.menu.music.starwars.count", name, tracks.size());
-			int x = this.left + 10 + index % 3 * ((this.wide - 20) / 3);
-			graphics.text(this.font, this.font.substrByWidth(line, (this.wide - 20) / 3 - 4).getString(), x, y + index / 3 * 9,
-					tracks.isEmpty() ? 0xFFB98A7C : FINE);
+			this.look.words(line, x0 + index % 3 * (across / 3), y + index / 3 * 9, across / 3 - 4, tracks.isEmpty() ? 0xFFB98A7C : FINE);
 			index++;
 		}
 
 		y += (index + 2) / 3 * 9 + 1;
 
 		// Planets and characters with files of their own.
-		List<String> own = new java.util.ArrayList<>();
+		List<String> own = new ArrayList<>();
 
 		for (String planet : StarWarsMusic.PLANETS) {
 			int count = StarWarsMusic.contextCount("planet/" + planet);
@@ -201,7 +213,7 @@ public class MusicMenuScreen extends SaberMenuScreen {
 			}
 		}
 
-		for (com.phiro.sabercraft.character.Outfit character : com.phiro.sabercraft.character.Outfit.CHARACTERS) {
+		for (Outfit character : Outfit.CHARACTERS) {
 			int count = StarWarsMusic.contextCount("character/" + character.id().getPath());
 
 			if (count > 0) {
@@ -209,17 +221,11 @@ public class MusicMenuScreen extends SaberMenuScreen {
 			}
 		}
 
-		Component assigned = own.isEmpty() ? Component.translatable("sabercraft.menu.music.starwars.context.none")
-				: Component.translatable("sabercraft.menu.music.starwars.context", String.join(", ", own));
-		graphics.text(this.font, this.font.substrByWidth(assigned, this.wide - 20).getString(), this.left + 10, y,
-				own.isEmpty() ? QUIET : TEXT);
-		y += 11;
-		List<String> problems = StarWarsMusic.problems();
+		this.look.words(own.isEmpty() ? Component.translatable("sabercraft.menu.music.starwars.context.none")
+				: Component.translatable("sabercraft.menu.music.starwars.context", String.join(", ", own)), x0, y, across, own.isEmpty() ? QUIET : TEXT);
 
 		if (!problems.isEmpty()) {
-			String text = String.join(", ", problems);
-			graphics.text(this.font, this.font.substrByWidth(Component.translatable("sabercraft.menu.music.starwars.problems", text), this.wide - 20)
-					.getString(), this.left + 10, y, BAD);
+			this.look.words(trouble, x0, y + 11, across, BAD);
 		}
 	}
 
@@ -227,7 +233,7 @@ public class MusicMenuScreen extends SaberMenuScreen {
 	private static Component source(StarWarsMusic.Source source) {
 		Component name = switch (source.kind()) {
 			case "planet" -> Component.translatable("sabercraft.planet." + source.id());
-			case "character", "theme" -> com.phiro.sabercraft.character.Outfit.CHARACTERS.stream()
+			case "character", "theme" -> Outfit.CHARACTERS.stream()
 					.filter(o -> o.id().getPath().equals(source.id())).findFirst()
 					.<Component>map(o -> Component.translatable(o.translationKey())).orElse(Component.literal(source.id()));
 			default -> Component.empty();

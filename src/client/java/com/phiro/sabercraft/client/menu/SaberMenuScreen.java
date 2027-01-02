@@ -1,11 +1,14 @@
 package com.phiro.sabercraft.client.menu;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.DoubleFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 import org.jspecify.annotations.Nullable;
 
@@ -15,6 +18,7 @@ import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -31,6 +35,7 @@ import com.phiro.sabercraft.client.select.SaberSelection;
 import com.phiro.sabercraft.client.voyage.ui.Chapters;
 import com.phiro.sabercraft.client.voyage.ui.Rail;
 import com.phiro.sabercraft.client.voyage.ui.SheetScreen;
+import com.phiro.sabercraft.mixin.client.CycleButtonAccessor;
 import com.phiro.sabercraft.voyage.Script;
 
 /**
@@ -91,6 +96,8 @@ public abstract class SaberMenuScreen extends Screen {
 	/** When this page was opened; a resize builds it again but does not fade it in again. */
 	private final long opened = Util.getMillis();
 	private boolean swept;
+	/** What the sliders of the page say at their two ends. */
+	private final Map<AbstractSliderButton, List<Component>> ends = new HashMap<>();
 
 	protected SaberMenuScreen(Component title) {
 		super(title);
@@ -106,6 +113,7 @@ public abstract class SaberMenuScreen extends Screen {
 		SheetScreen.hideHud(true);
 		this.look.clear();
 		this.areas.clear();
+		this.ends.clear();
 		int across = this.minecraft.getWindow().getGuiScaledWidth();
 		this.share = across >= LEAST ? 1.0F : across / (float) LEAST;
 		this.width = Math.round(across / this.share);
@@ -340,6 +348,31 @@ public abstract class SaberMenuScreen extends Screen {
 		return false;
 	}
 
+	/**
+	 * For the tests: every button that steps through values shows its so-and-so-many-th one (nothing is set by it), and
+	 * every slider stands at its one end, then at its other; false: none of them has as many.
+	 */
+	@SuppressWarnings("unchecked")
+	public boolean showForTest(int number) {
+		boolean any = false;
+
+		for (GuiEventListener child : this.children()) {
+			if (child instanceof CycleButton<?> button) {
+				List<?> values = ((CycleButtonAccessor) button).sabercraft$values().getDefaultList();
+
+				if (number < values.size()) {
+					((CycleButton<Object>) button).setValue(values.get(number));
+					any = true;
+				}
+			} else if (child instanceof AbstractSliderButton slider && number < 2 && this.ends.containsKey(slider)) {
+				slider.setMessage(this.ends.get(slider).get(number));
+				any = true;
+			}
+		}
+
+		return any;
+	}
+
 	protected int row(int row) {
 		return this.top + 26 + row * this.rowHigh;
 	}
@@ -379,6 +412,7 @@ public abstract class SaberMenuScreen extends Screen {
 			}
 		};
 		slider.setTooltip(Tooltip.create(Component.translatable(key + ".description")));
+		this.ends.put(slider, Stream.of(min, max).map(end -> (Component) Component.empty().append(name).append(": ").append(format.apply(end))).toList());
 		return this.addRenderableWidget(slider);
 	}
 

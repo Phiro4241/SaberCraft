@@ -27,6 +27,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.storage.LevelResource;
 
 import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.client.ImmersionConfig;
 import com.phiro.sabercraft.client.SaberCraftClient;
 import com.phiro.sabercraft.client.character.CharacterConfig;
 import com.phiro.sabercraft.client.lang.SaberLanguage;
@@ -279,8 +280,20 @@ public class MenuSavesGameTest implements FabricClientGameTest {
 
 				this.context.runOnClient(client -> SaberLanguage.set(language));
 
-				for (SaberMenuScreen.Tab tab : SaberMenuScreen.Tab.values()) {
-					this.context.runOnClient(client -> SaberMenuScreen.open(client, tab));
+				// (Two pages stand differently with another setting: the music with files of one's own, and what is shown
+				// while the ships' rooms are drawn plainly.)
+				List<SaberMenuScreen.Tab> pages = new ArrayList<>(List.of(SaberMenuScreen.Tab.values()));
+				pages.add(SaberMenuScreen.Tab.MUSIC);
+				pages.add(SaberMenuScreen.Tab.DISPLAY);
+
+				for (int page = 0; page < pages.size(); page++) {
+					SaberMenuScreen.Tab tab = pages.get(page);
+					boolean other = page >= SaberMenuScreen.Tab.values().length;
+					this.context.runOnClient(client -> {
+						ImmersionConfig.get().musicMode = other ? ImmersionConfig.MODE_STARWARS : ImmersionConfig.MODE_SABERCRAFT;
+						ImmersionConfig.get().shipInteriorDetail = !other;
+						SaberMenuScreen.open(client, tab);
+					});
 					this.context.waitTicks(2);
 
 					for (int i = 0; ; i++) {
@@ -294,20 +307,36 @@ public class MenuSavesGameTest implements FabricClientGameTest {
 						looked++;
 					}
 
-					String where = language + " " + window[0] + "x" + window[1] + "@" + window[2] + " " + tab.id() + ": ";
+					// (Every setting with each of its values beside its name, not only with the one that is set.)
+					for (int i = 0; ; i++) {
+						int number = i;
+
+						if (!this.context.computeOnClient(client -> client.gui.screen() instanceof SaberMenuScreen menu && menu.showForTest(number))) {
+							break;
+						}
+
+						this.context.waitTicks(1);
+						looked++;
+					}
+
+					String where = language + " " + window[0] + "x" + window[1] + "@" + window[2] + " " + tab.id() + (other ? " (other)" : "") + ": ";
 					// (In the smallest window descriptions may end with dots: under the mouse they are there as a whole.)
 					boolean least = window[0] == 854;
 					this.context.computeOnClient(client -> Ink.cutForTest()).stream().filter(words -> !(least && words.matches("(?s).* \\(\\d+ x \\d+\\)")))
 							.forEach(words -> cut.add(where + words));
 
 					if (System.getenv("MENU_SAVES_LOOK") != null) {
-						this.context.takeScreenshot("room-" + tab.id() + "-" + window[0] + "-" + window[2] + "-" + language.substring(0, 2));
+						this.context.takeScreenshot("room-" + tab.id() + (other ? "-other" : "") + "-" + window[0] + "-" + window[2] + "-" + language.substring(0, 2));
 					}
 				}
 			}
 		}
 
-		this.context.runOnClient(client -> CharacterConfig.get().outfit = outfit);
+		this.context.runOnClient(client -> {
+			CharacterConfig.get().outfit = outfit;
+			ImmersionConfig.get().musicMode = ImmersionConfig.MODE_SABERCRAFT;
+			ImmersionConfig.get().shipInteriorDetail = true;
+		});
 		this.shut();
 		SaberCraft.LOGGER.info("MENUSAVES room: {} things looked at, too little room for {}", looked, cut);
 		this.check(cut.isEmpty(), "words without room: " + String.join("; ", cut));
