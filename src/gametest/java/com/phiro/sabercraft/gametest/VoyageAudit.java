@@ -200,8 +200,16 @@ final class VoyageAudit {
 				continue;
 			}
 
-			// (The body's yaw now; how far it has turned in all; within how many ticks; which way last; how often it has turned round.)
-			double[] t = TURNS.computeIfAbsent(a.key, k -> new double[] {a.yaw, 0.0, 0.0, 0.0, 0.0});
+			// (The body's yaw now; how far it has turned in all; within how many ticks; which way last; how often it has turned round; where it is.)
+			double[] t = TURNS.computeIfAbsent(a.key, k -> new double[] {a.yaw, 0.0, 0.0, 0.0, 0.0, a.x, a.z});
+
+			if (a.look.startsWith("prop:") && Math.hypot(a.x - t[5], a.z - t[6]) > 0.005) {
+				// (Carried by others, as a bed is: it turns as they go round a corner.)
+				TURNS.remove(a.key);
+				YAWS.remove(a.key);
+				continue;
+			}
+
 			double d = Mth.wrapDegrees(a.yaw - t[0]);
 
 			if (Math.abs(d) > 45.0) {
