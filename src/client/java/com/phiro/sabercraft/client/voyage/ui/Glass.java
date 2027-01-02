@@ -427,8 +427,10 @@ public abstract class Glass extends Sheet {
 		}
 
 		float by = y + h - 28.0F;
-		float half = (w - 36.0F) / 2.0F;
-		this.button("ask.no", no, x + 12.0F, by, x + 12.0F + half, by + 17.0F, false, not);
-		this.button("ask.yes", yes, x + w - 12.0F - half, by, x + w - 12.0F, by + 17.0F, true, then);
+		// (Both the same, unless the words of one of them need more.)
+		float both = w - 36.0F;
+		float right = Math.clamp(both / 2.0F, Math.min(ink.width(yes, BODY) + 12.0F, both * 0.7F), Math.max(both * 0.7F, both - ink.width(no, BODY) - 12.0F));
+		this.button("ask.no", no, x + 12.0F, by, x + 12.0F + both - right, by + 17.0F, false, not);
+		this.button("ask.yes", yes, x + w - 12.0F - right, by, x + w - 12.0F, by + 17.0F, true, then);
 	}
 }

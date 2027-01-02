@@ -20,7 +20,7 @@ OUT = os.path.join(ROOT, "docs", "media", "screenshots")
 
 WIDE = (240, 150, 1680, 960)
 SKY = (240, 120, 1680, 930)
-MENU = (120, 60, 1800, 1005)
+MENU = (48, 27, 1872, 1053)
 HERO = (240, 170, 1680, 980)
 
 PICKS = {

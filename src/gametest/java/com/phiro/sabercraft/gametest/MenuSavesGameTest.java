@@ -157,7 +157,13 @@ public class MenuSavesGameTest implements FabricClientGameTest {
 
 			pages++;
 			this.ids.addAll(there);
-			this.context.computeOnClient(client -> Ink.cutForTest()).forEach(words -> this.cut.add(state + ", " + way + ": " + words));
+
+			for (String language : List.of(SaberLanguage.ENGLISH, SaberLanguage.GERMAN)) {
+				this.context.computeOnClient(client -> Ink.cutForTest()).forEach(words -> this.cut.add(state + ", " + way + ": " + words));
+				this.context.runOnClient(client -> SaberLanguage.set(language));
+				this.context.waitTicks(2);
+			}
+
 
 			if (!way.isEmpty() && way.getLast().startsWith("anew.")) {
 				this.check(there.contains("ask.yes"), state + ": " + way + " does not ask first: " + there);

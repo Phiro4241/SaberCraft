@@ -580,6 +580,42 @@ public final class InteriorScene {
 		return null;
 	}
 
+	/**
+	 * The world's light for somebody the game itself draws (the player, and the hand in front of the eye), lifted to
+	 * that of the drawn room they stand in: the blocks behind it are darker than what is seen, and the player would
+	 * stand brown and dim between all the others. Never darker than the world's own light.
+	 */
+	public static int roomLight(net.minecraft.world.entity.LivingEntity entity, float partial, int light) {
+		if (MODELS.isEmpty()) {
+			return light;
+		}
+
+		Vec3 at = entity.getPosition(partial);
+		float[] room = roomLight(at.x, at.y + entity.getBbHeight() * 0.6, at.z, true);
+
+		if (room == null) {
+			return light;
+		}
+
+		float wanted = Math.min(0.96F, 0.30F * room[0] + 0.59F * room[1] + 0.11F * room[2]);
+		float gamma = Minecraft.getInstance().options.gamma().get().floatValue();
+		int level = LightCoordsUtil.block(light);
+
+		while (level < 14 && worldLight(level, gamma) < wanted) {
+			level++;
+		}
+
+		return LightCoordsUtil.pack(level, LightCoordsUtil.sky(light));
+	}
+
+	/** How bright the game draws with so much block light aboard (its own curve, see {@code lightmap.fsh}). */
+	private static float worldLight(int level, float gamma) {
+		float l = level / 15.0F;
+		float lit = Math.min(1.0F, 0.1F + l / (4.0F - 3.0F * l) * 1.4F * 0.92F);
+		float dark = (1.0F - lit) * (1.0F - lit);
+		return Mth.lerp(gamma, lit, 1.0F - dark * dark);
+	}
+
 	/** What a figure's shading takes away in the middle, given back. */
 	private static final float FIGURES = 1.45F;
 

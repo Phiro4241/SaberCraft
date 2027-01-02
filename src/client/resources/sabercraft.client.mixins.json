@@ -19,6 +19,7 @@
     "CycleButtonAccessor",
     "EntityCollideMixin",
     "EntityRenderDispatcherMixin",
+    "EntityRendererMixin",
     "EnvironmentAttributeProbeMixin",
     "FogRendererMixin",
     "GameRendererMixin",

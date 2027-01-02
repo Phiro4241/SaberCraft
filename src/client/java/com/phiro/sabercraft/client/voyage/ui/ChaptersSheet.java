@@ -543,6 +543,19 @@ public final class ChaptersSheet extends Glass {
 		return now == null ? Words.of("chap.state.done") : Words.of("chap.state.at", now.number, missions.size(), now.name);
 	}
 
+	/** The same in so much room: shorter words rather than a name that ends with dots. */
+	private String status(int chapter, float wide) {
+		String all = this.status(chapter);
+		Mission now = this.known(chapter) && this.started(chapter) && !this.finished(chapter) ? this.missions(chapter).stream().filter(Mission::now).findFirst().orElse(null) : null;
+
+		if (now == null || this.ink.width(all, SMALL) <= wide) {
+			return all;
+		}
+
+		String less = Words.of("chap.state.less", now.number, now.name);
+		return this.ink.width(less, SMALL) <= wide ? less : now.name;
+	}
+
 	/** One chapter. */
 	private void card(int chapter, float x0, float y0, float x1, float y1) {
 		Ink ink = this.ink;
@@ -586,16 +599,20 @@ public final class ChaptersSheet extends Glass {
 		List<Mission> missions = this.missions(chapter);
 
 		if (known && started && !missions.isEmpty()) {
+			// (Closer together where the name leaves them little room.)
+			float step = Math.min(8.0F, (x1 - 10.0F - x0 - ink.width(Words.of("chap." + chapter), BODY) - 2.0F) / Math.max(1, missions.size() - 1));
+
 			for (int i = 0; i < missions.size(); i++) {
 				Mission one = missions.get(i);
 				float beat = one.now ? 0.5F + 0.4F * (float) Math.sin(this.time * 3.0F) : 0.0F;
-				this.lamp(x1 - 5.0F - (missions.size() - 1 - i) * 8.0F, lamps, 2.0F, one.done ? 1.0F : beat);
+				this.lamp(x1 - 5.0F - (missions.size() - 1 - i) * step, lamps, 2.0F, one.done ? 1.0F : beat);
 			}
 		}
 
-		String status = this.status(chapter);
+		String status = this.status(chapter, x1 - x0);
 		float size = tight || ink.width(status, BODY) > x1 - x0 ? SMALL : BODY;
-		ink.text(ink.fit(status, x1 - x0, size), x0, size == SMALL && !tight ? y + 1.5F : y, Ink.tone(started ? 0xFFE7BF : DIM, 1.0F), size);
+		// (A long name may reach a little into the gap between the two.)
+		ink.text(ink.fit(status, x1 - x0 + 5.0F, size), x0, size == SMALL && !tight ? y + 1.5F : y, Ink.tone(started ? 0xFFE7BF : DIM, 1.0F), size);
 
 		if (!known) {
 			// (It is being looked up: a light runs along behind the words.)
@@ -702,7 +719,7 @@ public final class ChaptersSheet extends Glass {
 		this.picture(chapter, px, y0, x1, foot, 0.4F);
 		y = foot + (tight ? 6.0F : 9.0F);
 		Mission now = this.missions(chapter).stream().filter(Mission::now).findFirst().orElse(null);
-		String words = !again.isEmpty() ? Words.of("chap.state.again", Words.or("quest." + again, again)) : this.status(chapter);
+		String words = !again.isEmpty() ? Words.of("chap.state.again", Words.or("quest." + again, again)) : this.status(chapter, x1 - px);
 		float size = ink.width(words, BODY) > x1 - px ? SMALL : BODY;
 		ink.text(ink.fit(words, x1 - px, size), px, y, Ink.tone(0xFFE7BF, 1.0F), size);
 		y += 12.0F;
@@ -759,12 +776,15 @@ public final class ChaptersSheet extends Glass {
 		float mid = x0 + (x1 - x0) * 0.48F;
 		float off = this.area("list", x0, y0, mid - 4.0F, y1);
 		float y = y0 - off;
-		float high = tight ? 18.0F : 21.0F;
+		float least = tight ? 18.0F : 21.0F;
 		Mission shown = null;
 
 		for (Mission one : missions) {
 			boolean on = one.id.equals(this.chosen);
 			shown = on ? one : shown;
+			// (A long name takes two lines where there is little room.)
+			List<String> name = ink.split(one.open ? one.name : Words.of("chap.mission.hidden"), mid - x0 - 44.0F, BODY);
+			float high = Math.max(least, name.size() * 9.0F + 6.0F);
 			boolean at = this.box("mission." + one.id, x0, y, mid - 8.0F, y + high, () -> {
 				if (!this.chosen.equals(one.id)) {
 					this.click();
@@ -777,7 +797,11 @@ public final class ChaptersSheet extends Glass {
 			ink.sweep(x0, y, mid - 8.0F, y + high - 1.0F, Ink.tone(LAMP, 0.17F * lit + 0.08F * near), Ink.tone(LAMP, 0.02F * lit));
 			ink.fill(x0, y, x0 + 1.2F, y + high - 1.0F, Ink.tone(LAMP, lit));
 			ink.right(String.valueOf(one.number), x0 + 15.0F, y + high / 2.0F - 4.0F, Ink.tone(one.open ? LAMP : DIM, one.open ? 1.0F : 0.6F), BODY);
-			ink.text(ink.fit(one.open ? one.name : Words.of("chap.mission.hidden"), mid - x0 - 44.0F, BODY), x0 + 21.0F, y + high / 2.0F - 4.0F, Ink.tone(one.open ? WORDS : DIM, one.open ? 1.0F : 0.6F), BODY);
+
+			for (int i = 0; i < name.size(); i++) {
+				ink.text(name.get(i), x0 + 21.0F, y + high / 2.0F - 4.0F + (i - (name.size() - 1) / 2.0F) * 9.0F, Ink.tone(one.open ? WORDS : DIM, one.open ? 1.0F : 0.6F), BODY);
+			}
+
 			float beat = one.now ? 0.5F + 0.4F * (float) Math.sin(this.time * 3.0F) : 0.0F;
 			this.lamp(mid - 15.0F, y + high / 2.0F, 2.2F, one.done ? 1.0F : beat);
 			y += high;

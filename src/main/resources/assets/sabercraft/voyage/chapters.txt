@@ -15,6 +15,7 @@ $chap.wait = Einen Moment … | One moment …
 $chap.state.none = In dieser Welt gibt es keine Geschichte | There is no story in this world
 $chap.state.new = Noch nicht begonnen | Not begun yet
 $chap.state.at = Mission {0} von {1}: {2} | Mission {0} of {1}: {2}
+$chap.state.less = Mission {0}: {1} | Mission {0}: {1}
 $chap.state.done = Durchgespielt | Finished
 $chap.state.day = Tag {0} | Day {0}
 $chap.state.again = Wiederholung: {0} | Replay: {0}
