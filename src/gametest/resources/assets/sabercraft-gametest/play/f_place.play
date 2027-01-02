@@ -8,8 +8,8 @@ draw
 wait 30
 normal
 fresh
-# over an edge
-cmd execute at @p run fill ~-3 ~-12 ~8 ~3 ~-1 ~22 minecraft:air
+# over an edge (what stands where the pit is goes too)
+cmd execute at @p run fill ~-3 ~-12 ~8 ~3 ~3 ~22 minecraft:air
 prop foe e storm 0 0 6.6 180
 wait 4
 look @e
