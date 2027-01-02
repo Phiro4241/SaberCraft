@@ -249,6 +249,15 @@ public final class HudArt {
 		ink.pop();
 	}
 
+	private static List<String> under(Ink ink, @Nullable String under) {
+		return under == null || under.isEmpty() ? List.of() : ink.split(under, Math.min(320.0F, ink.width - 60.0F), Ink.TEXT);
+	}
+
+	/** How high large words begin. (A second line below makes them begin higher: what stands under them keeps clear of the crosshair.) */
+	private static float begins(Ink ink, int rows) {
+		return Math.round(ink.height * 0.24F) - Math.max(0, rows - 1) * 11.0F;
+	}
+
 	/** Large engraved words in the upper third, a plumb line under them, and smaller ones below. Returns where those end. */
 	public static float title(Ink ink, String words, @Nullable String under, float in, float time) {
 		float slow = in * in * (3.0F - 2.0F * in);
@@ -263,9 +272,8 @@ public final class HudArt {
 		boolean tall = ink.engravedWidth(words, size, air) > ink.width - 24.0F;
 		float w = tall ? Math.min(ink.width - 24.0F, ink.width(words, 1.5F)) : ink.engravedWidth(words, size, air);
 		float cx = ink.width / 2.0F;
-		List<String> rows = under == null || under.isEmpty() ? List.of() : ink.split(under, Math.min(320.0F, ink.width - 60.0F), Ink.TEXT);
-		// (A second line below makes it begin higher: what stands under it keeps clear of the crosshair.)
-		float y = Math.round(ink.height * 0.24F) - Math.max(0, rows.size() - 1) * 11.0F;
+		List<String> rows = under(ink, under);
+		float y = begins(ink, rows.size());
 		float high = size * 9.0F;
 		float low = y + high + 12.0F + rows.size() * 11.0F;
 		int none = Ink.tone(0x04141A, 0.0F);
@@ -339,7 +347,7 @@ public final class HudArt {
 	}
 
 	/** Whether what comes over the radio at that height reaches into large words (in a small window it may). */
-	public static boolean reaches(Ink ink, String name, String words, float y, String title) {
+	public static boolean reaches(Ink ink, String name, String words, float y, String title, String under) {
 		List<String> rows = ink.split(words, Math.min(220.0F, ink.width * 0.40F), Ink.TEXT);
 		float right = ink.width(name, Ink.TEXT) + 22.0F;
 
@@ -348,7 +356,7 @@ public final class HudArt {
 		}
 
 		float wide = Math.min(ink.engravedWidth(title, 2.0F, 3.0F), ink.width - 24.0F);
-		return y + 15.0F + rows.size() * 10.0F > ink.height * 0.24F - 3.0F && right + 14.0F > (ink.width - wide) / 2.0F;
+		return y + 15.0F + rows.size() * 10.0F > begins(ink, under(ink, under).size()) - 3.0F && right + 14.0F > (ink.width - wide) / 2.0F;
 	}
 
 	/** Something added, at the lower right. */

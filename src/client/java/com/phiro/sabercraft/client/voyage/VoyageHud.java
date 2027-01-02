@@ -812,7 +812,7 @@ public final class VoyageHud implements HudElement {
 			if (line.kind.equals("radio")) {
 				String name = name(line.under).getString();
 				String words = VoyageClient.text(line.key).getString();
-				spoken |= title != null && HudArt.reaches(ink, name, words, y, VoyageClient.text(title.key).getString());
+				spoken |= title != null && HudArt.reaches(ink, name, words, y, VoyageClient.text(title.key).getString(), !title.under.isEmpty() && Script.has(title.under) ? VoyageClient.text(title.under).getString() : "");
 				y = HudArt.radio(ink, name, words, colour(line.under, true), y, in, time);
 				foot = y;
 			} else {
