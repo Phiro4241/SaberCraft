@@ -69,7 +69,7 @@ public final class HudArt {
 			all += ink.split(part, wide - 4.0F, Ink.TEXT).size() * 10.0F + 2.0F;
 		}
 
-		// (Where it would reach down to the hints: wider, the parts in smaller letters, and of what is done already only its first line.)
+		// (Where it would reach down to the hints: wider and the parts in smaller letters, and where even that is too much only the first line of what is done already.)
 		boolean close = all > ink.height * 0.48F;
 
 		if (close) {
@@ -87,8 +87,20 @@ public final class HudArt {
 			w = Math.max(w, ink.width(row, Ink.TEXT));
 		}
 
+		boolean shorter = false;
+
+		if (close) {
+			float small = h + states.size() * 12.0F;
+
+			for (String part : parts) {
+				small += ink.split(part, wide - 4.0F, size).size() * step + 2.0F;
+			}
+
+			shorter = small > ink.height * 0.48F;
+		}
+
 		for (int i = 0; i < parts.size(); i++) {
-			List<String> some = close && done[i] ? List.of(ink.fit(parts.get(i), wide - 4.0F, size)) : ink.split(parts.get(i), wide - 4.0F, size);
+			List<String> some = shorter && done[i] ? List.of(ink.fit(parts.get(i), wide - 4.0F, size)) : ink.split(parts.get(i), wide - 4.0F, size);
 			lists.add(some);
 			h += some.size() * step + 2.0F;
 
