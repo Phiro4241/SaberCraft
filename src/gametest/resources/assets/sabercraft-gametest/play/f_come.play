@@ -3,8 +3,8 @@ enter m10.guard c2.mother.killed,c2.taken.elin,skills
 lang de
 normal; tough; stage m10.guard; trace rusk; draw; wait 120; shot fco_1a; wait 30; shot fco_1b; wait 140; expect there:rusk; look @rusk; wait 10; shot fco_1
 enter m10.guard c2.mother.killed,c2.fleet.wait,c2.tamsin,c2.taken.wenna,skills
-normal; tough; draw; trace m10.r2; wait 330; expect there:m10.r1,there:m10.r2; look @m10.r1; wait 10; shot fco_2; trace off
+normal; tough; draw; trace m10.r2; wait 330; expect there:m10.r1; expect there:m10.r2; look @m10.r1; wait 10; shot fco_2; trace off
 enter - falcon.landed,has.speeder,seen.ride.speeder,skill.push,hinted.skill.push,said.r.hesk.first
 done m1 m2 m3
 loose on; hour 12; run start s6
-stage s6.corner; tough; wait 40; look @s6.probe; wait 930; shot fco_3; wait 120; shot fco_4; expect there:s6.guard.w1,there:s6.guard.w2; draw; win 60 tmp.cleared.s6.guard
+stage s6.corner; tough; wait 40; look @s6.probe; wait 930; shot fco_3; wait 120; shot fco_4; expect there:s6.guard.w1; expect there:s6.guard.w2; draw; win 60 tmp.cleared.s6.guard
