@@ -274,7 +274,8 @@ public final class StoryHud implements HudElement {
 		}
 
 		Component text = Component.translatable("sabercraft.story.hud.droid_tip", KeyNames.of(com.phiro.sabercraft.client.droid.DroidControl.ABILITY_KEY));
-		HudArt.gain(ink, "look", text.getString(), 0xE8D8A8, height - 34.0F, 1.0F, time);
+		// Over the word beside the bar of one's own strength, which is there while one is hurt.
+		HudArt.gain(ink, "look", text.getString(), 0xE8D8A8, height - 52.0F, 1.0F, time);
 	}
 
 	// --- Who is noticing ----------------------------------------------------------------------------

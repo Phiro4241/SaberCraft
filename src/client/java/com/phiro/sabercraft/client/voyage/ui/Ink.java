@@ -535,6 +535,20 @@ public abstract class Ink {
 		return text.substring(0, end).stripTrailing() + "…";
 	}
 
+	/** The same for something to press. Its words should always have room, so the tests are told. */
+	public String fitButton(String text, float wide, float size) {
+		String fits = this.fit(text, wide, size);
+
+		if (!fits.equals(text)) {
+			cut(BUTTON + text + " (" + Math.round(wide) + ")");
+		}
+
+		return fits;
+	}
+
+	/** For the tests: how what was cut off on a button begins, see {@link #cutForTest}. */
+	public static final String BUTTON = "on a button: ";
+
 	/** Words in so many lines at most: what does not fit ends with dots. */
 	public List<String> split(String text, float wide, float size, int most) {
 		List<String> rows = this.split(text, wide, size);

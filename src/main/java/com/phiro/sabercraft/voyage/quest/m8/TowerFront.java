@@ -16,6 +16,7 @@ import com.phiro.sabercraft.voyage.Where;
 import com.phiro.sabercraft.voyage.fight.Battle;
 import com.phiro.sabercraft.voyage.fight.Mate;
 import com.phiro.sabercraft.voyage.force.Movable;
+import com.phiro.sabercraft.voyage.quest.Side;
 
 /**
  * Phase 34: the third front: the foot of the bell tower. What they have put there ticks, faster and
@@ -98,9 +99,16 @@ final class TowerFront {
 		Night.posted(s, "mira", Where.map(282.2, 87.0, 239.8, 60.0F));
 		s.overhear("mira", "m8.tower.1");
 		Night.vial(s, 2, 200);
+		Where hatch = Where.map(277.5, 87.0, 247.6, 90.0F);
+
+		if (s.restored()) {
+			// (Begun again she is there from the first picture on: nobody has walked anywhere yet that she could come from.)
+			Night.posted(s, "kestrel", hatch);
+		}
+
 		s.after(90, () -> {
 			// Out of a roof hatch, with her tools between her teeth.
-			Night.posted(s, "kestrel", Where.map(277.5, 87.0, 247.6, 90.0F));
+			Night.posted(s, "kestrel", hatch);
 			s.bark("kestrel", "m8.tower.2");
 			s.after(70, () -> s.hint("hint.m8.well"));
 		});
@@ -346,7 +354,10 @@ final class TowerFront {
 		s.after(96, () -> Night.bell(s, 1));
 		s.after(150, () -> s.bark("kestrel", "m8.tower.5"));
 		s.after(236, () -> {
-			Actor marl = s.cast("marl", Where.map(280.4, 87.0, 256.0, 10.0F));
+			// (From where he stands, if he has fought here; else from round a corner.)
+			Actor here = s.actor("marl");
+			Actor marl = s.cast("marl", here != null && !here.hidden && !here.down() && Where.PLANET.equals(here.place) && here.distance(s.pos()) < 30.0 ? here.where()
+					: Side.unseen(s, Where.map(280.4, 87.0, 256.0, 10.0F), s.pos()));
 			marl.hold("lantern");
 			Vec3 me = s.pos();
 			s.walk(marl, new Where(Where.PLANET, me.add(marl.pos().subtract(me).normalize().scale(2.6)), Float.NaN), 5.0, null);

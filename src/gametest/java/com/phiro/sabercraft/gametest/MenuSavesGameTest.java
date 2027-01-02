@@ -82,6 +82,8 @@ public class MenuSavesGameTest implements FabricClientGameTest {
 			client.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
 			SaberLanguage.set(SaberLanguage.GERMAN);
 		});
+		// (What the classes before this one had on the screen is no part of it. Only a button with half its words is a fault wherever that was.)
+		context.computeOnClient(client -> Ink.cutForTest()).stream().filter(words -> words.startsWith(Ink.BUTTON)).forEach(words -> this.cut.add("before: " + words));
 		OsmaraMap.get().buildAll();
 
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {

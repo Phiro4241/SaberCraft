@@ -350,7 +350,7 @@ public final class Fights implements Feature {
 	}
 
 	/** So long one of a wave waits (ticks) for the player to look away from where they begin. */
-	private static final int LURK = 60;
+	private static final int LURK = 140;
 
 	/** One of a wave begins: soldiers only where nobody looks just now, as long as that can be waited for. */
 	private static void come(VoyageSession s, String group, int number, String kind, List<Where> covers, int patience) {

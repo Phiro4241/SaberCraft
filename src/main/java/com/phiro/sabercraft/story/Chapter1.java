@@ -1767,7 +1767,8 @@ public final class Chapter1 implements Chapter {
 		InteriorPlan plan = ShipInteriors.planAt(s.destroyer.getX() + 1.0, s.destroyer.getZ() + 1.0);
 
 		if (plan != null) {
-			int wanted = s.mission == 4 ? 3 : 0;
+			// Mission 5: one step down; the emergency lights (the client, after the copy) dim it further.
+			int wanted = s.mission == 4 ? 1 : 0;
 
 			if (InteriorSystems.lightStep(level, s.destroyer, plan) != wanted) {
 				InteriorSystems.setLightStep(level, s.destroyer, plan, wanted);

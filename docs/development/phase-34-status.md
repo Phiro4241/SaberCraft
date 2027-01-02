@@ -173,6 +173,7 @@ After the main story had been finished by hand, the order was 14 sections, for b
 | What moves | Doors, hatches, gates and platforms are seen moving, and stand where they belong when a scene is skipped or a game is loaded in the middle of it (`client/voyage`, slides and gates). |
 | Water | Breaking up through it, spray, run-off and waves, with the sound when it really meets (`Surges`). |
 | Films | The camera turns to the next picture with the server's word that everybody is in place (`film.cut`), not by its own clock a moment before: after some cuts it looked the wrong way for one tick. `FilmWatch` tells such turns (`SWING`). |
+| People in narrow places | Whoever does not get on is found out by where they are every half second, not by how long they have been going round somebody: they ask for room, then squeeze through (`Passing`). `VoyageAudit` writes the steps of everybody who was held up for more than a second into the log (`HOLD`). |
 | One menu | The key **I** opens the same glass as the title screen's choice of the chapter: story, blade, abilities, looks, settings, and the language at its foot. Looking at anything never touches a saved game and beginning anew asks first (`MenuSavesGameTest`: nine combinations of saved games in four windows). |
 | Language | Words, subtitles and voices change together, at any moment, and stay (`r_lang` in the scripts). |
 | Clothes | Worn over the player's own skin, each with a cut of its own (`tools/paint_clothes.py` is the only source), tried on on one's own figure, changed or taken off in the menu. |

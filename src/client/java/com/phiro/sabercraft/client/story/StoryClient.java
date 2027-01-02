@@ -1426,6 +1426,12 @@ static final int CHECKPOINT_TICKS = 60;
 		return s != null && s.active() && origin.equals(s.destroyer());
 	}
 
+	/** Whether the story's ship runs on its emergency lights now (from the copy until the saber). */
+	public static boolean emergency() {
+		StoryStatePayload s = state;
+		return s != null && s.active() && s.mission() >= 4 && s.known().contains("know.download") && !s.known().contains("saber.taken");
+	}
+
 	/** Phase 20: whether the crew of the mission now is wary (after an alarm, until the mission ends). */
 	static boolean wary() {
 		StoryStatePayload s = state;
@@ -1446,7 +1452,7 @@ static final int CHECKPOINT_TICKS = 60;
 			return null;
 		}
 
-		boolean emergency = s.mission() >= 4 && s.known().contains("know.download") && !s.known().contains("saber.taken");
+		boolean emergency = emergency();
 		int alarm = s.alarm();
 
 		if (!emergency && alarm < 2) {
@@ -1462,7 +1468,7 @@ static final int CHECKPOINT_TICKS = 60;
 			light[3] = 1.0F;
 			light[4] = 0.34F;
 			light[5] = 0.28F;
-			light[6] = 0.5F;
+			light[6] = 0.78F;
 		}
 
 		// Phase 27: the setting that brightens the story's darkening (less dark, the colours kept).

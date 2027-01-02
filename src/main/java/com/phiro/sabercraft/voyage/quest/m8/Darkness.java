@@ -355,6 +355,9 @@ final class Darkness {
 
 		roof(s);
 
+		Plea.waits(s, HEDDA);
+		Plea.waits(s, NURSE);
+
 		if (s.near(HEDDA.at().at(), 24.0)) {
 			Plea.begin(s, HEDDA);
 		}

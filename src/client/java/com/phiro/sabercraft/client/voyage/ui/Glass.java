@@ -257,7 +257,7 @@ public abstract class Glass extends Sheet {
 
 	private void label(String words, float x0, float y0, float x1, float y1, int argb) {
 		float size = this.ink.width(words, BODY) > x1 - x0 - 8.0F ? SMALL : BODY;
-		String fits = this.ink.fit(words, x1 - x0 - 6.0F, size);
+		String fits = this.ink.fitButton(words, x1 - x0 - 6.0F, size);
 		this.ink.middle(fits, (x0 + x1) / 2.0F, (y0 + y1) / 2.0F - 4.0F * this.ink.size(size), argb, size);
 	}
 

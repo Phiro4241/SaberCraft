@@ -123,6 +123,12 @@ final class VoyageAudit {
 
 	/** Where whoever goes somewhere was two seconds ago. */
 	private static final Map<String, Vec3> WENT = new HashMap<>();
+	/** Everybody's last two seconds (every fourth tick), told of whoever did not get on, and of who stood beside them. */
+	private static final Map<String, java.util.ArrayDeque<String>> STEPS = new HashMap<>();
+	/** Where whoever is on their way was held up, and (as the height) since when. */
+	private static final Map<String, Vec3> HELD = new HashMap<>();
+	/** Who was letting somebody cross or going round them when it was last looked. */
+	private static final java.util.Set<String> LET = new java.util.HashSet<>();
 
 	/** The last second of everybody's steps: how far the legs went, and from where. */
 	private static final Map<String, double[]> LEGS = new HashMap<>();
@@ -232,7 +238,39 @@ final class VoyageAudit {
 		}
 	}
 
-	/** Whoever is on their way comes further: within two seconds at least a step. */
+	private static void steps(VoyageSession s) {
+		for (Actor a : s.actors()) {
+			if (!a.hidden && s.on(a.place) && person(a) && a.distance(s.pos()) < NEAR) {
+				java.util.ArrayDeque<String> last = STEPS.computeIfAbsent(a.key, k -> new java.util.ArrayDeque<>());
+				last.add(String.format(Locale.ROOT, "%.2f,%.2f%s%s", a.x, a.z, a.walking() ? "w" : "", a.passes().equals("0/0/0/0") ? "" : ":" + a.passes()));
+
+				if (last.size() > 11) {
+					last.removeFirst();
+				}
+
+				// (Held up for more than a second: told in the log, but no fault yet, see {@link #stuck}.)
+				if (a.walking() && !a.down() && !a.key.startsWith("sky.") && !a.look.startsWith("prop:") && last.size() > 7) {
+					Vec3 then = HELD.get(a.key);
+
+					if (then == null || Math.hypot(then.x - a.x, then.z - a.z) > 0.35) {
+						HELD.put(a.key, new Vec3(a.x, s.time(), a.z));
+					} else if (s.time() - then.y >= 24 && s.time() - then.y < 28) {
+						SaberCraft.LOGGER.info("HOLD {} at {} {} to {}: {}", a.key, String.format(Locale.ROOT, "%.2f", a.x), String.format(Locale.ROOT, "%.2f", a.z), a.goal(), last);
+
+						for (Actor o : s.actors()) {
+							if (o != a && !o.hidden && o.place.equals(a.place) && o.distance(a.pos()) < 1.5) {
+								SaberCraft.LOGGER.info("HOLD   by {} ({}, act {}): {} to {}", o.key, o.look, o.act, STEPS.get(o.key), o.goal());
+							}
+						}
+					}
+				} else {
+					HELD.remove(a.key);
+				}
+			}
+		}
+	}
+
+	/** Whoever is on their way comes further: within two seconds at least a step, and within four who stops to let somebody cross. */
 	private static void stuck(VoyageSession s) {
 		Map<String, Vec3> now = new HashMap<>();
 
@@ -241,12 +279,22 @@ final class VoyageAudit {
 				Vec3 before = WENT.get(a.key);
 				now.put(a.key, a.pos());
 
-				if (before != null && before.distanceTo(a.pos()) < 0.4) {
+				if (before == null || before.distanceTo(a.pos()) >= 0.4) {
+					LET.remove(a.key);
+				} else if (!a.lets() && a.moved < 0.02F || !LET.add(a.key)) {
+					// (Who lets somebody cross or is just going round them has until the next look.)
 					String what = a.key + " (" + a.look + ") comes no further";
 
 					if (TOLD.put("stuck " + a.key, what) == null || s.time() % 80 == 0) {
-						SaberCraft.LOGGER.warn("AUDIT {} at {} {} {}, act {}, wants to go to {} (stages {})", what, String.format(Locale.ROOT, "%.2f", a.x), String.format(Locale.ROOT, "%.2f", a.y), String.format(Locale.ROOT, "%.2f", a.z), a.act, a.goal(),
+						SaberCraft.LOGGER.warn("AUDIT {} at {} {} {}, act {}, wants to go to {}, lets somebody cross {}, beside {} (stages {})", what, String.format(Locale.ROOT, "%.2f", a.x), String.format(Locale.ROOT, "%.2f", a.y), String.format(Locale.ROOT, "%.2f", a.z), a.act, a.goal(), a.lets(),
+								s.actors().stream().filter(o -> o != a && !o.hidden && o.place.equals(a.place) && o.distance(a.pos()) < 2.5).map(o -> o.key + String.format(Locale.ROOT, " %.1f", o.distance(a.pos())) + (o.walking() ? " walks" : "")).toList(),
 								s.stages().stream().map(Object::toString).toList());
+
+						for (Actor o : s.actors()) {
+							if (o == a || !o.hidden && o.place.equals(a.place) && o.distance(a.pos()) < 1.8) {
+								SaberCraft.LOGGER.info("AUDIT steps of {}: {} to {}", o.key, STEPS.get(o.key), o.goal());
+							}
+						}
 					}
 				}
 			}
@@ -307,6 +355,10 @@ final class VoyageAudit {
 
 			if (!s.filming()) {
 				through(s);
+
+				if (server.getTickCount() % 4 == 0) {
+					steps(s);
+				}
 
 				if (server.getTickCount() % 40 == 0) {
 					stuck(s);

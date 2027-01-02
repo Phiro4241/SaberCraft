@@ -121,10 +121,14 @@ public final class Actor {
 	private int blocked;
 	/** For how many ticks it has been going round somebody, see {@link Passing}. */
 	int round;
-	/** To which side it goes round them (1, -1; 0: not yet chosen), and where it was when it was last looked whether it gets on. */
+	/** To which side it goes round them (1, -1; 0: not yet chosen). */
 	int goesBy;
-	double roundX;
-	double roundZ;
+	/** Whether it gets on: ticks of walking since that was last looked at, where it was then, how often in a row it had not, and whether it has yet to do something about that. */
+	int paced;
+	double pacedX;
+	double pacedZ;
+	int stuck;
+	boolean urges;
 	/** For how many ticks it has waited for somebody to cross. */
 	int yielded;
 	private @Nullable Track track;
@@ -275,6 +279,7 @@ public final class Actor {
 		this.arrived = arrived;
 		this.arriveYaw = endYaw;
 		this.blocked = 0;
+		this.paced = 0;
 		this.waits = false;
 
 		if (points.isEmpty()) {
@@ -395,6 +400,16 @@ public final class Actor {
 
 	public boolean walking() {
 		return !this.way.isEmpty() || this.track != null;
+	}
+
+	/** For the log: how it gets past the others just now (see {@link Passing}): ticks of going round, the side, ticks of waiting, how often it was held up. */
+	public String passes() {
+		return this.round + "/" + this.goesBy + "/" + this.yielded + "/" + this.stuck;
+	}
+
+	/** Whether it has just stood still to let somebody cross its way (two seconds at most, see {@link Passing}). */
+	public boolean lets() {
+		return this.yielded > 0;
 	}
 
 	public @Nullable Vec3 goal() {

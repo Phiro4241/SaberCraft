@@ -19,6 +19,7 @@ import com.phiro.sabercraft.voyage.Where;
 import com.phiro.sabercraft.voyage.Wildlife;
 import com.phiro.sabercraft.voyage.fight.Battle;
 import com.phiro.sabercraft.voyage.fight.Healing;
+import com.phiro.sabercraft.voyage.quest.Side;
 
 /** Phase 34: what every stage of that night has in common: the hour, the fog, the lamps, the bell, those who run, help after failures. */
 final class Night {
@@ -269,23 +270,44 @@ final class Night {
 		boolean beds = s.has("c2.infirmary");
 		s.add("m8.hurt", 1);
 		s.after(30, () -> s.call(key, "~m8.hurt"));
-		s.after(beds ? 80 : 160, () -> {
-			Actor actor = s.actor(key);
+		s.after(beds ? 80 : 160, () -> carried(s, key, beds, 6));
+	}
 
-			if (actor != null && actor.down()) {
-				Actor bearer = Town.thing(s, "m8.bearer." + key, "docker:" + (s.count("m8.hurt") % 7 + 1), new Where(Where.PLANET, actor.pos().add(1.2, 0.0, 0.4), 0.0F));
-				bearer.act("hug");
+	/** Somebody comes for them from where the player does not look, takes them up and carries them to the doctor; if there is no such place just now, a moment later. */
+	private static void carried(VoyageSession s, String key, boolean beds, int again) {
+		Actor actor = s.actor(key);
 
-				if (beds) {
-					s.bark(bearer.key, "m8.ribbon");
-				}
+		if (actor == null || !actor.down()) {
+			return;
+		}
 
-				s.after(50, () -> {
-					s.dismiss(key);
-					s.walk(bearer, Where.of("town.medic"), 3.0, () -> s.gone(bearer.key));
-				});
+		Where beside = new Where(Where.PLANET, actor.pos().add(1.2, 0.0, 0.4), 0.0F);
+		Where from = Side.unseen(s, beside, actor.pos());
+
+		if (from == beside && again > 0 && Battle.watched(s, beside.at())) {
+			s.after(30, () -> carried(s, key, beds, again - 1));
+			return;
+		}
+
+		Actor bearer = Town.thing(s, "m8.bearer." + key, "docker:" + (s.count("m8.hurt") % 7 + 1), from);
+		Runnable takes = () -> {
+			bearer.act("hug");
+
+			if (beds) {
+				s.bark(bearer.key, "m8.ribbon");
 			}
-		});
+
+			s.after(50, () -> {
+				s.dismiss(key);
+				s.walk(bearer, Where.of("town.medic"), 3.0, () -> s.gone(bearer.key));
+			});
+		};
+
+		if (from == beside) {
+			takes.run();
+		} else {
+			s.walk(bearer, beside, 4.6, takes);
+		}
 	}
 
 	/** People run past, one after the other, with what they could carry, and are gone at the end of their way. */

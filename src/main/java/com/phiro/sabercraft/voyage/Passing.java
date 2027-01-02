@@ -18,17 +18,25 @@ public final class Passing {
 	private static final double NEAR = 64.0;
 	/** Where somebody else has one's place, one stops so far before it. */
 	private static final double BEFORE = 0.95;
+	/** A point of the way is passed when one has been so near to it, on the way round somebody. */
+	private static final double BESIDE = 1.1;
 	/** From so far off one sees that it is taken, and looks for another beside it. */
 	private static final double SEES = 2.4;
 	/** After so many ticks of going round (three close together, a dead end) one goes straight on. */
 	private static final int PATIENCE = 70;
+	/** And after so many blocks, if it is somebody who stands there: that is once round half of them, and on. Where that was not enough they stand in the only way there is. */
+	private static final double HALFWAY = 3.6;
 	/** For at least so many ticks, then. */
 	private static final int STRAIGHT = 30;
 	/** Shoulder to shoulder: so near one squeezes past somebody then, and only where that does not help either one goes on regardless. */
 	private static final double SQUEEZE = 0.52;
 	private static final int SQUEEZES = 60;
-	/** So often (ticks) it is looked whether whoever goes round somebody gets on at all. */
+	/** So often (ticks) it is looked whether whoever is on their way gets on at all. */
 	private static final int HOLDS = 10;
+	/** Found so often in a row not to get on: one squeezes past, though one of them was asked to make room. */
+	private static final int TIGHT = 3;
+	/** Not even where that does not help either does one go nearer than this, for as long as one squeezes: sideways, then. */
+	private static final double THIN = 0.34;
 	/** So near two whose ways cross do not come: one of them waits. */
 	private static final double CROSSES = 0.62;
 	/** Not even who may go first comes so near to somebody who does not see them. */
@@ -68,7 +76,8 @@ public final class Passing {
 		Vec3 now = a.pos();
 		Ways ways = s.ways(a.place);
 
-		if (a.leaveOut((point, after) -> taken(s, a, point, last) && ways.straight(now, after))) {
+		// (And whoever had to go round somebody does not turn back for a point they have just been led past.)
+		if (a.leaveOut((point, after) -> (a.round > 0 && Math.hypot(point.x - now.x, point.z - now.z) < BESIDE || taken(s, a, point, last)) && ways.straight(now, after))) {
 			// (Without those points on the straight line that lie in somebody's place again: they would never be reached.)
 			a.lead(ways.follow(now, a.next()).stream().filter(point -> !taken(s, a, point, last) || point.equals(a.next())).toList());
 		}
@@ -207,6 +216,8 @@ public final class Passing {
 			return next;
 		}
 
+		paces(a, from, step);
+
 		if (a.round > PATIENCE) {
 			// (Straight on for a while, and until they are out of it: else two who are both on their way turn round each other for good.)
 			a.round = a.round < PATIENCE + STRAIGHT || taken(s, a, from, end) ? a.round + 1 : 0;
@@ -215,11 +226,13 @@ public final class Passing {
 
 		if (a.yielded < WAITS && yields(s, a, from, next)) {
 			a.yielded++;
+			a.paced = 0;
 			return from;
 		}
 
 		a.yielded = Math.max(0, a.yielded - 1);
 		boolean asked = false;
+		boolean stands = false;
 
 		for (Actor other : s.actors()) {
 			if (!hinders(a, other) || goal(other, end)) {
@@ -232,13 +245,14 @@ public final class Passing {
 				continue;
 			}
 
-			if (a.round > ASKS && a.round % 12 == 0 && other.moved < 0.004F && s.room.asks(other, a, to)) {
+			if ((a.urges || a.round > ASKS && a.round % 12 == 0) && other.moved < 0.004F && s.room.asks(other, a, to)) {
 				// (Past them there is no way: they make room.)
-				a.round = Math.min(a.round, PATIENCE - 24);
+				a.round = Math.clamp((int) (HALFWAY / step) - 24, 1, Math.max(1, Math.min(a.round, PATIENCE - 24)));
 				asked = true;
 			}
 
 			now = round(s, a, from, now, to, other.x, other.z, wide, step);
+			stands |= now != next && other.moved < 0.004F;
 		}
 
 		Vec3 me = s.pos();
@@ -252,17 +266,37 @@ public final class Passing {
 
 		if (a.round == 0) {
 			a.goesBy = 0;
-		} else if (now != next && a.round % HOLDS == 1) {
-			// (To and fro between two, before a gap too narrow for this: that is no going round, it is walking on the spot. Straight on, then.)
-			if (a.round > HOLDS && !asked && Math.hypot(from.x - a.roundX, from.z - a.roundZ) < step * HOLDS * 0.3) {
-				a.round = PATIENCE + 1;
-			}
+		}
 
-			a.roundX = from.x;
-			a.roundZ = from.z;
+		if (stands && !asked && a.round > HALFWAY / step) {
+			a.round = PATIENCE + 1;
+		}
+
+		if (a.urges && now != next) {
+			// (To and fro between two, before a gap too narrow for this: that is no going round, it is walking on the spot. Straight on, then.)
+			a.round = asked && a.stuck < TIGHT ? a.round : PATIENCE + 1;
+			a.urges = false;
 		}
 
 		return now;
+	}
+
+	/**
+	 * Looks whether somebody gets on: by where they are, never by how long they have been going round. (Between two who stand
+	 * close together every other step is one round somebody, and the next is not.)
+	 */
+	private static void paces(Actor a, Vec3 from, double step) {
+		if (a.paced++ % HOLDS != 0) {
+			return;
+		}
+
+		if (a.paced > 1) {
+			a.urges = Math.hypot(from.x - a.pacedX, from.z - a.pacedZ) < step * HOLDS * 0.3;
+			a.stuck = a.urges ? a.stuck + 1 : 0;
+		}
+
+		a.pacedX = from.x;
+		a.pacedZ = from.z;
 	}
 
 	/** Straight on, but between those who stand there and not through them. */
@@ -271,14 +305,20 @@ public final class Passing {
 
 		for (Actor other : s.actors()) {
 			if (other.moved < 0.004F && hinders(a, other) && !goal(other, end)) {
-				double wide = room(other.pos(), SQUEEZE, end);
+				// (The longer it does not help, the nearer: between two who stand there it is the middle, and never one of them.)
+				double wide = room(other.pos(), Math.max(THIN, SQUEEZE - 0.07 * a.stuck), end);
 
 				if (Math.hypot(now.x - other.x, now.z - other.z) < wide) {
 					now = round(s, a, from, now, to, other.x, other.z, wide, step);
+
+					if (a.urges) {
+						s.room.asks(other, a, to);
+					}
 				}
 			}
 		}
 
+		a.urges &= now == next;
 		return now;
 	}
 

@@ -574,7 +574,7 @@ final class StoryRooms {
 	 * out now and then (more often towards the end), the whole field blinking off for a frame or
 	 * two, its colour paling; the bands near the emitter's end, where M-31 works, go first.
 	 */
-	static void fieldFlicker(MeshBuilder b, float x0, float x1, float seconds, float p) {
+	static void fieldFlicker(MeshBuilder b, float x0, float x1, float seconds, float p, int field) {
 		int frame = (int) (seconds * 30.0F);
 		// The whole field off for a moment: rarely at first, often at the end.
 		float off = hash(frame, 7);
@@ -600,7 +600,7 @@ final class StoryRooms {
 			float shift = hash(frame + k * 31, 11) < p * 0.4F ? (hash(frame, k + 5) - 0.5F) * 0.3F : 0.0F;
 			float a0 = Math.max(x0, x0 + shift);
 			float a1 = Math.min(x1, x1 + shift);
-			int colour = (Math.max(0, Math.min(255, alpha)) << 24) | (p > 0.6F && hash(frame, k) < 0.3F ? 0xC8E0FF : 0x78B8FF);
+			int colour = (Math.max(0, Math.min(255, alpha)) << 24) | (p > 0.6F && hash(frame, k) < 0.3F ? field | 0xC8C0C0 : field);
 			b.layer(Layer.HOLO).fullBright().colourAlpha(colour).tile(InteriorAtlas.IMP_FORCE_FIELD_GLOW, 1.0F).anim(InteriorScene.ANIM_SHIMMER).twoSided(true);
 			b.rect(a0, top - k * height, CELL_FRONT + 0.5F, a1 - a0, 0, 0, 0, -height + 0.01F, 0);
 		}
@@ -844,6 +844,8 @@ final class StoryRooms {
 		// Phase 26: the one M-31 works on stutters first (stripes drop out, the whole field blinks,
 		// more and more often, brighter where the sparks fly) before it dies.
 		float flicker = story ? StoryClient.effect("field_flicker", 0.0F) : -1.0F;
+		// (On the emergency lights it burns red as every lamp: a blue one would all but vanish in that light.)
+		int field = story && StoryClient.emergency() ? 0xFF8868 : 0x78B8FF;
 
 		for (int i = 0; i < CELLS.length; i++) {
 			int[] cell = CELLS[i];
@@ -853,11 +855,11 @@ final class StoryRooms {
 				float x1 = cell[1] + 1;
 
 				if (i == 1 && flicker >= 0.0F) {
-					fieldFlicker(b, x0, x1, seconds, flicker);
+					fieldFlicker(b, x0, x1, seconds, flicker, field);
 					continue;
 				}
 
-				b.layer(Layer.HOLO).fullBright().colourAlpha(0x5878B8FF).tile(InteriorAtlas.IMP_FORCE_FIELD_GLOW, 1.0F).anim(InteriorScene.ANIM_SHIMMER)
+				b.layer(Layer.HOLO).fullBright().colourAlpha((field == 0x78B8FF ? 0x58000000 : 0x78000000) | field).tile(InteriorAtlas.IMP_FORCE_FIELD_GLOW, 1.0F).anim(InteriorScene.ANIM_SHIMMER)
 						.twoSided(true);
 				b.rect(x0, H + 2.86F, CELL_FRONT + 0.5F, x1 - x0, 0, 0, 0, -2.74F, 0);
 				b.twoSided(false).layer(Layer.SOLID).worldLight().white().anim(0);

@@ -7,6 +7,7 @@ import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Lamps;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.Battle;
 import com.phiro.sabercraft.voyage.fight.Jaw;
 
 /**
@@ -28,6 +29,19 @@ final class Plea {
 	private Plea() {
 	}
 
+	/** They crouch there already before anything comes for them, so that nobody appears before the player's eyes. */
+	static void waits(VoyageSession s, Case plea) {
+		if (s.actor(plea.key()) != null || s.has("tmp." + plea.key()) || s.has("m8.saved." + plea.id) || s.has("m8.lost." + plea.id) || Battle.watched(s, plea.at.at())) {
+			return;
+		}
+
+		Actor who = s.cast(plea.key(), plea.look, plea.at);
+		who.talks = false;
+		who.safe = true;
+		who.hold(plea.held);
+		who.act("cower");
+	}
+
 	static void begin(VoyageSession s, Case plea) {
 		String done = "m8.saved." + plea.id;
 
@@ -36,7 +50,7 @@ final class Plea {
 		}
 
 		s.set("tmp." + plea.key());
-		Actor who = s.cast(plea.key(), plea.look, plea.at);
+		Actor who = s.actor(plea.key()) instanceof Actor there ? there : s.cast(plea.key(), plea.look, plea.at);
 		who.talks = false;
 		who.side = Actor.Side.FRIEND;
 		who.safe = false;
