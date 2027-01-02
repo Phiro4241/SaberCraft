@@ -260,7 +260,16 @@ public class MenuSavesGameTest implements FabricClientGameTest {
 		Ink.cutForTest();
 
 		for (int[] window : WINDOWS) {
+			// (The page of the window before is still open. While the window changes its size that page may be drawn
+			// once as it was laid out before; what counts is how it stands there afterwards.)
 			this.size(window);
+			List<String> between = this.context.computeOnClient(client -> Ink.cutForTest());
+			this.context.waitTicks(3);
+			String after = "the open page in the new window " + window[0] + "x" + window[1] + "@" + window[2] + ": ";
+			boolean small = window[0] == 854;
+			List<String> stays = this.context.computeOnClient(client -> Ink.cutForTest());
+			stays.stream().filter(words -> !(small && words.matches("(?s).* \\(\\d+ x \\d+\\)"))).forEach(words -> cut.add(after + words));
+			SaberCraft.LOGGER.info("MENUSAVES {} while it changed {}, afterwards {}", after, between, stays);
 
 			for (String language : List.of(SaberLanguage.GERMAN, SaberLanguage.ENGLISH)) {
 				// (The build server: each window in one of the two.)

@@ -200,8 +200,9 @@ final class VoyageAudit {
 				continue;
 			}
 
-			// (The body's yaw now; how far it has turned in all; within how many ticks; which way last; how often it has turned round; where it is.)
-			double[] t = TURNS.computeIfAbsent(a.key, k -> new double[] {a.yaw, 0.0, 0.0, 0.0, 0.0, a.x, a.z});
+			// (The body's yaw now; how far it has turned in all; within how many ticks; which way last; how often it has turned round; where it is;
+			// how far it has turned without turning round, now and at the most.)
+			double[] t = TURNS.computeIfAbsent(a.key, k -> new double[] {a.yaw, 0.0, 0.0, 0.0, 0.0, a.x, a.z, 0.0, 0.0});
 
 			if (a.look.startsWith("prop:") && Math.hypot(a.x - t[5], a.z - t[6]) > 0.005) {
 				// (Carried by others, as a bed is: it turns as they go round a corner.)
@@ -226,14 +227,19 @@ final class VoyageAudit {
 			if (Math.abs(d) > 0.4) {
 				if (d * t[3] < 0.0) {
 					t[4]++;
+					t[7] = 0.0;
 				}
 
 				t[3] = d;
 			}
 
+			t[7] += Math.abs(d);
+			t[8] = Math.max(t[8], t[7]);
+
 			// (Counted here: the time of a stage stands still while a film runs.)
 			if (++t[2] >= 60.0) {
-				if (t[1] > 100.0 && t[4] >= 3 || t[1] > 45.0 && t[4] >= 5) {
+				// (Without the longest turn: whoever turns to somebody and then follows them with their eyes as they run past is no fault.)
+				if (t[1] > 100.0 && t[1] - t[8] > 60.0 && t[4] >= 3 || t[1] > 45.0 && t[4] >= 5) {
 					String what = a.key + " (" + a.look + ") turns to and fro";
 					TOLD.put("turns " + a.key, what);
 					SaberCraft.LOGGER.warn("AUDIT MARCH {} at {} {} {}: {} degrees in {} ticks, {} times round, act {}, film {} (stages {}):{}", what, String.format(Locale.ROOT, "%.2f", a.x), String.format(Locale.ROOT, "%.2f", a.y), String.format(Locale.ROOT, "%.2f", a.z),
