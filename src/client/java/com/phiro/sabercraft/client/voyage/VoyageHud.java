@@ -775,6 +775,8 @@ public final class VoyageHud implements HudElement {
 		// (Three of them at once reach up to where a title stands: it makes way for what is said.)
 		if (title != null && SheetHud.top(ink, words) - lift < ink.height * 0.24F + 38.0F) {
 			title.age = Math.max(title.age, title.length - Math.min(16, title.age));
+			// (And what is said comes up as it goes, so that the two never lie one across the other.)
+			in *= Mth.clamp(1.0F - titled(0.0F) * 2.0F, 0.0F, 1.0F);
 		}
 
 		HudArt.low(ink, words, in, lift);
