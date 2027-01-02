@@ -88,6 +88,8 @@ public final class VoyageHud implements HudElement {
 	private static float lift;
 	/** Where the highest of those lines begins, 0: there is none. */
 	private static float lowest;
+	/** The same in the last picture. */
+	private static float before;
 	/** Whether it stands under the crosshair just now what the use key does. */
 	private static boolean prompted;
 	private static @Nullable Passing title;
@@ -412,6 +414,7 @@ public final class VoyageHud implements HudElement {
 		int width = graphics.guiWidth();
 		int height = graphics.guiHeight();
 		Font font = client.font;
+		before = lowest;
 		lowest = 0.0F;
 		boolean plain = !FilmPlayer.running() && !client.gui.hud.isHidden() && (client.gui.screen() == null || client.gui.screen().isInGameUi() && !TalkScreen.is(client.gui.screen()));
 
@@ -765,8 +768,9 @@ public final class VoyageHud implements HudElement {
 		float under = prompted ? 36.0F : com.phiro.sabercraft.client.voyage.fight.FightClient.labels() ? 24.0F : -100.0F;
 
 		if (SheetHud.top(ink, words) - lift < ink.height / 2.0F + under) {
-			// (Under a title a little lower: its second line ends just above.)
-			lift = Math.max(lift, ink.height / 2.0F - (title != null ? 65.0F : 44.0F) + SheetHud.overHigh(ink));
+			// (Under a title a little lower: its second line ends just above. Not where words stand at the crosshair: there the title makes way.)
+			float lower = com.phiro.sabercraft.client.voyage.fight.FightClient.labels() ? 0.0F : Math.min(1.0F, 2.0F * titled(0.0F));
+			lift = Math.max(lift, ink.height / 2.0F - 44.0F - 21.0F * lower + SheetHud.overHigh(ink));
 		}
 
 		// (In a small window a long list of what is to be done leaves less room.)
@@ -789,7 +793,8 @@ public final class VoyageHud implements HudElement {
 		if (title != null && waited == 0) {
 			float below = HudArt.title(ink, VoyageClient.text(title.key).getString(), !title.under.isEmpty() && Script.has(title.under) ? VoyageClient.text(title.under).getString() : "", titled(partial), time);
 
-			if (title.length > 150) {
+			// (How to send it away is left out as soon as a line stands right below.)
+			if (title.length > 150 && (before <= 0.0F || before > below + 13.0F)) {
 				ink.middle(VoyageClient.text("card.away").getString(), width / 2.0F, below + 3.0F, Ink.tone(Sheet.DIM, titled(partial) * Mth.clamp((title.age - 30.0F) / 20.0F, 0.0F, 0.9F)), Sheet.SMALL);
 			}
 		}
