@@ -77,9 +77,10 @@ final class DestroyerFittings {
 		boolean hall = s.in("hangar");
 		float wide = hall ? 2.6F : 1.5F;
 		float tall = Math.min(hall ? 9.0F : 2.6F, s.height() + 0.9F);
-		float x = s.x() + 0.5F;
+		// (A little beside the middle: the frames of the doors stand just there.)
+		float x = s.x() + 0.53F;
 		float y = s.y() + 1 - Skin.EPS * 3;
-		float z = s.z() + 0.5F;
+		float z = s.z() + 0.53F;
 		int colour = Mesh.scale(DestroyerLook.lampColour(s), hall ? 0.1F : 0.13F, false) | 0xFF000000;
 		b.layer(Layer.LIGHT).fullBright().colour(colour).fit(ImperiumTiles.BEAM).twoSided(true);
 		b.rect(x - wide * 0.5F, y, z, wide, 0, 0, 0, -tall, 0);

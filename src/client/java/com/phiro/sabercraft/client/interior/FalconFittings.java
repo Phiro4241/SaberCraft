@@ -97,8 +97,6 @@ final class FalconFittings {
 		atWall(b, 188.0F, Y0 + 1.28F, 0.0F);
 		DestroyerFittings.thing(b, "photos", 3, 0.0F, 0.0F, 0.46F, 0.0F, 0.8F);
 		b.pop();
-		// A radio on the locker.
-		DestroyerFittings.thing(b, "radio", 0, 24.5F, Y0 + 1.965F, 25.5F, -120.0F, 0.8F);
 	}
 
 	private static void quarters(MeshBuilder b) {
@@ -117,20 +115,25 @@ final class FalconFittings {
 		DestroyerFittings.thing(b, "lamp_table", 0, 8.72F, Y0 + 0.805F, 27.72F, 0.0F, 0.8F);
 		DestroyerFittings.thing(b, "jacket_folded", 0, 6.45F, Y0 + 0.625F, 25.5F, 90.0F, 0.9F);
 		DestroyerFittings.thing(b, "found_blanket", 0, 6.45F, Y0 + 0.625F, 22.5F, 90.0F, 1.0F);
-		DestroyerFittings.hung(b, "drawings", 1, Direction.EAST, 9.0F, 26.4F, Y0 + 1.25F, 0.85F);
+		DestroyerFittings.hung(b, "drawings", 1, Direction.EAST, 9.0F, 26.65F, Y0 + 1.25F, 0.85F);
 	}
 
 	private static void galley(MeshBuilder b) {
 		float top = Y0 + 0.925F;
-		DestroyerFittings.thing(b, "kettle", 0, 5.45F, top, 33.5F, 120.0F, 0.85F);
+		DestroyerFittings.thing(b, "kettle", 0, 5.45F, top, 33.35F, 120.0F, 0.85F);
 		DestroyerFittings.thing(b, "plates", 0, 5.4F, top, 35.5F, 15.0F, 0.9F);
-		DestroyerFittings.thing(b, "cups", 0, 5.55F, top, 34.5F, 80.0F, 0.75F);
+		DestroyerFittings.thing(b, "cups", 0, 5.55F, top, 34.62F, 80.0F, 0.75F);
+		DestroyerFittings.thing(b, "radio", 0, 5.4F, top, 33.98F, 75.0F, 0.75F);
 		DestroyerFittings.hung(b, "shelf_crockery", 1, Direction.WEST, 5.0F, 34.9F, Y0 + 1.55F, 0.95F);
 		DestroyerFittings.hung(b, "pots_hung", 0, Direction.NORTH, 33.0F, 6.9F, Y0 + 1.45F, 0.85F);
 	}
 
 	private static void engines(MeshBuilder b) {
-		// Tools laid out on their cloth before the machines, flat on the grating.
-		DestroyerFittings.thing(b, "floor_tools", 0, 23.6F, Y0 + 0.012F, 46.6F, 25.0F, 1.0F);
+		// The tools on their board, on the round wall across from the machines (its outside: one looks along the radius at it).
+		float angle = 73.0F * Mth.DEG_TO_RAD;
+		float r = (float) ENGINE_WALL + 0.012F;
+		b.push().translate(CXF + Mth.cos(angle) * r, Y0 + 1.15F, CZF + Mth.sin(angle) * r).rotateY(90.0F - 73.0F);
+		DestroyerFittings.thing(b, "tool_rack", 0, 0.0F, 0.0F, 0.5F * 0.7F, 0.0F, 0.7F);
+		b.pop();
 	}
 }

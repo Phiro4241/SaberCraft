@@ -388,7 +388,12 @@ final class SitesShelf {
 		c.prop("ladder_leaning", 143.4, y, 48.9, 180, 1);
 		c.prop("w_sledge", 151.0, y, 52.2, 80, 4);
 		c.prop("crate_open", 139.4, c.ground(139.4, 50.4, (int) y + 1), 50.4, 30, 2);
-		c.prop("workbench", 135.2, y - 0.44, 49.6, 60, 3);
+		// (A level step for its feet, along the foot of the wall.)
+		for (int x = 136; x <= 138; x++) {
+			c.set(x, y - 2, 48, OsmaraBlocks.SHELL_GRIT.state());
+		}
+
+		c.prop("workbench", 137.5, y - 1, 48.45, 0, 3);
 		c.prop("rubble_big", 157.0, y, 48.4, 20, 1);
 		c.prop("rubble", 148.6, y, 49.4, 70, 2);
 		c.prop("w_boulder", 160.2, g.feet(160, 50), 50.4, 20, 6);

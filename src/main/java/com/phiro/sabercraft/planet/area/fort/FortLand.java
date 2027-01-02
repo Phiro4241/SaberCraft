@@ -132,7 +132,7 @@ final class FortLand {
 		c.prop("cargo_pallet", 381.6, 105, 91.8, 90, 1);
 		c.prop("crate_imperial", 381.6, 105, 89.4, 20, 0);
 		c.prop("crate_imperial", 382.4, 105, 88.4, 90, 1);
-		c.prop("crate_imperial", 380.6, 105.9, 89.8, 8, 2);
+		c.prop("crate_imperial", 380.52, 105.87, 89.84, 205, 2);
 		c.prop("crate_stack", 368.5, 105, 88.3, 0, 1);
 		c.prop("drum", 377.2, 105, 100.6, 0, 1);
 		c.prop("drum", 378.1, 105, 100.9, 0, 2);

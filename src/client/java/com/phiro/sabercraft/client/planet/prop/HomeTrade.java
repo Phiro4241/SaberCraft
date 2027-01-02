@@ -746,7 +746,7 @@ final class HomeTrade {
 		int[] c = {0xFFE8DCC4, 0xFF9C6078};
 		posts(k, 3.0, 1.3, 2.45, 2.3, Tech.ENAMELS[4]);
 		canopy(k, 3.0, 1.3, 2.45, 2.3, c[0], c[1]);
-		stallLight(k, 1.3, 2.16, 0.45);
+		stallLight(k, 1.45, 2.16, 0.62);
 		counter(k, 1.0, 0.0, 0.62, 0.85, Kit.shade(c[1], 1.1));
 
 		// On the counter: two bolts, a pile of folded shirts, two glasses for the lamp.
@@ -783,6 +783,7 @@ final class HomeTrade {
 		k.end();
 
 		// The sign over the awning: a tunic on a dark board, lit from above.
+		k.mat(CommonTiles.STEEL).beam(-0.4, 2.3, 0.72, -0.4, 2.6, 0.72, 0.04, 0.03).beam(0.4, 2.3, 0.72, 0.4, 2.6, 0.72, 0.04, 0.03);
 		k.at(0, 2.5, 0.74, 0, -6, 0).mat(CommonTiles.BOARD_BROWN).bev(-0.56, 0, -0.03, 0.56, 0.74, 0.03, 0.02, Kit.ALL).mat(CommonTiles.PAINT, 0xFF1E3038).box(-0.51, 0.05, 0.03, 0.51, 0.69, 0.04);
 		int cloth = 0xFFE2B25A;
 		int dark = 0xFF9C6078;

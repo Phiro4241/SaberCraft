@@ -48,6 +48,8 @@ public class FirstEntryGameTest implements FabricClientGameTest {
 			}
 		});
 
+		Thread watch = watch(from);
+
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			context.waitTicks(40);
 			SheetPlay.Server none = act -> { };
@@ -66,6 +68,9 @@ public class FirstEntryGameTest implements FabricClientGameTest {
 				SheetPlay.run(context, none, new String[] {"ui", "press", "say.a"});
 			}
 
+			// (The third one may have several answers: on, when all of them are given.)
+			context.waitTicks(2);
+			SheetPlay.run(context, none, new String[] {"ui", "press", "say.on"});
 			context.waitTicks(10);
 			context.takeScreenshot("first_level");
 			SaberCraft.LOGGER.info("FIRST the planet is there before one goes in: {}", OsmaraMap.get().ready());
@@ -114,6 +119,9 @@ public class FirstEntryGameTest implements FabricClientGameTest {
 
 			SaberCraft.LOGGER.info("FIRST the planet is there: {} after {} ms", OsmaraMap.get().ready(), System.currentTimeMillis() - began);
 			SaberCraft.LOGGER.info("FIRST slow ticks of the server: {}", SLOW);
+			watch.interrupt();
+			WHERE.entrySet().stream().sorted(java.util.Map.Entry.<String, Integer>comparingByValue().reversed()).limit(12)
+					.forEach(entry -> SaberCraft.LOGGER.info("FIRST in the slow ticks: {} x {}", entry.getValue(), entry.getKey()));
 			String stage = world.getServer().computeOnServer(server -> {
 				VoyageSession session = Voyage.session(server.getPlayerList().getPlayers().getFirst());
 				return session == null ? "none" : session.progress().quests + " " + session.progress().flags;
@@ -131,5 +139,43 @@ public class FirstEntryGameTest implements FabricClientGameTest {
 			world.getServer().runOnServer(server -> Voyage.leave(server.getPlayerList().getPlayers().getFirst()));
 			context.waitTicks(20);
 		}
+	}
+
+	/** Where the server is in the ticks that take long (looked at every few milliseconds): the mod's own places, from the outermost in. */
+	private static final java.util.Map<String, Integer> WHERE = new java.util.concurrent.ConcurrentHashMap<>();
+
+	private static Thread watch(long[] from) {
+		Thread thread = new Thread(() -> {
+			while (!Thread.currentThread().isInterrupted()) {
+				try {
+					Thread.sleep(8L);
+				} catch (InterruptedException e) {
+					return;
+				}
+
+				if (began == 0L || System.nanoTime() - from[0] < 100_000_000L) {
+					continue;
+				}
+
+				for (Thread other : Thread.getAllStackTraces().keySet()) {
+					if (other.getName().equals("Server thread")) {
+						StackTraceElement[] stack = other.getStackTrace();
+						StringBuilder line = new StringBuilder(stack.length == 0 ? "-" : stack[0].getClassName().replaceAll(".*\\.", "") + "." + stack[0].getMethodName() + " <");
+
+						for (int i = 0, n = 0; i < stack.length && n < 5; i++) {
+							if (stack[i].getClassName().startsWith("com.phiro") && !stack[i].getClassName().contains("gametest")) {
+								line.append(' ').append(stack[i].getClassName().replaceAll(".*\\.", "")).append('.').append(stack[i].getMethodName()).append(':').append(stack[i].getLineNumber());
+								n++;
+							}
+						}
+
+						WHERE.merge(line.toString(), 1, Integer::sum);
+					}
+				}
+			}
+		}, "first entry watch");
+		thread.setDaemon(true);
+		thread.start();
+		return thread;
 	}
 }

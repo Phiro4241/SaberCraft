@@ -966,7 +966,7 @@ final class StoryRooms {
 		float z1 = LAB_WALL;
 		float z0 = z1 - 0.28F;
 		b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false).tile(InteriorAtlas.IMP_HAZARD, 1.0F);
-		b.box(x0, y0, z1 - 1.25F, x1, y0 + 0.012F, z1, MeshBuilder.UP);
+		b.box(x0, y0, z1 - 1.25F, x1, y0 + 5 * Skin.EPS, z1, MeshBuilder.UP);
 		// The frame: a light strip up each side and across the top, a step before the door.
 		b.layer(Layer.GLOW).fullBright().colour(0xFFE8A040).fit(InteriorAtlas.IMP_WALL_STRIP_GLOW, 0.0F, 0.4F, 1.0F, 0.6F);
 		b.box(x0, y0, z0, x0 + 0.03F, y1, z1 - 0.06F, MeshBuilder.EAST);

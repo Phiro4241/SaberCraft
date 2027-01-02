@@ -677,8 +677,11 @@ public class StoryGameTest implements FabricClientGameTest {
 		this.context.waitTicks(10);
 		check(this.context.computeOnClient(client -> StoryCinema.skippedForTest()) == skipped + 1, "Space does not skip the film");
 		this.waitStep("m1.ramp", 40);
-		check(!this.context.computeOnClient(client -> client.gui.hud.isHidden()), "the HUD stays hidden after skipping the film");
+		// (A talk may begin at the ramp at once: it puts the HUD away itself as long as it is open.)
+		check(!this.context.computeOnClient(client -> client.gui.hud.isHidden() && !(client.gui.screen() instanceof DialogScreen)), "the HUD stays hidden after skipping the film");
 		this.converse();
+		this.context.waitTicks(10);
+		check(!this.context.computeOnClient(client -> client.gui.hud.isHidden()), "the HUD stays hidden after the film and the talk");
 		this.context.runOnClient(client -> StoryClient.send(StoryActionPayload.LEAVE, "", 0));
 		this.context.waitTicks(40);
 		check(!this.on(s -> Story.playing(me(s))), "still in the story after leaving (after the film)");

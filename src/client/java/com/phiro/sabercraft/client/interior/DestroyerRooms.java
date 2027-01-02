@@ -1013,13 +1013,13 @@ final class DestroyerRooms {
 			}
 		}
 
-		// The threshold.
+		// The threshold. (Over the light that the walls throw on the floor, see DestroyerFittings.)
 		b.fit(hazard ? InteriorAtlas.IMP_HAZARD : ImperiumTiles.GUIDE);
 
 		if (axis == Direction.Axis.Z) {
-			b.rect(a0, y0 + 0.012F, wall, a1 + 1 - a0, 0, 0, 0, 0, 1);
+			b.rect(a0, y0 + 5 * Skin.EPS, wall, a1 + 1 - a0, 0, 0, 0, 0, 1);
 		} else {
-			b.rect(wall, y0 + 0.012F, a1 + 1, 0, 0, -(a1 + 1 - a0), 1, 0, 0);
+			b.rect(wall, y0 + 5 * Skin.EPS, a1 + 1, 0, 0, -(a1 + 1 - a0), 1, 0, 0);
 		}
 	}
 
