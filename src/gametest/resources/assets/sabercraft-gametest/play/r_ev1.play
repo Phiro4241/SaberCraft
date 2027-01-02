@@ -16,12 +16,12 @@ wait 20
 shot ev_cart_2
 talk evcarter
 through 1
-by ev.cart.load0
-use ev.cart.load0
-by ev.cart.load1
-use ev.cart.load1
-by ev.cart.load2
-use ev.cart.load2
+by ev.cart.load*
+use ev.cart.load*
+by ev.cart.load*
+use ev.cart.load*
+by ev.cart.load*
+use ev.cart.load*
 wait 10
 by evcarter 3 1
 step talks 12

@@ -2389,6 +2389,11 @@ public final class VoyagePlay {
 
 	/** Somebody by their name, else the nearest who looks so ({@code lifter}). */
 	private static @Nullable Actor who(VoyageSession s, String key) {
+		if (key.endsWith("*")) {
+			// (Whoever or whatever is there of several: the first of them, as with "use".)
+			return s.actors().stream().filter(x -> x.key.startsWith(key.substring(0, key.length() - 1))).findFirst().orElse(null);
+		}
+
 		com.phiro.sabercraft.voyage.Actor best = s.actor(key);
 
 		if (best == null) {
