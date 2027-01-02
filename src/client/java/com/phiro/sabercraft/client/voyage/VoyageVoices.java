@@ -28,8 +28,12 @@ public final class VoyageVoices {
 	private static final int OUT = 4;
 	/** How far one hears somebody who stands there (blocks): a memory is quiet, but clear all over its place. */
 	private static final float REACH = 34.0F;
+	/** So little of a line has been heard that it can begin once more without getting in the way of the next (ticks). */
+	private static final int HARDLY = 24;
 
 	private static @Nullable Voice now;
+	/** What was being said as the language changed: it is said once more in the new one, as soon as the game goes on. */
+	private static @Nullable Voice anew;
 	private static float room;
 	/** Who spoke last (0: nobody who is here): whoever has said it stops talking with the hands. */
 	private static int spoke;
@@ -95,6 +99,7 @@ public final class VoyageVoices {
 
 	private static void say(String key, @Nullable ActorView who, boolean film) {
 		boolean german = german();
+		anew = null;
 
 		if (Voices.ticks(key, german) == 0 || ImmersionConfig.get().voiceVolume <= 0.0F) {
 			return;
@@ -110,8 +115,37 @@ public final class VoyageVoices {
 		return com.phiro.sabercraft.client.lang.SaberLanguage.effective().startsWith("de");
 	}
 
+	/**
+	 * The language may be another now: nobody goes on in the old one. What is said in a conversation begins once more, in a
+	 * memory only if it has hardly begun: films and memories do not wait, and the next line is in the new one.
+	 */
+	public static void turned() {
+		Voice was = now;
+
+		if (was != null && was.german != german()) {
+			Minecraft.getInstance().getSoundManager().stop(was);
+			now = null;
+			anew = was.talk || !was.film && was.age <= HARDLY ? was : null;
+		}
+	}
+
+	private static void anew() {
+		Voice was = anew;
+
+		if (was != null && !Minecraft.getInstance().isPaused()) {
+			say(was.key, was.who, false);
+			VoyageHud.anew(was.key);
+
+			if (now != null) {
+				now.talk = was.talk;
+			}
+		}
+	}
+
 	/** Whoever speaks falls silent. */
 	static void stop() {
+		anew = null;
+
 		if (now != null) {
 			now.goes = true;
 			now = null;
@@ -124,6 +158,7 @@ public final class VoyageVoices {
 			now = null;
 		}
 
+		anew = null;
 		spoke = 0;
 		room = 0.0F;
 	}
@@ -149,6 +184,7 @@ public final class VoyageVoices {
 			now = null;
 		}
 
+		anew();
 		room = Mth.approach(room, now == null ? 0.0F : 1.0F, now == null ? 0.06F : 0.16F);
 	}
 

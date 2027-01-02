@@ -14,3 +14,7 @@ film m6.night; voice m6.night.1 30; voice m6.night.3 30; voice m6.night.9 60; vo
 enter m2.echo has.lamp,falcon.landed,pip.saved,met.pip,met.marl,met.sefa,met.denn,met.oswin,m1.pip.owed,m1.pasks
 wait 40; use echo.m2.gallery; voice m2.echo.1 20; voice m2.echo.5 60; voice - 20
 lang de
+# The language changed in the middle of a line: in a memory, hardly begun and well on its way, and in a conversation.
+enter m2.echo has.lamp,falcon.landed,pip.saved,met.pip,met.marl,met.sefa,met.denn,met.oswin,m1.pip.owed,m1.pasks
+wait 40; use echo.m2.gallery; voice m2.echo.2 30; ui menu story; wait 5; ui click tongue.en; wait 5; tongue en; voice m2.echo.2 3; key escape 2; tongue en; shot vo_turned
+voice m2.echo.3 20; wait 30; ui menu story; wait 3; ui click tongue.de; wait 3; voice - 0; tongue de; key escape 2; voice m2.echo.4 20; tongue de; voice - 20

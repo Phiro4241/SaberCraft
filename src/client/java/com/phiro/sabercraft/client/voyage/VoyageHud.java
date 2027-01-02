@@ -220,6 +220,15 @@ public final class VoyageHud implements HudElement {
 		});
 	}
 
+	/** That line is said from its beginning once more: it stands there for as long as that takes. */
+	static void anew(String key) {
+		for (Passing line : lines) {
+			if (line.key.equals(key)) {
+				line.age = Math.min(line.age, 8);
+			}
+		}
+	}
+
 	/** How long that text is to be read, in the language it is shown in (ticks). */
 	private static int needed(String key) {
 		return key.isEmpty() || !Script.has(key) ? 0 : com.phiro.sabercraft.voyage.Reading.ticks(VoyageClient.text(key).getString());

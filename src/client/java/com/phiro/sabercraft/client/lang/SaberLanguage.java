@@ -87,6 +87,7 @@ public final class SaberLanguage {
 		// Phase 34: the words of the second chapter stand in its script, German and English together.
 		own.putAll(com.phiro.sabercraft.voyage.Script.texts(effective().startsWith("de")));
 		Language.inject(new Layer(base, Map.copyOf(own)));
+		com.phiro.sabercraft.client.voyage.VoyageVoices.turned();
 	}
 
 	/** Sets and saves the language ({@link #AUTO}, {@link #GERMAN} or {@link #ENGLISH}). */
