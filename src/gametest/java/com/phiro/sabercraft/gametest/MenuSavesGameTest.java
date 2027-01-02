@@ -15,6 +15,7 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
 import java.util.function.Predicate;
+import java.util.stream.Stream;
 
 import org.lwjgl.glfw.GLFW;
 
@@ -33,6 +34,8 @@ import com.phiro.sabercraft.client.character.CharacterConfig;
 import com.phiro.sabercraft.client.lang.SaberLanguage;
 import com.phiro.sabercraft.client.menu.MenuPages;
 import com.phiro.sabercraft.client.menu.SaberMenuScreen;
+import com.phiro.sabercraft.client.music.SaberMusic;
+import com.phiro.sabercraft.client.music.StarWarsMusic;
 import com.phiro.sabercraft.client.story.StoryClient;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
 import com.phiro.sabercraft.client.voyage.ui.SheetPlay;
@@ -339,6 +342,15 @@ public class MenuSavesGameTest implements FabricClientGameTest {
 		});
 		this.shut();
 		SaberCraft.LOGGER.info("MENUSAVES room: {} things looked at, too little room for {}", looked, cut);
+		// (And everything that is called something has a name: what no language knows would stand there as nothing.)
+		List<String> nameless = new ArrayList<>(SaberLanguage.askedInVainForTest());
+
+		for (String language : List.of(SaberLanguage.GERMAN, SaberLanguage.ENGLISH)) {
+			Stream.concat(Stream.of(SaberMusic.Mood.values()).map(mood -> "mood." + mood.folder()), Stream.of(StarWarsMusic.Situation.values()).map(each -> "situation." + each.folder()))
+					.map(each -> "sabercraft.music." + each).filter(key -> !SaberLanguage.hasForTest(language, key)).forEach(nameless::add);
+		}
+
+		this.check(nameless.isEmpty(), "no text for " + nameless);
 		this.check(cut.isEmpty(), "words without room: " + String.join("; ", cut));
 	}
 

@@ -208,7 +208,7 @@ public final class Voyage {
 			String snapshot = progress.snapshots.get(how);
 
 			if (snapshot == null) {
-				return Component.translatable("sabercraft.story.locked", Component.keybind("key.sabercraft.menu"));
+				return Component.translatable("sabercraft.story.locked", Component.keybind("key.sabercraft.customize"));
 			}
 
 			boolean done = VoyageProgress.DONE.equals(progress.quests.get(how));

@@ -67,6 +67,11 @@ public final class StoryMusic {
 	private StoryMusic() {
 	}
 
+	/** Whether the music is a chapter's own at the moment. */
+	public static boolean has() {
+		return owns;
+	}
+
 	/** Whether the story's music plays now (the other music holds back then). Called every tick by {@link SaberMusic}. */
 	static boolean tick(Minecraft client, float crossfade) {
 		boolean wanted = ImmersionConfig.get().music && client.level != null && client.player != null

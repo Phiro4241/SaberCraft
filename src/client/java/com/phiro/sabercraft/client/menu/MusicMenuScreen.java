@@ -14,6 +14,7 @@ import com.phiro.sabercraft.character.Outfit;
 import com.phiro.sabercraft.client.ImmersionConfig;
 import com.phiro.sabercraft.client.music.SaberMusic;
 import com.phiro.sabercraft.client.music.StarWarsMusic;
+import com.phiro.sabercraft.client.music.StoryMusic;
 import com.phiro.sabercraft.client.music.UserMusic;
 
 /**
@@ -146,7 +147,7 @@ public class MusicMenuScreen extends SaberMenuScreen {
 
 		Identifier piece = SaberMusic.currentPiece();
 		SaberMusic.Mood mood = SaberMusic.mood();
-		Component now = piece == null || mood == null
+		Component now = StoryMusic.has() ? Component.translatable("sabercraft.menu.music.chapter") : piece == null || mood == null
 				? Component.translatable("sabercraft.menu.music.silent")
 				: Component.translatable("sabercraft.menu.music.now", Component.translatable("sabercraft.music.mood." + mood.folder()),
 						piece.getPath().startsWith("user_music/") ? Component.translatable("sabercraft.music.own")
@@ -179,9 +180,9 @@ public class MusicMenuScreen extends SaberMenuScreen {
 
 		Optional<StarWarsMusic.Track> track = StarWarsMusic.currentTrack();
 		StarWarsMusic.Situation situation = StarWarsMusic.situation();
-		Component now = Component.translatable("sabercraft.menu.music.silent");
+		Component now = Component.translatable(StoryMusic.has() ? "sabercraft.menu.music.chapter" : "sabercraft.menu.music.silent");
 
-		if (track.isPresent() && situation != null) {
+		if (!StoryMusic.has() && track.isPresent() && situation != null) {
 			now = Component.empty().append(Component.translatable("sabercraft.menu.music.now", Component.translatable("sabercraft.music.situation." + situation.folder()),
 					Component.literal(track.get().name()))).append(" ").append(source(StarWarsMusic.currentSource()));
 		}
