@@ -129,11 +129,11 @@ final class FalconFittings {
 	}
 
 	private static void engines(MeshBuilder b) {
-		// The tools on their board, on the round wall across from the machines (its outside: one looks along the radius at it).
-		float angle = 73.0F * Mth.DEG_TO_RAD;
-		float r = (float) ENGINE_WALL + 0.012F;
-		b.push().translate(CXF + Mth.cos(angle) * r, Y0 + 1.15F, CZF + Mth.sin(angle) * r).rotateY(90.0F - 73.0F);
-		DestroyerFittings.thing(b, "tool_rack", 0, 0.0F, 0.0F, 0.5F * 0.7F, 0.0F, 0.7F);
+		// The tools on their board, on the wall over the machines, between two of their pipes.
+		float angle = 74.0F;
+		float r = (float) ENGINE_OUTER_WALL - 0.03F;
+		b.push().translate(CXF + Mth.cos(angle * Mth.DEG_TO_RAD) * r, Y0 + 2.75F, CZF + Mth.sin(angle * Mth.DEG_TO_RAD) * r).rotateY(-90.0F - angle);
+		DestroyerFittings.thing(b, "tool_rack", 0, 0.0F, 0.0F, 0.5F * 0.8F, 0.0F, 0.8F);
 		b.pop();
 	}
 }

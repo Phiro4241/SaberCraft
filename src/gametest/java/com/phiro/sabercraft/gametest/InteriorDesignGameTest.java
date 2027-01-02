@@ -50,6 +50,8 @@ public class InteriorDesignGameTest implements FabricClientGameTest {
 			audit(server, falcon, "falcon");
 			falconViews(context, server, falcon);
 			migration(context, server, self, falcon);
+			// (The server comes to rest before the world is closed: a plot was just built anew.)
+			context.waitTicks(20);
 		}
 	}
 
