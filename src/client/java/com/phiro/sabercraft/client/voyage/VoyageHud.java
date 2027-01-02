@@ -749,6 +749,11 @@ public final class VoyageHud implements HudElement {
 		return title != null && waited == 0;
 	}
 
+	/** Whether it stands at the left what was found, met or done just now. */
+	public static boolean toasted() {
+		return title == null && SheetHud.above() <= 0.0F && !toasts.isEmpty();
+	}
+
 	/** Where the lines low in the picture begin, at the top; 0: there are none. */
 	public static float lowest() {
 		return lowest;
@@ -817,7 +822,7 @@ public final class VoyageHud implements HudElement {
 
 		radio = foot;
 
-		if (title == null && SheetHud.above() <= 0.0F && !toasts.isEmpty()) {
+		if (toasted()) {
 			Passing toast = toasts.getFirst();
 			HudArt.toast(ink, icon(toast), VoyageClient.text("toast." + toast.kind).getString(), VoyageClient.text(toast.key).getString(), y, lowest, in(toast, partial, 8.0F), time);
 		}

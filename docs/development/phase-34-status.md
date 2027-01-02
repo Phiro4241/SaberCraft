@@ -40,7 +40,7 @@ Chapter 2 is played by scripts in the real game (`VoyageGameTest`, commands in `
 - `PlanetGameTest`: the planet itself. `ChapterMenuGameTest`: the choice of the chapter, with a chapter 1 file from long ago. `FirstEntryGameTest`: the very first way in, with nothing computed yet.
 - `PlanetPreview` (not a test) draws places, films and people without starting the game and looks for faults (`--check`: things in the air, marks inside walls, ways that lead nowhere; `--films`: lines too short to read, cameras inside walls).
 
-**Results before the pull request.** Each of the 120 scripts of that time ended without a fault on the merged state (two or three games at a time, over a day and a half); what a later change touched was played again. After the rework (section 4) the same held for all 145, after the second rework (section 5) for all 154, and after the third (section 6) for all 204. Among them:
+**Results before the pull request.** Each of the 120 scripts of that time ended without a fault on the merged state (two or three games at a time, over a day and a half); what a later change touched was played again. After the rework (section 4) the same held for all 145, after the second rework (section 5) for all 154, after the third (section 6) for all 204, and after the fourth (section 7) for all 210. Among them:
 
 - every main mission and side story, each great decision both ways, every end, and the epilogue;
 - the whole chapter in two halves that overlap (missions 1 to 8, missions 8 to 10 up to the last picture of the credits), each half in one save;
@@ -48,7 +48,7 @@ Chapter 2 is played by scripts in the real game (`VoyageGameTest`, commands in `
 - keys pressed at random during films, talks and fights; ways nobody is meant to go (jumping off, climbing, leaving, too early, too late);
 - the residents' day, every talk of theirs to its end with all kinds of answers, the small events, animals, puzzles, secret ways and every single find.
 
-All client test classes (58 by now) were green as well, run in groups; 52 of them are older than this phase and look after what existed before, chapter 1 from its first to its last scene among them. More than 3,000 pictures of these runs were looked at, by an eye that knows what should be on them. The finished JAR itself was started too, not only the compiled classes: the very first way into the chapter, a film, skipping it.
+All client test classes (60 by now) were green as well, run in groups; 52 of them are older than this phase and look after what existed before, chapter 1 from its first to its last scene among them. More than 3,000 pictures of these runs were looked at, by an eye that knows what should be on them. The finished JAR itself was started too, not only the compiled classes: the very first way into the chapter, a film, skipping it.
 
 **Performance**, measured in the test environment (no graphics card, everything drawn by the processor, two games at a time, view distance 10; only the comparison counts):
 
@@ -203,5 +203,5 @@ Of the rooms and of whoever is in them only what the eye can see is worked out f
 - **Two people on one server for long.** Two real games were on one server once: each player has a planet, a story, people and enemies of their own by design. Both were in the chapter at different hours, one played a part of a mission while the other stood and walked, one left and came back; neither disturbed the other. Longer than those minutes, or over a real network, was not tried.
 - **A real graphics card.** Every picture and every measurement comes from a computer that draws with its processor. Frame rates on a player's machine were not measured.
 - **Listening.** Music and sounds were measured (loudness, peaks, loops without a click, when each begins and ends), and speech recognition compared every recorded line with its text; nobody has heard them.
-- **How long it takes and how hard it is** for somebody who plays it for the first time. The scripts know the way, and their fighter is not a person; the difficulty levels were tuned by its results. By hand it was played to the end of the main story, before the third rework (section 6).
+- **How long it takes and how hard it is** for somebody who plays it for the first time. The scripts know the way, and their fighter is not a person; the difficulty levels were tuned by its results. By hand it was played to the end of the main story, before the fourth rework (section 7).
 - **Other shader packs, and other mods** beside Fabric API, Mod Menu, YACL, Sodium and Iris.
