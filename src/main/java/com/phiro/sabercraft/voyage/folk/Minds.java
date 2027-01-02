@@ -128,7 +128,6 @@ final class Minds {
 		soul.leader = null;
 		soul.leaves = false;
 		soul.held = 0;
-		this.life.leave(soul);
 		soul.now = null;
 		soul.moodStep = 0;
 		Place at = soul.walker.at();
@@ -136,6 +135,7 @@ final class Minds {
 		Place door = inside ? null : this.life.crowd.nearest(soul.a.pos(), 60.0);
 
 		if (door == null || inside || s.random.nextInt(6) == 0 && !soul.child()) {
+			// (Whoever ducks where they are keeps their place: nobody else sits down on that chair meanwhile.)
 			soul.walker.elsewhere();
 			soul.a.stop();
 			soul.mood = Soul.Mood.COWER;
@@ -143,6 +143,7 @@ final class Minds {
 			return;
 		}
 
+		this.life.leave(soul);
 		soul.mood = Soul.Mood.FLEE;
 		soul.moodUntil = now + 300 + s.random.nextInt(260);
 		soul.a.react(8, soul.a.yaw, now);
